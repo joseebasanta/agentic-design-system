@@ -1,0 +1,16 @@
+.ads-motion-dissolve { display: inline-grid; isolation: isolate; }
+.ads-motion-dissolve > span {
+  grid-area: 1 / 1;
+  transition-property: opacity;
+  transition-duration: var(--ads-dissolve-duration);
+  transition-timing-function: var(--ads-motion-easing-ease-out);
+  transition-delay: 0ms;
+  pointer-events: none;
+}
+.ads-motion-dissolve__from { opacity: 1; }
+.ads-motion-dissolve__to { opacity: 0; }
+.ads-motion-dissolve[data-active='true'] > .ads-motion-dissolve__from { opacity: 0; }
+.ads-motion-dissolve[data-active='true'] > .ads-motion-dissolve__to { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .ads-motion-dissolve > span { transition: none; }
+}

@@ -47,6 +47,12 @@ Apply a complete stack with `box-shadow: var(--ads-shadow-custom-shadows-medium)
 
 The canonical source is `tokens/shadows.tokens.json`. It preserves all 15 named Figma effect styles and their original layers. Run `npm run tokens:build` after updates. Storybook documents values, theme behavior, browser approximations, and source discrepancies under **Foundations → Shadows**. [Figma shadow overview](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=2767-1801).
 
+## Motion foundations
+
+Use `Dissolve` from `src/motion` for controlled decorative crossfades, with `active`, `speed`, `from`, and `to` props. Its CSS consumes the same five duration tokens and ease-out mapping shown under **Foundations → Motion**. It honors the system reduced-motion preference by showing the requested state immediately. Keep accessible names and state on the surrounding control.
+
+The canonical source is `tokens/motion.tokens.json`. It records the verified Figma text specifications, node references, and browser mapping separately. No prototype transitions, delay values, or spring parameters were accessible on the source page. Run `npm run tokens:build` after updates. [Figma motion overview](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=2814-1329).
+
 ## Tailwind in components
 
 The Vite app and Storybook use Tailwind CSS 4 without its global Preflight reset. Use generated semantic utilities like `bg-ads-bg-white-0`, `text-ads-text-strong-950`, and `border-ads-stroke-sub-300`. They follow the existing Figma mode attributes. The generated Tailwind theme uses the existing CSS variables as its source.
@@ -60,8 +66,9 @@ Use Tailwind's custom property syntax for values scoped to a component. For exam
 | `npm run storybook` | Develop and preview components |
 | `npm run build-storybook` | Build a static Storybook |
 | `npm test` | Run Storybook interaction and accessibility tests |
+| `npm run test:motion` | Check the built Storybook's motion timing, keyboard replay, and reduced motion in Chromium |
 | `npm run dev` | Run the small Vite landing page |
 | `npm run build` | Typecheck and build the Vite page |
 | `npm run lint` | Run Oxlint |
-| `npm run tokens:build` | Regenerate color tokens and typography role classes |
-| `npm run tokens:check` | Validate color modes and typography styles, and check generated files |
+| `npm run tokens:build` | Regenerate color, typography, shadow, and motion tokens |
+| `npm run tokens:check` | Validate foundation sources and check generated files |

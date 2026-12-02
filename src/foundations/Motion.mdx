@@ -1,0 +1,72 @@
+import { Meta, Story } from '@storybook/addon-docs/blocks'
+import * as MotionStories from './Motion.stories'
+
+<Meta of={MotionStories} name="Docs" />
+
+# Motion
+
+Motion connects states and gives feedback. Figma defines five speed options, each using **Dissolve / Ease Out** with **While Hovering** as its action. Its guidance says to consider content size and travel distance, maintain continuity and consistency, and prioritize performance and accessibility. It does not assign individual speeds to components or breakpoints.
+
+[Figma motion overview and speed table](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=2814-1329) · [Figma motion best practices](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=4052-92321)
+
+## Verified specifications and browser mapping
+
+The table below comes from the same generated tokens used by the product. Extra Fast is 100 ms, Fast 200 ms, Normal 300 ms, Slow 400 ms, and Extra Slow 500 ms. These values remain the same across color themes. The semantic surface colors follow the product's `data-color-scope` and `data-color-mode` attributes.
+
+Figma MCP returned no keyframe animations in the overview and no prototype reactions across its source page. Referenced timer icons also have no prototype reactions. No local variables with motion, duration, easing, spring, delay, or speed names were found. These tokens therefore retain their text node references rather than inventing variable IDs or aliases.
+
+The verified easing label is **Ease Out**. The implementation maps it to CSS `ease-out`, equivalent to `cubic-bezier(0, 0, 0.58, 1)`. Numeric Figma control points could not be confirmed. Delays and spring parameters are unspecified, so no delay or spring token is exported. The implementation adds 0 ms delay. [CSS easing definition](https://www.w3.org/TR/css-easing-1/#valdef-cubic-bezier-easing-function-ease-out)
+
+The Ready and Active surfaces illustrate the dissolve pattern. Their appearance and opacity endpoints are implementation examples because prototype endpoints were unavailable. Focus support, persistent button activation, reduced motion, and the default Normal speed are product accessibility and API choices.
+
+## Product API
+
+Import `Dissolve` from `src/motion` and control its `active` state. It crossfades both decorative layers with the chosen shared duration and easing. Both layers occupy the same grid cell. This keeps layout stable, and CSS transitions reverse smoothly when users change direction during a dissolve. The browser's opacity compositing approximates Figma Dissolve; an exact comparison requires a wired source prototype.
+
+```tsx
+import { useState } from 'react'
+import { Dissolve } from './motion'
+
+export function HighlightToggle() {
+  const [selected, setSelected] = useState(false)
+  return (
+    <button type="button" aria-pressed={selected}
+      onClick={() => setSelected((value) => !value)}>
+      <Dissolve active={selected} speed="fast"
+        from={<span className="ready-indicator">○</span>}
+        to={<span className="active-indicator">●</span>} />
+      Highlight item
+    </button>
+  )
+}
+```
+
+`Dissolve` hides its visual layers from assistive technology. Keep their children decorative and noninteractive. Put the accessible name and state on the controlling button, as in this example. Keep essential content outside the decorative layers. The live status text in the demos explains the requested state without waiting for animation completion.
+
+For other CSS consumers, use `var(--ads-motion-duration-fast)` and `var(--ads-motion-easing-ease-out)` on the specific property being transitioned. Pair those rules with `@media (prefers-reduced-motion: reduce)` that removes the transition while applying the final state. Import `motionDurations`, `motionEasing`, and `MotionSpeed` from `src/tokens/motion` for typed consumers. Global token CSS is loaded by `src/index.css`; the component loads its shared pattern CSS.
+
+The canonical source is `tokens/motion.tokens.json`. `npm run tokens:build` generates `src/tokens/motion.css` and `motion.generated.ts`; `npm run tokens:check` checks that they match. Source metadata records verified values and the browser mapping separately.
+
+## Replay the speeds
+
+Each Replay button starts Ready → Active again, including after repeated activation. Use Tab to reach the controls, then Enter or Space. Each sample uses its displayed duration token and the shared easing token with no added delay. There are no autoplay loops.
+
+<Story of={MotionStories.Speeds} />
+
+## Hover, focus, and activation
+
+Hover follows Figma's documented trigger. Keyboard focus gives equivalent visual feedback. Activation toggles a persistent selection with `aria-pressed`. The state stays Active while the button is hovered, focused, or selected, then returns to Ready when all three are false. The reverse dissolve uses the same timing as a product convention.
+
+<Story of={MotionStories.HoverAndFocus} />
+
+## Reduced motion
+
+The shipped CSS respects the operating system's `prefers-reduced-motion: reduce` preference. It removes opacity transitions for both layers and applies the requested state immediately. Durations in the token catalog retain their authored values. Changing the preference during a transition also ends the dissolve at its requested state. The control's selection and accessible name work in either preference. [Reduced motion preference](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion)
+
+To inspect this, enable reduced motion in the operating system or browser rendering tools, then replay each speed. The system preference line updates live. Ready → Active should be immediate, the state text should remain clear, and keyboard activation should work. Restore the preference to compare the five durations.
+
+`npm test` checks keyboard activation and hover/focus behavior. After `npm run build-storybook`, run `npm run test:motion` to verify the built page in Chromium, including all five durations, replay under reduced motion, a preference change during a dissolve, and product theme switching.
+
+## Still to confirm in Figma
+
+Exact easing control points, authored delays, spring mass/stiffness/damping, prototype endpoints, and any responsive motion variants need additional source specifications. No values for those are inferred from the static illustration.

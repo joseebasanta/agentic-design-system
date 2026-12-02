@@ -1,0 +1,9 @@
+/* Generated from tokens/motion.tokens.json. Run npm run tokens:build. */
+:root, [data-color-scope] {
+  --ads-motion-duration-extra-fast: 100ms;
+  --ads-motion-duration-fast: 200ms;
+  --ads-motion-duration-normal: 300ms;
+  --ads-motion-duration-slow: 400ms;
+  --ads-motion-duration-extra-slow: 500ms;
+  --ads-motion-easing-ease-out: cubic-bezier(0, 0, 0.58, 1);
+}
