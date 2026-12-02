@@ -1,0 +1,49 @@
+import { Meta, Story } from '@storybook/addon-docs/blocks'
+import * as ShadowStories from './Shadows.stories'
+
+<Meta of={ShadowStories} name="Docs" />
+
+# Shadows
+
+Use shadows to express depth and draw attention to interactive surfaces. Figma provides two regular shadows, four custom shadows, and nine named component styles. The foundation names indicate size. The guidelines describe buttons, cards, and modals as use cases without assigning those surfaces to specific elevation levels.
+
+[Figma shadow overview](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=2767-1801) · [Figma shadow guidelines](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=2767-3102)
+
+## Product API
+
+Use a shared CSS custom property for the complete shadow stack. Tailwind consumers can use the equivalent generated utility.
+
+```css
+.card {
+  background: var(--ads-color-bg-white-0);
+  box-shadow: var(--ads-shadow-custom-shadows-medium);
+}
+```
+
+```html
+<article class="bg-ads-bg-white-0 shadow-ads-custom-shadows-medium">
+  Account details
+</article>
+```
+
+JavaScript consumers can import `shadowTokens` and `resolveShadow` from `src/tokens/shadows`. The source retains the exact Figma effect array, numeric values, color bindings, visibility, and behind-node flags. Regenerate the CSS with `npm run tokens:build`.
+
+## Surfaces and browser rendering
+
+The Figma overview places samples on `bg/soft-200`. Its guidelines also recommend a white background. The backdrop selector provides both. The samples below use a consistent 200 × 200 px surface with a 96 px corner radius, matching the custom-shadow examples. Component styles use their verified component fill and gradient where available. Their larger comparison shape makes the stack easier to inspect.
+
+The theme controls use the product's `data-color-mode`, `data-color-brand`, `data-color-neutral`, and `data-color-scope` attributes. Fixed shadow colors retain their source values. Bound colors follow the real color token aliases. Dark previews are theme explorations. The Light sample backdrop and white surface provide the source references.
+
+Figma paints its effect array bottom-to-top. CSS paints the first shadow on top, so the generated CSS reverses that array. Inner shadows become `inset`. The layer tables retain the original Figma order.
+
+CSS blur and rounded spread rasterization can differ slightly from Figma. CSS outer shadows are clipped inside the element's border box, so Figma's `showShadowBehindNode` behavior is approximated on translucent surfaces. These comparison surfaces are opaque. Keep room around large shadows and check ancestor clipping when applying them in a layout. [CSS shadow rendering specification](https://www.w3.org/TR/css-backgrounds-3/#shadow-layers)
+
+## Source discrepancies
+
+The inspected Switch knob and Tooltip component use detached effects that differ from their named effect styles. This catalog exposes the named styles. The Switch style uses the foundation comparison surface because a matching application was absent from the inspected set. The Tooltip comparison uses the main surface.
+
+[Switch knob in Figma](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=385-2367) · [Tooltip component in Figma](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=2604-266)
+
+## Comparison
+
+<Story of={ShadowStories.Comparison} />

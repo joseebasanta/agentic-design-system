@@ -41,6 +41,12 @@ Import `Icon` and `IconName` from `src/icons`. The library ships 3,057 original 
 
 Storybook includes the searchable gallery and examples under **Foundations → Iconography**. Asset provenance lives in `src/icons/catalog.generated.ts` and the Remix Icon license accompanies the SVGs. [Figma icon overview](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=2716-25504).
 
+## Shadow foundations
+
+Apply a complete stack with `box-shadow: var(--ads-shadow-custom-shadows-medium)` or the Tailwind class `shadow-ads-custom-shadows-medium`. The app and Storybook load the same generated CSS through `src/index.css`. JavaScript consumers can import `shadowTokens` and `resolveShadow` from `src/tokens/shadows`.
+
+The canonical source is `tokens/shadows.tokens.json`. It preserves all 15 named Figma effect styles and their original layers. Run `npm run tokens:build` after updates. Storybook documents values, theme behavior, browser approximations, and source discrepancies under **Foundations → Shadows**. [Figma shadow overview](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=2767-1801).
+
 ## Tailwind in components
 
 The Vite app and Storybook use Tailwind CSS 4 without its global Preflight reset. Use generated semantic utilities like `bg-ads-bg-white-0`, `text-ads-text-strong-950`, and `border-ads-stroke-sub-300`. They follow the existing Figma mode attributes. The generated Tailwind theme uses the existing CSS variables as its source.

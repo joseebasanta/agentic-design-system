@@ -1,0 +1,21 @@
+.shadow-docs__controls { display: flex; flex-wrap: wrap; gap: 1rem; padding: 1rem; }
+.shadow-docs__controls label { display: grid; gap: 0.25rem; }
+.shadow-docs__controls select { font: inherit; padding: 0.25rem; }
+.shadow-docs__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 1.5rem; }
+.shadow-docs__item { min-width: 0; }
+.shadow-docs__item h3 { margin-bottom: 0.25rem; }
+.shadow-docs__item code { overflow-wrap: anywhere; }
+.shadow-docs__stage {
+  display: grid;
+  justify-items: center;
+  padding: 48px 20px 192px;
+  background: var(--ads-color-bg-white-0);
+}
+.shadow-docs__surface { width: 200px; height: 200px; border-radius: 96px; flex: none; }
+.shadow-docs pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.8125rem; }
+.shadow-docs summary { cursor: pointer; }
+.shadow-docs small { display: block; }
+.shadow-docs__table { overflow-x: auto; }
+.shadow-docs__table table { width: 100%; }
+.shadow-docs__table th { text-align: left; }
+.shadow-docs__table caption { text-align: left; margin-top: 0.75rem; }

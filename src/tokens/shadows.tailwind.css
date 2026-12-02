@@ -1,0 +1,18 @@
+/* Generated from tokens/shadows.tokens.json. Run npm run tokens:build. */
+@theme inline {
+  --shadow-ads-regular-shadow-x-small: var(--ads-shadow-regular-shadow-x-small);
+  --shadow-ads-regular-shadow-medium: var(--ads-shadow-regular-shadow-medium);
+  --shadow-ads-custom-shadows-large: var(--ads-shadow-custom-shadows-large);
+  --shadow-ads-custom-shadows-medium: var(--ads-shadow-custom-shadows-medium);
+  --shadow-ads-custom-shadows-small: var(--ads-shadow-custom-shadows-small);
+  --shadow-ads-custom-shadows-x-small: var(--ads-shadow-custom-shadows-x-small);
+  --shadow-ads-components-buttons-primary-focus: var(--ads-shadow-components-buttons-primary-focus);
+  --shadow-ads-components-buttons-important-focus: var(--ads-shadow-components-buttons-important-focus);
+  --shadow-ads-components-buttons-error-focus: var(--ads-shadow-components-buttons-error-focus);
+  --shadow-ads-components-fancy-buttons-neutral: var(--ads-shadow-components-fancy-buttons-neutral);
+  --shadow-ads-components-fancy-buttons-primary: var(--ads-shadow-components-fancy-buttons-primary);
+  --shadow-ads-components-fancy-buttons-error: var(--ads-shadow-components-fancy-buttons-error);
+  --shadow-ads-components-fancy-buttons-stroke: var(--ads-shadow-components-fancy-buttons-stroke);
+  --shadow-ads-components-toggle-switch: var(--ads-shadow-components-toggle-switch);
+  --shadow-ads-tooltip: var(--ads-shadow-tooltip);
+}
