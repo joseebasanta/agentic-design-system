@@ -13,7 +13,7 @@ function App() {
         <Button onClick={() => window.open('http://localhost:6006', '_blank')}>
           Open Storybook
         </Button>
-        <Button variant="secondary" disabled>More components soon</Button>
+        <Button appearance="neutral" visualStyle="stroke" disabled>More components soon</Button>
       </div>
     </main>
   )

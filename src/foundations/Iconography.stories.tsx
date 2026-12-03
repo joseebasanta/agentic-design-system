@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect } from 'storybook/test'
 import { Icon, iconCatalog } from '../icons'
 import type { IconProps } from '../icons'
-import { Button } from '../components/Button/Button'
+import { Button, IconButton } from '../components/Button/Button'
 import './iconography-docs.css'
 
 const categories = [...new Set(iconCatalog.map((icon) => icon.category))].sort()
@@ -92,8 +92,8 @@ export const Usage: Story = {
   render: () => (
     <div className="iconography-docs__examples text-ads-icon-strong-950">
       <p><Icon name="information-line" size={20} /> Your changes are saved automatically.</p>
-      <Button><Icon name="add-line" size={20} /> Add member</Button>
-      <Button aria-label="Copy link"><Icon name="file-copy-line" size={20} /></Button>
+      <Button leadingIcon={<Icon name="add-line" size={20} />}>Add member</Button>
+      <IconButton aria-label="Copy link" icon={<Icon name="file-copy-line" size={20} />} appearance="neutral" visualStyle="ghost" />
       <div className="iconography-docs__sizes text-ads-state-success-base">
         {([16, 20, 24] as const).map((size) => <span key={size}><Icon name="verified-line" size={size} /> {size} px</span>)}
       </div>

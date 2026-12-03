@@ -8,8 +8,14 @@ const config: StorybookConfig = {
   "addons": [
     "@storybook/addon-vitest",
     "@storybook/addon-a11y",
-    "@storybook/addon-docs"
+    "@storybook/addon-docs",
+    "storybook-addon-pseudo-states"
   ],
-  "framework": "@storybook/react-vite"
+  "framework": "@storybook/react-vite",
+  // TypeScript 7 has no compiler JS API for react-docgen-typescript.
+  // The source interfaces are structured for the default React docgen parser.
+  typescript: {
+    reactDocgen: 'react-docgen',
+  },
 };
 export default config;

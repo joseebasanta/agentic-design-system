@@ -1,0 +1,184 @@
+import { ArgTypes, Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
+import * as ButtonStories from './Button.stories'
+import * as IconButtonStories from './IconButton.stories'
+
+<Meta of={ButtonStories} name="Docs" />
+
+# Button
+
+Use Button to perform a clearly named action. Use IconButton for a familiar compact action with an accessible name. Use a semantic link for navigation.
+
+This contract follows the Figma-aligned local implementation. Appearance and geometry come from **Buttons [1.1]**. Hierarchy, destructive safeguards, loading, and responsive labels were defined during the component review on **3 December 2026** and extend the source design.
+
+[Figma component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=129-1422) · [Figma guidelines](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=2972-34659) · [Figma usage example](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=167874-113180)
+
+## Choose meaning and emphasis
+
+Appearance describes the action's meaning. Visual style determines how much attention it receives.
+
+<div className="button-doc-table-scroll">
+<table className="button-doc-table">
+  <thead><tr><th scope="col">Appearance</th><th scope="col">Use when</th><th scope="col">Examples</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Primary</th><td>The action advances or completes a productive task</td><td>Save changes, Continue, Create project</td></tr>
+    <tr><th scope="row">Neutral</th><td>The action supports, dismisses, or provides a utility</td><td>Cancel, Back, Close, Copy link</td></tr>
+    <tr><th scope="row">Error</th><td>The action removes data, access, or another valuable resource</td><td>Delete workspace, Revoke access</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div className="button-doc-table-scroll">
+<table className="button-doc-table">
+  <thead><tr><th scope="col">Style</th><th scope="col">Role</th><th scope="col">Reason</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Filled</th><td>Dominant action</td><td>Gives the group a clear next step</td></tr>
+    <tr><th scope="row">Stroke</th><td>Visible supporting action</td><td>Keeps another choice discoverable without competing</td></tr>
+    <tr><th scope="row">Lighter</th><td>Tonal supporting action</td><td>Adds quiet emphasis on a suitable surface</td></tr>
+    <tr><th scope="row">Ghost</th><td>Local or utility action</td><td>Keeps repeated controls and toolbars quiet</td></tr>
+  </tbody>
+</table>
+</div>
+
+Use one dominant filled action per immediate action group or active dialog. A destructive confirmation uses Error/Filled as its dominant action. Keep supporting styles consistent within a group.
+
+<Canvas of={ButtonStories.ActionHierarchy} />
+
+## Protect consequential actions
+
+Require confirmation for irreversible, bulk, account-wide, or other high-impact destruction. Name the affected resource or count, explain the consequence, and use a specific final label such as **Delete Atlas workspace**. Give Cancel initial focus and allow Escape to cancel. An icon-only destructive entry point may open confirmation; the final high-impact action needs a visible label.
+
+A low-impact reversible removal can happen immediately with Undo only when recovery actually works. Do not promise Undo for irreversible actions. Typed confirmation is not part of the default Button contract.
+
+<Canvas of={ButtonStories.DestructiveConfirmation} />
+
+## Keep pending actions predictable
+
+`loading` is controlled and defaults to false. Set it before awaiting work. The button exposes its busy/unavailable state, keeps keyboard focus, and blocks click, Enter, and Space activation. A spinner replaces the content visually; the original content stays in layout and in the accessible name, preserving width and height. A polite status region announces `loadingMessage`.
+
+An async `onClick` alone does not switch loading on. The owning flow controls pending state, reports completion or failure, and decides whether success navigates, closes a dialog, or keeps the current context.
+
+Guard the form's `onSubmit` synchronously too. A form may be submitted from a text input or through `requestSubmit()`, without activating this button. A ref prevents a second request even before React commits the loading render. Server-side duplicate protection remains the application's responsibility where needed.
+
+<Canvas of={ButtonStories.AsyncSubmission} />
+
+Inside your form component, use this pattern with your `saveChanges` request function:
+
+```tsx
+const inFlight = useRef(false)
+const [saving, setSaving] = useState(false)
+const [status, setStatus] = useState('')
+const [error, setError] = useState('')
+
+async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  event.preventDefault()
+  if (inFlight.current) return
+  inFlight.current = true
+  setSaving(true)
+  setStatus('')
+  setError('')
+  try {
+    await saveChanges()
+    setStatus('Changes saved.')
+  } catch {
+    setError('Your changes could not be saved. Try again.')
+  } finally {
+    inFlight.current = false
+    setSaving(false)
+  }
+}
+
+<form onSubmit={handleSubmit}>
+  {/* Keep entered values on failure. */}
+  {error && <p role="alert">{error}</p>}
+  <Button type="submit" loading={saving} loadingMessage="Saving changes.">
+    Save changes
+  </Button>
+  <p role="status">{status}</p>
+</form>
+```
+
+### Pending and unavailable
+
+Use `loading` for an action already running. Use native `disabled` when the action is unavailable; it leaves the tab order. Explain the reason and the next step nearby. `aria-disabled="true"` also blocks this component while retaining its place in the tab order. If `disabled` and `loading` are both true, native disabled behavior takes precedence for focus. Prefer loading alone during an active request.
+
+<Canvas of={ButtonStories.LoadingAndUnavailable} />
+
+## Preserve complete labels
+
+Write short, specific, sentence-case labels. Medium is a 40 px minimum height; Small is 36, X-Small is 32, and 2X-Small is 28. Use compact sizes in dense layouts while evaluating the actual interaction target in context.
+
+At narrow widths, stack the action group and give buttons available width. Labels wrap and increase the button's height when needed, including long unbroken words. Keep the font size and complete action text. IconButton remains square.
+
+<Canvas of={ButtonStories.LongLabels} />
+
+```css
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ads-spacing-12);
+}
+@media (max-width: 30rem) {
+  .actions { flex-direction: column; align-items: stretch; }
+}
+```
+
+## Mistakes, reasons, and alternatives
+
+<div className="button-doc-table-scroll">
+<table className="button-doc-table">
+  <thead><tr><th scope="col">Mistake</th><th scope="col">Why it causes trouble</th><th scope="col">Use instead</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Two Filled actions competing in one group</th><td>The intended next step is unclear</td><td>One dominant action with Stroke, Lighter, or Ghost supporting it</td></tr>
+    <tr><th scope="row">Turning Save red after a failed request</th><td>Changes the meaning from productive to destructive</td><td>Keep Primary; explain the failure near the form and allow retry</td></tr>
+    <tr><th scope="row">Immediate irreversible deletion from a trash icon</th><td>The consequence is easy to miss</td><td>An entry point leading to explicit labeled confirmation</td></tr>
+    <tr><th scope="row">An icon named only “file-copy-line” or left unnamed</th><td>Describes artwork or provides no useful action name</td><td>IconButton with <code>aria-label=&quot;Copy link&quot;</code></td></tr>
+    <tr><th scope="row">Relying on a tooltip for the action name</th><td>The control can remain unnamed to assistive technology</td><td>Supply a nonempty accessible name; a tooltip is optional help</td></tr>
+    <tr><th scope="row">Using <code>disabled</code> as loading</th><td>Removes the action from keyboard navigation</td><td>Controlled loading with an action-specific progress message</td></tr>
+    <tr><th scope="row">Only guarding the button click</th><td>Other submission paths can issue duplicate requests</td><td>Guard the form handler with a synchronous in-flight lock</td></tr>
+    <tr><th scope="row">Assuming a returned Promise enables loading</th><td>The component does not own the operation&#x27;s lifecycle</td><td>Set loading before awaiting work and clear it in finally</td></tr>
+    <tr><th scope="row">Truncating “Delete…” or shrinking translated text</th><td>Hides the target or consequence</td><td>Stack controls, preserve full text, and let the label wrap</td></tr>
+    <tr><th scope="row">Passing navigation through Button</th><td>Exposes action semantics for a link</td><td>Use an anchor for navigation</td></tr>
+    <tr><th scope="row">Nesting links or buttons in the label</th><td>Creates conflicting interactive controls</td><td>Plain label content and decorative icon slots</td></tr>
+    <tr><th scope="row">Letting Cancel submit a form</th><td>Can accidentally commit changes</td><td>Keep the default <code>type=&quot;button&quot;</code>; opt into submit for the actual submit action</td></tr>
+  </tbody>
+</table>
+</div>
+
+## Component and prop reference
+
+<Description of={ButtonStories} />
+
+Descriptions and allowed values are extracted from component and prop JSDoc. The Default column reads the same defaults used at runtime. Playground values are example inputs. React defaults omit icons and do not supply a label. Figma's default instance displays “Button” with both arrows.
+
+<ArgTypes of={ButtonStories} />
+
+### IconButton
+
+<Description of={IconButtonStories} />
+<ArgTypes of={IconButtonStories} />
+<Canvas of={IconButtonStories.NamedUtility} />
+
+Both exports support native button attributes, form association, event handlers, refs, and class names. HTML `type` defaults to `button`. Supply a meaningful visible label for Button, and an `icon` plus a nonempty `aria-label` for IconButton. Icons use 20 px slots and are decorative to assistive technology.
+
+## Explore the API
+
+<Canvas of={ButtonStories.Playground} />
+<Controls of={ButtonStories.Playground} />
+
+## Source fidelity and extensions
+
+- **Verified in Figma:** 384 unique combinations across 3 appearances, 4 styles, 4 states, 4 sizes, and 2 icon modes. Labels use Inter Medium 14/20 px and −0.6% tracking. Component descriptions are empty; page-level guidance supplies the source prose.
+- **Tokens:** Medium corners use radius-10; other sizes use radius-8. Colors reference semantic theme, text, icon, stroke, and background tokens. Figma padding/gap values are literal; web styles map matching values to shared spacing tokens. That is an implementation mapping, not an original Figma binding.
+- **Motion:** Figma's 96 hover reactions use a 200 ms Ease Out dissolve. Web colors, borders, and shadows transition for 200 ms ease-out. This is a browser mapping. Reduced motion disables transitions and spinner rotation while retaining the progress announcement.
+- **Review decisions implemented here:** hierarchy, consequence-based confirmation guidance, controlled loading with focus preservation, and wrapping labels. The owning flow handles confirmation and request lifecycle; Button does not delete data, perform requests, or open dialogs automatically.
+- **Known source disagreement:** Figma prose says three sizes and a 32 px icon-only minimum. The actual set includes four sizes down to 28 px. This implementation follows the set. Four Figma Matrix stories retain coverage of all 384 design combinations.
+- **Known source contrast issues:** automated checks of the default Light/Blue/Gray samples report white text on Error/Filled at about 3.65:1, Error text on its lighter surface at about 3.19:1, and Primary/Lighter at about 4.49:1. These are below the 4.5:1 normal-text threshold. Source colors remain unchanged for review. The Accessibility panel keeps reporting them under the project's existing `todo` policy; no contrast rule is disabled. Interaction checks passing does not establish WCAG conformance. Resolve the component color mappings with the design source before production use.
+- **Migration from the starter API:** replace `variant="secondary"` with `appearance="neutral" visualStyle="stroke"`. The size options are now medium, small, x-small, and 2x-small; the old large size has no direct equivalent. Use the dedicated IconButton export for a square named action. Existing native button attributes and the safe `type="button"` default are retained.
+
+## Verification and references
+
+Story interaction checks cover keyboard activation, disabled and busy guards, form duplicate prevention, failure and retry, retained input, focus preservation, stable loading dimensions, destructive-dialog cancellation and confirmation, icon-only names, and long-label geometry.
+
+The project loads this page through its existing MDX glob and `@storybook/addon-docs`. IconButton enables Autodocs locally, without a global Autodocs tag.
+
+[WAI Button pattern](https://www.w3.org/WAI/ARIA/apg/patterns/button/) supports action semantics, names, and keyboard behavior. [Atlassian Button guidance](https://atlassian.design/components/button/usage) informs hierarchy and concise labels. [GOV.UK Button guidance](https://design-system.service.gov.uk/components/button/) informs consequential-action confirmation. [Carbon Button guidance](https://www.carbondesignsystem.com/building-blocks/core/components/button/guidelines) informs pending feedback. The exact mappings and responsive-label policy above are this system's review decisions.

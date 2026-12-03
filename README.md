@@ -9,7 +9,15 @@ npm install
 npm run storybook
 ```
 
-Storybook opens at [http://localhost:6006](http://localhost:6006). The example Button and its stories live in `src/components/Button/`. Add each new component and its `*.stories.tsx` file under `src/components/`.
+Storybook opens at [http://localhost:6006](http://localhost:6006). The Button and IconButton implementation, API docs, and Figma variant stories live in `src/components/Button/`. Add each new component and its `*.stories.tsx` file under `src/components/`.
+
+## Button behavior and documentation
+
+Review **Components → Button → Docs** for the action hierarchy, destructive confirmation, async submission, complete labels, and specific mistakes with alternatives. **Components → IconButton → Docs** provides the compact-action API. Both pages use component and prop JSDoc; their Default columns read the shared runtime values in `src/components/Button/Button.defaults.ts`.
+
+Use controlled `loading` with an action-specific `loadingMessage` while a request runs. Busy buttons retain focus and their accessible names, keep their dimensions, and block activation. Guard the owning form's submit handler synchronously too. Labeled buttons wrap and grow above their size minimum; icon buttons remain square. Request results and confirmation belong to the owning flow.
+
+Run `npm test -- src/components/Button/Button.stories.tsx src/components/Button/IconButton.stories.tsx` for focused browser checks. The MDX page records known Figma contrast failures; the project's Accessibility panel keeps them visible under its existing `todo` policy. Passing interaction tests does not establish WCAG conformance.
 
 ## Color foundations
 
