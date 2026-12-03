@@ -1,0 +1,84 @@
+import { Meta, Story } from '@storybook/addon-docs/blocks'
+import * as RadiusStories from './CornerRadius.stories'
+
+<Meta of={RadiusStories} name="Docs" />
+
+# Corner Radius
+
+Use the shared radius scale to keep the curvature of buttons, cards, and containers consistent. Figma provides 12 variables in the **04-Radius** collection, with one **Mode 1** and no variable aliases. The scale is 0, 2, 4, 6, 8, 10, 12, 16, 20, 24, 28, and full at **999 px**. It has no theme or responsive variants.
+
+[Figma radius overview](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=2839-908) · [Figma radius guide](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=2839-910)
+
+## Product API
+
+Use the generated custom properties directly or use the equivalent Tailwind utilities. The product and Storybook import the same token CSS through `src/index.css`.
+
+```css
+.surface {
+  border-radius: var(--ads-radius-12);
+}
+
+/* Physical left corners, matching the source full-radius corner specimen. */
+.left-cap {
+  border-top-left-radius: var(--ads-radius-full);
+  border-top-right-radius: var(--ads-radius-0);
+  border-bottom-right-radius: var(--ads-radius-0);
+  border-bottom-left-radius: var(--ads-radius-full);
+}
+```
+
+```html
+<div class="rounded-ads-12">Surface</div>
+<div class="rounded-ads-full">Pill at the appropriate dimensions</div>
+```
+
+React consumers can import the typed `radiusStyle` helper from `src/tokens/radius`. It accepts a token name or all four physical corners. Supply each corner explicitly when reproducing an asymmetric shape. It returns CSS custom-property references, so consumers and these specimens use the same implementation.
+
+```tsx
+import { radiusStyle } from './tokens/radius'
+
+export function LeftCap() {
+  return <div style={{ width: 148, height: 40, ...radiusStyle({
+    topLeft: 'radius-full', topRight: 'radius-0',
+    bottomRight: 'radius-0', bottomLeft: 'radius-full',
+  }) }}>Content</div>
+}
+```
+
+The simple surface examples demonstrate the API. They do not assign `radius-12` to every product surface. Select the component's verified radius where one exists. Radius alone does not supply an accessible name, keyboard interaction, focus indicator, or target size.
+
+## Scale and observed uses
+
+Every specimen below uses a generated token. The uniform comparison size is 205 × 200 px, matching the eight overview cards for radii 4–24. The comparison extends that size to the remaining scale values. `radius-full` at this unequal size becomes a capsule, rather than a circle.
+
+The radius guide names buttons, cards, and containers as use cases without a complete token-to-component assignment table. The observed uses below come from inspected component variable bindings. Other entries remain scale options. Figma's pixel-value label chips themselves use `radius-8`, regardless of the value printed in the chip; the comparison surfaces below apply the actual listed token.
+
+<Story of={RadiusStories.Scale} />
+
+## Preserve individual corners
+
+Figma's corner table uses **148 × 40 px** rectangles. Its rows for 2–28 round only the **top-left** corner. The zero row is square, and the full row rounds the **top-left and bottom-left** corners with square right corners. These source illustrations are useful for comparing curves; they do not establish a universal component shape rule.
+
+The source table rectangles have detached numeric radii. The implementation maps each matching number to its foundation token and records that mapping separately from genuine Figma variable bindings. The eight overview cards and inspected component variants retain their original bindings. All inspected specimens have **zero corner smoothing**.
+
+CSS shorthand order is **top-left, top-right, bottom-right, bottom-left**. The helper uses named properties to make that order clear. Physical corners stay in place in both left-to-right and right-to-left layouts. Use logical CSS properties only when the product intentionally mirrors its shape.
+
+<Story of={RadiusStories.SourceCorners} />
+
+## Circles, pills, and component assignments
+
+The inspected Avatar variants bind all four corners to `radius-full` at **80 × 80, 40 × 40, and 20 × 20 px**. Equal width and height keep those silhouettes circular. The inspected Basic Gray Filled Badge variants also bind all corners to `radius-full`, at **55 × 16 px** for Small and **53 × 20 px** for Medium. These dimensions produce pills. They are observed variant dimensions; different text or content can change a component's width.
+
+The inspected Primary Filled Default Button variants use `radius-10` at Medium **121 × 40 px**, and `radius-8` at Small **117 × 36 px**, X-Small **109 × 32 px**, and 2X-Small **109 × 28 px**. The gallery renders radius-only silhouettes at those dimensions and links each source variant. It does not reproduce the full components.
+
+Keep `radius-full` at its verified **999 px** value. A browser proportionally reduces overlapping corner curves to fit the element's border box. That gives the inspected circles and pills their rounded outlines. A `50%` radius on an unequal rectangle produces an ellipse, so it is not interchangeable with this token. The numeric token does not guarantee a full pill at arbitrarily large dimensions; check the resulting shape when changing size. [CSS rules for overlapping corner curves](https://www.w3.org/TR/css-backgrounds-3/#corner-overlap)
+
+<Story of={RadiusStories.ComponentShapes} />
+
+## Source and verification
+
+The canonical source is `tokens/radius.tokens.json`. It retains the collection and mode IDs, variable names, values, scopes, all four source corner values, original bindings, smoothing, sample dimensions, and source node IDs. `npm run tokens:build` generates CSS, Tailwind theme entries, and typed metadata. `npm run tokens:check` validates values and references and checks generated files.
+
+The appearance selector uses the product's `data-color-mode` and `data-color-scope` mechanism. It changes semantic sample colors while the single radius mode stays constant. The direction selector verifies physical corner placement in RTL. Browser story tests check each corner and the documented circle/pill dimensions, plus hit tests at their curved boundaries. CSS and Figma may rasterize curved borders slightly differently.
+
+No additional responsive radius rules or comprehensive component assignments were found in the inspected guide. Exact assignments for other components require inspecting their own specifications.

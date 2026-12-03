@@ -1,0 +1,15 @@
+/* Generated from tokens/radius.tokens.json. Run npm run tokens:build. */
+:root, [data-color-scope] {
+  --ads-radius-0: 0px;
+  --ads-radius-2: 2px;
+  --ads-radius-4: 4px;
+  --ads-radius-6: 6px;
+  --ads-radius-8: 8px;
+  --ads-radius-10: 10px;
+  --ads-radius-12: 12px;
+  --ads-radius-16: 16px;
+  --ads-radius-20: 20px;
+  --ads-radius-24: 24px;
+  --ads-radius-28: 28px;
+  --ads-radius-full: 999px;
+}

@@ -8,6 +8,8 @@
 @import './tokens/shadows.css';
 @import './tokens/shadows.tailwind.css';
 @import './tokens/motion.css';
+@import './tokens/radius.css';
+@import './tokens/radius.tailwind.css';
 
 :root {
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;

@@ -1,0 +1,15 @@
+/* Generated from tokens/radius.tokens.json. Run npm run tokens:build. */
+@theme inline {
+  --radius-ads-0: var(--ads-radius-0);
+  --radius-ads-2: var(--ads-radius-2);
+  --radius-ads-4: var(--ads-radius-4);
+  --radius-ads-6: var(--ads-radius-6);
+  --radius-ads-8: var(--ads-radius-8);
+  --radius-ads-10: var(--ads-radius-10);
+  --radius-ads-12: var(--ads-radius-12);
+  --radius-ads-16: var(--ads-radius-16);
+  --radius-ads-20: var(--ads-radius-20);
+  --radius-ads-24: var(--ads-radius-24);
+  --radius-ads-28: var(--ads-radius-28);
+  --radius-ads-full: var(--ads-radius-full);
+}

@@ -53,6 +53,12 @@ Use `Dissolve` from `src/motion` for controlled decorative crossfades, with `act
 
 The canonical source is `tokens/motion.tokens.json`. It records the verified Figma text specifications, node references, and browser mapping separately. No prototype transitions, delay values, or spring parameters were accessible on the source page. Run `npm run tokens:build` after updates. [Figma motion overview](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=2814-1329).
 
+## Corner radius foundations
+
+Apply `border-radius: var(--ads-radius-12)` or Tailwind's `rounded-ads-12`. Import `radiusStyle` from `src/tokens/radius` for a typed uniform radius or explicit physical corners. The shared CSS loads through `src/index.css`. `radius-full` preserves Figma's 999 px value.
+
+The canonical source is `tokens/radius.tokens.json`. It retains all 12 variables, source bindings, mixed-corner samples, and inspected component dimensions. Storybook documents the scale, individual corners, circles, and pills under **Foundations → Corner Radius**. Run `npm run tokens:build` after source updates. [Figma corner radius overview](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=2839-908).
+
 ## Tailwind in components
 
 The Vite app and Storybook use Tailwind CSS 4 without its global Preflight reset. Use generated semantic utilities like `bg-ads-bg-white-0`, `text-ads-text-strong-950`, and `border-ads-stroke-sub-300`. They follow the existing Figma mode attributes. The generated Tailwind theme uses the existing CSS variables as its source.
@@ -70,5 +76,5 @@ Use Tailwind's custom property syntax for values scoped to a component. For exam
 | `npm run dev` | Run the small Vite landing page |
 | `npm run build` | Typecheck and build the Vite page |
 | `npm run lint` | Run Oxlint |
-| `npm run tokens:build` | Regenerate color, typography, shadow, and motion tokens |
+| `npm run tokens:build` | Regenerate color, typography, shadow, motion, and radius tokens |
 | `npm run tokens:check` | Validate foundation sources and check generated files |
