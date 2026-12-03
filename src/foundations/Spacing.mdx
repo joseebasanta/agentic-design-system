@@ -1,0 +1,51 @@
+import { Meta, Story } from '@storybook/addon-docs/blocks'
+import * as SpacingStories from './Spacing.stories'
+
+<Meta of={SpacingStories} name="Docs" />
+
+# Spacing
+
+Use the shared spacing scale for gaps between elements and padding inside containers. The Figma **05-Spacing** collection has 13 variables in one **Mode 1**: **0, 2, 4, 6, 8, 10, 12, 14, 16, 24, 32, 40, and 48 px**. All values are numeric, with no aliases or theme-specific modes.
+
+[Figma source file](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-)
+
+## Scale
+
+The bars below use the same CSS custom properties available to components. Each bar is drawn at its actual pixel width.
+
+<Story of={SpacingStories.Scale} />
+
+## Try gap and padding
+
+Gap adds space between items. Padding adds space inside their container. Change either value and switch between horizontal and vertical layouts to compare the scale.
+
+<Story of={SpacingStories.Playground} />
+
+## Use in components
+
+The app and Storybook load the generated spacing CSS through `src/index.css`.
+
+```css
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ads-spacing-8);
+  padding: var(--ads-spacing-16);
+}
+```
+
+Equivalent Tailwind utilities use the `ads-` spacing namespace:
+
+```html
+<div class="flex flex-col gap-ads-8 p-ads-16">Content</div>
+```
+
+JavaScript consumers can import `spacingTokens`, `spacingProvenance`, and the `SpacingName` type from `src/tokens/spacing`. Token metadata includes the original Figma name, variable ID, scopes, mode value, CSS name, and numeric pixel value.
+
+The examples demonstrate implementation usage. They do not establish component-specific spacing assignments. Keep pixel units when matching the source values; this collection does not define a responsive scale.
+
+## Source and updates
+
+`tokens/spacing.tokens.json` preserves all 13 variables from **05-Spacing**, collection `VariableCollectionId:118:3638`, mode `118:1`. Figma scopes these variables to **GAP**. The web implementation exposes them as CSS lengths for gap, padding, and margin.
+
+After verifying a change in Figma, update the canonical JSON and run `npm run tokens:build`. The generator creates CSS custom properties, Tailwind theme entries, and TypeScript metadata. Run `npm run tokens:check` to validate the source and check that generated files match.

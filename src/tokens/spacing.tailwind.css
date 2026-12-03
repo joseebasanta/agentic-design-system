@@ -1,0 +1,16 @@
+/* Generated from tokens/spacing.tokens.json. Run npm run tokens:build. */
+@theme inline {
+  --spacing-ads-0: var(--ads-spacing-0);
+  --spacing-ads-2: var(--ads-spacing-2);
+  --spacing-ads-4: var(--ads-spacing-4);
+  --spacing-ads-6: var(--ads-spacing-6);
+  --spacing-ads-8: var(--ads-spacing-8);
+  --spacing-ads-10: var(--ads-spacing-10);
+  --spacing-ads-12: var(--ads-spacing-12);
+  --spacing-ads-14: var(--ads-spacing-14);
+  --spacing-ads-16: var(--ads-spacing-16);
+  --spacing-ads-24: var(--ads-spacing-24);
+  --spacing-ads-32: var(--ads-spacing-32);
+  --spacing-ads-40: var(--ads-spacing-40);
+  --spacing-ads-48: var(--ads-spacing-48);
+}

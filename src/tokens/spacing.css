@@ -1,0 +1,16 @@
+/* Generated from tokens/spacing.tokens.json. Run npm run tokens:build. */
+:root, [data-color-scope] {
+  --ads-spacing-0: 0px;
+  --ads-spacing-2: 2px;
+  --ads-spacing-4: 4px;
+  --ads-spacing-6: 6px;
+  --ads-spacing-8: 8px;
+  --ads-spacing-10: 10px;
+  --ads-spacing-12: 12px;
+  --ads-spacing-14: 14px;
+  --ads-spacing-16: 16px;
+  --ads-spacing-24: 24px;
+  --ads-spacing-32: 32px;
+  --ads-spacing-40: 40px;
+  --ads-spacing-48: 48px;
+}

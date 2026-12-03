@@ -59,6 +59,12 @@ Apply `border-radius: var(--ads-radius-12)` or Tailwind's `rounded-ads-12`. Impo
 
 The canonical source is `tokens/radius.tokens.json`. It retains all 12 variables, source bindings, mixed-corner samples, and inspected component dimensions. Storybook documents the scale, individual corners, circles, and pills under **Foundations → Corner Radius**. Run `npm run tokens:build` after source updates. [Figma corner radius overview](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=2839-908).
 
+## Spacing foundations
+
+Use `gap: var(--ads-spacing-8)` and `padding: var(--ads-spacing-16)`, or Tailwind utilities such as `gap-ads-8` and `p-ads-16`. The app and Storybook load the same generated spacing CSS through `src/index.css`. JavaScript consumers can import `spacingTokens`, `spacingProvenance`, and the `SpacingName` type from `src/tokens/spacing`.
+
+Storybook includes all 13 variables from Figma's **05-Spacing** collection under **Foundations → Spacing**, with an actual-size scale and a gap/padding playground. The canonical source is `tokens/spacing.tokens.json`, preserving Figma variable IDs and values. Run `npm run tokens:build` after updates and `npm run tokens:check` to verify generated files. [Figma source file](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-).
+
 ## Tailwind in components
 
 The Vite app and Storybook use Tailwind CSS 4 without its global Preflight reset. Use generated semantic utilities like `bg-ads-bg-white-0`, `text-ads-text-strong-950`, and `border-ads-stroke-sub-300`. They follow the existing Figma mode attributes. The generated Tailwind theme uses the existing CSS variables as its source.
@@ -76,5 +82,5 @@ Use Tailwind's custom property syntax for values scoped to a component. For exam
 | `npm run dev` | Run the small Vite landing page |
 | `npm run build` | Typecheck and build the Vite page |
 | `npm run lint` | Run Oxlint |
-| `npm run tokens:build` | Regenerate color, typography, shadow, motion, and radius tokens |
+| `npm run tokens:build` | Regenerate color, typography, shadow, motion, radius, and spacing tokens |
 | `npm run tokens:check` | Validate foundation sources and check generated files |

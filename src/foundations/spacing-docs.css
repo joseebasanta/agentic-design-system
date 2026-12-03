@@ -1,0 +1,16 @@
+.spacing-docs { padding: var(--ads-spacing-16); color: var(--ads-color-text-strong-950); background: var(--ads-color-bg-white-0); }
+.spacing-docs__table { overflow-x: auto; }
+.spacing-docs table { width: 100%; border-collapse: collapse; }
+.spacing-docs caption { text-align: start; font-weight: 600; padding-block: var(--ads-spacing-12); }
+.spacing-docs th, .spacing-docs td { text-align: start; padding: var(--ads-spacing-12); border-bottom: 1px solid var(--ads-color-stroke-soft-200); }
+.spacing-docs th code, .spacing-docs td code { white-space: nowrap; }
+.spacing-docs__track { display: flex; align-items: center; width: 64px; min-height: 24px; border-inline-start: 1px solid var(--ads-color-stroke-sub-300); }
+.spacing-docs__bar { display: block; flex: none; height: 16px; background: var(--ads-color-state-highlighted-base); }
+.spacing-docs__controls { display: flex; flex-wrap: wrap; gap: var(--ads-spacing-16); margin-block-end: var(--ads-spacing-24); }
+.spacing-docs label { display: flex; flex-direction: column; gap: var(--ads-spacing-8); font-weight: 500; }
+.spacing-docs select { font: inherit; max-width: 100%; padding: var(--ads-spacing-8); color: inherit; background: var(--ads-color-bg-white-0); border: 1px solid var(--ads-color-stroke-sub-300); border-radius: var(--ads-radius-6); }
+.spacing-docs select:focus-visible { outline: 3px solid var(--ads-color-state-highlighted-base); outline-offset: 3px; }
+.spacing-docs__stage { padding: var(--ads-spacing-16); overflow: auto; border: 1px solid var(--ads-color-stroke-soft-200); border-radius: var(--ads-radius-12); }
+.spacing-docs__layout { display: flex; width: max-content; background: var(--ads-color-state-highlighted-lighter); outline: 1px dashed var(--ads-color-state-highlighted-base); }
+.spacing-docs__item { display: grid; place-items: center; flex: none; width: 48px; height: 48px; color: var(--ads-color-text-strong-950); background: var(--ads-color-bg-white-0); border: 1px solid var(--ads-color-state-highlighted-base); border-radius: var(--ads-radius-4); }
+.spacing-docs__code { white-space: pre-wrap; overflow-wrap: anywhere; padding: var(--ads-spacing-16); background: var(--ads-color-bg-weak-50); border-radius: var(--ads-radius-8); }

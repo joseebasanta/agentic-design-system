@@ -1,0 +1,191 @@
+{
+  "figma": {
+    "fileKey": "jc3iyvFl45ESgrCMzprckl",
+    "collection": {
+      "id": "VariableCollectionId:118:3638",
+      "name": "05-Spacing",
+      "modes": [
+        {
+          "name": "Mode 1",
+          "modeId": "118:1"
+        }
+      ],
+      "defaultModeId": "118:1"
+    },
+    "notes": [
+      "All 13 spacing variables are FLOAT values scoped to GAP, with one mode and no aliases.",
+      "CSS lengths use px to preserve the Figma values. Padding and gap examples demonstrate implementation usage; they are not component-specific assignments from Figma."
+    ]
+  },
+  "tokens": [
+    {
+      "id": "VariableID:118:3639",
+      "name": "spacing-0",
+      "type": "FLOAT",
+      "values": {
+        "118:1": 0
+      },
+      "description": "",
+      "scopes": [
+        "GAP"
+      ],
+      "codeSyntax": {}
+    },
+    {
+      "id": "VariableID:118:3643",
+      "name": "spacing-2",
+      "type": "FLOAT",
+      "values": {
+        "118:1": 2
+      },
+      "description": "",
+      "scopes": [
+        "GAP"
+      ],
+      "codeSyntax": {}
+    },
+    {
+      "id": "VariableID:118:3644",
+      "name": "spacing-4",
+      "type": "FLOAT",
+      "values": {
+        "118:1": 4
+      },
+      "description": "",
+      "scopes": [
+        "GAP"
+      ],
+      "codeSyntax": {}
+    },
+    {
+      "id": "VariableID:130:4649",
+      "name": "spacing-6",
+      "type": "FLOAT",
+      "values": {
+        "118:1": 6
+      },
+      "description": "",
+      "scopes": [
+        "GAP"
+      ],
+      "codeSyntax": {}
+    },
+    {
+      "id": "VariableID:118:3645",
+      "name": "spacing-8",
+      "type": "FLOAT",
+      "values": {
+        "118:1": 8
+      },
+      "description": "",
+      "scopes": [
+        "GAP"
+      ],
+      "codeSyntax": {}
+    },
+    {
+      "id": "VariableID:118:3646",
+      "name": "spacing-10",
+      "type": "FLOAT",
+      "values": {
+        "118:1": 10
+      },
+      "description": "",
+      "scopes": [
+        "GAP"
+      ],
+      "codeSyntax": {}
+    },
+    {
+      "id": "VariableID:169:2597",
+      "name": "spacing-12",
+      "type": "FLOAT",
+      "values": {
+        "118:1": 12
+      },
+      "description": "",
+      "scopes": [
+        "GAP"
+      ],
+      "codeSyntax": {}
+    },
+    {
+      "id": "VariableID:169:2598",
+      "name": "spacing-14",
+      "type": "FLOAT",
+      "values": {
+        "118:1": 14
+      },
+      "description": "",
+      "scopes": [
+        "GAP"
+      ],
+      "codeSyntax": {}
+    },
+    {
+      "id": "VariableID:169:2599",
+      "name": "spacing-16",
+      "type": "FLOAT",
+      "values": {
+        "118:1": 16
+      },
+      "description": "",
+      "scopes": [
+        "GAP"
+      ],
+      "codeSyntax": {}
+    },
+    {
+      "id": "VariableID:164611:26799",
+      "name": "spacing-24",
+      "type": "FLOAT",
+      "values": {
+        "118:1": 24
+      },
+      "description": "",
+      "scopes": [
+        "GAP"
+      ],
+      "codeSyntax": {}
+    },
+    {
+      "id": "VariableID:164611:26800",
+      "name": "spacing-32",
+      "type": "FLOAT",
+      "values": {
+        "118:1": 32
+      },
+      "description": "",
+      "scopes": [
+        "GAP"
+      ],
+      "codeSyntax": {}
+    },
+    {
+      "id": "VariableID:164611:26801",
+      "name": "spacing-40",
+      "type": "FLOAT",
+      "values": {
+        "118:1": 40
+      },
+      "description": "",
+      "scopes": [
+        "GAP"
+      ],
+      "codeSyntax": {}
+    },
+    {
+      "id": "VariableID:225:4667",
+      "name": "spacing-48",
+      "type": "FLOAT",
+      "values": {
+        "118:1": 48
+      },
+      "description": "",
+      "scopes": [
+        "GAP"
+      ],
+      "codeSyntax": {}
+    }
+  ]
+}
