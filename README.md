@@ -19,6 +19,10 @@ Use controlled `loading` with an action-specific `loadingMessage` while a reques
 
 Run `npm test -- src/components/Button/Button.stories.tsx src/components/Button/IconButton.stories.tsx` for focused browser checks. The MDX page records known Figma contrast failures; the project's Accessibility panel keeps them visible under its existing `todo` policy. Passing interaction tests does not establish WCAG conformance.
 
+## Link Buttons
+
+Review **Components → Link Buttons → Docs** for contextual navigation, local actions, appearance choices, focus, unavailable states, progress, and specific mistakes with alternatives. The implementation and English documentation live in `src/components/LinkButton/`. Use `href` for navigation or `behavior="action"` with `onAction` for an operation. Defaults use Primary, a permanent underline, Medium, and no icons. Run `npm test -- src/components/LinkButton/LinkButton.stories.tsx` for the focused interaction and accessibility checks. The Docs page records the reviewed differences from Figma.
+
 ## Color foundations
 
 Storybook documents all 256 Figma color variables under **Foundations → Colors**. The Semantic page includes mode-by-mode values and alias chains, color pairings used in Figma, and contrast checks across all 16 theme combinations. See the [Color Palette frame](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Align-UI-%E2%9C%A6-Design-System--1.1---Copy-?node-id=2623-2287) and [Token System frame](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Align-UI-%E2%9C%A6-Design-System--1.1---Copy-?node-id=2645-344).

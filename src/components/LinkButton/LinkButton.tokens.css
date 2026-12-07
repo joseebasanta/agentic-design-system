@@ -1,0 +1,37 @@
+/* Component semantic mappings. Source colors remain in the generated foundations.
+ * Dark surfaces and low-contrast brand bases use accessible foreground shades.
+ */
+:root, [data-color-scope] {
+  --ads-link-button-primary: var(--ads-color-primary-base);
+  --ads-link-button-primary-hover: var(--ads-color-primary-darker);
+  --ads-link-button-error: var(--ads-color-red-700);
+  --ads-link-button-error-hover: var(--ads-color-red-800);
+  --ads-link-button-dark-primary: var(--ads-color-blue-300);
+  --ads-link-button-dark-primary-hover: var(--ads-color-blue-200);
+}
+
+:root[data-color-brand='purple'], [data-color-scope][data-color-brand='purple'] {
+  --ads-link-button-dark-primary: var(--ads-color-purple-300);
+  --ads-link-button-dark-primary-hover: var(--ads-color-purple-200);
+}
+
+:root[data-color-brand='orange'], [data-color-scope][data-color-brand='orange'] {
+  --ads-link-button-primary: var(--ads-color-orange-800);
+  --ads-link-button-primary-hover: var(--ads-color-orange-900);
+  --ads-link-button-dark-primary: var(--ads-color-orange-300);
+  --ads-link-button-dark-primary-hover: var(--ads-color-orange-200);
+}
+
+:root[data-color-brand='sky'], [data-color-scope][data-color-brand='sky'] {
+  --ads-link-button-primary: var(--ads-color-sky-800);
+  --ads-link-button-primary-hover: var(--ads-color-sky-900);
+  --ads-link-button-dark-primary: var(--ads-color-sky-300);
+  --ads-link-button-dark-primary-hover: var(--ads-color-sky-200);
+}
+
+:root[data-color-mode='dark'], [data-color-scope][data-color-mode='dark'] {
+  --ads-link-button-primary: var(--ads-link-button-dark-primary);
+  --ads-link-button-primary-hover: var(--ads-link-button-dark-primary-hover);
+  --ads-link-button-error: var(--ads-color-red-300);
+  --ads-link-button-error-hover: var(--ads-color-red-200);
+}
