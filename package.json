@@ -13,7 +13,8 @@
     "test": "vitest run --project=storybook",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
-    "test:motion": "node scripts/check-motion.mjs"
+    "test:motion": "node scripts/check-motion.mjs",
+    "test:provider-auth": "node scripts/check-provider-auth.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

@@ -1,0 +1,23 @@
+.provider-story { color: var(--ads-color-text-strong-950); background: var(--ads-color-bg-white-0); padding: 24px; font: 400 14px/1.5 Inter, sans-serif; }
+.provider-story h2 { margin: 0 0 8px; font-size: 20px; }
+.provider-story h3 { margin: 0 0 16px; font-size: 16px; }
+.provider-story p { margin: 12px 0; }
+.provider-story__stack { display: grid; gap: 12px; max-inline-size: 340px; }
+.provider-story__row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.provider-story__themes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; max-inline-size: 1100px; }
+.provider-story__themes > section { border: 1px solid var(--ads-color-stroke-soft-200); border-radius: 12px; }
+.provider-story__form { max-inline-size: 340px; }
+.provider-story__form label { display: block; margin-block: 12px 4px; }
+.provider-story__form input { box-sizing: border-box; min-block-size: 44px; inline-size: 100%; padding: 8px 12px; border: 1px solid var(--ads-color-stroke-strong-950); border-radius: 8px; background: var(--ads-color-bg-white-0); color: var(--ads-color-text-strong-950); font: inherit; }
+.provider-story__form input:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.provider-story__outcomes { margin-block-start: 24px; padding: 16px; border: 1px dashed var(--ads-color-stroke-sub-300); max-inline-size: 420px; }
+.provider-story__outcomes button, .provider-story__native { min-block-size: 36px; padding: 6px 12px; font: inherit; }
+.provider-story__compact { margin-block: 20px; padding: 16px; border: 1px solid var(--ads-color-stroke-sub-300); }
+.provider-story__states { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 24px; }
+.provider-story__states figure { margin: 0; padding: 8px; }
+.provider-story__states figcaption { margin-block-end: 12px; }
+.provider-story__responsive { display: grid; grid-template-columns: minmax(0, 1fr); min-inline-size: 0; gap: 24px; }
+.provider-story__responsive > section { inline-size: 200px; max-inline-size: 100%; }
+.provider-story__responsive > section:last-child { inline-size: 320px; }
+.provider-doc-table { inline-size: 100%; border-collapse: collapse; }
+.provider-doc-table th, .provider-doc-table td { text-align: start; vertical-align: top; padding: 12px; border-block-end: 1px solid var(--ads-color-stroke-soft-200); }

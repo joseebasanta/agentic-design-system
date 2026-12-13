@@ -23,6 +23,12 @@ Run `npm test -- src/components/Button/Button.stories.tsx src/components/Button/
 
 Review **Components → Link Buttons → Docs** for contextual navigation, local actions, appearance choices, focus, unavailable states, progress, and specific mistakes with alternatives. The implementation and English documentation live in `src/components/LinkButton/`. Use `href` for navigation or `behavior="action"` with `onAction` for an operation. Defaults use Primary, a permanent underline, Medium, and no icons. Run `npm test -- src/components/LinkButton/LinkButton.stories.tsx` for the focused interaction and accessibility checks. The Docs page records the reviewed differences from Figma.
 
+## Provider authentication buttons
+
+Review **Components → Provider Auth Button → Docs** for provider-based sign-in/registration, native action versus navigation, pending and unavailable behavior, complete labels, and mistakes with alternatives. Implementation, prop JSDoc, focused stories, and MDX live in `src/components/ProviderAuthButton/`. The reviewed contract requires an explicit `provider` and localized `label`; it has one standard provider treatment, 44 px targets, and no default identity. The application owns the enabled provider subset and authentication integration. Stories mock sign-in and never contact a real provider.
+
+Run `npm test -- src/components/ProviderAuthButton/ProviderAuthButton.stories.tsx` for the focused browser checks. After `npm run build-storybook`, run `npm run test:provider-auth` to verify the rendered API/default tables, source marks, text contrast, motion preferences, forced colors, and narrow/zoomed layouts. The component's Accessibility checks use `error` without changing the global policy. The Docs page records intentional differences from Figma's Social Buttons [1.1] and the SDK/asset integration boundary.
+
 ## Color foundations
 
 Storybook documents all 256 Figma color variables under **Foundations → Colors**. The Semantic page includes mode-by-mode values and alias chains, color pairings used in Figma, and contrast checks across all 16 theme combinations. See the [Color Palette frame](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Align-UI-%E2%9C%A6-Design-System--1.1---Copy-?node-id=2623-2287) and [Token System frame](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Align-UI-%E2%9C%A6-Design-System--1.1---Copy-?node-id=2645-344).
@@ -91,6 +97,7 @@ Use Tailwind's custom property syntax for values scoped to a component. For exam
 | `npm run build-storybook` | Build a static Storybook |
 | `npm test` | Run Storybook interaction and accessibility tests |
 | `npm run test:motion` | Check the built Storybook's motion timing, keyboard replay, and reduced motion in Chromium |
+| `npm run test:provider-auth` | Verify built provider-auth documentation, defaults, contrast, assets, and responsive/preference behavior |
 | `npm run dev` | Run the small Vite landing page |
 | `npm run build` | Typecheck and build the Vite page |
 | `npm run lint` | Run Oxlint |
