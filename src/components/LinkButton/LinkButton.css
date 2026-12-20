@@ -28,13 +28,13 @@
   --ads-link-button-icon-size: 16px;
 }
 
-.ads-link-button--gray {
+.ads-link-button--neutral {
   --ads-link-button-ink: var(--ads-color-text-sub-600);
   --ads-link-button-hover-ink: var(--ads-color-text-sub-600);
   --ads-link-button-focus-ink: var(--ads-color-text-strong-950);
 }
 
-.ads-link-button--black {
+.ads-link-button--strong {
   --ads-link-button-ink: var(--ads-color-text-strong-950);
   --ads-link-button-hover-ink: var(--ads-color-text-strong-950);
 }

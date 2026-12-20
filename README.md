@@ -9,25 +9,21 @@ npm install
 npm run storybook
 ```
 
-Storybook opens at [http://localhost:6006](http://localhost:6006). The Button and IconButton implementation, API docs, and Figma variant stories live in `src/components/Button/`. Add each new component and its `*.stories.tsx` file under `src/components/`.
+Storybook opens at [http://localhost:6006](http://localhost:6006). Add each new component and its `*.stories.tsx` file under `src/components/`.
 
-## Button behavior and documentation
+## Components
 
-Review **Components → Button → Docs** for the action hierarchy, destructive confirmation, async submission, complete labels, and specific mistakes with alternatives. **Components → IconButton → Docs** provides the compact-action API. Both pages use component and prop JSDoc; their Default columns read the shared runtime values in `src/components/Button/Button.defaults.ts`.
+| Component | Use for | Docs |
+| --- | --- | --- |
+| `Button` / `IconButton` | Actions: save, submit, cancel, delete, compact utilities | **Components → Button** |
+| `LinkButton` | Contextual links (`href`) and low-emphasis inline actions (`onClick`) | **Components → LinkButton** |
+| `ProviderAuthButton` | “Continue with Google/Apple/GitHub…” sign-in and sign-up entry | **Components → ProviderAuthButton** |
 
-Use controlled `loading` with an action-specific `loadingMessage` while a request runs. Busy buttons retain focus and their accessible names, keep their dimensions, and block activation. Guard the owning form's submit handler synchronously too. Labeled buttons wrap and grow above their size minimum; icon buttons remain square. Request results and confirmation belong to the owning flow.
+All interactive components follow one API convention (`docs/api-conventions.md`): the label is `children`, an action is `onClick`, navigation is `href`, and `href` decides whether an anchor or a button renders. Each component page follows the same order: purpose, import, use when / don't, do / don't code, props, examples, accessibility, Figma mapping. Review history and the reasons for differences from Figma live in `DECISIONS.md`.
 
-Run `npm test -- src/components/Button/Button.stories.tsx src/components/Button/IconButton.stories.tsx` for focused browser checks. The MDX page records known Figma contrast failures; the project's Accessibility panel keeps them visible under its existing `todo` policy. Passing interaction tests does not establish WCAG conformance.
+Stateful flows (async save, destructive confirmation, resend with retry) are real components under each component's `examples/` folder and import only from `@joseebasanta/agentic-design-system`, so they can be copied into a product as-is.
 
-## Link Buttons
-
-Review **Components → Link Buttons → Docs** for contextual navigation, local actions, appearance choices, focus, unavailable states, progress, and specific mistakes with alternatives. The implementation and English documentation live in `src/components/LinkButton/`. Use `href` for navigation or `behavior="action"` with `onAction` for an operation. Defaults use Primary, a permanent underline, Medium, and no icons. Run `npm test -- src/components/LinkButton/LinkButton.stories.tsx` for the focused interaction and accessibility checks. The Docs page records the reviewed differences from Figma.
-
-## Provider authentication buttons
-
-Review **Components → Provider Auth Button → Docs** for provider-based sign-in/registration, native action versus navigation, pending and unavailable behavior, complete labels, and mistakes with alternatives. Implementation, prop JSDoc, focused stories, and MDX live in `src/components/ProviderAuthButton/`. The reviewed contract requires an explicit `provider` and localized `label`; it has one standard provider treatment, 44 px targets, and no default identity. The application owns the enabled provider subset and authentication integration. Stories mock sign-in and never contact a real provider.
-
-Run `npm test -- src/components/ProviderAuthButton/ProviderAuthButton.stories.tsx` for the focused browser checks. After `npm run build-storybook`, run `npm run test:provider-auth` to verify the rendered API/default tables, source marks, text contrast, motion preferences, forced colors, and narrow/zoomed layouts. The component's Accessibility checks use `error` without changing the global policy. The Docs page records intentional differences from Figma's Social Buttons [1.1] and the SDK/asset integration boundary.
+Run `npm test -- src/components/<Name>` for focused browser checks. After `npm run build-storybook`, `npm run test:provider-auth` verifies the rendered ProviderAuthButton docs, source marks, contrast, motion preferences, forced colors and narrow/zoomed layouts.
 
 ## Color foundations
 

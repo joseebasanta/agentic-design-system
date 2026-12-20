@@ -1,35 +1,37 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import type { Meta, StoryObj, StoryContext } from '@storybook/react-vite'
 import { expect, fn, waitFor } from 'storybook/test'
-import { ProviderAuthButton } from './ProviderAuthButton'
-import type { ProviderAuthButtonProps, AuthProvider } from './ProviderAuthButton'
+import { ProviderAuthButton } from '@joseebasanta/agentic-design-system'
+import type { ProviderAuthButtonProps, AuthProvider } from '@joseebasanta/agentic-design-system'
 import { providerProfiles } from './ProviderAuthButton.profiles'
 import { providerAuthButtonDefaults } from './ProviderAuthButton.defaults'
-import { validateProviderAuthButtonProps } from './ProviderAuthButton.contract'
+import { getProviderAuthButtonIssues } from './ProviderAuthButton.contract'
+import { argTableFromDefaults } from '../../storybook/argTable'
 import './ProviderAuthButton.stories.css'
 
-const defaultTables = Object.fromEntries(Object.entries(providerAuthButtonDefaults).map(([name, value]) => [name, {
-  defaultValue: { summary: typeof value === 'string' ? `'${value}'` : String(value) },
-}]))
-const noDefault = { defaultValue: { summary: '—' } }
+const defaultTables = argTableFromDefaults(providerAuthButtonDefaults)
+const noDefault = defaultTables.none
 const providers = Object.keys(providerProfiles) as AuthProvider[]
 
 const meta = {
-  title: 'Components/Provider Auth Button',
+  title: 'Components/ProviderAuthButton',
   component: ProviderAuthButton,
-  parameters: { layout: 'padded', a11y: { test: 'error' } },
-  args: { provider: 'github', label: 'Sign in with GitHub', onAction: fn() },
+  parameters: { layout: 'padded' },
+  args: { provider: 'github', children: 'Sign in with GitHub', onClick: fn() },
   argTypes: {
     provider: { control: 'select', options: providers, table: noDefault },
-    label: { control: 'text', table: noDefault },
-    behavior: { control: false, table: defaultTables.behavior },
+    children: { control: 'text', table: noDefault },
     iconOnly: { control: 'boolean', table: defaultTables.iconOnly },
     fullWidth: { control: 'boolean', table: defaultTables.fullWidth },
     disabled: { control: 'boolean', table: defaultTables.disabled },
-    loading: { control: 'boolean', table: defaultTables.loading },
-    loadingMessage: { control: 'text', table: noDefault },
-    onAction: { control: false, table: noDefault },
-    href: { control: false, table: noDefault },
+    loading: { control: 'boolean', table: defaultTables.loading, description: 'Actions only. Controlled progress: keeps focus, name and size and blocks repeated activation. Set it before awaiting work and clear it after the result.' },
+    loadingMessage: { control: 'text', table: noDefault, description: 'Actions only. Required with loading: a localized stage message such as "Opening GitHub sign-in."' },
+    onClick: {
+      control: false, table: noDefault,
+      // react-docgen drops descriptions for props whose type differs across the action/link union.
+      description: 'Action: required without href, for a popup, SDK call or other in-page start. Renders type="button", so it never submits the email form. Link: optional observer of the navigation click.',
+    },
+    href: { control: false, table: noDefault, description: 'Navigation: an HTTP(S) authentication-start route such as "/auth/google/start". Its presence renders an anchor. Placeholder or unsafe destinations render as unavailable.' },
     'aria-describedby': { control: false, table: noDefault },
   },
 } satisfies Meta<typeof ProviderAuthButton>
@@ -40,14 +42,14 @@ const gallery = { controls: { disable: true } }
 function PlaygroundExample(args: ProviderAuthButtonProps) {
   const reasonId = useId()
   // These are preview conveniences, not different runtime defaults.
-  const label = args.label === 'Sign in with GitHub' ? `Sign in with ${providerProfiles[args.provider].name}` : args.label
-  const common = { provider: args.provider, label, iconOnly: args.iconOnly, fullWidth: args.iconOnly ? false : args.fullWidth }
+  const label = args.children === 'Sign in with GitHub' ? `Sign in with ${providerProfiles[args.provider].name}` : args.children
+  const common = { provider: args.provider, children: label, iconOnly: args.iconOnly, fullWidth: args.iconOnly ? false : args.fullWidth }
   const lifecycle = args.disabled
     ? { disabled: true as const, loading: false as const, 'aria-describedby': reasonId }
     : { disabled: false as const, loading: args.loading }
   return <div className="provider-story provider-story__form">
     <h2>Use a supported account</h2>
-    <ProviderAuthButton {...common} onAction={args.behavior !== 'navigation' ? args.onAction : fn()}
+    <ProviderAuthButton {...common} onClick={args.href === undefined && args.onClick ? args.onClick as () => void : fn()}
       {...lifecycle} loadingMessage={args.loadingMessage || `Opening ${providerProfiles[args.provider].name} sign-in.`} />
     {args.disabled && <p id={reasonId}>This sign-in method is temporarily unavailable. Choose another method.</p>}
   </div>
@@ -66,7 +68,7 @@ export const ProviderProfiles: Story = {
     (['gray', 'slate'] as const).map(neutral => <section key={`${mode}-${neutral}`} data-color-scope="" data-color-mode={mode} data-color-neutral={neutral} className="provider-story">
       <h3>{mode} · {neutral}</h3>
       <div className="provider-story__stack">{providers.map(provider => <ProviderAuthButton key={provider} provider={provider}
-        label={`Continue with ${providerProfiles[provider].name}`} onAction={fn()} fullWidth />)}</div>
+        onClick={fn()} fullWidth>{`Continue with ${providerProfiles[provider].name}`}</ProviderAuthButton>)}</div>
     </section>))}</div>,
   play: async ({ canvas }: StoryContext<ProviderAuthButtonProps>) => {
     for (const control of canvas.getAllByRole('button')) {
@@ -100,8 +102,8 @@ function SeparateActionsExample() {
   const [submissions, setSubmissions] = useState(0)
   return <form className="provider-story provider-story__form" onSubmit={event => { event.preventDefault(); setSubmissions(n => n + 1) }}>
     <h2>Sign in</h2>
-    <ProviderAuthButton ref={buttonRef} provider="github" label="Sign in with GitHub" fullWidth
-      onAction={event => { if (buttonRef.current === event.currentTarget) setActions(n => n + 1) }} />
+    <ProviderAuthButton ref={buttonRef} provider="github" fullWidth
+      onClick={(event: React.MouseEvent<HTMLButtonElement>) => { if (buttonRef.current === event.currentTarget) setActions(n => n + 1) }}>Sign in with GitHub</ProviderAuthButton>
     <label htmlFor={emailId}>Email</label><input id={emailId} type="email" defaultValue="reader@example.test" />
     <p><button className="provider-story__native" type="submit">Continue with email</button></p>
     <p role="status" aria-label="Entry attempts">Provider attempts: {actions}. Email submissions: {submissions}.</p>
@@ -110,7 +112,7 @@ function SeparateActionsExample() {
 
 export const ActionSemantics: Story = {
   name: 'Keep provider entry separate from email submission',
-  parameters: { ...gallery, docs: { description: { story: 'Choose action for a popup, SDK invocation, or local operation. The native type="button" prevents accidental email-form submission. Enter and Space activate exactly once. Refs point to the actual button.' } } },
+  parameters: { ...gallery, docs: { description: { story: 'Pass onClick for a popup, SDK invocation, or local operation. The native type="button" prevents accidental email-form submission. Enter and Space activate exactly once. Refs point to the actual button.' } } },
   render: () => <SeparateActionsExample />,
   play: async ({ canvas, userEvent }: StoryContext<ProviderAuthButtonProps>) => {
     const button = canvas.getByRole('button', { name: 'Sign in with GitHub' })
@@ -130,9 +132,10 @@ export const ActionSemantics: Story = {
 const navigate = fn((event: React.MouseEvent<HTMLAnchorElement>) => event.preventDefault())
 export const NavigationSemantics: Story = {
   name: 'Follow an authentication-start route',
-  args: { behavior: 'navigation', onAction: undefined, href: '/auth/google/start', provider: 'google', label: 'Continue with Google', onClick: navigate },
-  parameters: { ...gallery, docs: { description: { story: 'Use navigation when entry follows a real authentication-start route. The route can create fresh authorization state when followed. This story cancels navigation only to keep the sandbox open; no real OAuth request occurs. Do not add controlled loading to a document navigation.' } } },
-  render: (args: ProviderAuthButtonProps) => <div className="provider-story"><ProviderAuthButton {...args} /></div>,
+  parameters: { ...gallery, docs: { description: { story: 'Pass href when entry follows a real authentication-start route. The route can create fresh authorization state when followed. This story cancels navigation only to keep the sandbox open; no real OAuth request occurs. Do not add controlled loading to a document navigation.' } } },
+  render: () => <div className="provider-story">
+    <ProviderAuthButton provider="google" href="/auth/google/start" onClick={navigate}>Continue with Google</ProviderAuthButton>
+  </div>,
   play: async ({ canvas, userEvent }: StoryContext<ProviderAuthButtonProps>) => {
     navigate.mockClear()
     const link = canvas.getByRole('link', { name: 'Continue with Google' })
@@ -183,10 +186,10 @@ function AuthAttemptExample() {
         const lifecycle = unavailable
           ? { disabled: true as const, loading: false as const, 'aria-describedby': reasonId }
           : { disabled: false as const, loading: active === provider }
-        return <ProviderAuthButton key={provider} provider={provider} label={`Sign in with ${providerProfiles[provider].name}`} fullWidth
+        return <ProviderAuthButton key={provider} provider={provider} fullWidth
           {...lifecycle}
           loadingMessage={`Waiting for ${providerProfiles[provider].name} sign-in.`}
-          onAction={event => start(provider, event.currentTarget)} />
+          onClick={(event: React.MouseEvent<HTMLButtonElement>) => start(provider, event.currentTarget)}>{`Sign in with ${providerProfiles[provider].name}`}</ProviderAuthButton>
       })}</div>
       {active && <p id={reasonId}>Complete or cancel the current sign-in before choosing another method.</p>}
       <p role="status">{result}</p>
@@ -245,10 +248,10 @@ const unavailableAction = fn(), unavailableLink = fn()
 function UnavailableExample() {
   const id = useId()
   return <div className="provider-story provider-story__stack">
-    <ProviderAuthButton provider="github" label="Sign in with GitHub" disabled aria-describedby={id} onAction={unavailableAction} />
-    <ProviderAuthButton provider="github" label="Continue with GitHub" behavior="navigation" href="/auth/github/start" disabled aria-describedby={id} onClick={unavailableLink} />
+    <ProviderAuthButton provider="github" disabled aria-describedby={id} onClick={unavailableAction}>Sign in with GitHub</ProviderAuthButton>
+    <ProviderAuthButton provider="github" href="/auth/github/start" disabled aria-describedby={id} onClick={unavailableLink}>Continue with GitHub</ProviderAuthButton>
     <p id={id}>GitHub sign-in is temporarily unavailable. Use Google or email instead.</p>
-    <ProviderAuthButton provider="google" label="Continue with Google" onAction={fn()} />
+    <ProviderAuthButton provider="google" onClick={fn()}>Continue with Google</ProviderAuthButton>
   </div>
 }
 export const UnavailableMethod: Story = {
@@ -276,10 +279,10 @@ export const UnavailableMethod: Story = {
 function IconOnlyExample() {
   return <div className="provider-story provider-story__form">
     <h2>Sign in</h2>
-    <ProviderAuthButton provider="google" label="Continue with Google" onAction={fn()} fullWidth />
+    <ProviderAuthButton provider="google" onClick={fn()} fullWidth>Continue with Google</ProviderAuthButton>
     <fieldset className="provider-story__compact"><legend>Additional sign-in methods</legend>
       <div className="provider-story__row">{(['github', 'apple', 'x'] as const).map(provider =>
-        <ProviderAuthButton key={provider} provider={provider} label={`Sign in with ${providerProfiles[provider].name}`} iconOnly onAction={fn()} />)}</div>
+        <ProviderAuthButton key={provider} provider={provider} iconOnly onClick={fn()}>{`Sign in with ${providerProfiles[provider].name}`}</ProviderAuthButton>)}</div>
     </fieldset>
   </div>
 }
@@ -327,9 +330,9 @@ function StatesExample() {
     { name: 'Pending', className: '', disabled: false, loading: true },
     { name: 'Focus and pending', className: 'provider-preview-focus', disabled: false, loading: true },
   ].map(state => <figure key={state.name} className={state.className}><figcaption>{state.name}</figcaption>
-    <ProviderAuthButton provider="github" label="Sign in with GitHub" onAction={fn()}
+    <ProviderAuthButton provider="github" onClick={fn()}
       {...(state.disabled ? { disabled: true as const, loading: false as const, 'aria-describedby': reason }
-        : { disabled: false as const, loading: state.loading })} loadingMessage="Opening GitHub sign-in." />
+        : { disabled: false as const, loading: state.loading })} loadingMessage="Opening GitHub sign-in.">Sign in with GitHub</ProviderAuthButton>
   </figure>)}</div><p id={reason}>GitHub sign-in is temporarily unavailable. Choose another method.</p></div>
 }
 export const InteractionStates: Story = {
@@ -342,8 +345,8 @@ export const CompleteLabels: Story = {
   name: 'Keep complete labels in narrow and RTL layouts',
   parameters: { ...gallery, docs: { description: { story: 'Allow labels to wrap and height to grow. Keep provider spelling and full meaning, logical spacing in RTL, and the same target size. Never truncate labels, shrink the font, or automatically replace them with icons on mobile.' } } },
   render: () => <div className="provider-story provider-story__responsive">
-    <section lang="de"><ProviderAuthButton provider="github" label="Mit Ihrem bestehenden GitHub-Konto bei diesem Arbeitsbereich anmelden" onAction={fn()} fullWidth /></section>
-    <section dir="rtl" lang="ar"><ProviderAuthButton provider="google" label="متابعة تسجيل الدخول باستخدام حساب Google" onAction={fn()} fullWidth /></section>
+    <section lang="de"><ProviderAuthButton provider="github" onClick={fn()} fullWidth>Mit Ihrem bestehenden GitHub-Konto bei diesem Arbeitsbereich anmelden</ProviderAuthButton></section>
+    <section dir="rtl" lang="ar"><ProviderAuthButton provider="google" onClick={fn()} fullWidth>متابعة تسجيل الدخول باستخدام حساب Google</ProviderAuthButton></section>
   </div>,
   play: async ({ canvas }: StoryContext<ProviderAuthButtonProps>) => {
     for (const button of canvas.getAllByRole('button')) {
@@ -357,28 +360,30 @@ export const CompleteLabels: Story = {
 }
 
 export const ContractChecks: Story = {
-  name: 'Reject ambiguous configurations',
-  parameters: { ...gallery, docs: { description: { story: 'The public API protects identity, names, semantics, and lifecycle. Typed contracts and runtime checks reject conflicting behavior, placeholder destinations, unnamed controls, unavailable methods without an explanation, and unsupported visual overrides.' } } },
-  render: () => <div className="provider-story"><ProviderAuthButton provider="github" label="Sign in with GitHub" onAction={fn()} /><p>Use the documented contract to keep provider entry predictable.</p></div>,
+  name: 'Warn about ambiguous configurations',
+  parameters: { ...gallery, docs: { description: { story: 'Types reject most conflicts at compile time. In development, the component also warns (console.warn, never throws) about conflicting behavior, placeholder destinations, unnamed controls, unavailable methods without an explanation, removed props and unsupported visual overrides. Production builds skip the checks.' } } },
+  render: () => <div className="provider-story"><ProviderAuthButton provider="github" onClick={fn()}>Sign in with GitHub</ProviderAuthButton><p>Use the documented contract to keep provider entry predictable.</p></div>,
   play: async () => {
-    const base = { provider: 'github', label: 'Sign in with GitHub', onAction: fn() }
+    const base = { provider: 'github', children: 'Sign in with GitHub', onClick: fn() }
+    await expect(getProviderAuthButtonIssues(base)).toEqual([])
+    await expect(getProviderAuthButtonIssues({ provider: 'google', children: 'Continue with Google', href: '/auth/google/start' })).toEqual([])
     for (const bad of [
-      { ...base, provider: undefined }, { ...base, provider: 'custom' }, { ...base, label: '' },
-      { ...base, label: 'Login with Brand' }, { ...base, label: 'GitHub' }, { ...base, href: '/auth/start' },
-      { ...base, onAction: undefined }, { ...base, onClick: fn() }, { ...base, behavior: 'menu' },
+      { ...base, provider: undefined }, { ...base, provider: 'custom' }, { ...base, children: '' },
+      { ...base, children: 'Login with Brand' }, { ...base, children: 'GitHub' },
+      { ...base, onClick: undefined }, { ...base, label: 'Sign in with GitHub' }, { ...base, onAction: fn() }, { ...base, behavior: 'menu' },
       { ...base, disabled: true }, { ...base, disabled: true, loading: true, 'aria-describedby': 'reason' },
       { ...base, loading: true }, { ...base, iconOnly: true, fullWidth: true },
-      { ...base, appearance: 'filled' }, { ...base, children: 'Other action' }, { ...base, 'aria-label': 'Other name' },
-      { provider: 'github', label: 'Sign in with GitHub', behavior: 'navigation', href: '#' },
-      { provider: 'github', label: 'Sign in with GitHub', behavior: 'navigation', href: 'javascript:alert(1)' },
-      { provider: 'github', label: 'Sign in with GitHub', behavior: 'navigation', href: '/auth/start', loading: false },
-    ]) await expect(() => validateProviderAuthButtonProps(bad)).toThrow()
+      { ...base, appearance: 'filled' }, { ...base, 'aria-label': 'Other name' },
+      { provider: 'github', children: 'Sign in with GitHub', href: '#' },
+      { provider: 'github', children: 'Sign in with GitHub', href: 'javascript:alert(1)' },
+      { provider: 'github', children: 'Sign in with GitHub', href: '/auth/start', loading: false },
+    ]) await expect(getProviderAuthButtonIssues(bad).length).toBeGreaterThan(0)
   },
 }
 
 export const CaptureCancellation: Story = {
   name: 'Let the owning flow cancel activation',
-  parameters: { ...gallery, docs: { description: { story: 'Native capture handlers can cancel an action before onAction runs. Use this for an actual flow prerequisite; do not replace the provider label or silently start a different provider.' } } },
+  parameters: { ...gallery, docs: { description: { story: 'Native capture handlers can cancel an action before onClick runs. Use this for an actual flow prerequisite; do not replace the provider label or silently start a different provider.' } } },
   render: () => <CancelBeforeStart />,
   play: async ({ canvas, userEvent }: StoryContext<ProviderAuthButtonProps>) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Sign in with GitHub' }))
@@ -387,7 +392,7 @@ export const CaptureCancellation: Story = {
 }
 function CancelBeforeStart() {
   const [status, setStatus] = useState('')
-  return <div className="provider-story"><ProviderAuthButton provider="github" label="Sign in with GitHub"
+  return <div className="provider-story"><ProviderAuthButton provider="github"
     onClickCapture={event => { event.preventDefault(); setStatus('The demo prerequisite canceled activation.') }}
-    onAction={() => setStatus('Unexpected activation.')} /><p role="status" aria-label="Prerequisite result">{status}</p></div>
+    onClick={() => setStatus('Unexpected activation.')}>Sign in with GitHub</ProviderAuthButton><p role="status" aria-label="Prerequisite result">{status}</p></div>
 }

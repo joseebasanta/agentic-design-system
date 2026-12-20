@@ -1,57 +1,50 @@
-import type { ComponentPropsWithRef, MouseEvent, ReactNode } from 'react'
+import type { ComponentPropsWithRef, KeyboardEvent, MouseEvent, ReactNode } from 'react'
+import { cx, devWarn } from '../../internal/devWarn'
+import { useLinkComponent } from '../../provider/AdsProvider'
 import { linkButtonDefaults } from './LinkButton.defaults'
+import { getLinkButtonIssues } from './LinkButton.contract'
 import './LinkButton.css'
 
-export type LinkButtonAppearance = 'gray' | 'black' | 'primary' | 'error' | 'inverse'
+/**
+ * primary: discoverable contextual interaction (default). neutral: auxiliary,
+ * where the layout already signals interactivity. strong: neutral with higher
+ * contrast. error: destructive action (actions only). inverse: on an approved
+ * dark surface.
+ */
+export type LinkButtonAppearance = 'primary' | 'neutral' | 'strong' | 'error' | 'inverse'
 export type LinkButtonSize = 'medium' | 'small'
 
 interface LinkButtonCommonProps {
-  /** Native destination navigation or an operation in the current context. @default 'navigation' */
-  behavior?: 'navigation' | 'action'
-  /** Required real destination for navigation. Forbidden for action behavior. */
-  href?: string
-  /** Required action handler. A returned Promise does not enable loading automatically. */
-  onAction?: (event: MouseEvent<HTMLButtonElement>) => void
+  /** Required visible text label naming the destination or action, such as "Compare plans". Icons stay decorative. */
+  children: string
   /**
-   * Controlled action progress. Blocks repeated activation, retains focus and
-   * accessible name, and overlays a spinner without changing content dimensions.
-   * Mutually exclusive with disabled. The owning flow handles results and errors.
-   * @default false
-   */
-  loading?: boolean
-  /** Polite action progress announcement. Translate and make it specific. @default 'Action in progress.' */
-  loadingMessage?: string
-  /** Native action button type. Opt into submit for form submission. @default 'button' */
-  type?: 'button' | 'submit' | 'reset'
-  /** Required nonempty visible destination or action name. Icons remain decorative. */
-  label: string
-  /**
-   * Primary makes contextual interactions discoverable; gray is auxiliary; black
-   * is neutral with stronger contrast. Error is reserved for destructive actions.
-   * Inverse requires an approved dark surface. Request failure never changes meaning.
+   * Primary makes contextual interactions discoverable; neutral is auxiliary;
+   * strong is neutral with higher contrast. Error is for destructive actions only.
+   * Inverse requires an approved dark surface. A failed request never changes it.
    * @default 'primary'
    */
   appearance?: LinkButtonAppearance
   /**
-   * Medium uses Inter Medium 14/20 px and 20 px icons; small uses 12/16 px and
-   * 16 px icons. Standalone targets have a 24 px minimum height. Labels may wrap.
+   * Medium uses the label-sm role (14/20 px) and 20 px icons; small uses
+   * label-xs (12/16 px) and 16 px icons. Both keep a 24 px minimum target.
    * @default 'medium'
    */
   size?: LinkButtonSize
   /**
-   * Always keeps the label underlined. Interaction adds it on hover and focus.
-   * Use always inside sentences. Disabled controls remove the underline.
+   * `always` keeps the label underlined; use it inside sentences.
+   * `interaction` underlines on hover and focus; use it only where the layout
+   * already signals interactivity. Disabled controls remove the underline.
    * @default 'always'
    */
   underline?: 'always' | 'interaction'
-  /** Optional decorative icon before the label. Match its size to the control. */
+  /** Optional decorative icon before the label: `<Icon size={20} />` for medium, 16 for small. */
   leadingIcon?: ReactNode
-  /** Optional decorative icon after the label. Match its size to the control. */
+  /** Optional decorative icon after the label: `<Icon size={20} />` for medium, 16 for small. */
   trailingIcon?: ReactNode
   /**
-   * Prevents activation and removes the control from the tab order. Navigation
-   * also removes href so browser menus and modified clicks cannot navigate.
-   * Explain the reason nearby. Use loading for an action already in progress.
+   * Prevents activation and removes the control from the tab order. A disabled
+   * link also drops its href so browser menus and modified clicks cannot navigate.
+   * Explain the reason nearby. Use loading for an action already running.
    * @default false
    */
   disabled?: boolean
@@ -60,119 +53,115 @@ interface LinkButtonCommonProps {
 type ManagedAttributes = 'children' | 'dangerouslySetInnerHTML' | 'color' | 'role'
   | 'aria-label' | 'aria-labelledby' | 'aria-disabled' | 'aria-busy'
 
-export interface LinkButtonNavigationProps extends LinkButtonCommonProps,
+/** Navigation: pass `href`. Renders an anchor (or the AdsProvider link component). */
+export interface LinkButtonLinkProps extends LinkButtonCommonProps,
   Omit<ComponentPropsWithRef<'a'>, ManagedAttributes | 'href'> {
-  /**
-   * Navigation renders a native anchor and preserves browser link interactions.
-   * Action renders a native button and requires onAction instead of href.
-   * @default 'navigation'
-   */
-  behavior?: 'navigation'
-  /** Required nonempty destination for navigation. Use a real route, resource, or fragment. */
+  /** Real destination. Its presence makes this a link; omit it for an action. */
   href: string
-  /** Navigation supports neutral, primary, and inverse treatments. */
+  /** Links support primary, neutral, strong and inverse. */
   appearance?: Exclude<LinkButtonAppearance, 'error'>
-  type?: never
-  onAction?: never
   loading?: never
   loadingMessage?: never
+  type?: never
 }
 
-interface ActionProps extends LinkButtonCommonProps,
-  Omit<ComponentPropsWithRef<'button'>, ManagedAttributes | 'onClick'> {
-  /** Select action explicitly for an operation in the current context. */
-  behavior: 'action'
+interface LinkButtonActionBaseProps extends LinkButtonCommonProps,
+  Omit<ComponentPropsWithRef<'button'>, ManagedAttributes> {
   href?: never
-  /** Required action handler. A returned Promise does not enable loading automatically. */
-  onAction: (event: MouseEvent<HTMLButtonElement>) => void
+  /** Required action handler. Its presence without href makes this a native button. A returned Promise does not enable loading. */
+  onClick: (event: MouseEvent<HTMLButtonElement>) => void
   /**
-   * Controlled action progress. Blocks repeated activation, retains focus and
-   * accessible name, and overlays a spinner without changing content dimensions.
-   * Mutually exclusive with disabled. The owning flow handles results and errors.
+   * Controlled progress for an action. Blocks repeated activation, keeps focus and
+   * accessible name, and overlays a spinner without changing dimensions. Set it
+   * before awaiting work; the owning flow reports results.
    * @default false
    */
   loading?: boolean
   /**
-   * Polite progress announcement for a loading action. Translate and make it specific.
+   * Polite progress announcement while loading. Translate it and make it specific,
+   * such as "Resending your sign-in link."
    * @default 'Action in progress.'
    */
   loadingMessage?: string
-  /** Native action button type. Opt into submit for an actual form submission. @default 'button' */
+  /**
+   * Native button type. Opt into submit only for an actual form submission.
+   * @default 'button'
+   */
   type?: 'button' | 'submit' | 'reset'
 }
 
-export type LinkButtonActionProps = ActionProps & (
+/** Action: pass `onClick` and no `href`. Renders a native button. */
+export type LinkButtonActionProps = LinkButtonActionBaseProps & (
   { disabled?: false; loading?: boolean } | { disabled: true; loading?: false }
 )
 
-/** Navigation and action are exclusive contracts. Both require a visible label. */
+/** Pass `href` for navigation or `onClick` for an action; the element follows from that. */
 // Keep the documented shared interface explicit for the project's React docgen parser.
-export type LinkButtonProps = LinkButtonCommonProps & (LinkButtonNavigationProps | LinkButtonActionProps)
+export type LinkButtonProps = LinkButtonCommonProps & (LinkButtonLinkProps | LinkButtonActionProps)
 
 /**
- * A low-emphasis, visibly labeled interaction integrated with contextual content.
- * Choose navigation with href for a destination, or action with onAction for an
- * operation. The native element determines keyboard and browser behavior.
+ * A low-emphasis, visibly labeled link or action inside contextual content.
+ * Pass `href` to navigate (renders an anchor) or `onClick` for an operation in
+ * the current page (renders a button). The label is `children`.
  *
- * Use always-underlined labels within sentences. Use Button for a dominant action
- * or consequential final confirmation, and IconButton for an icon-only action.
- * Labels wrap, icons are decorative, and keyboard focus has a distinct outline.
+ * Use Button for the main action of a form or dialog, and IconButton for an
+ * icon-only action. Navigation uses the AdsProvider `linkComponent` when set,
+ * so client-side routing works.
  * @example
- * <LinkButton label="Read the guide" href="/guide" />
- * @example
- * <LinkButton behavior="action" label="Resend link" onAction={resend} loading={sending} />
+ * ```tsx
+ * import { LinkButton } from '@joseebasanta/agentic-design-system'
+ *
+ * <LinkButton href="/forgot-password" appearance="neutral" underline="interaction">
+ *   Forgot password?
+ * </LinkButton>
+ * <LinkButton onClick={resend} loading={sending} loadingMessage="Resending your sign-in link.">
+ *   Resend link
+ * </LinkButton>
+ * ```
  */
 export function LinkButton(props: LinkButtonProps) {
+  const LinkComponent = useLinkComponent()
   const {
-    label,
-    appearance = linkButtonDefaults.appearance,
+    children,
+    appearance: requestedAppearance = linkButtonDefaults.appearance,
     size = linkButtonDefaults.size,
     underline = linkButtonDefaults.underline,
     leadingIcon,
     trailingIcon,
     disabled = linkButtonDefaults.disabled,
     className,
-    behavior = linkButtonDefaults.behavior,
     href,
-    onAction,
-    loading = linkButtonDefaults.loading,
+    loading: requestedLoading = linkButtonDefaults.loading,
     loadingMessage = linkButtonDefaults.loadingMessage,
     ...nativeProps
   } = props
+  devWarn('LinkButton', getLinkButtonIssues(props))
 
-  if (!label.trim()) throw new Error('LinkButton requires a nonempty visible label.')
-  if (behavior === 'navigation' && (!href?.trim() || href.trim() === '#')) {
-    throw new Error('LinkButton navigation requires a real destination.')
-  }
-  if (behavior === 'navigation' && (appearance === 'error' || loading || onAction)) {
-    throw new Error('LinkButton navigation cannot use error appearance, loading, or onAction.')
-  }
-  if (behavior === 'action' && (typeof onAction !== 'function' || href !== undefined)) {
-    throw new Error('LinkButton action requires onAction and cannot have href.')
-  }
-  if (disabled && loading) throw new Error('LinkButton disabled and loading are mutually exclusive.')
+  const isLink = href !== undefined
+  const appearance = isLink && requestedAppearance === 'error' ? 'primary' : requestedAppearance
+  const loading = !isLink && !disabled && requestedLoading
 
-  const classes = [
+  const classes = cx(
     'ads-link-button',
     size === 'small' ? 'ads-type-label-xs' : 'ads-type-label-sm',
     `ads-link-button--${appearance}`,
     `ads-link-button--${size}`,
     `ads-link-button--underline-${underline}`,
     className,
-  ].filter(Boolean).join(' ')
+  )
 
   const content = <>
     <span className="ads-link-button__content">
       {leadingIcon != null && <span className="ads-link-button__icon" aria-hidden="true">{leadingIcon}</span>}
-      <span className="ads-link-button__label">{label}</span>
+      <span className="ads-link-button__label">{children}</span>
       {trailingIcon != null && <span className="ads-link-button__icon" aria-hidden="true">{trailingIcon}</span>}
     </span>
     {loading && <span className="ads-link-button__spinner" aria-hidden="true" />}
   </>
 
-  if (props.behavior === 'action') {
-    const buttonProps = nativeProps as Omit<ComponentPropsWithRef<'button'>, ManagedAttributes | 'onClick'>
-    const { onClickCapture, onKeyDownCapture, onKeyUpCapture, type = linkButtonDefaults.type, ...attributes } = buttonProps
+  if (!isLink) {
+    const { onClick, onClickCapture, onKeyDownCapture, onKeyUpCapture, type = linkButtonDefaults.type, ...attributes } =
+      nativeProps as Omit<LinkButtonActionBaseProps, keyof LinkButtonCommonProps | 'href' | 'loading' | 'loadingMessage'>
     const blocked = disabled || loading
     return <>
       <button {...attributes} type={type} className={classes} disabled={disabled}
@@ -182,7 +171,7 @@ export function LinkButton(props: LinkButtonProps) {
           if (blocked) { event.preventDefault(); event.stopPropagation(); return }
           onClickCapture?.(event)
         }}
-        onClick={(event) => { if (!event.defaultPrevented) props.onAction(event) }}
+        onClick={(event) => { if (!event.defaultPrevented) onClick?.(event) }}
         onKeyDownCapture={(event) => {
           if (blocked && (event.key === 'Enter' || event.key === ' ')) {
             event.preventDefault(); event.stopPropagation(); return
@@ -203,27 +192,33 @@ export function LinkButton(props: LinkButtonProps) {
     </>
   }
 
-  const anchorProps = nativeProps as Omit<ComponentPropsWithRef<'a'>, ManagedAttributes | 'href'>
-  const { onClickCapture, onAuxClickCapture, onKeyDownCapture, target, rel, tabIndex, ...attributes } = anchorProps
+  const { onClickCapture, onAuxClickCapture, onKeyDownCapture, target, rel, tabIndex, ...attributes } =
+    nativeProps as Omit<LinkButtonLinkProps, keyof LinkButtonCommonProps | 'href'>
   const relationship = target === '_blank' ? `${rel ?? ''} noopener noreferrer`.trim() : rel
-  return <a {...attributes} className={classes}
-    href={disabled ? undefined : href} target={disabled ? undefined : target} rel={relationship}
-    role={disabled ? 'link' : undefined} aria-disabled={disabled || undefined}
-    tabIndex={disabled ? -1 : tabIndex}
-    onClickCapture={(event) => {
+  const guards = {
+    onClickCapture: (event: MouseEvent<HTMLAnchorElement>) => {
       if (disabled) { event.preventDefault(); event.stopPropagation(); return }
       onClickCapture?.(event)
-    }}
-    onAuxClickCapture={(event) => {
+    },
+    onAuxClickCapture: (event: MouseEvent<HTMLAnchorElement>) => {
       if (disabled) { event.preventDefault(); event.stopPropagation(); return }
       onAuxClickCapture?.(event)
-    }}
-    onKeyDownCapture={(event) => {
+    },
+    onKeyDownCapture: (event: KeyboardEvent<HTMLAnchorElement>) => {
       if (disabled && (event.key === 'Enter' || event.key === ' ')) {
         event.preventDefault(); event.stopPropagation(); return
       }
       onKeyDownCapture?.(event)
-    }}>
+    },
+  }
+  if (disabled) {
+    return <a {...attributes} {...guards} className={classes} rel={relationship}
+      role="link" aria-disabled tabIndex={-1}>
+      {content}
+    </a>
+  }
+  return <LinkComponent {...attributes} {...guards} href={href} target={target} rel={relationship}
+    tabIndex={tabIndex} className={classes}>
     {content}
-  </a>
+  </LinkComponent>
 }

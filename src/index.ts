@@ -1,0 +1,18 @@
+/**
+ * Agentic Design System public API.
+ *
+ * Import components from the package root and load the styles once:
+ *   import { Button } from '@joseebasanta/agentic-design-system'
+ *   import '@joseebasanta/agentic-design-system/styles.css'
+ *
+ * Token data and helpers live at '@joseebasanta/agentic-design-system/tokens'.
+ */
+export * from './components/Button'
+export * from './components/LinkButton'
+export * from './components/ProviderAuthButton'
+export { Icon, iconCatalog } from './icons'
+export type { IconProps, IconName } from './icons'
+export { Dissolve } from './motion'
+export type { DissolveProps, MotionSpeed } from './motion'
+export { AdsProvider } from './provider/AdsProvider'
+export type { AdsProviderProps, AdsLinkComponent, AdsLinkProps } from './provider/AdsProvider'

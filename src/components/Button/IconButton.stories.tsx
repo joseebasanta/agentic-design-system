@@ -1,17 +1,18 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect, fn } from 'storybook/test'
-import { IconButton } from './Button'
-import { buttonDefaultTables } from './Button.documentation'
-import fileCopy from './icons/file-copy-line.svg'
+import { IconButton, Icon } from '@joseebasanta/agentic-design-system'
+import { buttonDefaults } from './Button.defaults'
+import { argTableFromDefaults } from '../../storybook/argTable'
 import './Button.stories.css'
 
-const copyIcon = <span className="button-story-icon" style={{ maskImage: `url("${fileCopy}")` }} />
+const buttonDefaultTables = argTableFromDefaults(buttonDefaults)
+const copyIcon = <Icon name="file-copy-line" size={20} />
 
 const meta = {
   title: 'Components/IconButton',
   component: IconButton,
   tags: ['autodocs'],
-  parameters: { layout: 'centered', a11y: { test: 'error' } },
+  parameters: { layout: 'centered' },
   args: {
     icon: copyIcon,
     'aria-label': 'Copy link',

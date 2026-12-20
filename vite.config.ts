@@ -11,6 +11,13 @@ import { playwright } from '@vitest/browser-playwright';
 // More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  resolve: {
+    // Examples and stories import the package exactly as a consumer would.
+    alias: [
+      { find: /^@joseebasanta\/agentic-design-system\/tokens$/, replacement: path.join(import.meta.dirname, 'src/tokens/index.ts') },
+      { find: /^@joseebasanta\/agentic-design-system$/, replacement: path.join(import.meta.dirname, 'src/index.ts') },
+    ],
+  },
   test: {
     projects: [{
       extends: true,

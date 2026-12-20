@@ -1,4 +1,4 @@
-import { Button } from './components/Button/Button'
+import { Button } from '@joseebasanta/agentic-design-system'
 import './App.css'
 
 function App() {

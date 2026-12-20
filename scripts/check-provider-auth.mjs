@@ -22,7 +22,7 @@ const server = createServer(async (request, response) => {
 })
 await new Promise((done, fail) => { server.once('error', fail); server.listen(0, '127.0.0.1', done) })
 const address = `http://127.0.0.1:${server.address().port}`
-const id = 'components-provider-auth-button'
+const id = 'components-providerauthbutton'
 const screenshots = process.env.PROVIDER_AUTH_SCREENSHOTS || tmpdir()
 let browser
 try {
@@ -55,25 +55,26 @@ try {
   page.on('request', request => { if (new URL(request.url()).pathname.startsWith('/auth/')) authRequests.push(request.url()) })
   await page.goto(`${address}/?path=/docs/${id}--docs`)
   const docs = page.frameLocator('#storybook-preview-iframe')
-  await docs.locator('h1').filter({ hasText: 'Provider Auth Button' }).first().waitFor()
+  await docs.locator('h1').filter({ hasText: 'ProviderAuthButton' }).first().waitFor()
   const table = docs.locator('.docblock-argstable').first()
   await table.locator('tbody tr').first().waitFor()
   const rows = await table.locator('tbody tr').evaluateAll(rows => rows.map(row => [...row.querySelectorAll('td')].map(cell => cell.textContent.trim())))
-  const props = ['provider', 'label', 'behavior', 'onAction', 'href', 'iconOnly', 'fullWidth', 'disabled', 'loading', 'loadingMessage', 'aria-describedby']
+  const props = ['provider', 'children', 'onClick', 'href', 'iconOnly', 'fullWidth', 'disabled', 'loading', 'loadingMessage', 'aria-describedby']
   for (const prop of props) {
     const row = rows.find(cells => cells[0]?.replace('*', '').trim() === prop)
     assert(row, `Rendered API table is missing ${prop}`)
-    assert(row[1].length > 30, `${prop} must have its extracted JSDoc description`)
+    assert(row[1].length > 30, `${prop} must have its extracted JSDoc description: ${JSON.stringify(row)}`)
     if (Object.hasOwn(providerAuthButtonDefaults, prop)) {
       assert(row[2].includes(String(providerAuthButtonDefaults[prop])), `${prop} documented default disagrees with runtime`)
     } else assert.equal(row[2], '—', `${prop} must not acquire an example default`)
   }
   assert(rows.find(row => row[0].startsWith('provider'))[0].includes('*'), 'provider is required')
-  assert(rows.find(row => row[0].startsWith('label'))[0].includes('*'), 'label is required')
-  await docs.locator('h2').filter({ hasText: 'Specific mistakes, reasons, and alternatives' }).waitFor()
-  await docs.locator('h2').filter({ hasText: 'Source observations and reviewed changes' }).waitFor()
+  assert(rows.find(row => row[0].startsWith('children'))[0].includes('*'), 'children (the label) is required')
+  for (const heading of ['Import', 'Use when', "Don't use when", 'Do / Don\'t', 'Props', 'Examples', 'Accessibility', 'Figma']) {
+    await docs.locator('h2').filter({ hasText: new RegExp(`^${heading.replace(/[/]/g, '\\/')}$`) }).first().waitFor()
+  }
   await page.screenshot({ path: join(screenshots, 'provider-auth-docs.png') })
-  console.log('Verified all 11 extracted prop descriptions, required identity/name, runtime defaults, and the rendered MDX guide.')
+  console.log('Verified all 10 extracted prop descriptions, required identity/name, runtime defaults, and the rendered MDX guide.')
 
   await page.goto(`${address}/iframe.html?id=${id}--provider-profiles&viewMode=story`)
   await page.waitForFunction(() => document.querySelectorAll('.ads-provider-auth').length === 28)

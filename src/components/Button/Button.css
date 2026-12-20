@@ -124,6 +124,12 @@
   --ads-button-height: 28px;
 }
 
+.ads-button--full-width {
+  display: flex;
+  inline-size: 100%;
+  max-inline-size: none;
+}
+
 .ads-button--icon-only {
   inline-size: var(--ads-button-height);
   block-size: var(--ads-button-height);

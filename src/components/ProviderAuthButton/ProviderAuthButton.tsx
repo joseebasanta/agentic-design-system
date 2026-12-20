@@ -1,112 +1,126 @@
 import { useEffect, useId, useState } from 'react'
 import type { ComponentPropsWithRef, MouseEvent, KeyboardEvent } from 'react'
+import { cx, devWarn } from '../../internal/devWarn'
+import { useLinkComponent } from '../../provider/AdsProvider'
 import { providerAuthButtonDefaults as defaults } from './ProviderAuthButton.defaults'
 import { providerProfiles } from './ProviderAuthButton.profiles'
 import type { AuthProvider } from './ProviderAuthButton.profiles'
-import { validateProviderAuthButtonProps } from './ProviderAuthButton.contract'
+import { getProviderAuthButtonIssues, isSafeAuthDestination, managedProviderAuthProps } from './ProviderAuthButton.contract'
 import './ProviderAuthButton.css'
 
 export type { AuthProvider } from './ProviderAuthButton.profiles'
 
 interface ProviderAuthButtonCommonProps {
-  /** Required identity: apple, x, google, facebook, linkedin, github, or dropbox. Use the product-enabled subset; no default. */
+  /** Required identity: apple, x, google, facebook, linkedin, github, or dropbox. Render only the providers your product enables. No default. */
   provider: AuthProvider
   /**
-   * Required localized authentication action and provider, such as "Sign in with GitHub".
-   * Match the actual sign-in, registration, or combined flow and provider wording.
-   * Also supplies the accessible name and tooltip for icon-only controls. No placeholder default.
+   * Required localized action and provider, such as "Sign in with GitHub" or "Continue with Google".
+   * Match the real flow: "Sign in" (existing account), "Sign up" (registration) or "Continue" (either).
+   * Also the accessible name and tooltip when iconOnly.
    */
-  label: string
-  /** Native action button or authentication-start anchor. Select from the real integration. @default 'action' */
-  behavior?: 'action' | 'navigation'
-  /** Required for action only. Opens a popup/SDK or local operation; the owner guards concurrent work and handles results. */
-  onAction?: (event: MouseEvent<HTMLButtonElement>) => void
-  /** Required for navigation only. Use a real HTTP(S) authentication-start route that creates fresh authorization state. */
-  href?: string
+  children: string
   /**
-   * Supplementary square control in a visibly labeled provider group. The full label
-   * appears on hover and keyboard focus; Escape dismisses it. Keep primary entry labeled.
+   * Supplementary square control in a visibly labeled provider group. The label appears
+   * as a tooltip on hover and focus; Escape dismisses it. Keep the main method labeled.
    * @default false
    */
   iconOnly?: boolean
-  /** Fill the form column while keeping a visible label. Cannot combine with iconOnly. @default false */
+  /**
+   * Fill the form column while keeping a visible label. Ignored with iconOnly.
+   * @default false
+   */
   fullWidth?: boolean
   /**
-   * Unavailable method: blocks all activation and leaves the tab order. Connect a visible
-   * reason with aria-describedby. Use loading for an attempt already running, not disabled.
+   * Unavailable method: blocks activation and leaves the tab order. Point aria-describedby at a
+   * visible reason. Use loading, not disabled, for an attempt already running.
    * @default false
    */
   disabled?: boolean
-  /**
-   * Controlled action progress: keeps focusability, name, and dimensions; blocks repeated activation.
-   * The owner sets it before awaiting work and clears it after the result. Cannot combine with disabled or navigation.
-   * @default false
-   */
-  loading?: boolean
-  /** Required localized stage message while loading, such as "Opening GitHub sign-in." There is no default message. */
-  loadingMessage?: string
-  /** IDs of nearby explanations. Required while disabled; the caller renders the referenced content. */
+  /** IDs of nearby explanations. Required while disabled; the caller renders the referenced text. */
   'aria-describedby'?: string
 }
 
 type ManagedAttributes = 'children' | 'dangerouslySetInnerHTML' | 'role' | 'aria-label' | 'aria-labelledby'
   | 'aria-hidden' | 'aria-disabled' | 'aria-busy' | 'aria-pressed' | 'aria-selected' | 'aria-haspopup'
-  | 'color' | 'style' | 'className' | 'type' | 'title' | 'tabIndex'
+  | 'color' | 'type' | 'title' | 'tabIndex'
 
-interface ActionProps extends ProviderAuthButtonCommonProps,
-  Omit<ComponentPropsWithRef<'button'>, ManagedAttributes | 'onClick'> {
-  behavior?: 'action'
-  onAction: (event: MouseEvent<HTMLButtonElement>) => void
+interface ProviderAuthButtonActionBaseProps extends ProviderAuthButtonCommonProps,
+  Omit<ComponentPropsWithRef<'button'>, ManagedAttributes> {
   href?: never
+  /**
+   * Action: required without href, for a popup, SDK call or other in-page start (renders type="button",
+   * never submits the email form). The owning flow guards concurrent attempts and handles results.
+   */
+  onClick: (event: MouseEvent<HTMLButtonElement>) => void
+  /**
+   * Controlled progress: keeps focus, name and size; blocks repeated activation. Set it before
+   * awaiting work and clear it after the result.
+   * @default false
+   */
   loading?: boolean
+  /** Required with loading: a localized stage message such as "Opening GitHub sign-in." No default. */
   loadingMessage?: string
 }
 
-export type ProviderAuthButtonActionProps = ActionProps & (
+/** Action: pass `onClick` (popup or SDK). Renders a native button. */
+export type ProviderAuthButtonActionProps = ProviderAuthButtonActionBaseProps & (
   { disabled?: false; loading?: boolean } | { disabled: true; loading?: false; 'aria-describedby': string }
 )
 
-export interface ProviderAuthButtonNavigationProps extends ProviderAuthButtonCommonProps,
+/** Navigation: pass `href` (an authentication-start route). Renders an anchor. */
+export interface ProviderAuthButtonLinkProps extends ProviderAuthButtonCommonProps,
   Omit<ComponentPropsWithRef<'a'>, ManagedAttributes | 'href' | 'target'> {
-  behavior: 'navigation'
+  /** HTTP(S) authentication-start route that creates fresh authorization state, such as "/auth/google/start". */
   href: string
-  onAction?: never
+  /**
+   * Action: required without href, for a popup, SDK call or other in-page start (renders type="button",
+   * never submits the email form). Link: optional observer of the native navigation click.
+   */
+  onClick?: (event: MouseEvent<HTMLAnchorElement>) => void
   loading?: never
   loadingMessage?: never
 }
 
 // Keep the common interface visible to this project's React docgen parser.
 export type ProviderAuthButtonProps = ProviderAuthButtonCommonProps & (
-  ProviderAuthButtonActionProps | ProviderAuthButtonNavigationProps
+  ProviderAuthButtonActionProps | ProviderAuthButtonLinkProps
 )
 
 /**
- * Starts authentication to this product through an explicitly named identity provider.
- * Use on sign-in, registration, and combined entry screens; choose wording from the real flow.
- * Use Button/LinkButton for sharing, profile navigation, or connecting an integration.
+ * Starts sign-in or registration through a named identity provider. Use on sign-in,
+ * sign-up and combined entry screens. The label is `children`; pass `onClick` for a
+ * popup/SDK flow or `href` for an authentication-start route.
  *
- * The standard provider profile follows the inherited Light/Dark theme. Labels wrap above
- * a 44 px minimum; icon-only targets remain square. Provider and label have no defaults.
- * This control does not authenticate, create accounts, retry, choose scopes, or render an SDK.
- * The owning flow controls pending/results, provider availability, and focus after context changes.
+ * Use Button or LinkButton for sharing, profile links, or connecting an integration
+ * such as Dropbox storage. This control does not authenticate, retry, choose scopes or
+ * render a provider SDK; the owning flow controls pending state, results and focus.
  * @example
  * ```tsx
- * <ProviderAuthButton provider="github" label="Sign in with GitHub" onAction={startSignIn}
- *   loading={pending} loadingMessage="Opening GitHub sign-in." />
- * ```
- * @example
- * ```tsx
- * <ProviderAuthButton provider="google" label="Continue with Google"
- *   behavior="navigation" href="/auth/google/start" fullWidth />
+ * import { ProviderAuthButton } from '@joseebasanta/agentic-design-system'
+ *
+ * <ProviderAuthButton provider="google" fullWidth onClick={startGoogle}
+ *   loading={pending === 'google'} loadingMessage="Opening Google sign-in.">
+ *   Continue with Google
+ * </ProviderAuthButton>
+ * <ProviderAuthButton provider="apple" href="/auth/apple/start" fullWidth>
+ *   Continue with Apple
+ * </ProviderAuthButton>
  * ```
  */
 export function ProviderAuthButton(props: ProviderAuthButtonProps) {
-  validateProviderAuthButtonProps(props as unknown as Record<string, unknown>)
+  devWarn('ProviderAuthButton', getProviderAuthButtonIssues(props as unknown as Record<string, unknown>))
+  const LinkComponent = useLinkComponent()
+  const raw = { ...(props as unknown as Record<string, unknown>) }
+  for (const prop of managedProviderAuthProps) delete raw[prop]
   const {
-    provider, label, behavior = defaults.behavior, iconOnly = defaults.iconOnly,
-    fullWidth = defaults.fullWidth, disabled = defaults.disabled, loading = defaults.loading,
-    loadingMessage, onAction, 'aria-describedby': description, ...nativeProps
-  } = props
+    provider, children: label, iconOnly = defaults.iconOnly, fullWidth: requestedFullWidth = defaults.fullWidth,
+    disabled = defaults.disabled, loading: requestedLoading = defaults.loading, loadingMessage, onClick,
+    'aria-describedby': description, className, href, ...nativeProps
+  } = raw as unknown as ProviderAuthButtonActionBaseProps & { href?: string }
+  const isLink = href !== undefined
+  const fullWidth = requestedFullWidth && !iconOnly
+  const loading = !isLink && !disabled && requestedLoading
+  const unavailable = disabled || (isLink && !isSafeAuthDestination(href))
   const [tooltipHovered, setTooltipHovered] = useState(false)
   const [tooltipFocused, setTooltipFocused] = useState(false)
   const [tooltipDismissed, setTooltipDismissed] = useState(false)
@@ -124,10 +138,10 @@ export function ProviderAuthButton(props: ProviderAuthButtonProps) {
     document.addEventListener('keydown', dismiss, true)
     return () => document.removeEventListener('keydown', dismiss, true)
   }, [showTooltip])
-  const profile = providerProfiles[provider]
-  const blocked = disabled || loading
-  const classes = ['ads-provider-auth', `ads-provider-auth--${provider}`, iconOnly && 'ads-provider-auth--icon-only',
-    fullWidth && 'ads-provider-auth--full-width'].filter(Boolean).join(' ')
+  const profile = providerProfiles[provider] ?? providerProfiles.google
+  const blocked = unavailable || loading
+  const classes = cx('ads-provider-auth', `ads-provider-auth--${provider}`, iconOnly && 'ads-provider-auth--icon-only',
+    fullWidth && 'ads-provider-auth--full-width', className)
   const describedBy = [description, showTooltip && tooltipId].filter(Boolean).join(' ') || undefined
 
   function guardKey(event: KeyboardEvent<HTMLButtonElement | HTMLAnchorElement>) {
@@ -154,24 +168,30 @@ export function ProviderAuthButton(props: ProviderAuthButtonProps) {
   </>
 
   let control
-  if (behavior === 'navigation') {
-    const { href, onClickCapture, onAuxClickCapture, onKeyDownCapture, onKeyUpCapture, ...attributes } = nativeProps as
+  if (isLink) {
+    const { onClickCapture, onAuxClickCapture, onKeyDownCapture, onKeyUpCapture, ...attributes } = nativeProps as
       Omit<ComponentPropsWithRef<'a'>, ManagedAttributes | 'target'>
-    control = <a {...attributes} className={classes} href={disabled ? undefined : href}
-      role={disabled ? 'link' : undefined} aria-disabled={disabled || undefined}
-      aria-describedby={describedBy} tabIndex={disabled ? -1 : undefined}
-      onClickCapture={event => {
+    const linkProps = {
+      ...attributes,
+      className: classes,
+      'aria-describedby': describedBy,
+      onClickCapture: (event: MouseEvent<HTMLAnchorElement>) => {
         if (blocked) { event.preventDefault(); event.stopPropagation(); return }
         onClickCapture?.(event)
-      }}
-      onAuxClickCapture={event => {
+      },
+      onClick: (event: MouseEvent<HTMLAnchorElement>) => {
+        if (!blocked) (onClick as unknown as ((event: MouseEvent<HTMLAnchorElement>) => void) | undefined)?.(event)
+      },
+      onAuxClickCapture: (event: MouseEvent<HTMLAnchorElement>) => {
         if (blocked) { event.preventDefault(); event.stopPropagation(); return }
         onAuxClickCapture?.(event)
-      }}
-      onKeyDownCapture={event => { guardKey(event); if (!event.defaultPrevented) onKeyDownCapture?.(event) }}
-      onKeyUpCapture={event => { guardKey(event); if (!event.defaultPrevented) onKeyUpCapture?.(event) }}>
-      {content}
-    </a>
+      },
+      onKeyDownCapture: (event: KeyboardEvent<HTMLAnchorElement>) => { guardKey(event); if (!event.defaultPrevented) onKeyDownCapture?.(event) },
+      onKeyUpCapture: (event: KeyboardEvent<HTMLAnchorElement>) => { guardKey(event); if (!event.defaultPrevented) onKeyUpCapture?.(event) },
+    }
+    control = unavailable
+      ? <a {...linkProps} role="link" aria-disabled tabIndex={-1}>{content}</a>
+      : <LinkComponent {...linkProps} href={href}>{content}</LinkComponent>
   } else {
     const { onClickCapture, onKeyDownCapture, onKeyUpCapture, ...attributes } = nativeProps as
       Omit<ComponentPropsWithRef<'button'>, ManagedAttributes | 'onClick'>
@@ -182,21 +202,21 @@ export function ProviderAuthButton(props: ProviderAuthButtonProps) {
         if (blocked) { event.preventDefault(); event.stopPropagation(); return }
         onClickCapture?.(event)
       }}
-      onClick={event => { if (!blocked && !event.defaultPrevented) onAction?.(event) }}
+      onClick={event => { if (!blocked && !event.defaultPrevented) onClick?.(event) }}
       onKeyDownCapture={event => { guardKey(event); if (!event.defaultPrevented) onKeyDownCapture?.(event) }}
       onKeyUpCapture={event => { guardKey(event); if (!event.defaultPrevented) onKeyUpCapture?.(event) }}>
       {content}
     </button>
   }
 
-  return <span className={`ads-provider-auth-wrapper${fullWidth ? ' ads-provider-auth-wrapper--full-width' : ''}`}
+  return <span className={cx('ads-provider-auth-wrapper', fullWidth && 'ads-provider-auth-wrapper--full-width')}
     onPointerEnter={() => { setTooltipHovered(true); setTooltipDismissed(false) }}
     onPointerLeave={() => setTooltipHovered(false)}
     onFocusCapture={() => { setTooltipFocused(true); setTooltipDismissed(false) }}
     onBlurCapture={() => setTooltipFocused(false)}>
     {control}
     {showTooltip && <span id={tooltipId} role="tooltip" className="ads-provider-auth__tooltip"><span>{label}</span></span>}
-    {behavior === 'action' && <span className="ads-provider-auth__sr-only" role="status" aria-live="polite" aria-atomic="true">
+    {!isLink && <span className="ads-provider-auth__sr-only" role="status" aria-live="polite" aria-atomic="true">
       {loading ? loadingMessage : ''}
     </span>}
   </span>

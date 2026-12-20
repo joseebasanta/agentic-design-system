@@ -1,5 +1,7 @@
 import type { ComponentPropsWithRef, ReactNode } from 'react'
+import { cx, devWarn } from '../../internal/devWarn'
 import { buttonDefaults } from './Button.defaults'
+import { getButtonIssues, getIconButtonIssues } from './Button.contract'
 import './Button.css'
 
 /** Action meaning: productive, supporting, or destructive. */
@@ -63,6 +65,12 @@ interface ButtonBaseProps extends ComponentPropsWithRef<'button'> {
 export interface ButtonProps extends ButtonBaseProps {
   /** Visible action label. Use concise sentence-case text; do not nest controls. */
   children: ReactNode
+  /**
+   * Fill the width of the container, for example a form column or a stacked
+   * mobile action group. The label still wraps rather than truncates.
+   * @default false
+   */
+  fullWidth?: boolean
   /** Optional decorative 20 px icon before the label; hidden from assistive technology. */
   leadingIcon?: ReactNode
   /** Optional decorative 20 px icon after the label; hidden from assistive technology. */
@@ -86,6 +94,7 @@ function ButtonBase({
   loadingMessage = buttonDefaults.loadingMessage,
   disabled = buttonDefaults.disabled,
   iconOnly = false,
+  fullWidth = buttonDefaults.fullWidth,
   className,
   type = buttonDefaults.type,
   children,
@@ -95,24 +104,25 @@ function ButtonBase({
   onKeyDownCapture,
   onKeyUpCapture,
   ...props
-}: ButtonBaseProps & { iconOnly?: boolean }) {
+}: ButtonBaseProps & { iconOnly?: boolean; fullWidth?: boolean }) {
   const blocked = disabled || loading || ariaDisabled === true || ariaDisabled === 'true'
-  const classes = [
+  const classes = cx(
     'ads-button',
     'ads-type-label-sm',
     `ads-button--appearance-${appearance}`,
     `ads-button--visual-${visualStyle}`,
     `ads-button--size-${size}`,
     iconOnly && 'ads-button--icon-only',
+    fullWidth && 'ads-button--full-width',
     className,
-  ]
+  )
 
   return <>
     <button {...props} type={type} disabled={disabled}
       aria-disabled={loading || ariaDisabled || undefined}
       aria-busy={loading || ariaBusy || undefined}
       data-loading={loading ? '' : undefined}
-      className={classes.filter(Boolean).join(' ')}
+      className={classes}
       onClickCapture={(event) => {
         if (blocked) { event.preventDefault(); event.stopPropagation(); return }
         onClickCapture?.(event)
@@ -149,12 +159,20 @@ function ButtonIcon({ children }: { children: ReactNode }) {
  *
  * Loading is controlled and focus-preserving. The owning flow must guard form
  * submissions and handle completion, errors, and destructive confirmation.
+ *
+ * Use LinkButton for navigation to a URL, ProviderAuthButton to start sign-in
+ * with an identity provider, and IconButton for an icon-only action.
  * @example
- * <Button type="submit" loading={saving} loadingMessage="Saving changes.">
+ * ```tsx
+ * import { Button } from '@joseebasanta/agentic-design-system'
+ *
+ * <Button type="submit" fullWidth loading={saving} loadingMessage="Saving changes.">
  *   Save changes
  * </Button>
+ * ```
  */
 export function Button({ children, leadingIcon, trailingIcon, ...props }: ButtonProps) {
+  devWarn('Button', getButtonIssues({ children, ...props }))
   return (
     <ButtonBase {...props}>
       {leadingIcon != null && leadingIcon !== false && <ButtonIcon>{leadingIcon}</ButtonIcon>}
@@ -170,8 +188,14 @@ export function Button({ children, leadingIcon, trailingIcon, ...props }: Button
  * controlled loading behavior. Use a labeled Button to confirm high-impact
  * destruction; a destructive icon entry point may open that confirmation.
  * @example
- * <IconButton icon={<CopyIcon />} aria-label="Copy link" appearance="neutral" visualStyle="ghost" />
+ * ```tsx
+ * import { Icon, IconButton } from '@joseebasanta/agentic-design-system'
+ *
+ * <IconButton icon={<Icon name="file-copy-line" size={20} />} aria-label="Copy link"
+ *   appearance="neutral" visualStyle="ghost" onClick={copyLink} />
+ * ```
  */
 export function IconButton({ icon, ...props }: IconButtonProps) {
+  devWarn('IconButton', getIconButtonIssues({ ...props, icon }))
   return <ButtonBase {...props} iconOnly><ButtonIcon>{icon}</ButtonIcon></ButtonBase>
 }

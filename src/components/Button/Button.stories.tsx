@@ -1,13 +1,14 @@
-import { useId, useRef, useState } from 'react'
+import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect, fn, waitFor, within } from 'storybook/test'
-import { Button, IconButton } from './Button'
-import type { ButtonSize } from './Button'
-import { buttonDefaultTables } from './Button.documentation'
-import arrowLeft from './icons/arrow-left-s-line.svg'
-import arrowRight from './icons/arrow-right-s-line.svg'
-import fileCopy from './icons/file-copy-line.svg'
+import { Button, IconButton, Icon } from '@joseebasanta/agentic-design-system'
+import type { ButtonSize } from '@joseebasanta/agentic-design-system'
+import { buttonDefaults } from './Button.defaults'
+import { argTableFromDefaults } from '../../storybook/argTable'
+import { DeleteWorkspaceDialog, SaveSettingsForm } from './examples'
 import './Button.stories.css'
+
+const buttonDefaultTables = argTableFromDefaults(buttonDefaults)
 
 const appearances = ['primary', 'neutral', 'error'] as const
 const visualStyles = ['filled', 'stroke', 'lighter', 'ghost'] as const
@@ -25,15 +26,11 @@ const states = [
   { name: 'Disabled', disabled: true },
 ] as const
 
-function ExampleIcon({ asset }: { asset: string }) {
-  return <span className="button-story-icon" style={{ maskImage: `url("${asset}")` }} />
-}
-
 const icons = {
   None: null,
-  'Arrow left': <ExampleIcon asset={arrowLeft} />,
-  'Arrow right': <ExampleIcon asset={arrowRight} />,
-  Copy: <ExampleIcon asset={fileCopy} />,
+  'Arrow left': <Icon name="arrow-left-s-line" size={20} />,
+  'Arrow right': <Icon name="arrow-right-s-line" size={20} />,
+  Copy: <Icon name="file-copy-line" size={20} />,
 }
 
 const iconControl = { control: 'select', options: Object.keys(icons) } as const
@@ -42,8 +39,6 @@ const meta = {
   title: 'Components/Button',
   component: Button,
   subcomponents: { IconButton },
-  // Keep the project's visible a11y-todo policy for known Figma contrast issues.
-  // Do not suppress the color-contrast rule: the Docs page records the failures.
   parameters: { layout: 'centered' },
   args: {
     appearance: 'primary',
@@ -54,6 +49,7 @@ const meta = {
     loading: false,
     loadingMessage: 'Saving changes.',
     type: 'button',
+    fullWidth: false,
     onClick: fn(),
   },
   argTypes: {
@@ -65,6 +61,7 @@ const meta = {
     loading: { control: 'boolean', table: buttonDefaultTables.loading },
     loadingMessage: { control: 'text', table: buttonDefaultTables.loadingMessage },
     type: { control: 'select', options: ['button', 'submit', 'reset'], table: buttonDefaultTables.type },
+    fullWidth: { control: 'boolean', table: buttonDefaultTables.fullWidth },
     leadingIcon: { ...iconControl, mapping: icons },
     trailingIcon: { ...iconControl, mapping: icons },
   },
@@ -94,7 +91,7 @@ const pseudoStates = {
 export const Playground: Story = {
   parameters: {
     controls: {
-      include: ['appearance', 'visualStyle', 'size', 'disabled', 'children', 'loading', 'loadingMessage', 'type', 'leadingIcon', 'trailingIcon'],
+      include: ['appearance', 'visualStyle', 'size', 'disabled', 'children', 'loading', 'loadingMessage', 'type', 'fullWidth', 'leadingIcon', 'trailingIcon'],
     },
     docs: { description: { story: 'Explore the real Button props. Defaults have a visible label and no icons; use the separate IconButton page for compact named actions.' } },
   },
@@ -319,31 +316,11 @@ export const ActionHierarchy: Story = {
 }
 
 function DestructiveExample() {
-  const dialog = useRef<HTMLDialogElement>(null)
-  const title = useId()
-  const description = useId()
   const [deleted, setDeleted] = useState(false)
   return <div className="button-guide">
     <h2>Confirm irreversible destruction</h2>
     <p>Deleting a workspace removes its files. Review the consequences before the final action.</p>
-    <Button appearance="error" visualStyle="stroke" disabled={deleted} onClick={() => {
-      if (!dialog.current) return
-      dialog.current.returnValue = ''
-      dialog.current.showModal()
-    }}>Delete workspace</Button>
-    <dialog ref={dialog} className="button-guide__dialog" aria-labelledby={title} aria-describedby={description}
-      onCancel={(event) => { event.preventDefault(); event.currentTarget.close('cancel') }}
-      onKeyDown={(event) => {
-        if (event.key === 'Escape') { event.preventDefault(); event.currentTarget.close('cancel') }
-      }}
-      onClose={(event) => { if (event.currentTarget.returnValue === 'delete') setDeleted(true) }}>
-      <h2 id={title}>Delete Atlas workspace?</h2>
-      <p id={description}>This permanently deletes Atlas workspace and all its files. This cannot be undone.</p>
-      <div className="button-guide__actions">
-        <Button appearance="neutral" visualStyle="stroke" onClick={() => dialog.current?.close('cancel')}>Cancel</Button>
-        <Button appearance="error" onClick={() => dialog.current?.close('delete')}>Delete Atlas workspace</Button>
-      </div>
-    </dialog>
+    <DeleteWorkspaceDialog workspace="Atlas" onDelete={() => setDeleted(true)} />
     <p role="status">{deleted ? 'Atlas workspace deleted.' : ''}</p>
     {deleted && <Button appearance="neutral" visualStyle="ghost" onClick={() => setDeleted(false)}>Reset example</Button>}
   </div>
@@ -383,41 +360,12 @@ const saveRequest = fn(async (_name: string, fail: boolean) => {
 })
 
 function AsyncSaveExample() {
-  const nameId = useId()
-  const errorId = useId()
-  const inFlight = useRef(false)
-  const [name, setName] = useState('Atlas')
-  const [loading, setLoading] = useState(false)
   const [fail, setFail] = useState(false)
-  const [status, setStatus] = useState('')
-  const [error, setError] = useState('')
   return <div className="button-guide">
     <h2>Save once and report the outcome</h2>
-    <form aria-label="Project settings" onSubmit={async (event) => {
-      event.preventDefault()
-      if (inFlight.current) return
-      inFlight.current = true
-      setLoading(true)
-      setError('')
-      setStatus('')
-      try {
-        await saveRequest(name, fail)
-        setStatus('Changes saved.')
-      } catch (failure) {
-        setError(failure instanceof Error ? failure.message : 'Your changes could not be saved. Try again.')
-      } finally {
-        inFlight.current = false
-        setLoading(false)
-      }
-    }}>
-      <label htmlFor={nameId}>Project name</label>
-      <input id={nameId} value={name} readOnly={loading} onChange={(event) => setName(event.target.value)} aria-describedby={error ? errorId : undefined} />
-      {error && <p id={errorId} role="alert">{error}</p>}
-      <Button type="submit" loading={loading} loadingMessage="Saving changes.">Save changes</Button>
-      <p role="status">{status}</p>
-    </form>
+    <SaveSettingsForm saveChanges={(name) => saveRequest(name, fail)} />
     <fieldset className="button-guide__scenario"><legend>Example scenario</legend>
-      <label><input type="checkbox" checked={fail} disabled={loading} onChange={(event) => setFail(event.target.checked)} /> Simulate a failed request</label>
+      <label><input type="checkbox" checked={fail} onChange={(event) => setFail(event.target.checked)} /> Simulate a failed request</label>
     </fieldset>
   </div>
 }

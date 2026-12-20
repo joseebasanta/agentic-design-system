@@ -3,146 +3,110 @@ import * as AuthStories from './ProviderAuthButton.stories'
 
 <Meta of={AuthStories} name="Docs" />
 
-# Provider Auth Button
+# ProviderAuthButton
 
-Start sign-in or registration using an account from a named identity provider. Use this component when that provider is enabled by the product. Use a normal Button or LinkButton for sharing, visiting a profile, or connecting a storage integration.
+Starts sign-in or registration through a named identity provider (Apple, X, Google, Facebook, LinkedIn, GitHub, Dropbox). The label is `children`. Pass `onClick` for a popup or SDK flow (renders `<button type="button">`), or `href` for an authentication-start route (renders an anchor). It starts the flow only: it does not authenticate, retry, choose scopes or render a provider SDK.
 
-This is the reviewed implementation of Figma's **Social Buttons [1.1]**. Provider and label are always explicit. The button starts the flow; it does not authenticate, create an account, link identities, choose permissions, or handle network results automatically.
-
-[Figma definition](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=180-4264) · [Source usage guidance](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=2972-34738) · [Source prototype](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=3268-21334)
-
-## Choose a supported account and an accurate label
-
-Use “Sign in with GitHub” when an existing account is required, “Sign up with Apple” when registration is available, and “Continue with Google” for combined entry. Match the actual product flow and the provider's wording. Translate complete labels; provider spelling remains recognizable. “Continue” does not grant permission to create an account.
-
-The seven profiles are visual capabilities, not a product-enabled list. The application supplies its supported subset, ordering, and availability. Keep target sizes and visual weight consistent within a provider group, and keep ordering stable across equivalent entry points. Do not infer that Apple is preferred from the Figma default.
-
-<Canvas of={AuthStories.ProviderProfiles} />
-
-## Choose behavior from the integration
-
-- **Action** is the default and requires `onAction`. It renders a native `button` with `type="button"`. Use it to invoke a popup, SDK, or local operation. Enter and Space activate it. It cannot also take `href` or `onClick`; native capture handlers may cancel activation.
-- **Navigation** requires `behavior="navigation"` and a real `href`. It renders an anchor, preserves browser link behavior, and activates with Enter. Prefer an application authentication-start route that creates fresh authorization state when followed. Controlled loading is not part of this navigation contract.
-- If the SDK renders its own provider control, integrate that control directly. Do not nest it in another button or cover it with a clickable overlay. SDK-rendered controls may have different styling capabilities.
+## Import
 
 ```tsx
-<ProviderAuthButton
-  provider="github"
-  label="Sign in with GitHub"
-  onAction={startGitHubSignIn}
-/>
-
-<ProviderAuthButton
-  provider="google"
-  label="Continue with Google"
-  behavior="navigation"
-  href="/auth/google/start"
-  fullWidth
-/>
+import { ProviderAuthButton } from '@joseebasanta/agentic-design-system'
+import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
 ```
 
-These are integration examples, not supplied authentication endpoints or handlers. Stories cancel or mock requests and never sign into a real provider.
+## Use when
 
-<Canvas of={AuthStories.ActionSemantics} />
-<Canvas of={AuthStories.NavigationSemantics} />
+- Sign-in, sign-up or combined entry screens offering an enabled identity provider.
+- Supplementary compact methods inside a visibly labeled group (`iconOnly`).
 
-## Show progress and preserve a recovery path
+## Don't use when
 
-Set controlled `loading` with a localized, stage-specific `loadingMessage`: “Opening GitHub sign-in” before the provider opens, or “Waiting for GitHub sign-in” when waiting for its result. A returned Promise does not enable loading.
+| Situation | Use instead |
+| --- | --- |
+| Email/password submit ("Continue", "Sign in") | `Button type="submit"` |
+| Connecting an integration (“Connect Dropbox storage”), sharing, visiting a profile | `Button` or `LinkButton` |
+| “Forgot password?”, “Create an account” links | `LinkButton href` |
+| The provider SDK renders its own required control | Render the SDK control directly; never wrap or overlay it |
 
-The pending control remains focusable, retains its accessible name and dimensions, exposes `aria-busy` and `aria-disabled`, and blocks repeated click and keyboard activation. Its spinner overlays visually concealed content; that original content stays available for layout and naming. A polite status announces progress without taking focus. Reduced motion stops spinner animation and transitions while preserving feedback.
-
-The owning flow synchronously locks the attempt before awaiting work. It must open a popup during the initiating user interaction where required, make competing methods unavailable with a group-level reason, and clear the lock/loading after cancellation or failure. Guard other initiation paths in that flow too. Never automatically retry or switch providers.
-
-Preserve entered email or other form data after cancellation and failure. Return focus to the initiating control when the entry screen remains; after success, move to the destination/context instead. Report errors next to the affected flow and allow retry. A failed request does not make this a red or destructive button.
+## Do / Don't
 
 ```tsx
-<ProviderAuthButton
-  provider="github"
-  label="Sign in with GitHub"
-  onAction={startGitHubSignIn}
-  loading={pending}
-  loadingMessage="Waiting for GitHub sign-in."
-/>
+// Do: complete, localized label that matches the real flow
+<ProviderAuthButton provider="google" fullWidth onClick={startGoogle}
+  loading={pending === 'google'} loadingMessage="Opening Google sign-in.">
+  Continue with Google
+</ProviderAuthButton>
+
+// Do: a server route that creates fresh authorization state
+<ProviderAuthButton provider="apple" href="/auth/apple/start" fullWidth>
+  Continue with Apple
+</ProviderAuthButton>
+
+// Do: an unavailable method explains why
+<ProviderAuthButton provider="github" disabled aria-describedby="github-reason" onClick={startGitHub}>
+  Sign in with GitHub
+</ProviderAuthButton>
+<p id="github-reason">GitHub sign-in is temporarily unavailable. Use Google or email.</p>
+
+// Don't: provider name alone, placeholder text, or a placeholder href
+<ProviderAuthButton provider="google" onClick={start}>Google</ProviderAuthButton>
+<ProviderAuthButton provider="google" href="#">Continue with Google</ProviderAuthButton>
+
+// Don't: disable while an attempt runs (use loading), or make a failed attempt red
 ```
 
-<Canvas of={AuthStories.PendingAndRecovery} />
+Labels: “Sign in with …” needs an existing account, “Sign up with …” registers, “Continue with …” covers both. Render only providers the product enables, in a stable order.
 
-Use `disabled` for a method that cannot start. It leaves sequential keyboard navigation and blocks activation. Connect a visible reason using `aria-describedby` and offer another usable method. For unavailable navigation, the component removes `href` and prevents modified/auxiliary activation. `disabled` and `loading` are mutually exclusive.
-
-<Canvas of={AuthStories.UnavailableMethod} />
-
-## Keep labels complete and compact choices supplementary
-
-Labeled controls have a 44 px minimum height and grow when text wraps. They use intrinsic width unless `fullWidth` fills the form column. Icon-only controls remain 44 × 44 px. The 44 px target is this component's reviewed usability decision; it is not the WCAG AA minimum, which is generally 24 px with exceptions.
-
-Use icon-only controls as supplementary choices in a visibly labeled provider group. Keep the main method labeled. `label` is still required: it supplies the accessible name and a tooltip on hover/focus. The tooltip can be hovered and dismissed with Escape without moving focus. Do not rely on it for an unavailable reason or a prerequisite.
-
-Use logical spacing in RTL, allow complete labels to wrap, and stack the group on narrow screens. Never truncate, shrink the text, or automatically switch to icons. Do not combine `iconOnly` with `fullWidth`.
-
-<Canvas of={AuthStories.SupplementaryIcons} />
-<Canvas of={AuthStories.CompleteLabels} />
-
-## Recognize interaction states
-
-Hover and pressed feedback strengthen the provider's boundary without recoloring its mark or moving the control. Keyboard focus uses a 2 px outline with 2 px separation and remains visible during pending. Unavailable controls use a dashed boundary and muted visible label. The provider artwork remains intact.
-
-There is no selected state: a provider entry starts a flow, rather than choosing a radio value for a later submit. Success and failure belong to the flow. Focus, hover, and pressed states arise from real interaction; they are not configurable public state values.
-
-<Canvas of={AuthStories.InteractionStates} />
-
-## Specific mistakes, reasons, and alternatives
-
-<table className="provider-doc-table">
-  <thead><tr><th scope="col">Mistake</th><th scope="col">Why it fails</th><th scope="col">Use instead</th></tr></thead>
-  <tbody>
-    <tr><th scope="row">“Login with Brand” or a provider name alone</th><td>Does not explain the authentication action</td><td>A complete localized label matching the actual flow</td></tr>
-    <tr><th scope="row">Defaulting to Apple or displaying every profile</th><td>A visual library does not establish supported product providers</td><td>An explicit enabled subset and accurate labels</td></tr>
-    <tr><th scope="row">A provider button submits the email form</th><td>Starts the wrong credential flow</td><td>The fixed type=button action and a separate email submit control</td></tr>
-    <tr><th scope="row">href="#" or navigation through an action click</th><td>Loses meaningful destination and browser behavior</td><td>A real navigation destination, or an explicit action callback</td></tr>
-    <tr><th scope="row">Using disabled while an attempt runs</th><td>Removes the active control from sequential keyboard navigation</td><td>Controlled loading, a progress message, and a flow lock</td></tr>
-    <tr><th scope="row">Awaiting a Promise and assuming progress appears</th><td>The component does not own the request lifecycle</td><td>Set loading before awaiting; settle cancellation, failure, and success explicitly</td></tr>
-    <tr><th scope="row">A silent unavailable method</th><td>Leaves the user without an explanation or next step</td><td>A visible connected reason and another method</td></tr>
-    <tr><th scope="row">Switching to icon-only on mobile</th><td>Removes action text when space is constrained</td><td>Wrap full labels and stack the group</td></tr>
-    <tr><th scope="row">Tinting a provider logo or copying Google's source Filled appearance</th><td>Changes identity and can conflict with contrast/provider guidance</td><td>The internally owned standard provider profile</td></tr>
-    <tr><th scope="row">Turning a failed sign-in red</th><td>Confuses result feedback with action meaning</td><td>Preserve the provider profile and show a flow-level error</td></tr>
-    <tr><th scope="row">“Connect Dropbox” through authentication entry</th><td>Conflates product sign-in with integration access</td><td>A separate Button/LinkButton describing the integration operation</td></tr>
-    <tr><th scope="row">Nested interactive content or an SDK overlay</th><td>Creates competing activation and focus targets</td><td>One native interaction root; separate SDK integration where needed</td></tr>
-  </tbody>
-</table>
-
-## Component and prop reference
+## Props
 
 <Description of={AuthStories} />
 
-JSDoc supplies the descriptions and allowed values. Default columns read `ProviderAuthButton.defaults.ts`, the same object used at runtime. Provider, label, callbacks/destinations, descriptions, and progress text have no component defaults. GitHub and its label are example Playground inputs only.
+<ArgTypes of={AuthStories} include={['provider', 'children', 'onClick', 'href', 'iconOnly', 'fullWidth', 'disabled', 'loading', 'loadingMessage', 'aria-describedby']} />
 
-<ArgTypes of={AuthStories} include={['provider', 'label', 'behavior', 'onAction', 'href', 'iconOnly', 'fullWidth', 'disabled', 'loading', 'loadingMessage', 'aria-describedby']} />
+- `href` present → anchor (HTTP(S) route only; unsafe or `#` destinations render as unavailable). `href` absent → native button that requires `onClick`.
+- `loading` and `loadingMessage` apply to `onClick` actions only.
+- `className`, `style`, `id`, refs, `data-*` and compatible native events pass through. The component sets `type`, `role`, `aria-label`, `title`, `target` and `tabIndex` itself; passed values are ignored with a dev warning.
+- In development the component warns (never throws) about missing or vague labels, unknown providers, unsafe destinations, `disabled` without `aria-describedby`, `loading` without `loadingMessage`, and the removed `label` / `onAction` / `behavior` props.
 
-The action/navigation TypeScript contracts exclude competing props and refs target the native element. Runtime checks also reject unsupported providers, empty/placeholder labels, invalid destinations, conflicting lifecycle values, icon-only/full-width, unavailable controls without a description, and managed semantic/visual overrides.
-
-There are no arbitrary children, logo slots, appearance/size selectors, root-element overrides, or submit type. ID, ref, testing attributes, and compatible native events can pass through. An action's capture handler can cancel it with `preventDefault` before `onAction` runs.
-
-<Canvas of={AuthStories.CaptureCancellation} />
 <Canvas of={AuthStories.Playground} />
 <Controls of={AuthStories.Playground} />
+<Canvas of={AuthStories.ContractChecks} />
 
-## Source observations and reviewed changes
+## Examples
 
-- **Observed in Figma:** seven brands, Filled/Stroke, Default/Hover/Focus, and two icon modes produce 84 unique combinations. The default is Apple/Filled/Default/labeled with “Login with Brand.” Source samples are 40 px high; the 166 px labeled width is placeholder geometry. Component and variant descriptions are empty.
-- **Source disagreement:** page prose says five brands while the set contains seven. Follow the actual set for the available identity inventory, then the product's enabled subset at integration time.
-- **Reviewed here:** the more precise name ProviderAuthButton, required provider/label, one standard treatment, native semantics, 44 px targets, wrapping labels, explicit outline, controlled pending, unavailable reasons, and supplementary icon-only policy.
-- **Filled is deferred:** calculated source white-label contrast is about 3.75:1 for Google, 4.22:1 for Facebook, and 3.55:1 for Dropbox. The standard profiles avoid those pairings. Google uses its Light/Dark foreground/border/surface values and a locally hosted Google Sans font instead of the red/white-G source treatment. Apple uses black/white profiles.
-- **Assets:** original Figma logo glyphs are local transparent SVGs at their source dimensions within 20 px slots, with provenance in the adjacent assets README. Monochrome Apple, X, and GitHub marks have separate Light/Dark exports. Google keeps the complete color-mark PNG with its white backplate. They are design-source assets, not a claim of seven-provider certification. Validate the final SDK/brand integration against current provider assets before shipping that integration.
-- **Tokens:** shared geometry uses existing radius and spacing foundations; generic colors use semantic tokens. Google/Apple values belong to their profiles. Source padding/gaps and Filled backgrounds are literal values; mapping them to web tokens is an implementation decision. Do not substitute social logo tokens for backgrounds.
-- **Motion:** source hover uses a 200 ms Ease Out dissolve; the web profile uses the existing Fast duration/ease-out mapping for boundary feedback. Reduced motion disables nonessential animation.
-- **Integration boundary:** actual enabled providers, sign-in versus registration behavior, endpoints, credentials, SDKs, scopes, and account-creation policies remain application responsibilities. No production authentication is configured by this component.
+<Canvas of={AuthStories.ProviderProfiles} />
+<Canvas of={AuthStories.ActionSemantics} />
+<Canvas of={AuthStories.NavigationSemantics} />
 
-## Verification and references
+The owning flow locks one attempt synchronously, sets `loading` before awaiting, makes competing methods unavailable with a reason, keeps entered email on cancel or failure, and returns focus to the initiating control.
 
-Stories exercise native activation, non-submission, refs, navigation, guarded unavailable/pending states, duplicate protection, cancellation/failure/retry, preserved email input, stable pending layout/name, tooltips, wrapped RTL labels, local assets, and invalid contracts. This component overrides the project's global Accessibility `todo` policy with `test: 'error'`. Automated checks do not establish full accessibility conformance.
+<Canvas of={AuthStories.PendingAndRecovery} />
+<Canvas of={AuthStories.UnavailableMethod} />
+<Canvas of={AuthStories.SupplementaryIcons} />
+<Canvas of={AuthStories.CompleteLabels} />
+<Canvas of={AuthStories.InteractionStates} />
+<Canvas of={AuthStories.CaptureCancellation} />
 
-- [WAI Button pattern](https://www.w3.org/WAI/ARIA/apg/patterns/button/) and [WAI Link pattern](https://www.w3.org/WAI/ARIA/apg/patterns/link/) support native semantics and keyboard behavior.
-- [WCAG text contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html), [nontext contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html), [target size](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html), and [status messages](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) support the relevant accessibility requirements. The exact size, API, and flow ownership are this component's review decisions.
-- [Google sign-in branding](https://developers.google.com/identity/branding-guidelines), [Apple sign-in guidance](https://developer.apple.com/design/human-interface-guidelines/sign-in-with-apple/), and [Dropbox developer branding](https://docs.dropboxapi.com/dropbox-api/docs/developer-resources/branding-guide) inform provider identity. Use provider-rendered controls when required by the integration.
-- [AlignUI Social Button](https://alignui.com/docs/ui/social-button) is an upstream reference, not the local implementation. Its brand-default table and snippet disagree, and it does not supply this reviewed lifecycle contract.
+## Accessibility
+
+- `children` is the accessible name, and the tooltip text when `iconOnly`. The tooltip shows on hover and focus, stays hoverable and dismisses with Escape.
+- Labeled controls are at least 44 px high and grow when text wraps; icon-only controls are 44 × 44 px. Never truncate or switch to icons on mobile; stack the group.
+- Focus shows a 2 px outline with 2 px offset and stays visible while pending.
+- `loading` keeps focus, name and size, sets `aria-busy` and `aria-disabled`, blocks repeated activation and announces `loadingMessage` politely.
+- `disabled` leaves the tab order; a disabled link also drops `href`. Pair it with a visible reason and another method.
+- Reduced motion stops the spinner animation; forced colors keep the outline and brand marks visible.
+
+## Figma
+
+Source: **Social Buttons [1.1]** · [definition](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=180-4264) · [usage guidance](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=2972-34738) · [prototype](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=3268-21334)
+
+| Figma property | Code |
+| --- | --- |
+| Brand | `provider` (required, no default) |
+| Text | `children` (required) |
+| Icon Only | `iconOnly` |
+| Style = Stroke | the single standard treatment |
+| Style = Filled | not implemented (contrast) |
+| State = Hover / Focus | real interaction states, not props |
+
+Differences from Figma (reasons in `DECISIONS.md`): renamed from Social Button; no Apple default and no “Login with Brand” placeholder; one standard Stroke-based treatment; 44 px targets; added loading, unavailable and focus states.
