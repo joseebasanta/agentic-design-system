@@ -28,6 +28,25 @@ Accessibility addon runs with `test: 'error'` globally; only the Button stories
 that reproduce these colors disable the `color-contrast` rule
 (`knownContrastIssue` in `Button.stories.tsx`).
 
+### Visual baselines come from one Chromium build (open)
+
+`src/visual/components.visual.test.tsx` compares the Figma state matrices of
+every component against PNGs in `src/visual/__screenshots__/` (pixelmatch,
+0.1% of pixels may differ: enough to catch a recolored 1 px divider). The
+first baselines were rendered in the development container, not in CI. If CI
+shows differences that are only anti-aliasing, take the `visual-diffs`
+artifact and commit its actual images, or run `npm run test:visual:update` on
+the CI image.
+
+### Code Connect not set up (blocked)
+
+Figma's Code Connect mappings are saved in the component's library. The Figma
+MCP server reports that the components in this file cannot be connected
+("require edit access to that library"), so no `.figma.ts` templates were
+written: they could not be validated or published. To enable it, publish the
+file as a team library on an Organization or Enterprise plan, then map each
+component (Figma nodes are listed in `AGENTS.md`).
+
 ## API conventions (2026-12)
 
 All interactive components share one vocabulary (see `docs/api-conventions.md`):

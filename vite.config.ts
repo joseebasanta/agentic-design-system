@@ -38,6 +38,27 @@ export default defineConfig({
           }]
         }
       }
+    }, {
+      // Screenshot comparison of the Figma matrices: npm run test:visual.
+      extends: true,
+      test: {
+        name: 'visual',
+        include: ['src/**/*.visual.test.tsx'],
+        browser: {
+          enabled: true,
+          headless: true,
+          provider: playwright({}),
+          viewport: { width: 1400, height: 900 },
+          instances: [{ browser: 'chromium' }],
+          expect: {
+            toMatchScreenshot: {
+              comparatorName: 'pixelmatch',
+              // pixelmatch skips anti-aliased pixels; 0.1 % still catches a recolored 1 px rule.
+              comparatorOptions: { threshold: 0.2, allowedMismatchedPixelRatio: 0.001 },
+            },
+          },
+        },
+      },
     }]
   }
 });

@@ -27,3 +27,14 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run verify
+      # Screenshot comparison of the Figma matrices. On failure, download the
+      # artifact: it holds the reference, actual and diff images. If only
+      # rasterization differs (a new Chromium build), commit the actual images as
+      # the new baselines, or run npm run test:visual:update.
+      - run: npm run test:visual
+      - if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: visual-diffs
+          path: .vitest-attachments
+          if-no-files-found: ignore

@@ -28,8 +28,11 @@ All four are served at the Storybook URL above and rebuilt by `npm run build-sto
 | Regenerate tokens and `docs/tokens.md` | `npm run tokens:build` (CI runs `tokens:check`) |
 | Storybook | `npm run storybook` (dev), `npm run build-storybook` (static + agent docs) |
 | Library build and consumer smoke test | `npm run build:lib && npm run test:package` |
+| Screenshot comparison of the Figma matrices | `npm run test:visual` (`test:visual:update` rewrites baselines) |
 
-Run `npm run verify` before you commit. It must exit 0.
+Run `npm run verify` before you commit. It must exit 0. If you changed how a
+component looks, also run `npm run test:visual`; update the baselines only for an
+intended change and say so in the commit message.
 
 ## Rules
 

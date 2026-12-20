@@ -65,6 +65,8 @@
     "lint": "oxlint && stylelint \"src/**/*.css\"",
     "preview": "vite preview",
     "test": "vitest run --project=storybook",
+    "test:visual": "vitest run --project=visual",
+    "test:visual:update": "vitest run --project=visual --update",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build && node scripts/build-agent-docs.mjs llms",
     "test:motion": "node scripts/check-motion.mjs",
