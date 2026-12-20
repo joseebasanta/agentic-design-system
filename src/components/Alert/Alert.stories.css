@@ -1,0 +1,4 @@
+.alert-story-stack { display: grid; gap: 12px; inline-size: min(100%, 26rem); }
+.alert-story-matrix { display: grid; grid-template-columns: repeat(4, minmax(18rem, 1fr)); gap: 12px; padding: 4px; }
+.alert-story-theme { display: grid; gap: 12px; padding: 16px; background: var(--ads-color-bg-white-0); }
+.alert-story-columns { display: grid; grid-template-columns: repeat(2, minmax(18rem, 1fr)); gap: 16px; }

@@ -7,12 +7,18 @@ coding agent that knows one component can predict the others.
 
 | Concept | Prop | Never |
 | --- | --- | --- |
-| Visible label | `children` (a string for buttons and links) | `label`, `text`, `title` (exception: `Icon label` is the accessible name of an informative standalone icon) |
+| Visible label | `children` (a string for buttons and links) | `label`, `text`, `title` (exceptions below) |
+| Form control label | `label` on `TextInput` and `Checkbox`, because an input has no content | `children`, `placeholder` as the only label |
+| Message | `children` on `Alert`, with an optional `title` | `message`, `text` |
+| Field error | `error` (a string that says how to fix the value; sets `aria-invalid`) | `invalid`, `errorMessage`, `status` |
+| Helper text | `hint` (fields), `description` (Checkbox), `sublabel` (short muted text after a label) | `helperText`, `caption` |
+| Dismiss | `onDismiss` + `dismissLabel` | `onClose`, `closable` |
 | Action | `onClick` | `onAction`, `onPress`, `onSelect` |
 | Navigation | `href` | `to`, `url`, `behavior="navigation"` |
-| Meaning | `appearance`: `primary`, `neutral`, `error` (+ component-specific `strong`, `inverse`) | `variant`, `color`, `gray`, `black` |
-| Emphasis | `visualStyle`: `filled`, `stroke`, `lighter`, `ghost` | `kind`, `fill` |
-| Size | `size`: `medium`, `small`, `x-small`, `2x-small` | `sm`, `md`, `lg` |
+| Meaning | `appearance`: `primary`, `neutral`, `error` (+ component-specific `strong`, `inverse`); `status` for messages (`error`, `warning`, `success`, `information`, `feature`) | `variant`, `color`, `gray`, `black` |
+| Shape of a non-interactive element | `variant` (only Divider: `line`, `line-spacing`, `text-line`, `text`, `solid-text`) | `type` |
+| Emphasis | `visualStyle`: `filled`, `stroke`, `lighter`, `ghost` (Alert adds `light`) | `kind`, `fill` |
+| Size | `size`: `medium`, `small`, `x-small`, `2x-small` (Alert adds `large` for its stacked layout) | `sm`, `md`, `lg` |
 | Fill the container | `fullWidth` | `block`, `stretch` |
 | Pending work | `loading` + `loadingMessage` | `busy`, `pending` |
 | Unavailable | `disabled` (+ `aria-describedby` pointing to a reason) | `inactive` |
@@ -24,6 +30,10 @@ A component that can navigate or act infers its element:
 
 - `href` present → `<a>` (or the `linkComponent` from `AdsProvider`, e.g. a router link).
 - `href` absent → `<button type="button">` that requires `onClick`.
+
+Form controls (`TextInput`, `Checkbox`) always render their native input.
+Native attributes, events and `ref` go to that input; `className` and `style`
+go to the root wrapper, which holds the label and messages.
 
 There is no `behavior` or `as` prop. TypeScript rejects action-only props
 (`loading`, `type`) on links.

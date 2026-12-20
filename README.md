@@ -51,8 +51,14 @@ React 19 is a peer dependency. Icons load as one lazy chunk the first time an `I
 | `Button` / `IconButton` | Actions: save, submit, cancel, delete, compact utilities | **Components → Button** |
 | `LinkButton` | Contextual links (`href`) and low-emphasis inline actions (`onClick`) | **Components → LinkButton** |
 | `ProviderAuthButton` | “Continue with Google/Apple/GitHub…” sign-in and sign-up entry | **Components → ProviderAuthButton** |
+| `TextInput` | A labeled single-line field with hint and validation error | **Components → TextInput** |
+| `Checkbox` | An independent on/off choice, or a “select all” parent (`indeterminate`) | **Components → Checkbox** |
+| `Divider` | A rule, “or” between alternatives, or a short section label | **Components → Divider** |
+| `Alert` | An inline error, warning, success, information or feature message | **Components → Alert** |
 
-All interactive components follow one API convention (`docs/api-conventions.md`): the label is `children`, an action is `onClick`, navigation is `href`, and `href` decides whether an anchor or a button renders. Each component page follows the same order: purpose, import, use when / don't, do / don't code, props, examples, accessibility, Figma mapping. Review history and the reasons for differences from Figma live in `DECISIONS.md`.
+Not sure which one to use? **Patterns → Choosing an action** maps intents to components, and **Patterns → Sign in** shows them together in one form (`src/patterns/SignIn/SignInForm.tsx`).
+
+All components follow one API convention (`docs/api-conventions.md`): the label is `children` (form controls take `label`), an action is `onClick`, navigation is `href`, and `href` decides whether an anchor or a button renders. Each component page follows the same order: purpose, import, use when / don't, do / don't code, props, examples, accessibility, Figma mapping. Review history and the reasons for differences from Figma live in `DECISIONS.md`.
 
 Stateful flows (async save, destructive confirmation, resend with retry) are real components under each component's `examples/` folder and import only from `@joseebasanta/agentic-design-system`, so they can be copied into a product as-is.
 

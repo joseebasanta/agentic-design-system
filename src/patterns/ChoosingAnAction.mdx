@@ -1,0 +1,30 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Patterns/Choosing an action" />
+
+# Choosing an action
+
+Pick the component from what the control does, not how it should look. The element follows from the props: `href` renders a link, `onClick` without `href` renders a button.
+
+| The person wants to… | Use | Key props |
+| --- | --- | --- |
+| Do the main thing on this form, dialog or page ("Save", "Continue", "Delete workspace") | `Button` | `type="submit"` in a form, `appearance`, `visualStyle="filled"` for the one dominant action |
+| Do a supporting action next to the main one ("Cancel", "Back") | `Button` | `appearance="neutral"`, `visualStyle="stroke"` |
+| Do an action shown only as an icon ("Copy link", "Close") | `IconButton` | required `aria-label`, `icon` |
+| Go somewhere ("Compare plans", "Forgot password?") | `LinkButton` | `href` (rendered through `AdsProvider linkComponent` for client routing) |
+| Do a small inline action inside content ("Resend link", "Show details") | `LinkButton` | `onClick`, no `href` |
+| Sign in or sign up with Google, Apple, GitHub… | `ProviderAuthButton` | `provider`, `children`, `onClick` or `href` |
+| Turn an option on or off | `Checkbox` | `label`, `checked` + `onChange` |
+| Type a value | `TextInput` | `label`, `type`, `autoComplete`, `error` |
+| Be told something happened | `Alert` | `status`, `announce`, `actions` |
+
+## Rules
+
+1. **One dominant action per group.** Only one `Button` with `visualStyle="filled"` in a form or dialog footer.
+2. **Navigation is a link.** Never navigate from a button's `onClick`; people lose open-in-new-tab and copy link. Never use `href="#"` for an action.
+3. **Destructive actions name the consequence.** "Delete workspace", not "OK". High-impact destruction goes through a confirmation dialog whose dominant action is `appearance="error"`.
+4. **You own async state.** Set `loading` before awaiting, keep the label, and report the result in the flow (an `Alert`, a field `error`, or focus moving on).
+5. **Errors go where they belong.** A problem with one value goes on that `TextInput` (`error`); a problem with the whole step goes in an `Alert` above the form.
+6. **Labels are text, icons are decoration.** Give every control a visible label (`children` for actions, `label` for form controls). Icon-only actions get an `aria-label`.
+
+See **Patterns / Sign in** for all of these together, and each component's Docs page for details.

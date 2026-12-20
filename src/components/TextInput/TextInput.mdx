@@ -1,0 +1,95 @@
+import { ArgTypes, Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
+import * as TextInputStories from './TextInput.stories'
+
+<Meta of={TextInputStories} name="Docs" />
+
+# TextInput
+
+A labeled single-line text field with an optional hint and validation error. The label, hint and error are wired to the native `<input>` for assistive technology.
+
+## Import
+
+```tsx
+import { TextInput } from '@joseebasanta/agentic-design-system'
+import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
+```
+
+## Use when
+
+- Someone types a short value: name, email, password, phone, URL, search term.
+- The value needs a visible label and, sometimes, a hint or an error message.
+
+## Don't use when
+
+| Situation | Use instead |
+| --- | --- |
+| A yes/no choice or independent options | `Checkbox` |
+| Several lines of text | A native `<textarea>` (no design-system component yet) |
+| Choosing from a known list | A native `<select>` (no design-system component yet) |
+| A message about the whole form, such as a failed sign-in | `Alert` above the form |
+
+## Do / Don't
+
+```tsx
+// Do: a visible label, the right type and autocomplete
+<TextInput label="Email" type="email" autoComplete="email" required />
+
+// Do: an error that says how to fix the value
+<TextInput label="Email" type="email" value={email} onChange={onEmailChange}
+  error="Enter an email address like name@company.com." />
+
+// Don't: a placeholder as the only label
+<TextInput label="" placeholder="Email" />
+
+// Don't: an error that only blames
+<TextInput label="Email" error="Invalid." />
+```
+
+## Props
+
+<Description of={TextInputStories} />
+<ArgTypes of={TextInputStories} />
+
+- `label` is required and becomes the accessible name. Form controls take `label` (not `children`) because an input has no content.
+- `error` sets `aria-invalid`, shows the error style and replaces `hint`. Both are linked with `aria-describedby` (your own `aria-describedby` is kept).
+- Native input attributes, events and `ref` go to the `<input>`. `className` and `style` go to the root wrapper.
+- The root fills its container's width.
+- In development the component warns (never throws) about a missing label, a placeholder that repeats the label, and an empty error.
+
+<Canvas of={TextInputStories.Playground} />
+<Controls of={TextInputStories.Playground} />
+
+## Examples
+
+<Canvas of={TextInputStories.LabelHintAndError} />
+
+The form example is a real component, `examples/EmailField.tsx`, importing only from the package:
+
+<Canvas of={TextInputStories.ValidateOnSubmit} />
+<Canvas of={TextInputStories.StateMatrix} />
+<Canvas of={TextInputStories.ThemeSurfaces} />
+
+## Accessibility
+
+- The label is a real `<label for>`; clicking it focuses the input.
+- Required fields set native `required`; the visible "*" is hidden from assistive technology, which announces "required" itself.
+- Validate on submit, then move focus to the first invalid field. Clear the error as soon as the value is fixed.
+- Use `type` and `autoComplete` so mobile keyboards and password managers work.
+- Icons are decorative and hidden from assistive technology.
+- Focus shows a dark border and a 2 px ring; Windows high contrast mode gets a system outline.
+
+## Figma
+
+Source: **Text Input [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=266-5251) · [Basic / Medium states](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=266-5245)
+
+| Figma property | Code |
+| --- | --- |
+| Size = Medium (40) / Small (36) / X-Small (32) | `size` = `medium` / `small` / `x-small` |
+| State = Placeholder / Hover / Focus / Filled | Native behavior (`placeholder`, `:hover`, `:focus-within`, `value`) |
+| State = Error | `error` |
+| State = Disabled | `disabled` |
+| Label / Sublabel / Required | `label` / `sublabel` / `required` |
+| Hint text | `hint` |
+| Left icon / Right icon | `leadingIcon` / `trailingIcon` |
+
+Differences from Figma (reasons in `DECISIONS.md`): only the Basic type is built (email, password and search are `type` values); error text uses red-700 (light) and red-300 (dark) for 4.5:1; the label info icon and the other input types (phone, card, amount, dropdown) are not built yet.

@@ -1,0 +1,155 @@
+/* Component semantic mappings. Error text uses darker reds than state-error-base
+ * so 12 px messages reach 4.5:1 in light and dark modes (see DECISIONS.md). */
+:root, [data-color-scope] {
+  --ads-text-input-error-text: var(--ads-color-red-700);
+}
+
+:root[data-color-mode='dark'], [data-color-scope][data-color-mode='dark'] {
+  --ads-text-input-error-text: var(--ads-color-red-300);
+}
+
+.ads-text-input {
+  --ads-text-input-padding-block: var(--ads-spacing-10);
+  --ads-text-input-padding-start: var(--ads-spacing-12);
+  --ads-text-input-padding-end: var(--ads-spacing-10);
+  --ads-text-input-radius: var(--ads-radius-10);
+  --ads-text-input-gap: var(--ads-spacing-8);
+  --ads-text-input-border: var(--ads-color-stroke-soft-200);
+  --ads-text-input-focus-shadow: var(--ads-shadow-components-buttons-important-focus);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ads-spacing-4);
+  min-inline-size: 0;
+  color: var(--ads-color-text-strong-950);
+}
+
+.ads-text-input--small {
+  --ads-text-input-padding-block: var(--ads-spacing-8);
+  --ads-text-input-padding-start: var(--ads-spacing-10);
+  --ads-text-input-padding-end: var(--ads-spacing-8);
+  --ads-text-input-radius: var(--ads-radius-8);
+}
+
+.ads-text-input--x-small {
+  --ads-text-input-padding-block: var(--ads-spacing-6);
+  --ads-text-input-padding-start: var(--ads-spacing-8);
+  --ads-text-input-padding-end: var(--ads-spacing-6);
+  --ads-text-input-radius: var(--ads-radius-8);
+  --ads-text-input-gap: var(--ads-spacing-6);
+}
+
+.ads-text-input--invalid {
+  --ads-text-input-border: var(--ads-color-state-error-base);
+  --ads-text-input-focus-shadow: var(--ads-shadow-components-buttons-error-focus);
+}
+
+.ads-text-input__label {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 1px;
+  color: var(--ads-color-text-strong-950);
+}
+
+.ads-text-input__required { color: var(--ads-color-primary-base); }
+.ads-text-input__sublabel { margin-inline-start: var(--ads-spacing-2); color: var(--ads-color-text-sub-600); }
+
+.ads-text-input__field {
+  display: flex;
+  align-items: center;
+  gap: var(--ads-text-input-gap);
+  box-sizing: border-box;
+  /* Figma strokes sit inside the frame; subtract the 1 px border from its padding. */
+  padding-block: calc(var(--ads-text-input-padding-block) - 1px);
+  padding-inline: calc(var(--ads-text-input-padding-start) - 1px) calc(var(--ads-text-input-padding-end) - 1px);
+  border: 1px solid var(--ads-text-input-border);
+  border-radius: var(--ads-text-input-radius);
+  background: var(--ads-color-bg-white-0);
+  box-shadow: var(--ads-shadow-regular-shadow-x-small);
+  color: var(--ads-color-icon-soft-400);
+  cursor: text;
+  transition:
+    background-color var(--ads-motion-duration-fast) var(--ads-motion-easing-ease-out),
+    border-color var(--ads-motion-duration-fast) var(--ads-motion-easing-ease-out),
+    box-shadow var(--ads-motion-duration-fast) var(--ads-motion-easing-ease-out);
+}
+
+.ads-text-input__field:hover {
+  border-color: transparent;
+  background: var(--ads-color-bg-weak-50);
+  box-shadow: none;
+  color: var(--ads-color-icon-sub-600);
+}
+
+.ads-text-input--invalid .ads-text-input__field:hover { border-color: var(--ads-text-input-border); }
+
+.ads-text-input__field:focus-within {
+  border-color: var(--ads-color-stroke-strong-950);
+  background: var(--ads-color-bg-white-0);
+  box-shadow: var(--ads-text-input-focus-shadow);
+  color: var(--ads-color-icon-sub-600);
+}
+
+.ads-text-input--invalid .ads-text-input__field:focus-within { border-color: var(--ads-text-input-border); }
+
+.ads-text-input__input {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ads-color-text-strong-950);
+  font-family: inherit;
+}
+
+.ads-text-input__input::placeholder {
+  color: var(--ads-color-text-soft-400);
+  opacity: 1;
+}
+
+.ads-text-input__icon {
+  display: inline-flex;
+  flex: none;
+  inline-size: 20px;
+  block-size: 20px;
+  pointer-events: none;
+}
+
+.ads-text-input__message {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ads-spacing-4);
+  margin: 0;
+  color: var(--ads-color-text-sub-600);
+}
+
+.ads-text-input__message-icon { color: var(--ads-color-icon-soft-400); }
+.ads-text-input--invalid .ads-text-input__message { color: var(--ads-text-input-error-text); }
+.ads-text-input--invalid .ads-text-input__message-icon { color: var(--ads-color-state-error-base); }
+
+.ads-text-input--disabled .ads-text-input__field,
+.ads-text-input--disabled .ads-text-input__field:hover {
+  border-color: transparent;
+  background: var(--ads-color-bg-weak-50);
+  box-shadow: none;
+  color: var(--ads-color-icon-disabled-300);
+  cursor: not-allowed;
+}
+
+.ads-text-input--disabled .ads-text-input__input,
+.ads-text-input--disabled .ads-text-input__input::placeholder,
+.ads-text-input--disabled .ads-text-input__message-icon { color: var(--ads-color-text-disabled-300); }
+.ads-text-input--disabled .ads-text-input__input { cursor: not-allowed; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ads-text-input__field { transition: none; }
+}
+
+@media (forced-colors: active) {
+  .ads-text-input__field { border-color: CanvasText; }
+  .ads-text-input__field:focus-within { outline: 2px solid Highlight; outline-offset: 2px; }
+  .ads-text-input--disabled .ads-text-input__field { border-color: GrayText; }
+}

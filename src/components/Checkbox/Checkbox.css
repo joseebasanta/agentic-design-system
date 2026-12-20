@@ -1,0 +1,123 @@
+/* The box is drawn with tokens so it follows color mode and brand.
+ * Check and minus glyphs are the Figma paths, used as masks. */
+.ads-checkbox {
+  --ads-checkbox-ring: var(--ads-color-bg-soft-200);
+  --ads-checkbox-fill: var(--ads-color-primary-base);
+  --ads-checkbox-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='black' d='M14.5303 8.03039L9 13.5607L5.46967 10.0304L6.53033 8.96973L9 11.4394L13.4697 6.96973L14.5303 8.03039Z'/%3E%3C/svg%3E");
+  --ads-checkbox-minus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='black' d='M6 10.75V9.25H14V10.75H6Z'/%3E%3C/svg%3E");
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--ads-spacing-8);
+  max-inline-size: 100%;
+  color: var(--ads-color-text-strong-950);
+  cursor: pointer;
+}
+
+.ads-checkbox__control {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+/* The native input stays in place, transparent, so clicks, focus and forms are native. */
+.ads-checkbox__input {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.ads-checkbox__box {
+  position: relative;
+  inline-size: 16px;
+  block-size: 16px;
+  box-sizing: border-box;
+  border-radius: var(--ads-radius-4);
+  background: var(--ads-checkbox-ring);
+  pointer-events: none;
+  transition: background-color var(--ads-motion-duration-fast) var(--ads-motion-easing-ease-out);
+}
+
+/* Unchecked: a white inner box inside the 1.5 px ring. */
+.ads-checkbox__box::before {
+  content: '';
+  position: absolute;
+  inset: 1.5px;
+  border-radius: var(--ads-radius-2);
+  background: var(--ads-color-bg-white-0);
+  box-shadow: 0 2px 2px var(--ads-color-alpha-black-alpha-10);
+}
+
+/* Checked and mixed: a filled box with a white glyph. */
+.ads-checkbox__box::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: var(--ads-color-static-static-white);
+  mask: var(--ads-checkbox-check) center / 20px 20px no-repeat;
+  opacity: 0;
+}
+
+.ads-checkbox:hover { --ads-checkbox-ring: var(--ads-color-bg-sub-300); --ads-checkbox-fill: var(--ads-color-primary-dark); }
+
+.ads-checkbox__input:checked + .ads-checkbox__box,
+.ads-checkbox__input[data-indeterminate] + .ads-checkbox__box { background: var(--ads-checkbox-fill); }
+
+.ads-checkbox__input:checked + .ads-checkbox__box::before,
+.ads-checkbox__input[data-indeterminate] + .ads-checkbox__box::before { opacity: 0; }
+
+.ads-checkbox__input:checked + .ads-checkbox__box::after,
+.ads-checkbox__input[data-indeterminate] + .ads-checkbox__box::after { opacity: 1; }
+
+.ads-checkbox__input[data-indeterminate] + .ads-checkbox__box::after { mask-image: var(--ads-checkbox-minus); }
+
+.ads-checkbox__input:focus-visible + .ads-checkbox__box {
+  --ads-checkbox-ring: var(--ads-color-primary-base);
+  --ads-checkbox-fill: var(--ads-color-primary-darker);
+  outline: 2px solid var(--ads-color-primary-base);
+  outline-offset: 2px;
+}
+
+.ads-checkbox__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ads-spacing-4);
+  min-inline-size: 0;
+}
+
+.ads-checkbox__title {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--ads-spacing-4);
+  overflow-wrap: anywhere;
+}
+
+.ads-checkbox__sublabel,
+.ads-checkbox__description { color: var(--ads-color-text-sub-600); }
+
+.ads-checkbox--disabled { cursor: not-allowed; }
+.ads-checkbox--disabled,
+.ads-checkbox--disabled:hover { --ads-checkbox-ring: var(--ads-color-bg-soft-200); --ads-checkbox-fill: var(--ads-color-bg-soft-200); }
+.ads-checkbox--disabled .ads-checkbox__box::before { opacity: 0; }
+.ads-checkbox--disabled .ads-checkbox__title { color: var(--ads-color-text-disabled-300); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ads-checkbox__box { transition: none; }
+}
+
+@media (forced-colors: active) {
+  .ads-checkbox__box { border: 1px solid CanvasText; }
+  .ads-checkbox__input:checked + .ads-checkbox__box,
+  .ads-checkbox__input[data-indeterminate] + .ads-checkbox__box { background: Highlight; }
+  .ads-checkbox__box::after { background: HighlightText; }
+  .ads-checkbox__input:focus-visible + .ads-checkbox__box { outline-color: Highlight; }
+  .ads-checkbox--disabled .ads-checkbox__box { border-color: GrayText; }
+}

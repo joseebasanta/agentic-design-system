@@ -105,3 +105,69 @@ in development and never thrown, so a mistake cannot take a product page down.
   and 2x-small; the old large size has no equivalent. Use `IconButton` for a
   square named action.
 - **References:** WAI Button pattern; Atlassian, GOV.UK and Carbon button guidance.
+
+## TextInput (Figma: Text Input [1.1])
+
+- **Built:** the Basic type with label, sublabel, required marker, hint, error,
+  leading and trailing icons, and three sizes (40/36/32). Email, password,
+  search, phone and URL are `type` values on the same component. Phone, card,
+  amount, website prefix, dropdown, inline button and emoji types are not built.
+- **Label prop:** form controls take `label`, not `children`, because an input
+  has no content. Added to `docs/api-conventions.md`.
+- **Border:** Figma draws a 1 px stroke inside the frame; CSS subtracts 1 px from
+  the padding so heights stay 40/36/32.
+- **Error text:** Figma uses `state-error-base` (#FB3748) for the 12 px error
+  message (≈3.6:1). Code uses red-700 in light mode and red-300 in dark mode
+  (the LinkButton error mapping) to reach 4.5:1. The icon and border keep the
+  base red.
+- **Placeholder:** keeps `text-soft-400` as in Figma. Placeholders are examples,
+  never labels; the contract warns when a placeholder repeats the label.
+- **Disabled hint:** stays `text-sub-600` so the reason for disabling stays readable.
+
+## Checkbox (Figma: Checkbox [1.1], Checkbox Label [1.1])
+
+- **Drawing:** the box is drawn with tokens (`bg-soft-200` ring, white inner box,
+  `primary-base` fill) instead of exported SVGs, so it follows color mode and
+  brand. Hover uses `bg-sub-300` / `primary-dark`, focus uses `primary-base` /
+  `primary-darker`, as in Figma. The check and minus glyphs are the exact Figma
+  paths, used as CSS masks.
+- **Inner shadow:** Figma's `0 2px 2px #1B1C1D1F` has no token; code uses
+  `alpha-black-alpha-10`, which is visually the same at 13 px.
+- **Focus:** Figma's focus state only recolors the ring. Code adds a 2 px outline
+  with 2 px offset so keyboard focus meets WCAG 2.4.11.
+- **Native input:** a transparent native `<input type="checkbox">` covers the
+  20 px control, so keyboard, forms and screen readers behave natively.
+  `indeterminate` is set as a DOM property on every render.
+- **Not built:** the Badge, Link Button and Flip options of Checkbox Label, and
+  Checkbox Card. Compose them next to the checkbox.
+
+## Divider (Figma: Content Divider [1.1])
+
+- **Built:** Line, Line Spacing, Text & Line, Text and Solid Text. Icon Button and
+  Text Button types are `variant="text-line"` with an `IconButton` or `Button`
+  child. Button Group types wait for a ButtonGroup component.
+- **Text color:** Figma uses `text-soft-400` (≈2.5:1 on white). Code uses
+  `text-sub-600` so 11–12 px uppercase labels reach 4.5:1.
+- **Semantics:** line variants are `role="separator"`; text variants are read as
+  text and hide their rules.
+
+## Alert (Figma: Alert & Notification & Toast [1.1])
+
+- **Scope:** the inline Alert only. Notification and toast behavior (corner
+  position, timing, stacking) is not built; the same visual can be reused when
+  it is.
+- **Filled contrast:** white text on `state-*-base` is below 4.5:1 for error
+  (3.66), warning (2.78) and success (2.35). Filled uses red-700 (5.26),
+  orange-800 (4.93) and green-800 (5.72). Information (blue-500, 5.10) and
+  feature (purple-500, 4.77) keep the base color. The large description is fully
+  opaque on filled (Figma 72 % dropped it to ≈4.2–4.5:1).
+- **Stroke:** drawn as an inset shadow so, like Figma's inside stroke, it does not
+  change the height.
+- **One-line heights:** LinkButton and the close button keep 24 px targets; they
+  overlap the padding with negative margins so small/x-small stay 36/32 px.
+- **Status for assistive technology:** the status icon has an accessible name
+  (Error, Warning, Success, Information, New), so color is never the only cue.
+  `announce` opts into `role="alert"`/`role="status"`; it is off by default
+  because alerts present at page load should not interrupt.
+- **Icons:** fixed per status, as the Figma guidelines require. Only `feature`
+  accepts another icon; the contract warns otherwise.

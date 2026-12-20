@@ -1,0 +1,55 @@
+.ads-divider {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.ads-divider--line {
+  block-size: 1px;
+  background: var(--ads-color-stroke-soft-200);
+}
+
+.ads-divider--line-spacing {
+  block-size: 4px;
+  border-block: 1.5px solid transparent;
+  background: var(--ads-color-stroke-soft-200);
+  background-clip: content-box;
+}
+
+.ads-divider--text-line {
+  display: flex;
+  align-items: center;
+  gap: var(--ads-spacing-10);
+}
+
+.ads-divider__rule {
+  flex: 1 1 0;
+  min-inline-size: 1px;
+  block-size: 1px;
+  background: var(--ads-color-stroke-soft-200);
+}
+
+.ads-divider--text {
+  display: flex;
+  padding-block: var(--ads-spacing-4);
+  padding-inline: var(--ads-spacing-8);
+}
+
+.ads-divider--solid-text {
+  display: flex;
+  padding-block: var(--ads-spacing-6);
+  padding-inline: calc(var(--ads-spacing-16) + var(--ads-spacing-4));
+  background: var(--ads-color-bg-weak-50);
+}
+
+/* Figma uses text-soft-400; sub-600 meets 4.5:1 for this small text (see DECISIONS.md). */
+.ads-divider__text {
+  color: var(--ads-color-text-sub-600);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+@media (forced-colors: active) {
+  .ads-divider--line, .ads-divider__rule { background: CanvasText; }
+  .ads-divider--line-spacing { background: CanvasText; }
+}

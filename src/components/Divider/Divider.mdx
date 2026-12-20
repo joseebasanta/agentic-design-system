@@ -1,0 +1,81 @@
+import { ArgTypes, Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
+import * as DividerStories from './Divider.stories'
+
+<Meta of={DividerStories} name="Docs" />
+
+# Divider
+
+Separates or labels groups of content: a plain rule, "OR" between two ways to continue, or a short section label.
+
+## Import
+
+```tsx
+import { Divider } from '@joseebasanta/agentic-design-system'
+import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
+```
+
+## Use when
+
+- Two groups of content need a visual break: `<Divider />`.
+- Menu groups need a break with breathing room: `variant="line-spacing"`.
+- Two alternatives sit one above the other, such as email sign-in and provider sign-in: `<Divider variant="text-line">or</Divider>`.
+- A short label introduces a group: `variant="text"` or `variant="solid-text"`.
+- An add button sits on the rule: `<Divider variant="text-line"><IconButton … /></Divider>`.
+
+## Don't use when
+
+| Situation | Use instead |
+| --- | --- |
+| A page or section title | A heading (`<h2>` with an `ads-type-title-*` class) |
+| Spacing alone would separate the groups | Layout gap; no divider |
+| A border around a card | CSS border with `--ads-color-stroke-soft-200` |
+
+## Do / Don't
+
+```tsx
+// Do
+<Divider variant="text-line">or</Divider>
+
+// Don't: text in a line variant (ignored, with a dev warning)
+<Divider>or</Divider>
+
+// Don't: a heading styled as a divider
+<Divider variant="solid-text">Account settings</Divider> // use <h2> for page structure
+```
+
+## Props
+
+<Description of={DividerStories} />
+<ArgTypes of={DividerStories} />
+
+- `line` and `line-spacing` render `role="separator"`. Text variants render their text normally (so it is read) and hide the rules.
+- Text is styled uppercase by CSS; write it in normal case.
+- `className`, `style` and native attributes go to the root.
+
+<Canvas of={DividerStories.Playground} />
+<Controls of={DividerStories.Playground} />
+
+## Examples
+
+<Canvas of={DividerStories.Variants} />
+<Canvas of={DividerStories.InAMenu} />
+<Canvas of={DividerStories.ThemeSurfaces} />
+
+## Accessibility
+
+- Separators are announced as separators; text variants are read as text.
+- Divider text uses `text-sub-600` so 11–12 px labels reach 4.5:1.
+
+## Figma
+
+Source: **Content Divider [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=414-4401)
+
+| Figma property | Code |
+| --- | --- |
+| Type = Line / Line Spacing | `variant` = `line` / `line-spacing` |
+| Type = Text & Line Divider | `variant="text-line"` with text children |
+| Type = Text Divider / Solid Text Divider | `variant` = `text` / `solid-text` |
+| Type = Icon Button / Text Button | `variant="text-line"` with an `IconButton` or `Button` child |
+| Type = Icon / Text Button Group | Not built (no ButtonGroup component yet) |
+
+Differences from Figma (reasons in `DECISIONS.md`): text uses `text-sub-600` instead of `text-soft-400` for contrast.
