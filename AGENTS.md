@@ -25,6 +25,8 @@ All four are served at the Storybook URL above and rebuilt by `npm run build-sto
 | Browser tests (stories, play functions, axe) | `npm test`, or `npm test -- src/components/<Name>` |
 | Type check | `npm run typecheck` |
 | Lint (oxlint + Stylelint token rules) | `npm run lint` |
+| Component folder conventions | `npm run check:components` |
+| New component | `npm run new:component -- <Name> --category <actions\|forms\|layout\|feedback> --figma <node-id>` |
 | Regenerate tokens and `docs/tokens.md` | `npm run tokens:build` (CI runs `tokens:check`) |
 | Storybook | `npm run storybook` (dev), `npm run build-storybook` (static + agent docs) |
 | Library build and consumer smoke test | `npm run build:lib && npm run test:package` |
@@ -57,7 +59,12 @@ intended change and say so in the commit message.
 
 ## Component folder
 
-Copy an existing component (`src/components/TextInput` is the most recent):
+Start with `npm run new:component -- <Name> --category forms --figma 266:5251`. It
+writes the folder below, registers the component in `src/index.ts`, the README
+table, `componentPages` and `DECISIONS.md`, and leaves a TODO wherever Figma
+decides the answer. `npm run check:components` (part of `verify`) fails while a
+folder breaks these conventions. `src/components/TextInput` is the most complete
+example.
 
 ```
 src/components/<Name>/
@@ -73,9 +80,8 @@ src/components/<Name>/
   index.ts              public exports
 ```
 
-Then export it from `src/index.ts`, add a row to the README Components table, add it
-to `componentPages` in `scripts/build-agent-docs.mjs`, and record decisions in
-`DECISIONS.md`.
+Fill in every TODO, add the component to `src/visual/components.visual.test.tsx`
+once it matches Figma, then run `npm run test:visual:update` and `npm run verify`.
 
 Story tags: status `stable` or `beta`, and a category (`actions`, `forms`,
 `layout`, `feedback`). Foundation pages carry `!manifest` so only components appear
