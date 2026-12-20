@@ -78,7 +78,8 @@
     "build:types": "tsc -p tsconfig.lib.json && node scripts/finish-lib-types.mjs",
     "test:package": "node scripts/check-package.mjs",
     "check:components": "node scripts/check-components.mjs",
-    "new:component": "node scripts/new-component.mjs"
+    "new:component": "node scripts/new-component.mjs",
+    "figma:drift": "node scripts/check-figma-drift.mjs"
   },
   "devDependencies": {
     "@storybook/addon-a11y": "^10.6.7",

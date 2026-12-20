@@ -5,7 +5,8 @@
 //
 // Creates src/components/<Name>/ (component, defaults, contract, CSS, stories,
 // MDX, index), exports it from src/index.ts, and adds it to the README table,
-// componentPages in scripts/build-agent-docs.mjs and DECISIONS.md. Every TODO
+// componentPages in scripts/build-agent-docs.mjs and DECISIONS.md, and with
+// --figma adds the node to figma/components.snapshot.json. Every TODO
 // it writes is a place to fill in from Figma. Run `npm run check:components`
 // and `npm test -- src/components/<Name>` afterwards.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -248,6 +249,13 @@ edit('README.md', source => {
   lines.splice(last + 1, 0, `| \`${name}\` | TODO | **Components → ${name}** |`)
   return lines.join('\n')
 })
+if (figmaNode) {
+  edit('figma/components.snapshot.json', source => {
+    const snapshot = JSON.parse(source)
+    snapshot.components[name] = { node: figmaNode, name: 'TODO', properties: {} }
+    return `${JSON.stringify(snapshot, null, 2)}\n`
+  })
+}
 edit('DECISIONS.md', source => `${source.trimEnd()}\n\n## ${name} (Figma: TODO [1.1])\n\nTODO: record each difference from Figma and why.\n`)
 
 const problems = checkComponent(name)
@@ -258,6 +266,7 @@ if (problems.length) {
   for (const problem of problems) console.error(`  - ${problem}`)
   process.exit(1)
 }
+if (figmaNode) console.log(`Added node ${figmaNode} to figma/components.snapshot.json; record its properties with FIGMA_TOKEN=… npm run figma:drift -- --update.`)
 console.log(`\nNext: fill in every TODO from Figma${figmaNode ? ` (node ${figmaNode})` : ''}, then run`)
 console.log(`  npm test -- src/components/${name}`)
 console.log('  npm run verify')

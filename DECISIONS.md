@@ -38,6 +38,17 @@ shows differences that are only anti-aliasing, take the `visual-diffs`
 artifact and commit its actual images, or run `npm run test:visual:update` on
 the CI image.
 
+### Figma drift check needs a token (setup)
+
+`scripts/check-figma-drift.mjs` compares the property definitions of the eight
+Figma component sets the code implements (variants and options, text, boolean
+and instance-swap properties) with `figma/components.snapshot.json`, and the
+`Figma drift` workflow runs it every Monday. The snapshot was taken on
+2026-12-20 through the Figma MCP server. It checks component APIs only: colors
+and other variables are not compared, because Figma's Variables REST API needs
+an Enterprise plan. Until the owner adds a `FIGMA_TOKEN` repository secret, the
+workflow passes without checking anything.
+
 ### Code Connect not set up (blocked)
 
 Figma's Code Connect mappings are saved in the component's library. The Figma

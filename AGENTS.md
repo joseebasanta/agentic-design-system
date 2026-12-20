@@ -30,6 +30,7 @@ All four are served at the Storybook URL above and rebuilt by `npm run build-sto
 | Regenerate tokens and `docs/tokens.md` | `npm run tokens:build` (CI runs `tokens:check`) |
 | Storybook | `npm run storybook` (dev), `npm run build-storybook` (static + agent docs) |
 | Library build and consumer smoke test | `npm run build:lib && npm run test:package` |
+| Compare Figma component properties with `figma/components.snapshot.json` | `FIGMA_TOKEN=… npm run figma:drift` (add `-- --update` to accept) |
 | Screenshot comparison of the Figma matrices | `npm run test:visual` (`test:visual:update` rewrites baselines) |
 
 Run `npm run verify` before you commit. It must exit 0. If you changed how a
@@ -101,6 +102,12 @@ Read with the Figma MCP tools (`get_design_context`, `get_variable_defs`,
 | Checkbox | 227:2002 (Checkbox Label 231:4897) |
 | Divider | 414:4401 |
 | Alert | 169:2399 |
+
+`.github/workflows/figma-drift.yml` runs the drift check weekly. When Figma adds,
+removes or renames a property or variant option, update the component, its MDX
+Figma table and `DECISIONS.md`, then refresh the snapshot. `new:component --figma`
+adds the new component's node to the snapshot with no properties; run
+`npm run figma:drift -- --update` once to record them.
 
 Figma strokes sit inside the frame; subtract 1 px from CSS padding when you add a
 border, or draw it as an inset shadow. Check text contrast: several Figma pairs are
