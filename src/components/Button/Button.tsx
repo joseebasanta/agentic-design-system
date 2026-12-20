@@ -13,6 +13,9 @@ interface ButtonBaseProps extends ComponentPropsWithRef<'button'> {
   /**
    * Use primary for productive actions, neutral for supporting actions, and error
    * for destructive actions. Request failures do not change the action's meaning.
+   *
+   * Known issue: error + filled (≈3.65:1) and error/primary + lighter are below
+   * 4.5:1 text contrast in the source colors. See DECISIONS.md before shipping.
    * @default 'primary'
    */
   appearance?: ButtonAppearance
@@ -96,8 +99,7 @@ function ButtonBase({
   const blocked = disabled || loading || ariaDisabled === true || ariaDisabled === 'true'
   const classes = [
     'ads-button',
-    'inline-flex items-center justify-center gap-(--ads-button-gap)',
-    'rounded-(--ads-button-radius) bg-(--ads-button-bg) text-(color:--ads-button-ink)',
+    'ads-type-label-sm',
     `ads-button--appearance-${appearance}`,
     `ads-button--visual-${visualStyle}`,
     `ads-button--size-${size}`,
