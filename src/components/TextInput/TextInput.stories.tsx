@@ -13,6 +13,8 @@ type PlaygroundArgs = TextInputProps & { leadingIconName?: 'None' | 'mail-line' 
 
 const meta = {
   title: 'Components/TextInput',
+  // Status (stable | beta) and category, shown in the sidebar filter and index.json.
+  tags: ['beta', 'forms'],
   component: TextInput,
   parameters: { layout: 'centered' },
   args: {

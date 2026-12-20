@@ -10,6 +10,8 @@ const defaultTables = argTableFromDefaults(dividerDefaults)
 
 const meta = {
   title: 'Components/Divider',
+  // Status (stable | beta) and category, shown in the sidebar filter and index.json.
+  tags: ['beta', 'layout'],
   component: Divider,
   parameters: { layout: 'padded' },
   args: { variant: dividerDefaults.variant, children: 'or' },

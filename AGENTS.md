@@ -1,0 +1,104 @@
+# AGENTS.md
+
+Instructions for coding agents working in this repository. People are welcome to read it too.
+
+## What this is
+
+A React 19 design system (`@joseebasanta/agentic-design-system`) built from the Figma
+file *Agentic Design System 1.1* (`jc3iyvFl45ESgrCMzprckl`). Storybook is the
+documentation: https://joseebasanta.github.io/agentic-design-system/
+
+For agents **using** the library in another product, the published docs are:
+
+- `llms.txt`: an index of components and guides
+- `llms-full.txt`: every component page with complete props and example code
+- `manifests/components.json`: props, descriptions and story snippets per component
+- `tokens.md`: every token with light and dark values
+
+All four are served at the Storybook URL above and rebuilt by `npm run build-storybook`.
+
+## Commands
+
+| Task | Command |
+| --- | --- |
+| Everything CI runs | `npm run verify` |
+| Browser tests (stories, play functions, axe) | `npm test`, or `npm test -- src/components/<Name>` |
+| Type check | `npm run typecheck` |
+| Lint (oxlint + Stylelint token rules) | `npm run lint` |
+| Regenerate tokens and `docs/tokens.md` | `npm run tokens:build` (CI runs `tokens:check`) |
+| Storybook | `npm run storybook` (dev), `npm run build-storybook` (static + agent docs) |
+| Library build and consumer smoke test | `npm run build:lib && npm run test:package` |
+
+Run `npm run verify` before you commit. It must exit 0.
+
+## Rules
+
+1. **API conventions** are in `docs/api-conventions.md`. The label is `children`
+   (form controls take `label`), actions are `onClick`, navigation is `href`, and
+   `href` decides `<a>` versus `<button>`. Do not add `as`, `behavior`, `variant`
+   (except Divider) or `onAction`.
+2. **Tokens only.** CSS uses `var(--ads-*)` for color, spacing, radius and shadow.
+   Stylelint rejects raw values. Text styles are `ads-type-*` classes. See
+   `docs/tokens.md`.
+3. **Accessibility is a test.** Every story runs axe with `test: 'error'`. Never
+   disable a rule globally. A tracked exception is scoped to one story, names the
+   issue in a comment and is recorded in `DECISIONS.md`.
+4. **Usage mistakes warn, never throw.** Put checks TypeScript cannot express in
+   `<Name>.contract.ts` and report them with `devWarn`.
+5. **Stories import from the package name** (`@joseebasanta/agentic-design-system`),
+   which is aliased to `src/index.ts`. So do examples.
+6. **Differences from Figma are documented.** Each one gets a line in the
+   component MDX "Figma" section and a reason in `DECISIONS.md`.
+7. **Do not publish** to npm or write to Figma (Code Connect, variables) unless the
+   owner asks.
+
+## Component folder
+
+Copy an existing component (`src/components/TextInput` is the most recent):
+
+```
+src/components/<Name>/
+  <Name>.tsx            component; JSDoc on every prop, @default on its own line, an @example
+  <Name>.defaults.ts    runtime defaults; Storybook's Default column reads them
+  <Name>.contract.ts    get<Name>Issues(props): string[] for devWarn
+  <Name>.css            tokens only; prefix classes with ads-<name>
+  <Name>.stories.tsx    title 'Components/<Name>', tags [status, category], play tests
+  <Name>.stories.css    story layout only (not linted)
+  <Name>.mdx            Purpose, Import, Use when, Don't use when, Do / Don't, Props,
+                        Examples, Accessibility, Figma
+  examples/             real components a product can copy, importing only the package
+  index.ts              public exports
+```
+
+Then export it from `src/index.ts`, add a row to the README Components table, add it
+to `componentPages` in `scripts/build-agent-docs.mjs`, and record decisions in
+`DECISIONS.md`.
+
+Story tags: status `stable` or `beta`, and a category (`actions`, `forms`,
+`layout`, `feedback`). Foundation pages carry `!manifest` so only components appear
+in the components manifest.
+
+## Figma
+
+Read with the Figma MCP tools (`get_design_context`, `get_variable_defs`,
+`get_screenshot`). Component sets used so far:
+
+| Component | Figma node |
+| --- | --- |
+| Button / IconButton | Buttons [1.1] |
+| LinkButton | 168:4889 |
+| ProviderAuthButton | Social Buttons [1.1] |
+| TextInput | 266:5251 |
+| Checkbox | 227:2002 (Checkbox Label 231:4897) |
+| Divider | 414:4401 |
+| Alert | 169:2399 |
+
+Figma strokes sit inside the frame; subtract 1 px from CSS padding when you add a
+border, or draw it as an inset shadow. Check text contrast: several Figma pairs are
+below 4.5:1 (see `DECISIONS.md`).
+
+## Environment notes
+
+- Storybook tests run in Chromium through Vitest browser mode with Playwright.
+- `tsconfig.json` repeats the package path aliases so the Storybook manifest resolves
+  source files instead of `dist/`.

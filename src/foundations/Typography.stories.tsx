@@ -82,6 +82,8 @@ function SpecimenCatalog() {
 
 const meta = {
   title: 'Foundations/Typography',
+  // Foundations document tokens, not components: keep them out of the components manifest.
+  tags: ['!manifest'],
   parameters: { layout: 'padded' },
 } satisfies Meta
 

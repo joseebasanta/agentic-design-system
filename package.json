@@ -58,15 +58,15 @@
     }
   },
   "scripts": {
-    "tokens:build": "node scripts/build-color-tokens.mjs && node scripts/build-typography-tokens.mjs && node scripts/build-shadow-tokens.mjs && node scripts/build-motion-tokens.mjs && node scripts/build-radius-tokens.mjs && node scripts/build-spacing-tokens.mjs",
-    "tokens:check": "node scripts/build-color-tokens.mjs --check && node scripts/build-typography-tokens.mjs --check && node scripts/build-shadow-tokens.mjs --check && node scripts/build-motion-tokens.mjs --check && node scripts/build-radius-tokens.mjs --check && node scripts/build-spacing-tokens.mjs --check",
+    "tokens:build": "node scripts/build-color-tokens.mjs && node scripts/build-typography-tokens.mjs && node scripts/build-shadow-tokens.mjs && node scripts/build-motion-tokens.mjs && node scripts/build-radius-tokens.mjs && node scripts/build-spacing-tokens.mjs && node scripts/build-agent-docs.mjs tokens",
+    "tokens:check": "node scripts/build-color-tokens.mjs --check && node scripts/build-typography-tokens.mjs --check && node scripts/build-shadow-tokens.mjs --check && node scripts/build-motion-tokens.mjs --check && node scripts/build-radius-tokens.mjs --check && node scripts/build-spacing-tokens.mjs --check && node scripts/build-agent-docs.mjs tokens --check",
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint && stylelint \"src/**/*.css\"",
     "preview": "vite preview",
     "test": "vitest run --project=storybook",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build",
+    "build-storybook": "storybook build && node scripts/build-agent-docs.mjs llms",
     "test:motion": "node scripts/check-motion.mjs",
     "test:provider-auth": "node scripts/check-provider-auth.mjs",
     "typecheck": "tsc -b",

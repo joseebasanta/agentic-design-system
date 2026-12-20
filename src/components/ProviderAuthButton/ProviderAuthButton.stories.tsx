@@ -15,6 +15,8 @@ const providers = Object.keys(providerProfiles) as AuthProvider[]
 
 const meta = {
   title: 'Components/ProviderAuthButton',
+  // Status (stable | beta) and category, shown in the sidebar filter and index.json.
+  tags: ['stable', 'actions'],
   component: ProviderAuthButton,
   parameters: { layout: 'padded' },
   args: { provider: 'github', children: 'Sign in with GitHub', onClick: fn() },

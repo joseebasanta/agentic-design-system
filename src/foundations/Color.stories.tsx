@@ -7,6 +7,8 @@ import { semanticToken } from './contrast'
 
 const meta = {
   title: 'Foundations/Colors/Semantic',
+  // Foundations document tokens, not components: keep them out of the components manifest.
+  tags: ['!manifest'],
   component: SemanticInventory,
   parameters: { layout: 'padded' },
 } satisfies Meta<typeof SemanticInventory>

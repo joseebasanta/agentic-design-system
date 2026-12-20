@@ -9,7 +9,7 @@ const meta = {
     layout: 'centered',
     docs: { description: { component: 'A complete sign-in form made only of design-system components: TextInput, Checkbox, LinkButton, Button, Divider, ProviderAuthButton and Alert. The source is `src/patterns/SignIn/SignInForm.tsx`.' } },
   },
-  tags: ['autodocs'],
+  tags: ['autodocs', 'pattern'],
   args: {
     signIn: fn(async (email: string, password: string) => email === 'sophia@acme.com' && password === 'correct horse'),
     startProvider: fn(),

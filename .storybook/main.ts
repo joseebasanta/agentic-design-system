@@ -12,6 +12,8 @@ const config: StorybookConfig = {
     "storybook-addon-pseudo-states"
   ],
   "framework": "@storybook/react-vite",
+  // Writes manifests/components.json (props, descriptions, examples) for agents and MCP clients.
+  features: { componentsManifest: true },
   // TypeScript 7 has no compiler JS API for react-docgen-typescript.
   // The source interfaces are structured for the default React docgen parser.
   typescript: {

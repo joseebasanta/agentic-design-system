@@ -44,6 +44,12 @@ import { Link } from 'your-router' // optional: every href renders through it
 
 React 19 is a peer dependency. Icons load as one lazy chunk the first time an `Icon` renders and are applied as CSS masks from `data:` URLs, so a strict Content-Security-Policy needs `img-src data:`. To publish to GitHub Packages, remove `"private": true` from `package.json`; `publishConfig` already points there.
 
+## For coding agents
+
+- Working in this repo: read `AGENTS.md` (commands, rules, component folder layout).
+- Using the library: the Storybook site serves `llms.txt`, `llms-full.txt` (every component page with props and example code), `manifests/components.json` and `tokens.md`.
+- Token reference: `docs/tokens.md` (generated; ships in the package under `docs/`).
+
 ## Components
 
 | Component | Use for | Docs |

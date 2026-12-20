@@ -5,6 +5,13 @@ rules. Agents: you do not need this file to use the components.
 
 ## Known issues
 
+### Token naming: primary-dark vs primary-darker (open)
+
+In Figma and in `tokens/colors.tokens.json`, `primary-dark` is the darkest shade
+(blue-800) and `primary-darker` is lighter (blue-700). Code keeps the Figma names so
+design and code match. Renaming needs a design decision; until then use the hex in
+`docs/tokens.md` when choosing between them.
+
 ### Button contrast (open)
 
 Figma's source colors put three Button combinations below the 4.5:1 text
@@ -128,8 +135,10 @@ in development and never thrown, so a mistake cannot take a product page down.
 
 - **Drawing:** the box is drawn with tokens (`bg-soft-200` ring, white inner box,
   `primary-base` fill) instead of exported SVGs, so it follows color mode and
-  brand. Hover uses `bg-sub-300` / `primary-dark`, focus uses `primary-base` /
-  `primary-darker`, as in Figma. The check and minus glyphs are the exact Figma
+  brand. Hover uses `bg-sub-300` / `primary-darker`, focus uses `primary-base` /
+  `primary-dark`, as in Figma. Note the source naming: `primary-dark` is blue-800
+  (#1F3BAD) and `primary-darker` is blue-700 (#2547D0), so "darker" is the lighter
+  shade. Confirmed against the Figma variables; the tokens match Figma. The check and minus glyphs are the exact Figma
   paths, used as CSS masks.
 - **Inner shadow:** Figma's `0 2px 2px #1B1C1D1F` has no token; code uses
   `alpha-black-alpha-10`, which is visually the same at 13 px.

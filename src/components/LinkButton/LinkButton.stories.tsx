@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import type { ComponentType, ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import type { Meta, StoryObj, StoryContext } from '@storybook/react-vite'
 import { expect, fn, waitFor } from 'storybook/test'
 import { Button, Icon, LinkButton } from '@joseebasanta/agentic-design-system'
@@ -44,7 +44,9 @@ function exampleIcon(name: IconOption, size: LinkButtonSize) {
 
 const meta = {
   title: 'Components/LinkButton',
-  component: LinkButton as ComponentType<PlaygroundArgs>,
+  // Status (stable | beta) and category, shown in the sidebar filter and index.json.
+  tags: ['stable', 'actions'],
+  component: LinkButton,
   parameters: { layout: 'centered' },
   args: {
     children: 'Read the guide',
@@ -72,7 +74,7 @@ const meta = {
     leadingIcon: { control: false },
     trailingIcon: { control: false },
   },
-} satisfies Meta<PlaygroundArgs>
+} satisfies Meta<LinkButtonProps & Pick<PlaygroundArgs, 'leadingIconName' | 'trailingIconName'>>
 export default meta
 type Story = StoryObj<PlaygroundArgs>
 

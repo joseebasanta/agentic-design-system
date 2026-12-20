@@ -65,7 +65,8 @@
   opacity: 0;
 }
 
-.ads-checkbox:hover { --ads-checkbox-ring: var(--ads-color-bg-sub-300); --ads-checkbox-fill: var(--ads-color-primary-dark); }
+/* Figma: hover uses primary-darker (#2547D0), focus primary-dark (#1F3BAD); the source names are inverted. */
+.ads-checkbox:hover { --ads-checkbox-ring: var(--ads-color-bg-sub-300); --ads-checkbox-fill: var(--ads-color-primary-darker); }
 
 .ads-checkbox__input:checked + .ads-checkbox__box,
 .ads-checkbox__input[data-indeterminate] + .ads-checkbox__box { background: var(--ads-checkbox-fill); }
@@ -80,7 +81,7 @@
 
 .ads-checkbox__input:focus-visible + .ads-checkbox__box {
   --ads-checkbox-ring: var(--ads-color-primary-base);
-  --ads-checkbox-fill: var(--ads-color-primary-darker);
+  --ads-checkbox-fill: var(--ads-color-primary-dark);
   outline: 2px solid var(--ads-color-primary-base);
   outline-offset: 2px;
 }

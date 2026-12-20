@@ -11,7 +11,8 @@ const copyIcon = <Icon name="file-copy-line" size={20} />
 const meta = {
   title: 'Components/IconButton',
   component: IconButton,
-  tags: ['autodocs'],
+  // Status (stable | beta) and category, shown in the sidebar filter and index.json.
+  tags: ['autodocs', 'stable', 'actions'],
   parameters: { layout: 'centered' },
   args: {
     icon: copyIcon,

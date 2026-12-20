@@ -90,7 +90,8 @@ function checkCorners(element: HTMLElement, values: readonly number[]) {
   return Promise.all(cssProperties.map((property, index) => expect(css[property]).toBe(`${values[index]}px`)))
 }
 
-const meta = { title: 'Foundations/Corner Radius', parameters: { layout: 'padded' } } satisfies Meta
+// Foundations document tokens, not components: keep them out of the components manifest.
+const meta = { title: 'Foundations/Corner Radius', tags: ['!manifest'], parameters: { layout: 'padded' } } satisfies Meta
 export default meta
 type Story = StoryObj<typeof meta>
 

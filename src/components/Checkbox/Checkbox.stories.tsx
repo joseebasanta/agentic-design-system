@@ -12,6 +12,8 @@ const defaultTables = argTableFromDefaults(checkboxDefaults)
 
 const meta = {
   title: 'Components/Checkbox',
+  // Status (stable | beta) and category, shown in the sidebar filter and index.json.
+  tags: ['beta', 'forms'],
   component: Checkbox,
   parameters: { layout: 'centered' },
   args: {

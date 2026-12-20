@@ -11,6 +11,8 @@ const defaultTables = argTableFromDefaults(alertDefaults)
 
 const meta = {
   title: 'Components/Alert',
+  // Status (stable | beta) and category, shown in the sidebar filter and index.json.
+  tags: ['beta', 'feedback'],
   component: Alert,
   parameters: { layout: 'centered' },
   args: {

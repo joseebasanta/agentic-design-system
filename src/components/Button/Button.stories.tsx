@@ -37,6 +37,8 @@ const iconControl = { control: 'select', options: Object.keys(icons) } as const
 
 const meta = {
   title: 'Components/Button',
+  // Status (stable | beta) and category, shown in the sidebar filter and index.json.
+  tags: ['stable', 'actions'],
   component: Button,
   subcomponents: { IconButton },
   parameters: { layout: 'centered' },

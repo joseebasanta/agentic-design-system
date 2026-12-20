@@ -3,5 +3,13 @@
   "references": [
     { "path": "./tsconfig.app.json" },
     { "path": "./tsconfig.node.json" }
-  ]
+  ],
+  // Read by tools that resolve imports from the nearest tsconfig.json, such as the
+  // Storybook components manifest. Keep in sync with tsconfig.app.json.
+  "compilerOptions": {
+    "paths": {
+      "@joseebasanta/agentic-design-system": ["./src/index.ts"],
+      "@joseebasanta/agentic-design-system/tokens": ["./src/tokens/index.ts"]
+    }
+  }
 }
