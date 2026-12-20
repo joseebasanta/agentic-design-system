@@ -5,7 +5,7 @@
  *
  * In a product repo:
  *   // stylelint.config.mjs
- *   export { default } from 'agentic-design-system/stylelint'
+ *   export { default } from '@joseebasanta/agentic-design-system/stylelint'
  */
 const keywords = [
   'inherit', 'initial', 'unset', 'revert', 'currentColor', 'currentcolor', 'transparent', 'none', 'auto', '0',

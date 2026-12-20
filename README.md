@@ -11,6 +11,39 @@ npm run storybook
 
 Storybook opens at [http://localhost:6006](http://localhost:6006). Add each new component and its `*.stories.tsx` file under `src/components/`.
 
+## Use it in a product
+
+The package is built with `npm run build:lib` and verified with `npm run test:package`, which installs the packed tarball into a fresh Vite app and checks strict TypeScript, a production build and the dev server. It is not published yet; until it is, install a packed copy:
+
+```bash
+npm run build:lib && npm pack
+```
+
+```bash
+npm install ../agentic-design-system/joseebasanta-agentic-design-system-0.0.0.tgz
+```
+
+Then, once at the app root:
+
+```tsx
+import '@joseebasanta/agentic-design-system/styles.css'
+import { AdsProvider } from '@joseebasanta/agentic-design-system'
+import { Link } from 'your-router' // optional: every href renders through it
+
+<AdsProvider linkComponent={Link}>{app}</AdsProvider>
+```
+
+| Entry | Contents |
+| --- | --- |
+| `@joseebasanta/agentic-design-system` | Components, `Icon`, `AdsProvider` and their types |
+| `…/styles.css` | Tokens (`--ads-*`), fonts, type roles (`ads-type-*`) and all component styles. No Tailwind needed |
+| `…/tokens` | Token data: `colorTokens`, `spacingTokens`, `radiusTokens`, `shadowTokens`, `motionDurations` and helpers |
+| `…/icons` | `iconCatalog`: every icon name with its category and Figma node |
+| `…/tailwind.css` | Optional Tailwind v4 `@theme` mappings, e.g. `bg-ads-bg-weak-50`, `p-ads-12` |
+| `…/stylelint` | Shared config that rejects raw colors and spacing in product CSS |
+
+React 19 is a peer dependency. Icons load as one lazy chunk the first time an `Icon` renders and are applied as CSS masks from `data:` URLs, so a strict Content-Security-Policy needs `img-src data:`. To publish to GitHub Packages, remove `"private": true` from `package.json`; `publishConfig` already points there.
+
 ## Components
 
 | Component | Use for | Docs |

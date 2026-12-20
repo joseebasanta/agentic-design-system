@@ -3,6 +3,60 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "description": "React components, design tokens and usage rules for the Agentic Design System. Built for people and coding agents.",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/joseebasanta/agentic-design-system.git"
+  },
+  "homepage": "https://joseebasanta.github.io/agentic-design-system/",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./tokens": {
+      "types": "./dist/types/tokens/index.d.ts",
+      "import": "./dist/tokens.js"
+    },
+    "./icons": {
+      "types": "./dist/types/icons/catalog.d.ts",
+      "import": "./dist/icons.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./tailwind.css": "./dist/tailwind.css",
+    "./stylelint": "./config/stylelint.mjs",
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/types/index.d.ts",
+  "files": [
+    "dist",
+    "config/stylelint.mjs",
+    "docs",
+    "DECISIONS.md",
+    "README.md"
+  ],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "stylelint": ">=16",
+    "stylelint-declaration-strict-value": "^1.10.0"
+  },
+  "peerDependenciesMeta": {
+    "stylelint": {
+      "optional": true
+    },
+    "stylelint-declaration-strict-value": {
+      "optional": true
+    }
+  },
   "scripts": {
     "tokens:build": "node scripts/build-color-tokens.mjs && node scripts/build-typography-tokens.mjs && node scripts/build-shadow-tokens.mjs && node scripts/build-motion-tokens.mjs && node scripts/build-radius-tokens.mjs && node scripts/build-spacing-tokens.mjs",
     "tokens:check": "node scripts/build-color-tokens.mjs --check && node scripts/build-typography-tokens.mjs --check && node scripts/build-shadow-tokens.mjs --check && node scripts/build-motion-tokens.mjs --check && node scripts/build-radius-tokens.mjs --check && node scripts/build-spacing-tokens.mjs --check",
@@ -17,11 +71,10 @@
     "test:provider-auth": "node scripts/check-provider-auth.mjs",
     "typecheck": "tsc -b",
     "test:built": "npm run test:motion && npm run test:provider-auth",
-    "verify": "npm run lint && npm run typecheck && npm run tokens:check && npm test && npm run build-storybook && npm run test:built"
-  },
-  "dependencies": {
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "verify": "npm run lint && npm run typecheck && npm run tokens:check && npm test && npm run build-storybook && npm run test:built && npm run build:lib && npm run test:package",
+    "build:lib": "vite build -c vite.lib.config.ts && npm run build:types",
+    "build:types": "tsc -p tsconfig.lib.json && node scripts/finish-lib-types.mjs",
+    "test:package": "node scripts/check-package.mjs"
   },
   "devDependencies": {
     "@storybook/addon-a11y": "^10.6.7",
@@ -37,6 +90,8 @@
     "@vitest/coverage-v8": "4.1.10",
     "oxlint": "^1.90.0",
     "playwright": "1.65.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "storybook": "^10.6.7",
     "storybook-addon-pseudo-states": "^10.6.7",
     "stylelint": "18.2.0",

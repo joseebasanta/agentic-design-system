@@ -10,7 +10,7 @@
 export * from './components/Button'
 export * from './components/LinkButton'
 export * from './components/ProviderAuthButton'
-export { Icon, iconCatalog } from './icons'
+export { Icon } from './icons'
 export type { IconProps, IconName } from './icons'
 export { Dissolve } from './motion'
 export type { DissolveProps, MotionSpeed } from './motion'

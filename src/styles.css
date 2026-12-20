@@ -1,0 +1,13 @@
+/*
+ * Library stylesheet: tokens, fonts and type roles. Component styles are added
+ * by the components themselves; the library build combines everything into
+ * dist/styles.css. Import it once at the app root:
+ *   import '@joseebasanta/agentic-design-system/styles.css'
+ */
+@import './tokens/colors.css';
+@import './fonts/typography.css';
+@import './tokens/typography.css';
+@import './tokens/shadows.css';
+@import './tokens/motion.css';
+@import './tokens/radius.css';
+@import './tokens/spacing.css';

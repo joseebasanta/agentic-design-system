@@ -1,3 +1,6 @@
+// Declared locally so the library's types do not depend on @types/node.
+declare const process: { env: Record<string, string | undefined> }
+
 const warned = new Set<string>()
 
 function isProduction() {
