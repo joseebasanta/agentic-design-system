@@ -4,9 +4,14 @@
  *   npm run test:visual            compare with the committed baselines
  *   npm run test:visual:update     accept the current rendering as the new baseline
  *
- * Baselines are per browser and platform (`*-chromium-linux.png`). Fonts and
- * anti-aliasing differ slightly between Chromium builds, so small differences are
- * tolerated; layout, color and missing-icon changes are not.
+ * Baselines are rendered in the CI image (mcr.microsoft.com/playwright, version in
+ * .github/workflows/ci.yml). Text anti-aliasing depends on the operating system's
+ * font stack, so compare in that image:
+ *
+ *   docker run --rm -v "$PWD":/work -w /work mcr.microsoft.com/playwright:v1.65.1-noble \
+ *     sh -c "npm ci && npm run test:visual"
+ *
+ * Up to 0.1% of pixels may differ; layout, color and missing-icon changes do not pass.
  */
 import { createRoot } from 'react-dom/client'
 import type { Root } from 'react-dom/client'
@@ -23,6 +28,9 @@ import * as DividerStories from '../components/Divider/Divider.stories'
 import * as LinkButtonStories from '../components/LinkButton/LinkButton.stories'
 import * as ProviderAuthButtonStories from '../components/ProviderAuthButton/ProviderAuthButton.stories'
 import * as TextInputStories from '../components/TextInput/TextInput.stories'
+
+// Tell React this is a test environment so act() flushes without warnings.
+;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
 const alert = composeStories(AlertStories)
 const button = composeStories(ButtonStories)
