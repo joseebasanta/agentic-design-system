@@ -12,7 +12,8 @@ For agents **using** the library in another product, the published docs are:
 
 - `llms.txt`: an index of components and guides
 - `llms-full.txt`: every component page with complete props and example code
-- `manifests/components.json`: props, descriptions and story snippets per component
+- `manifests/components.full.json`: props, descriptions and story snippets per component
+  (Storybook's own `manifests/components.json` holds the same data as `$ref` links)
 - `tokens.md`: every token with light and dark values
 
 All four are served at the Storybook URL above and rebuilt by `npm run build-storybook`.
@@ -116,5 +117,12 @@ below 4.5:1 (see `DECISIONS.md`).
 ## Environment notes
 
 - Storybook tests run in Chromium through Vitest browser mode with Playwright.
+- TypeScript is installed twice: `tsc` is TypeScript 7 (`@typescript/native`), and the
+  `typescript` package is TypeScript 6, because Storybook 11 reads component types through
+  the compiler API that TypeScript 7 does not ship. Upgrade both together.
+- With `npm run storybook` running, the Storybook MCP server is at
+  http://localhost:6006/mcp (`@storybook/addon-mcp`): it lists components and returns
+  their docs, props and story URLs. `.mcp.json` registers it for MCP clients that
+  read project config.
 - `tsconfig.json` repeats the package path aliases so the Storybook manifest resolves
   source files instead of `dist/`.

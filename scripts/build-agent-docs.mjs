@@ -187,11 +187,45 @@ function firstParagraph(mdx) {
   return mdx.split('\n# ')[1]?.split('\n\n')[1]?.replace(/\n/g, ' ').trim() ?? ''
 }
 
+// Storybook 11 writes manifests/components.json as an index whose fields are
+// {"$ref": "../services/...json#/pointer"} links. Inline them so the docs build
+// and agents get one self-contained file.
+function resolveRefs(value, baseDir, cache = new Map()) {
+  if (Array.isArray(value)) return value.map((item) => resolveRefs(item, baseDir, cache))
+  if (!value || typeof value !== 'object') return value
+  if (typeof value.$ref === 'string' && Object.keys(value).length === 1) {
+    const [file, pointer = ''] = value.$ref.split('#')
+    const path = join(baseDir, file)
+    if (!cache.has(path)) cache.set(path, JSON.parse(readFileSync(path, 'utf8')))
+    const target = pointer.split('/').slice(1).map((part) => part.replace(/~1/g, '/').replace(/~0/g, '~'))
+      .reduce((node, key) => node?.[key], cache.get(path))
+    return resolveRefs(target, dirname(path), cache)
+  }
+  return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, resolveRefs(item, baseDir, cache)]))
+}
+
+// react-component-meta expands type aliases, so IconName becomes ~3,000 string
+// literals. Keep the first few and the count so the manifest stays readable.
+const maxUnion = 30
+function compactUnions(value) {
+  if (Array.isArray(value)) return value.map(compactUnions)
+  if (!value || typeof value !== 'object') return value
+  if (value.name === 'enum' && Array.isArray(value.value) && value.value.length > maxUnion) {
+    const shown = value.value.slice(0, 5).map((item) => item.value)
+    return { ...value, raw: `${shown.join(' | ')} | … (${value.value.length} values)`, value: value.value.slice(0, 5), valueCount: value.value.length }
+  }
+  return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, compactUnions(item)]))
+}
+
+// Storybook 11 (react-component-meta) and 10 (react-docgen) store props differently.
+const entryProps = (entry) => entry?.docgen?.reactComponentMeta?.props ?? entry?.reactDocgen?.props ?? {}
+const entryStories = (entry) => Object.values(entry?.stories ?? {})
+
 function propsTable(entry) {
-  const props = entry?.reactDocgen?.props ?? {}
+  const props = entryProps(entry)
   const rows = Object.entries(props).map(([name, prop]) => [
     `\`${name}\`${prop.required ? ' (required)' : ''}`,
-    `\`${(prop.tsType?.raw ?? prop.tsType?.name ?? '').replace(/\s+/g, ' ').replace(/\|/g, '\\|')}\``,
+    `\`${(prop.type?.raw ?? prop.type?.name ?? prop.tsType?.raw ?? prop.tsType?.name ?? '').replace(/\s+/g, ' ').replace(/\|/g, '\\|')}\``,
     prop.defaultValue?.value ? `\`${prop.defaultValue.value}\`` : (prop.description?.match(/@default\s+(.+)/)?.[1] ? `\`${prop.description.match(/@default\s+(.+)/)[1]}\`` : ''),
     (prop.description ?? '').replace(/@default.*$/m, '').replace(/\s+/g, ' ').trim().replace(/\|/g, '\\|'),
   ])
@@ -201,7 +235,7 @@ function propsTable(entry) {
 /** Turn an MDX page into plain markdown, filling Storybook blocks from the manifest. */
 function mdxToMarkdown(mdx, entries) {
   const stories = new Map()
-  for (const entry of entries) for (const story of entry?.stories ?? []) stories.set(story.id, story)
+  for (const entry of entries) for (const story of entryStories(entry)) stories.set(story.id, story)
   const storyId = (exportName, id) => `${id}--${exportName.replace(/([a-z0-9])([A-Z])/g, '$1-$2').replace(/([A-Z])([A-Z][a-z])/g, '$1-$2').toLowerCase()}`
   // Strip only the MDX header imports; imports inside code examples stay.
   const start = mdx.search(/^# /m)
@@ -222,14 +256,16 @@ function mdxToMarkdown(mdx, entries) {
 function llms(out) {
   const manifestPath = join(root, out, 'manifests/components.json')
   if (!existsSync(manifestPath)) throw new Error(`${manifestPath} is missing. Run storybook build with features.componentsManifest first.`)
-  const manifest = JSON.parse(readFileSync(manifestPath, 'utf8')).components
+  const resolved = compactUnions(resolveRefs(JSON.parse(readFileSync(manifestPath, 'utf8')), dirname(manifestPath)))
+  writeFileSync(join(root, out, 'manifests/components.full.json'), JSON.stringify(resolved, null, 2) + '\n')
+  const manifest = resolved.components
   const docsUrl = (id) => `${storybookUrl}?path=/docs/${id}--docs`
 
   const index = `# Agentic Design System
 
 > React components and design tokens (${packageName}). Every component follows one API: the label is \`children\` (form controls take \`label\`), actions are \`onClick\`, navigation is \`href\`, and the element follows from \`href\`. Import components from the package root and load \`${packageName}/styles.css\` once.
 
-Start with [llms-full.txt](${storybookUrl}llms-full.txt) for every component page, props and example code in one file. The machine-readable component manifest is [manifests/components.json](${storybookUrl}manifests/components.json).
+Start with [llms-full.txt](${storybookUrl}llms-full.txt) for every component page, props and example code in one file. The machine-readable component manifest, with props, descriptions and story code inlined, is [manifests/components.full.json](${storybookUrl}manifests/components.full.json).
 
 ## Guides
 

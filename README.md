@@ -47,7 +47,7 @@ React 19 is a peer dependency. Icons load as one lazy chunk the first time an `I
 ## For coding agents
 
 - Working in this repo: read `AGENTS.md` (commands, rules, component folder layout).
-- Using the library: the Storybook site serves `llms.txt`, `llms-full.txt` (every component page with props and example code), `manifests/components.json` and `tokens.md`.
+- Using the library: the Storybook site serves `llms.txt`, `llms-full.txt` (every component page with props and example code), `manifests/components.full.json` and `tokens.md`. During development, `npm run storybook` also serves a Storybook MCP server at `http://localhost:6006/mcp`.
 - Token reference: `docs/tokens.md` (generated; ships in the package under `docs/`).
 
 ## Components

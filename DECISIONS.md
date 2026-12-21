@@ -49,6 +49,16 @@ and other variables are not compared, because Figma's Variables REST API needs
 an Enterprise plan. Until the owner adds a `FIGMA_TOKEN` repository secret, the
 workflow passes without checking anything.
 
+### Storybook 11 and TypeScript 6 (2026-12)
+
+Storybook 11 builds the component manifest with react-component-meta, which
+needs the TypeScript compiler API. TypeScript 7 does not ship it, so the
+`typescript` package is TypeScript 6 and `tsc` comes from `@typescript/native`
+(TypeScript 7), as Storybook's own notice recommends. react-component-meta
+expands type aliases, so `scripts/build-agent-docs.mjs` shortens unions longer
+than 30 members (the icon names) to five members and a count in
+`components.full.json` and `llms-full.txt`.
+
 ### Code Connect not set up (blocked)
 
 Figma's Code Connect mappings are saved in the component's library. The Figma
