@@ -32,7 +32,7 @@ All four are served at the Storybook URL above and rebuilt by `npm run build-sto
 | Storybook | `npm run storybook` (dev), `npm run build-storybook` (static + agent docs) |
 | Library build and consumer smoke test | `npm run build:lib && npm run test:package` |
 | Compare Figma component properties with `figma/components.snapshot.json` | `FIGMA_TOKEN=… npm run figma:drift` (add `-- --update` to accept) |
-| Screenshot comparison of the Figma matrices | `npm run test:visual` (`test:visual:update` rewrites baselines) |
+| Screenshot comparison of the Figma matrices | `npm run test:visual`, in the CI Playwright image (see the test file header); `test:visual:update` rewrites baselines |
 
 Run `npm run verify` before you commit. It must exit 0. If you changed how a
 component looks, also run `npm run test:visual`; update the baselines only for an
