@@ -28,15 +28,17 @@ Accessibility addon runs with `test: 'error'` globally; only the Button stories
 that reproduce these colors disable the `color-contrast` rule
 (`knownContrastIssue` in `Button.stories.tsx`).
 
-### Visual baselines come from one Chromium build (open)
+### Visual baselines are rendered in the CI image
 
 `src/visual/components.visual.test.tsx` compares the Figma state matrices of
 every component against PNGs in `src/visual/__screenshots__/` (pixelmatch,
-0.1% of pixels may differ: enough to catch a recolored 1 px divider). The
-first baselines were rendered in the development container, not in CI. If CI
-shows differences that are only anti-aliasing, take the `visual-diffs`
-artifact and commit its actual images, or run `npm run test:visual:update` on
-the CI image.
+0.1% of pixels may differ: enough to catch a recolored 1 px divider). Text
+anti-aliasing and glyph widths depend on the operating system, so the
+baselines are rendered in the pinned `mcr.microsoft.com/playwright` image that
+the CI `visual` job uses, and a run on another machine reports differences.
+Update them in that image (command in the test file's header comment). The
+test loads every font face first and fails if Inter is not active, so a
+screenshot never records the fallback font.
 
 ### Figma drift check needs a token (setup)
 
