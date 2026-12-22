@@ -97,7 +97,8 @@ function HoverAndFocusDemo() {
   )
 }
 
-const meta = { title: 'Foundations/Motion', parameters: { layout: 'padded' } } satisfies Meta
+// Foundations document tokens, not components: keep them out of the components manifest.
+const meta = { title: 'Foundations/Motion', tags: ['!manifest'], parameters: { layout: 'padded' } } satisfies Meta
 export default meta
 type Story = StoryObj<typeof meta>
 

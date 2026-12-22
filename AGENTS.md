@@ -1,0 +1,129 @@
+# AGENTS.md
+
+Instructions for coding agents working in this repository. People are welcome to read it too.
+
+## What this is
+
+A React 19 design system (`@joseebasanta/agentic-design-system`) built from the Figma
+file *Agentic Design System 1.1* (`jc3iyvFl45ESgrCMzprckl`). Storybook is the
+documentation: https://joseebasanta.github.io/agentic-design-system/
+
+For agents **using** the library in another product, the published docs are:
+
+- `llms.txt`: an index of components and guides
+- `llms-full.txt`: every component page with complete props and example code
+- `manifests/components.full.json`: props, descriptions and story snippets per component
+  (Storybook's own `manifests/components.json` holds the same data as `$ref` links)
+- `tokens.md`: every token with light and dark values
+
+All four are served at the Storybook URL above and rebuilt by `npm run build-storybook`.
+
+## Commands
+
+| Task | Command |
+| --- | --- |
+| Everything CI runs | `npm run verify` |
+| Browser tests (stories, play functions, axe) | `npm test`, or `npm test -- src/components/<Name>` |
+| Type check | `npm run typecheck` |
+| Lint (oxlint + Stylelint token rules) | `npm run lint` |
+| Component folder conventions | `npm run check:components` |
+| New component | `npm run new:component -- <Name> --category <actions\|forms\|layout\|feedback> --figma <node-id>` |
+| Regenerate tokens and `docs/tokens.md` | `npm run tokens:build` (CI runs `tokens:check`) |
+| Storybook | `npm run storybook` (dev), `npm run build-storybook` (static + agent docs) |
+| Library build and consumer smoke test | `npm run build:lib && npm run test:package` |
+| Compare Figma component properties with `figma/components.snapshot.json` | `FIGMA_TOKEN=… npm run figma:drift` (add `-- --update` to accept) |
+| Screenshot comparison of the Figma matrices | `npm run test:visual`, in the CI Playwright image (see the test file header); `test:visual:update` rewrites baselines |
+
+Run `npm run verify` before you commit. It must exit 0. If you changed how a
+component looks, also run `npm run test:visual`; update the baselines only for an
+intended change and say so in the commit message.
+
+## Rules
+
+1. **API conventions** are in `docs/api-conventions.md`. The label is `children`
+   (form controls take `label`), actions are `onClick`, navigation is `href`, and
+   `href` decides `<a>` versus `<button>`. Do not add `as`, `behavior`, `variant`
+   (except Divider) or `onAction`.
+2. **Tokens only.** CSS uses `var(--ads-*)` for color, spacing, radius and shadow.
+   Stylelint rejects raw values. Text styles are `ads-type-*` classes. See
+   `docs/tokens.md`.
+3. **Accessibility is a test.** Every story runs axe with `test: 'error'`. Never
+   disable a rule globally. A tracked exception is scoped to one story, names the
+   issue in a comment and is recorded in `DECISIONS.md`.
+4. **Usage mistakes warn, never throw.** Put checks TypeScript cannot express in
+   `<Name>.contract.ts` and report them with `devWarn`.
+5. **Stories import from the package name** (`@joseebasanta/agentic-design-system`),
+   which is aliased to `src/index.ts`. So do examples.
+6. **Differences from Figma are documented.** Each one gets a line in the
+   component MDX "Figma" section and a reason in `DECISIONS.md`.
+7. **Do not publish** to npm or write to Figma (Code Connect, variables) unless the
+   owner asks.
+
+## Component folder
+
+Start with `npm run new:component -- <Name> --category forms --figma 266:5251`. It
+writes the folder below, registers the component in `src/index.ts`, the README
+table, `componentPages` and `DECISIONS.md`, and leaves a TODO wherever Figma
+decides the answer. `npm run check:components` (part of `verify`) fails while a
+folder breaks these conventions. `src/components/TextInput` is the most complete
+example.
+
+```
+src/components/<Name>/
+  <Name>.tsx            component; JSDoc on every prop, @default on its own line, an @example
+  <Name>.defaults.ts    runtime defaults; Storybook's Default column reads them
+  <Name>.contract.ts    get<Name>Issues(props): string[] for devWarn
+  <Name>.css            tokens only; prefix classes with ads-<name>
+  <Name>.stories.tsx    title 'Components/<Name>', tags [status, category], play tests
+  <Name>.stories.css    story layout only (not linted)
+  <Name>.mdx            Purpose, Import, Use when, Don't use when, Do / Don't, Props,
+                        Examples, Accessibility, Figma
+  examples/             real components a product can copy, importing only the package
+  index.ts              public exports
+```
+
+Fill in every TODO, add the component to `src/visual/components.visual.test.tsx`
+once it matches Figma, then run `npm run test:visual:update` and `npm run verify`.
+
+Story tags: status `stable` or `beta`, and a category (`actions`, `forms`,
+`layout`, `feedback`). Foundation pages carry `!manifest` so only components appear
+in the components manifest.
+
+## Figma
+
+Read with the Figma MCP tools (`get_design_context`, `get_variable_defs`,
+`get_screenshot`). Component sets used so far:
+
+| Component | Figma node |
+| --- | --- |
+| Button / IconButton | Buttons [1.1] |
+| FancyButton | 181:5291 |
+| LinkButton | 168:4889 |
+| ProviderAuthButton | Social Buttons [1.1] |
+| TextInput | 266:5251 |
+| Checkbox | 227:2002 (Checkbox Label 231:4897) |
+| Divider | 414:4401 |
+| Alert | 169:2399 |
+
+`.github/workflows/figma-drift.yml` runs the drift check weekly. When Figma adds,
+removes or renames a property or variant option, update the component, its MDX
+Figma table and `DECISIONS.md`, then refresh the snapshot. `new:component --figma`
+adds the new component's node to the snapshot with no properties; run
+`npm run figma:drift -- --update` once to record them.
+
+Figma strokes sit inside the frame; subtract 1 px from CSS padding when you add a
+border, or draw it as an inset shadow. Check text contrast: several Figma pairs are
+below 4.5:1 (see `DECISIONS.md`).
+
+## Environment notes
+
+- Storybook tests run in Chromium through Vitest browser mode with Playwright.
+- TypeScript is installed twice: `tsc` is TypeScript 7 (`@typescript/native`), and the
+  `typescript` package is TypeScript 6, because Storybook 11 reads component types through
+  the compiler API that TypeScript 7 does not ship. Upgrade both together.
+- With `npm run storybook` running, the Storybook MCP server is at
+  http://localhost:6006/mcp (`@storybook/addon-mcp`): it lists components and returns
+  their docs, props and story URLs. `.mcp.json` registers it for MCP clients that
+  read project config.
+- `tsconfig.json` repeats the package path aliases so the Storybook manifest resolves
+  source files instead of `dist/`.

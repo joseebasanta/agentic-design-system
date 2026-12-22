@@ -10,6 +10,10 @@
 
     /* Bundler mode */
     "moduleResolution": "bundler",
+    "paths": {
+      "@joseebasanta/agentic-design-system": ["./src/index.ts"],
+      "@joseebasanta/agentic-design-system/tokens": ["./src/tokens/index.ts"]
+    },
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
     "moduleDetection": "force",

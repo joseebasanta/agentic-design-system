@@ -1,0 +1,122 @@
+/**
+ * Visual regression for the Figma matrices and theme pages.
+ *
+ *   npm run test:visual            compare with the committed baselines
+ *   npm run test:visual:update     accept the current rendering as the new baseline
+ *
+ * Baselines are rendered in the CI image (mcr.microsoft.com/playwright, version in
+ * .github/workflows/ci.yml). Text anti-aliasing depends on the operating system's
+ * font stack, so compare in that image:
+ *
+ *   docker run --rm -v "$PWD":/work -w /work mcr.microsoft.com/playwright:v1.65.1-noble \
+ *     sh -c "npm ci && npm run test:visual"
+ *
+ * Up to 0.1% of pixels may differ; layout, color and missing-icon changes do not pass.
+ */
+import { createRoot } from 'react-dom/client'
+import type { Root } from 'react-dom/client'
+import { act } from 'react'
+import type { ComponentType } from 'react'
+import { afterEach, describe, expect, test } from 'vitest'
+import { page } from 'vitest/browser'
+import { composeStories } from '@storybook/react-vite'
+import '../index.css'
+import * as AlertStories from '../components/Alert/Alert.stories'
+import * as ButtonStories from '../components/Button/Button.stories'
+import * as CheckboxStories from '../components/Checkbox/Checkbox.stories'
+import * as DividerStories from '../components/Divider/Divider.stories'
+import * as FancyButtonStories from '../components/FancyButton/FancyButton.stories'
+import * as LinkButtonStories from '../components/LinkButton/LinkButton.stories'
+import * as ProviderAuthButtonStories from '../components/ProviderAuthButton/ProviderAuthButton.stories'
+import * as TextInputStories from '../components/TextInput/TextInput.stories'
+
+// Tell React this is a test environment so act() flushes without warnings.
+;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
+
+const alert = composeStories(AlertStories)
+const button = composeStories(ButtonStories)
+const checkbox = composeStories(CheckboxStories)
+const divider = composeStories(DividerStories)
+const fancyButton = composeStories(FancyButtonStories)
+const linkButton = composeStories(LinkButtonStories)
+// The union props of ProviderAuthButton defeat composeStories' typing; the stories are plain components here.
+const providerAuthButton = composeStories(ProviderAuthButtonStories) as unknown as Record<string, ComponentType>
+const textInput = composeStories(TextInputStories)
+
+const cases = {
+  'alert-small': alert.MatrixSmall,
+  'alert-large': alert.MatrixLarge,
+  'alert-themes': alert.ThemeSurfaces,
+  'button-medium': button.MatrixMedium,
+  'button-sizes': button.Sizes,
+  'checkbox-states': checkbox.StateMatrix,
+  'checkbox-themes': checkbox.ThemeSurfaces,
+  'divider-variants': divider.Variants,
+  'fancy-button-states': fancyButton.StateMatrix,
+  'fancy-button-themes': fancyButton.ThemeSurfaces,
+  'link-button-states': linkButton.StateMatrix,
+  'link-button-themes': linkButton.ThemeSurfaces,
+  'provider-auth-button-profiles': providerAuthButton.ProviderProfiles,
+  'text-input-states': textInput.StateMatrix,
+  'text-input-themes': textInput.ThemeSurfaces,
+}
+
+let root: Root | undefined
+afterEach(() => {
+  act(() => root?.unmount())
+  document.body.replaceChildren()
+})
+
+/** Wait until fonts are loaded and every icon mask has a URL. */
+async function settled() {
+  // document.fonts.ready only waits for faces already requested, and a face is
+  // requested at first layout. Load every declared face so a screenshot never
+  // catches the fallback font, then fail loudly if the system fonts are in use.
+  await Promise.all([...document.fonts].map((face) => face.load().catch(() => face)))
+  await document.fonts.ready
+  for (const font of ['400 14px "ADS Inter"', '500 14px "ADS Inter"', '500 14px "ADS Inter Display"']) {
+    expect(document.fonts.check(font), `${font} is loaded`).toBe(true)
+  }
+  await expect.poll(() => [...document.querySelectorAll<HTMLElement>('.ads-icon')]
+    .every((icon) => icon.style.maskImage !== '')).toBe(true)
+  await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+}
+
+// The pseudo-states addon does not run here, so "Hover" and "Focus-visible" columns
+// render the default state. This checks FancyButton's :hover with a real pointer.
+test('FancyButton changes under a real pointer', async () => {
+  const container = document.createElement('div')
+  container.dataset.colorScope = ''
+  document.body.append(container)
+  root = createRoot(container)
+  await act(async () => root!.render(<fancyButton.ChooseAnAppearance />))
+  const surface = (button: Element) => {
+    const { backgroundImage, backgroundColor } = getComputedStyle(button)
+    return backgroundImage + backgroundColor
+  }
+  for (const mode of ['light', 'dark']) {
+    container.dataset.colorMode = mode
+    for (const button of container.querySelectorAll('button')) {
+      await page.elementLocator(document.body).hover({ position: { x: 1, y: 1 } })
+      await Promise.all(button.getAnimations().map((animation) => animation.finished))
+      const rest = surface(button)
+      await page.elementLocator(button).hover()
+      await expect.poll(() => surface(button), { message: `${mode} ${button.textContent}` }).not.toBe(rest)
+    }
+  }
+})
+
+describe('visual regression', () => {
+  for (const [name, Story] of Object.entries(cases)) {
+    test(name, async () => {
+      const container = document.createElement('div')
+      // Width-filling components (Divider, TextInput) need room; matrices grow past it.
+      container.style.cssText = 'display: inline-block; min-width: 520px; padding: 16px; background: var(--ads-color-bg-white-0);'
+      document.body.append(container)
+      root = createRoot(container)
+      await act(async () => root!.render(<Story />))
+      await settled()
+      await expect.element(page.elementLocator(container)).toMatchScreenshot(name)
+    })
+  }
+})

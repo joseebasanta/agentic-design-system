@@ -1,0 +1,481 @@
+{
+  "fileKey": "jc3iyvFl45ESgrCMzprckl",
+  "checkedAt": "2026-12-20",
+  "source": "Figma MCP get_context_for_code_connect; refreshed by scripts/check-figma-drift.mjs --update",
+  "components": {
+    "Button": {
+      "node": "129:1422",
+      "name": "Buttons [1.1]",
+      "properties": {
+        "✏️ Edit Text": {
+          "type": "TEXT"
+        },
+        "➡️ Pick Right": {
+          "type": "INSTANCE_SWAP"
+        },
+        "➡️ Right Icon": {
+          "type": "BOOLEAN"
+        },
+        "⬅️ Left Icon": {
+          "type": "BOOLEAN"
+        },
+        "⬅️ Pick Left": {
+          "type": "INSTANCE_SWAP"
+        },
+        "🏵️ Style": {
+          "type": "VARIANT",
+          "options": [
+            "Filled",
+            "Ghost",
+            "Lighter",
+            "Stroke"
+          ]
+        },
+        "📌 State": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Disabled",
+            "Focus",
+            "Hover"
+          ]
+        },
+        "📏 Size": {
+          "type": "VARIANT",
+          "options": [
+            "2X-Small (28)",
+            "Medium (40)",
+            "Small (36)",
+            "X-Small (32)"
+          ]
+        },
+        "🔀 Change Icon": {
+          "type": "INSTANCE_SWAP"
+        },
+        "🔳 Only Icon": {
+          "type": "VARIANT",
+          "options": [
+            "Off",
+            "On"
+          ]
+        },
+        "🧩 Type": {
+          "type": "VARIANT",
+          "options": [
+            "Error",
+            "Neutral",
+            "Primary"
+          ]
+        }
+      }
+    },
+    "LinkButton": {
+      "node": "168:4889",
+      "name": "Link Buttons [1.1]",
+      "properties": {
+        "〰️ Underline": {
+          "type": "VARIANT",
+          "options": [
+            "Off",
+            "On"
+          ]
+        },
+        "✏️ Edit Text": {
+          "type": "TEXT"
+        },
+        "➡️ Pick Right": {
+          "type": "INSTANCE_SWAP"
+        },
+        "➡️ Right Icon": {
+          "type": "BOOLEAN"
+        },
+        "⬅️ Left Icon": {
+          "type": "BOOLEAN"
+        },
+        "⬅️ Pick Left": {
+          "type": "INSTANCE_SWAP"
+        },
+        "🏵️ Style": {
+          "type": "VARIANT",
+          "options": [
+            "Black",
+            "Error",
+            "Gray",
+            "Modifiable",
+            "Primary"
+          ]
+        },
+        "📌 State": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Disabled",
+            "Focus",
+            "Hover"
+          ]
+        },
+        "📏 Size": {
+          "type": "VARIANT",
+          "options": [
+            "Medium (20)",
+            "Small (16)"
+          ]
+        }
+      }
+    },
+    "ProviderAuthButton": {
+      "node": "180:4264",
+      "name": "Social Buttons [1.1]",
+      "properties": {
+        "✏️ Edit Text": {
+          "type": "TEXT"
+        },
+        "🎗️ Brand": {
+          "type": "VARIANT",
+          "options": [
+            "Apple",
+            "Dropbox",
+            "Facebook",
+            "Github",
+            "Google",
+            "Linkedin",
+            "X (Twitter)"
+          ]
+        },
+        "🏵️ Style": {
+          "type": "VARIANT",
+          "options": [
+            "Filled",
+            "Stroke"
+          ]
+        },
+        "📌 State": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Focus",
+            "Hover"
+          ]
+        },
+        "🔳 Only Icon": {
+          "type": "VARIANT",
+          "options": [
+            "Off",
+            "On"
+          ]
+        }
+      }
+    },
+    "TextInput": {
+      "node": "266:5251",
+      "name": "Text Input [1.1]",
+      "properties": {
+        "⌘ Shortcut": {
+          "type": "BOOLEAN"
+        },
+        "✏️ Edit Amount": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Card Number": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Date": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Email": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Emoji": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Link": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Password": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Phone": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Search": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Text": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Website": {
+          "type": "TEXT"
+        },
+        "➡️ Pick Right": {
+          "type": "INSTANCE_SWAP"
+        },
+        "➡️ Right Icon": {
+          "type": "BOOLEAN"
+        },
+        "➡️ Select Icon": {
+          "type": "INSTANCE_SWAP"
+        },
+        "⬅️ Left Icon": {
+          "type": "BOOLEAN"
+        },
+        "⬅️ Pick Left": {
+          "type": "INSTANCE_SWAP"
+        },
+        "🏁 Suffix": {
+          "type": "BOOLEAN"
+        },
+        "💡 Hint Text": {
+          "type": "BOOLEAN"
+        },
+        "💪 Strength": {
+          "type": "BOOLEAN"
+        },
+        "💳 Card Provider": {
+          "type": "BOOLEAN"
+        },
+        "💳 Pick Provider": {
+          "type": "INSTANCE_SWAP"
+        },
+        "📌 State": {
+          "type": "VARIANT",
+          "options": [
+            "Disabled",
+            "Error",
+            "Filled",
+            "Focus",
+            "Hover",
+            "Placeholder"
+          ]
+        },
+        "📏 Size": {
+          "type": "VARIANT",
+          "options": [
+            "Medium (40)",
+            "Small (36)",
+            "X-Small (32)"
+          ]
+        },
+        "🔖 Label": {
+          "type": "BOOLEAN"
+        },
+        "🧩 Type": {
+          "type": "VARIANT",
+          "options": [
+            "🌐 Website",
+            "💌 Email",
+            "💰 Amount",
+            "💳 Card",
+            "📂 Basic",
+            "📅 Date",
+            "📞 Phone",
+            "🔍 Search",
+            "🔒 Password",
+            "🔘 Button",
+            "🔽 Dropdown",
+            "🙂 Emoji"
+          ]
+        },
+        "🙂 Select Emoji": {
+          "type": "INSTANCE_SWAP"
+        }
+      }
+    },
+    "Checkbox": {
+      "node": "227:2002",
+      "name": "Checkbox [1.1]",
+      "properties": {
+        "❓ Indeterminate": {
+          "type": "VARIANT",
+          "options": [
+            "Off",
+            "On"
+          ]
+        },
+        "📌 State": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Disabled",
+            "Focused",
+            "Hover"
+          ]
+        },
+        "🟢 Active": {
+          "type": "VARIANT",
+          "options": [
+            "Off",
+            "On"
+          ]
+        }
+      }
+    },
+    "CheckboxLabel": {
+      "node": "231:4897",
+      "name": "Checkbox Label [1.1]",
+      "properties": {
+        "✏️ Edit Description": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Label": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Sublabel": {
+          "type": "TEXT"
+        },
+        "🎖️ Badge": {
+          "type": "BOOLEAN"
+        },
+        "💬 Sublabel": {
+          "type": "BOOLEAN"
+        },
+        "📝 Description": {
+          "type": "VARIANT",
+          "options": [
+            "Off",
+            "On"
+          ]
+        },
+        "🔄 Flip": {
+          "type": "VARIANT",
+          "options": [
+            "Off",
+            "On"
+          ]
+        },
+        "🔗 Link Button": {
+          "type": "BOOLEAN"
+        },
+        "🟢 Active": {
+          "type": "VARIANT",
+          "options": [
+            "Off",
+            "On"
+          ]
+        }
+      }
+    },
+    "Divider": {
+      "node": "414:4401",
+      "name": "Content Divider [1.1]",
+      "properties": {
+        "✏️ Edit Text": {
+          "type": "TEXT"
+        },
+        "🧩 Type": {
+          "type": "VARIANT",
+          "options": [
+            "Icon Button",
+            "Icon Button Group",
+            "Line",
+            "Line Spacing",
+            "Solid Text Divider",
+            "Text & Line Divider",
+            "Text Button",
+            "Text Button Group",
+            "Text Divider"
+          ]
+        }
+      }
+    },
+    "Alert": {
+      "node": "169:2399",
+      "name": "Alert & Notification & Toast [1.1]",
+      "properties": {
+        "✏️ Edit Description": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Text": {
+          "type": "TEXT"
+        },
+        "✖️ Dismiss Icon": {
+          "type": "BOOLEAN"
+        },
+        "✨ Status": {
+          "type": "VARIANT",
+          "options": [
+            "ℹ️ Information",
+            "✴️ Warning",
+            "❇️ Success",
+            "🆘 Error",
+            "🚀 Feature"
+          ]
+        },
+        "⬅️ Left Icon": {
+          "type": "BOOLEAN"
+        },
+        "⬅️ Pick Left": {
+          "type": "INSTANCE_SWAP"
+        },
+        "🏵️ Style": {
+          "type": "VARIANT",
+          "options": [
+            "Filled",
+            "Light",
+            "Lighter",
+            "Stroke"
+          ]
+        },
+        "👀 Double Link": {
+          "type": "BOOLEAN"
+        },
+        "📏 Size": {
+          "type": "VARIANT",
+          "options": [
+            "Large",
+            "Small (36)",
+            "X-Small (32)"
+          ]
+        },
+        "🔗 Link Button": {
+          "type": "BOOLEAN"
+        }
+      }
+    },
+    "FancyButton": {
+      "node": "181:5291",
+      "name": "Fancy Buttons [1.1]",
+      "properties": {
+        "✏️ Edit Text": {
+          "type": "TEXT"
+        },
+        "➡️ Pick Right": {
+          "type": "INSTANCE_SWAP"
+        },
+        "➡️ Right Icon": {
+          "type": "BOOLEAN"
+        },
+        "⬅️ Left Icon": {
+          "type": "BOOLEAN"
+        },
+        "⬅️ Pick Left": {
+          "type": "INSTANCE_SWAP"
+        },
+        "📌 State": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Disabled",
+            "Hover"
+          ]
+        },
+        "📏 Size": {
+          "type": "VARIANT",
+          "options": [
+            "Medium (40)",
+            "Small (36)",
+            "X-Small (32)"
+          ]
+        },
+        "🧩 Type": {
+          "type": "VARIANT",
+          "options": [
+            "Basic",
+            "Destructive",
+            "Neutral",
+            "Primary"
+          ]
+        }
+      }
+    }
+  }
+}

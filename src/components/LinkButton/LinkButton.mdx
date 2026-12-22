@@ -3,141 +3,123 @@ import * as LinkStories from './LinkButton.stories'
 
 <Meta of={LinkStories} name="Docs" />
 
-# Link Buttons
+# LinkButton
 
-Use Link Buttons for a visibly labeled interaction that belongs with contextual content or supports a larger task. Choose navigation for a destination and action for an operation in the current context. Use the existing Button for a dominant task or a consequential final confirmation. Use IconButton for an action expressed only through an icon.
+A visibly labeled, text-weight interaction for contextual navigation or a secondary action inside content. Pass `href` to navigate (renders an anchor) or `onClick` without `href` for an operation in the current context (renders a native button).
 
-The Figma source is **Link Buttons [1.1]**. This page implements the reviewed definition, including explicit semantics, revised defaults, keyboard focus, loading, wrapping labels, and accessible foreground mappings.
-
-[Figma component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=168-4889) · [Figma guidelines](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=2972-34716) · [Figma examples](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=167874-112993)
-
-## Choose the behavior first
-
-- **Navigation** requires a real `href` and renders an anchor. Use labels such as “Compare plans” and “Read the guide”. Enter follows the destination. Browser link menus, copy destination, and opening another tab remain available.
-- **Action** requires `behavior="action"` and `onAction`, and renders a button. Use labels such as “Resend link” and “Show details”. Enter and Space activate it. HTML `type` defaults to `button`.
-- Choose the element from its function. A control that changes data, opens a dialog, or expands content uses action behavior. An expansion should also provide `aria-expanded` and `aria-controls`.
-- Opening another tab is explicit through native `target="_blank"`. Explain the change of context, for example through `aria-describedby`. The component adds `noopener noreferrer`.
-
-<Canvas of={LinkStories.ContextualNavigation} />
-<Canvas of={LinkStories.NativeLinkBehavior} />
-<Canvas of={LinkStories.LocalAction} />
+## Import
 
 ```tsx
-<LinkButton label="Compare plans" href="/plans" />
-
-<LinkButton
-  behavior="action"
-  label="Show details"
-  onAction={() => setExpanded(!expanded)}
-  aria-expanded={expanded}
-  aria-controls="project-details"
-/>
+import { LinkButton } from '@joseebasanta/agentic-design-system'
+import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
 ```
 
-## Choose appearance and emphasis
+For client-side routing, wrap the app in `AdsProvider linkComponent={YourRouterLink}`; links then render through it.
 
-- **Primary** makes contextual navigation and secondary actions discoverable. It is the default.
-- **Gray** suits auxiliary interactions in places that already communicate interactivity.
-- **Black** provides stronger neutral contrast.
-- **Error** identifies a destructive action. Use an explicit consequence in its label. The owning flow provides confirmation for consequential destruction. Navigation cannot use Error.
-- **Inverse** belongs on approved dark surfaces. It replaces Figma's unrestricted Modifiable option with a documented surface pairing.
+## Use when
 
-A failed request keeps the original action appearance. Explain the failure near the affected content and allow retry. Color selection does not determine authorization, business rules, or whether an operation is reversible.
+- A link inside a sentence or beside content: “Compare plans”, “Read the guide”, “Forgot password?”.
+- A secondary, low-emphasis action in context: “Resend link”, “Show details”.
+- The entry point to a review flow for a destructive action (`appearance="error"`, actions only).
 
-<Canvas of={LinkStories.AppearanceChoices} />
-<Canvas of={LinkStories.DestructiveEntryPoint} />
+## Don't use when
 
-## Keep interaction recognizable
+| Situation | Use instead |
+| --- | --- |
+| The dominant action of a form or page, or the final confirmation of a destructive step | `Button` |
+| An action shown only as an icon | `IconButton` with `aria-label` |
+| Signing in or up through Google, Apple, GitHub and similar | `ProviderAuthButton` |
+| Navigation styled as a large button | `Button` is for actions; keep navigation a `LinkButton` |
 
-The label is always underlined by default. Use this treatment inside sentences. The optional `underline="interaction"` treatment adds an underline on hover and keyboard focus, and belongs in standalone contexts whose layout already communicates interactivity.
-
-Keyboard focus adds a 2 px outline with 2 px separation around the complete control. Hover and focus arise from real interaction. The States story uses the project's pseudo-states addon to display them together. The pressed state retains the normal interaction treatment. Navigation has a consistent visited appearance.
-
-Medium uses Inter Medium 14/20 px with −0.6% tracking and 20 px icons. Small uses 12/16 px with zero tracking and 16 px icons. Both sizes have a 24 px minimum interaction height. A narrow layout wraps complete labels and increases height without shrinking the text. Allow sufficient space for the focus outline around every control.
-
-<Canvas of={LinkStories.StateMatrix} />
-<Canvas of={LinkStories.LabelsAndIcons} />
-
-The 24 px minimum is the standalone target policy for this implementation. It can increase the line box when embedded in prose. WCAG permits an inline-text exception, but the component currently keeps the larger target in both contexts. Supply icons at the documented size and keep the label visible. All icon slots are decorative to assistive technology.
-
-## Handle unavailable and pending actions
-
-Use `disabled` when an interaction is unavailable. It leaves the tab order and blocks activation. A disabled navigation control removes `href`, including browser-menu and modified-click access to its destination. Explain the reason and the next step nearby. Changing availability does not deliberately move focus.
-
-Use controlled `loading` for an action already running. The action stays focusable, exposes `aria-busy` and `aria-disabled`, blocks duplicate click and keyboard activation, and announces `loadingMessage` through a polite status region. A spinner replaces the content visually while the original label and layout stay available. Reduced motion stops spinner rotation and color transitions.
-
-The owning flow sets loading before awaiting work, guards concurrent calls synchronously, and reports success or failure. A returned Promise alone does not enable loading. Guard the form's submit handler too when using `type="submit"`. Server-side duplicate protection belongs to the application where required.
-
-<Canvas of={LinkStories.Unavailable} />
-<Canvas of={LinkStories.AsyncAction} />
+## Do / Don't
 
 ```tsx
-<LinkButton
-  behavior="action"
-  label="Resend link"
-  onAction={resendLink}
-  loading={sending}
-  loadingMessage="Resending your sign-in link."
-/>
+// Do: a real destination renders an anchor
+<LinkButton href="/forgot-password">Forgot password?</LinkButton>
+
+// Do: an operation renders a button; you own loading
+<LinkButton onClick={resendLink} loading={sending} loadingMessage="Resending your sign-in link.">
+  Resend link
+</LinkButton>
+
+// Do: an expander exposes its state
+<LinkButton onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="details">
+  {open ? 'Hide details' : 'Show details'}
+</LinkButton>
+
+// Don't: placeholder destination for an operation
+<LinkButton href="#" onClick={resendLink}>Resend link</LinkButton>
+
+// Don't: navigate from a click handler (loses open-in-new-tab, copy link)
+<LinkButton onClick={() => router.push('/plans')}>Compare plans</LinkButton>
+
+// Don't: error appearance on a link (renders as primary, with a dev warning)
+<LinkButton href="/delete" appearance="error">Delete workspace</LinkButton>
 ```
 
-## Mistakes, reasons, and alternatives
-
-<div className="link-story-table-scroll">
-<table className="link-story-table">
-  <thead><tr><th scope="col">Mistake</th><th scope="col">Why it causes trouble</th><th scope="col">Use instead</th></tr></thead>
-  <tbody>
-    <tr><th scope="row">Resending through an anchor with href="#"</th><td>Communicates a destination while executing an operation</td><td>Action behavior with onAction</td></tr>
-    <tr><th scope="row">Navigating through an action click handler</th><td>Loses browser link interactions and destination discovery</td><td>Navigation with a real href</td></tr>
-    <tr><th scope="row">“Click here” or an empty label</th><td>Provides little or no destination or action information</td><td>A visible label such as “Read the recovery guide”</td></tr>
-    <tr><th scope="row">An icon-only Link Button</th><td>Removes the visible label required by this family</td><td>IconButton with an accessible action name</td></tr>
-    <tr><th scope="row">Interaction-only underline inside prose</th><td>Makes the interaction harder to discover before hovering</td><td>The default permanent underline</td></tr>
-    <tr><th scope="row">Changing a failed Resend action to Error</th><td>Changes its meaning to destructive</td><td>Preserve appearance and show the delivery error nearby</td></tr>
-    <tr><th scope="row">Immediate high-impact deletion from small text</th><td>Makes the consequence easy to miss</td><td>A review or confirmation flow with a labeled final Button</td></tr>
-    <tr><th scope="row">Inverse on a light background</th><td>White text loses contrast</td><td>Primary, Gray, or Black on the main light surface</td></tr>
-    <tr><th scope="row">Disabling an action while its request runs</th><td>Removes it from sequential keyboard navigation</td><td>Loading alone with a specific progress announcement</td></tr>
-    <tr><th scope="row">Assuming async onAction handles progress</th><td>The component does not own the request lifecycle</td><td>Controlled loading and a synchronous request guard</td></tr>
-    <tr><th scope="row">Truncating a long action name</th><td>Can hide its destination or consequence</td><td>Allow full labels to wrap and adjust the surrounding layout</td></tr>
-    <tr><th scope="row">Nesting a button or link in an icon slot</th><td>Creates conflicting interactive controls</td><td>Decorative icons inside one shared interaction</td></tr>
-  </tbody>
-</table>
-</div>
-
-## Component and prop reference
+## Props
 
 <Description of={LinkStories} />
 <ArgTypes of={LinkStories} />
 
-Runtime defaults come from `LinkButton.defaults.ts`. The Playground-only icon selectors map names to actual Icon components. The component accepts `leadingIcon` and `trailingIcon` slots. Native attributes, refs, descriptions, and event handlers correspond to the selected element. The visible label supplies the accessible name.
-
-TypeScript requires a destination string for the navigation contract through the required `href` property, and a handler for the action contract. Runtime validation additionally rejects empty labels, empty or placeholder destinations, Error navigation, mixed href/onAction configurations, and simultaneous disabled/loading. TypeScript excludes loading props from navigation. Use the action's `onAction` handler for activation and its native capture handlers for cancellation.
+- `href` present → anchor. `href` absent → `<button type="button">` that requires `onClick`.
+- `loading`, `loadingMessage` and `type` apply to actions only; TypeScript rejects them on links.
+- `className`, `style`, refs, native attributes and event handlers pass to the rendered element.
+- In development the component warns (never throws) about empty labels, `href="#"`, error links, and disabled + loading together.
 
 <Canvas of={LinkStories.NavigationPlayground} />
 <Controls of={LinkStories.NavigationPlayground} />
 <Canvas of={LinkStories.ActionPlayground} />
 <Controls of={LinkStories.ActionPlayground} />
 
-## Source fidelity and reviewed extensions
+## Appearance
 
-- **Observed in Figma** — 80 combinations across five styles, four states, two sizes, and two underline values. Both icon toggles start on. Default text is “Link Button”, Style is Gray, Size is Medium, and Underline is Off. The component and variant descriptions are empty.
-- **Retained geometry** — typography, icon dimensions, 4 px content gaps, content-driven width, and the unfilled appearance. Geometry maps to the existing typography, spacing, radius, and motion foundations.
-- **Reviewed defaults** — Primary, permanent underline, no icons, a caller-supplied label, and navigation behavior. The label has no placeholder default.
-- **Reviewed behavior** — separate native semantics, a distinct keyboard outline, 24 px target minimum, wrapping labels, guarded disabled behavior, and controlled action progress.
-- **Reviewed color mappings** — Error uses red/700 and red/800 in Light, and red/300 and red/200 in Dark. Primary in Orange and Sky uses darker foreground shades in Light. Primary in Dark uses brand/300 and brand/200. These component mappings leave the source palette intact and make active text readable on the main surface.
-- **Modifiable mapping** — Inverse uses the fixed white token on an approved dark background. Additional colors require a reviewed semantic pairing.
-- **Local documentation discrepancy** — Iconography previously described all LinkButton slots as 16 px. Medium uses 20 px and Small uses 16 px, matching Figma.
+- **primary** (default): discoverable contextual interaction.
+- **neutral**: auxiliary, where the layout already signals interactivity.
+- **strong**: neutral with higher contrast.
+- **error**: destructive action entry point. Actions only; name the consequence.
+- **inverse**: only on an approved dark surface.
 
+A failed request keeps the original appearance; report the failure nearby.
+
+<Canvas of={LinkStories.AppearanceChoices} />
+
+## Examples
+
+<Canvas of={LinkStories.ContextualNavigation} />
+<Canvas of={LinkStories.NativeLinkBehavior} />
+<Canvas of={LinkStories.LocalAction} />
+
+The async example is a real component, `examples/ResendLinkAction.tsx`, importing only from the package:
+
+<Canvas of={LinkStories.AsyncAction} />
+<Canvas of={LinkStories.DestructiveEntryPoint} />
+<Canvas of={LinkStories.Unavailable} />
+<Canvas of={LinkStories.LabelsAndIcons} />
+<Canvas of={LinkStories.StateMatrix} />
 <Canvas of={LinkStories.ThemeSurfaces} />
+<Canvas of={LinkStories.RefAndNativeEvents} />
 
-## References and verification
+## Accessibility
 
-Figma supplies the visual observations and examples. The component review supplies the purpose, appearance meanings, defaults, restrictions, and loading policy. The references below support the relevant accessibility behavior.
+- The visible label is the accessible name; icons are decorative. Match icons to the size: 20 px for medium, 16 px for small.
+- Keep `underline="always"` inside prose. `interaction` underlines on hover and focus only.
+- Keyboard focus shows a 2 px outline with 2 px offset. Minimum target height is 24 px.
+- `disabled` removes the control from the tab order; a disabled link also drops `href`. Explain why nearby with `aria-describedby`.
+- `loading` keeps focus and the label, sets `aria-busy` and `aria-disabled`, blocks repeated activation and announces `loadingMessage` politely. Set it before awaiting work.
+- `target="_blank"` adds `noopener noreferrer`; describe the new tab in text.
+- Labels wrap at narrow widths; never truncate.
 
-- [WAI Link pattern](https://www.w3.org/WAI/ARIA/apg/patterns/link/) supports native destination semantics and keyboard activation.
-- [WAI Button pattern](https://www.w3.org/WAI/ARIA/apg/patterns/button/) supports action semantics, names, Enter, and Space.
-- [WCAG focus visible](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html) supports the distinct keyboard indicator.
-- [WCAG use of color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html) informs link recognition beyond color.
-- [WCAG target size](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) informs the minimum target and inline exception.
-- [WCAG text contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) informs active foreground mappings.
+## Figma
 
-Story interaction checks cover native semantics, navigation, keyboard focus, disabled guards, action activation, retained loading dimensions and names, duplicate prevention, failure/retry, decorative icons, long labels, refs, and event cancellation. Storybook's Accessibility panel runs with errors enabled for this component.
+Source: **Link Buttons [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=168-4889) · [guidelines](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=2972-34716) · [examples](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=167874-112993)
+
+| Figma property | Code |
+| --- | --- |
+| Style = Primary / Gray / Black / Error / Modifiable | `appearance` = `primary` / `neutral` / `strong` / `error` / `inverse` |
+| Size = Medium / Small | `size` = `medium` / `small` |
+| Underline = On / Off | `underline` = `always` / `interaction` |
+| State = Disabled | `disabled` |
+| Leading / Trailing icon | `leadingIcon` / `trailingIcon` |
+
+Differences from Figma (reasons in `DECISIONS.md`): defaults are primary with a permanent underline and no icons; behavior follows `href`; loading, a focus outline, a 24 px target, wrapping labels and darker error/orange/sky foregrounds were added for accessibility.

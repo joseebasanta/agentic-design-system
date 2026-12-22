@@ -109,7 +109,8 @@ function ShadowComparison() {
   )
 }
 
-const meta = { title: 'Foundations/Shadows', parameters: { layout: 'padded' } } satisfies Meta
+// Foundations document tokens, not components: keep them out of the components manifest.
+const meta = { title: 'Foundations/Shadows', tags: ['!manifest'], parameters: { layout: 'padded' } } satisfies Meta
 export default meta
 type Story = StoryObj<typeof meta>
 

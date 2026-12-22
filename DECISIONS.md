@@ -1,0 +1,274 @@
+# Decisions and known issues
+
+Review history and rationale live here so component docs can stay focused on
+rules. Agents: you do not need this file to use the components.
+
+## Known issues
+
+### Token naming: primary-dark vs primary-darker (open)
+
+In Figma and in `tokens/colors.tokens.json`, `primary-dark` is the darkest shade
+(blue-800) and `primary-darker` is lighter (blue-700). Code keeps the Figma names so
+design and code match. Renaming needs a design decision; until then use the hex in
+`docs/tokens.md` when choosing between them.
+
+### Button contrast (open)
+
+Figma's source colors put three Button combinations below the 4.5:1 text
+contrast minimum in the default Light/Blue/Gray theme:
+
+| Combination | Ratio |
+| --- | --- |
+| `appearance="error" visualStyle="filled"` (white label) | ≈3.65:1 |
+| `appearance="error" visualStyle="lighter"` | ≈3.19:1 |
+| `appearance="primary" visualStyle="lighter"` | ≈4.49:1 |
+
+The colors stay as designed until the design source is updated. The
+Accessibility addon runs with `test: 'error'` globally; only the Button stories
+that reproduce these colors disable the `color-contrast` rule
+(`knownContrastIssue` in `Button.stories.tsx`).
+
+### Visual baselines are rendered in the CI image
+
+`src/visual/components.visual.test.tsx` compares the Figma state matrices of
+every component against PNGs in `src/visual/__screenshots__/` (pixelmatch,
+0.1% of pixels may differ: enough to catch a recolored 1 px divider). Text
+anti-aliasing and glyph widths depend on the operating system, so the
+baselines are rendered in the pinned `mcr.microsoft.com/playwright` image that
+the CI `visual` job uses, and a run on another machine reports differences.
+Update them in that image (command in the test file's header comment). The
+test loads every font face first and fails if Inter is not active, so a
+screenshot never records the fallback font.
+
+### Figma drift check needs a token (setup)
+
+`scripts/check-figma-drift.mjs` compares the property definitions of the eight
+Figma component sets the code implements (variants and options, text, boolean
+and instance-swap properties) with `figma/components.snapshot.json`, and the
+`Figma drift` workflow runs it every Monday. The snapshot was taken on
+2026-12-20 through the Figma MCP server. It checks component APIs only: colors
+and other variables are not compared, because Figma's Variables REST API needs
+an Enterprise plan. Until the owner adds a `FIGMA_TOKEN` repository secret, the
+workflow passes without checking anything.
+
+### Storybook 11 and TypeScript 6 (2026-12)
+
+Storybook 11 builds the component manifest with react-component-meta, which
+needs the TypeScript compiler API. TypeScript 7 does not ship it, so the
+`typescript` package is TypeScript 6 and `tsc` comes from `@typescript/native`
+(TypeScript 7), as Storybook's own notice recommends. react-component-meta
+expands type aliases, so `scripts/build-agent-docs.mjs` shortens unions longer
+than 30 members (the icon names) to five members and a count in
+`components.full.json` and `llms-full.txt`.
+
+### Code Connect not set up (blocked)
+
+Figma's Code Connect mappings are saved in the component's library. The Figma
+MCP server reports that the components in this file cannot be connected
+("require edit access to that library"), so no `.figma.ts` templates were
+written: they could not be validated or published. To enable it, publish the
+file as a team library on an Organization or Enterprise plan, then map each
+component (Figma nodes are listed in `AGENTS.md`).
+
+## API conventions (2026-12)
+
+All interactive components share one vocabulary (see `docs/api-conventions.md`):
+the label is `children`, an action is `onClick`, navigation is `href`. Whether
+a component renders `<a>` or `<button>` follows from `href`. The earlier
+`label`, `onAction` and `behavior` props on LinkButton and ProviderAuthButton
+were removed; passing them logs a development warning that names the
+replacement. LinkButton appearances `gray` and `black` were renamed `neutral`
+and `strong` to match Button. Usage problems are reported with `console.warn`
+in development and never thrown, so a mistake cannot take a product page down.
+
+## LinkButton (Figma: Link Buttons [1.1])
+
+- **Observed in Figma:** 80 combinations across five styles, four states, two
+  sizes and two underline values. Both icon toggles start on. Default text is
+  “Link Button”, Style is Gray, Size is Medium and Underline is Off. Component
+  and variant descriptions are empty.
+- **Kept:** typography, icon sizes (20 px medium, 16 px small), 4 px content
+  gaps, content-driven width and the unfilled appearance.
+- **Changed defaults:** primary, permanent underline, no icons, no placeholder
+  label. Permanent underline keeps links recognizable without relying on color.
+- **Added behavior:** native semantics from `href`, a keyboard outline, a 24 px
+  target minimum, wrapping labels, guarded disabled links and controlled
+  action progress.
+- **Color mappings:** error uses red/700 and red/800 in Light and red/300 and
+  red/200 in Dark. Primary in Orange and Sky uses darker foreground shades in
+  Light; primary in Dark uses brand/300 and brand/200. These meet 4.5:1 on the
+  main surface without changing the palette.
+- **Modifiable → inverse:** fixed white token on an approved dark background.
+- **Docs fix:** Iconography previously described all LinkButton icon slots as
+  16 px; medium is 20 px, matching Figma.
+
+## ProviderAuthButton (Figma: Social Buttons [1.1])
+
+- **Observed in Figma:** seven brands, Filled/Stroke, Default/Hover/Focus and
+  two icon modes (84 combinations). Default is Apple/Filled/Default/labeled with
+  “Login with Brand”. Samples are 40 px high; the 166 px width is placeholder
+  geometry. The page prose says five brands while the set contains seven; the
+  set wins.
+- **Renamed** to ProviderAuthButton: it starts authentication, it is not a
+  social-sharing control. Provider and label are required with no defaults, so
+  a product never ships Apple or placeholder text by accident.
+- **Filled deferred:** white-label contrast is ≈3.75:1 (Google), ≈4.22:1
+  (Facebook) and ≈3.55:1 (Dropbox). The single standard treatment avoids those
+  pairings. Google uses its Light/Dark foreground, border and surface values
+  and a locally hosted Google Sans; Apple uses black/white profiles.
+- **Assets:** the original Figma glyphs are local SVGs at source size within 20 px
+  slots (provenance in `assets/README`). Apple, X and GitHub have Light/Dark
+  exports; Google keeps the color mark PNG with its white plate. Check current
+  provider brand rules before shipping a given integration.
+- **Sizing:** 44 px targets are a usability decision, above the WCAG AA 24 px
+  minimum.
+- **Motion:** the source 200 ms ease-out dissolve maps to the Fast duration
+  token for boundary feedback; reduced motion disables it.
+- **Out of scope:** enabled providers, endpoints, credentials, SDKs, scopes and
+  account-creation policy belong to the application.
+- **References:** WAI Button and Link patterns; WCAG contrast, non-text contrast,
+  target size and status messages; Google, Apple and Dropbox branding guides.
+  AlignUI Social Button is an upstream reference only.
+
+## Button (Figma: Buttons [1.1])
+
+- **Observed in Figma:** 384 combinations across 3 appearances, 4 styles, 4
+  states, 4 sizes and 2 icon modes. Labels use Inter Medium 14/20 px, −0.6%
+  tracking. Component descriptions are empty; page-level guidance supplies the
+  prose. Figma prose says three sizes and a 32 px icon-only minimum, but the set
+  has four sizes down to 28 px; the set wins.
+- **Tokens:** medium corners use radius-10, other sizes radius-8. Figma padding
+  and gaps are literal values; the web styles map them to matching spacing
+  tokens (an implementation mapping, not a Figma binding).
+- **Motion:** Figma hover reactions use a 200 ms ease-out dissolve; the web
+  transitions color, border and shadow for 200 ms ease-out. Reduced motion
+  disables them.
+- **Added in the 3 Dec 2026 review:** action hierarchy, consequence-based
+  confirmation guidance, controlled loading with focus preservation and wrapping
+  labels. Button never performs requests or opens dialogs by itself.
+- **Added in the agent-readiness pass:** `fullWidth`, `className` merging,
+  self-contained CSS (no Tailwind utilities needed by consumers), shared Inter
+  font file.
+- **Migration from the starter API:** `variant="secondary"` →
+  `appearance="neutral" visualStyle="stroke"`. Sizes are medium, small, x-small
+  and 2x-small; the old large size has no equivalent. Use `IconButton` for a
+  square named action.
+- **References:** WAI Button pattern; Atlassian, GOV.UK and Carbon button guidance.
+
+## TextInput (Figma: Text Input [1.1])
+
+- **Built:** the Basic type with label, sublabel, required marker, hint, error,
+  leading and trailing icons, and three sizes (40/36/32). Email, password,
+  search, phone and URL are `type` values on the same component. Phone, card,
+  amount, website prefix, dropdown, inline button and emoji types are not built.
+- **Label prop:** form controls take `label`, not `children`, because an input
+  has no content. Added to `docs/api-conventions.md`.
+- **Border:** Figma draws a 1 px stroke inside the frame; CSS subtracts 1 px from
+  the padding so heights stay 40/36/32.
+- **Error text:** Figma uses `state-error-base` (#FB3748) for the 12 px error
+  message (≈3.6:1). Code uses red-700 in light mode and red-300 in dark mode
+  (the LinkButton error mapping) to reach 4.5:1. The icon and border keep the
+  base red.
+- **Placeholder:** keeps `text-soft-400` as in Figma. Placeholders are examples,
+  never labels; the contract warns when a placeholder repeats the label.
+- **Disabled hint:** stays `text-sub-600` so the reason for disabling stays readable.
+
+## Checkbox (Figma: Checkbox [1.1], Checkbox Label [1.1])
+
+- **Drawing:** the box is drawn with tokens (`bg-soft-200` ring, white inner box,
+  `primary-base` fill) instead of exported SVGs, so it follows color mode and
+  brand. Hover uses `bg-sub-300` / `primary-darker`, focus uses `primary-base` /
+  `primary-dark`, as in Figma. Note the source naming: `primary-dark` is blue-800
+  (#1F3BAD) and `primary-darker` is blue-700 (#2547D0), so "darker" is the lighter
+  shade. Confirmed against the Figma variables; the tokens match Figma. The check and minus glyphs are the exact Figma
+  paths, used as CSS masks.
+- **Inner shadow:** Figma's `0 2px 2px #1B1C1D1F` has no token; code uses
+  `alpha-black-alpha-10`, which is visually the same at 13 px.
+- **Focus:** Figma's focus state only recolors the ring. Code adds a 2 px outline
+  with 2 px offset so keyboard focus meets WCAG 2.4.11.
+- **Native input:** a transparent native `<input type="checkbox">` covers the
+  20 px control, so keyboard, forms and screen readers behave natively.
+  `indeterminate` is set as a DOM property on every render.
+- **Not built:** the Badge, Link Button and Flip options of Checkbox Label, and
+  Checkbox Card. Compose them next to the checkbox.
+
+## Divider (Figma: Content Divider [1.1])
+
+- **Built:** Line, Line Spacing, Text & Line, Text and Solid Text. Icon Button and
+  Text Button types are `variant="text-line"` with an `IconButton` or `Button`
+  child. Button Group types wait for a ButtonGroup component.
+- **Text color:** Figma uses `text-soft-400` (≈2.5:1 on white). Code uses
+  `text-sub-600` so 11–12 px uppercase labels reach 4.5:1.
+- **Semantics:** line variants are `role="separator"`; text variants are read as
+  text and hide their rules.
+
+## Alert (Figma: Alert & Notification & Toast [1.1])
+
+- **Scope:** the inline Alert only. Notification and toast behavior (corner
+  position, timing, stacking) is not built; the same visual can be reused when
+  it is.
+- **Filled contrast:** white text on `state-*-base` is below 4.5:1 for error
+  (3.66), warning (2.78) and success (2.35). Filled uses red-700 (5.26),
+  orange-800 (4.93) and green-800 (5.72). Information (blue-500, 5.10) and
+  feature (purple-500, 4.77) keep the base color. The large description is fully
+  opaque on filled (Figma 72 % dropped it to ≈4.2–4.5:1).
+- **Stroke:** drawn as an inset shadow so, like Figma's inside stroke, it does not
+  change the height.
+- **One-line heights:** LinkButton and the close button keep 24 px targets; they
+  overlap the padding with negative margins so small/x-small stay 36/32 px.
+- **Status for assistive technology:** the status icon has an accessible name
+  (Error, Warning, Success, Information, New), so color is never the only cue.
+  `announce` opts into `role="alert"`/`role="status"`; it is off by default
+  because alerts present at page load should not interrupt.
+- **Icons:** fixed per status, as the Figma guidelines require. Only `feature`
+  accepts another icon; the contract warns otherwise.
+
+## FancyButton (Figma: Fancy Buttons [1.1])
+
+- **Observed in Figma:** 36 variants: four types, three states and three sizes.
+  The component description is empty. The guidelines say it shares Button's
+  properties (three types, four styles, four states, icon-only), but the set has
+  no Style, Focus or icon-only; the set wins. Outside the prototype frame, all 26
+  instances in the file are Primary, Medium, full width and without icons, on
+  sign-in, onboarding and verification screens.
+- **Usage (owner decision, 22 Dec 2026):** allowed anywhere Button is, not only on
+  those screens. All four types are built.
+- **Separate component:** it reuses `ButtonBase`, so loading, disabled and keyboard
+  behavior exist once. One `appearance` prop, without `visualStyle`, leaves no
+  unsupported combination. Destructive is `error`, as in Button. `basic` is
+  specific to this component because it is an emphasis, not a meaning.
+- **Darker fills (owner decision, 22 Dec 2026):** the white label must reach 4.5:1
+  over the gradient, on hover too. Flat ratios for Figma's fills are 5.10 (Blue),
+  4.79 (Purple), 2.79 (Orange), 2.53 (Sky) and 3.66 (Destructive; 4.15 in dark), and
+  the white highlight lowers them further.
+
+  | Fill | Figma | Code | White label on the flat fill |
+  | --- | --- | --- | --- |
+  | Blue | blue-500 | blue-700 | 7.26 |
+  | Purple | purple-500 | purple-700 | 7.93 |
+  | Orange | orange-500 | orange-900 | 6.71 |
+  | Sky | sky-600 | sky-900 | 6.42 |
+  | Destructive | red-500 light, red-600 dark | red-800 | 6.98 |
+
+  Orange and Sky also use a 10 % highlight (16 % on hover) instead of 16 % and
+  24 %. The ThemeSurfaces story measures every combination.
+- **Ring and shadow:** Neutral and Basic use the generated shadow tokens. The
+  Primary and Destructive tokens contain Figma's fill color, so their ring would
+  not match the darker fill; code draws the same geometry with
+  `alpha-black-alpha-24` and the fill color.
+- **Edge highlight:** Figma's `linear/12` has no 12 % white token; code mixes it from
+  `static-white`.
+- **Dark Neutral:** Figma's Small and X-Small labels use `static-white` on a surface
+  that turns white (1:1). Every size uses `text-white-0`, as Medium does. Hover adds
+  `alpha-black-alpha-16` at the bottom, because a white highlight does not show on
+  white.
+- **Focus:** Figma has no Focus variant. Button's focus ring is a 10 % tint, so
+  FancyButton uses a solid 2 px outline with a 2 px gap, as Checkbox does.
+- **Gap:** 4 px at every size, as in Figma. Button uses 2 px at X-Small.
+- **Changed defaults:** `primary`, no icons, no placeholder label.
+
+## Storybook docs tables
+
+MDX has no table syntax of its own, so every Markdown table on the docs pages
+showed as raw `|` text. `.storybook/main.ts` now passes `remark-gfm` to
+`@storybook/addon-docs`, the option Storybook documents for this.

@@ -29,3 +29,6 @@ storybook-static
 
 *storybook.log
 storybook-static
+
+# Visual regression diffs (actual + diff images on failure)
+.vitest-attachments

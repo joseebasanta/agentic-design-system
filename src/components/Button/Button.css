@@ -1,12 +1,6 @@
-/* Inter 3.19 matches the Figma label's glyph metrics. */
-@font-face {
-  font-family: 'Inter Button';
-  src: url('./fonts/Inter-Medium.woff2') format('woff2');
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-}
-
+/* Self-contained: layout, color and type come from this file and the shared
+ * tokens only. Consumers do not need Tailwind. Typography comes from the
+ * ads-type-label-sm role class applied by Button.tsx. */
 .ads-button {
   --ads-button-tone: var(--ads-color-primary-base);
   --ads-button-solid: var(--ads-button-tone);
@@ -37,16 +31,20 @@
 
   box-sizing: border-box;
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ads-button-gap);
   min-block-size: var(--ads-button-height);
   min-inline-size: 0;
   max-inline-size: 100%;
   /* Figma strokes are inset and excluded from auto layout. */
   padding: calc((var(--ads-button-height) - 20px) / 2 - 1px) calc(var(--ads-button-padding-inline) - 1px);
   border: 1px solid var(--ads-button-border, transparent);
+  border-radius: var(--ads-button-radius);
+  background-color: var(--ads-button-bg);
+  color: var(--ads-button-ink);
   box-shadow: var(--ads-button-shadow, none);
-  font: 500 14px / 20px 'Inter Button', Inter, sans-serif;
-  font-feature-settings: 'ss11' 1, 'calt' 0, 'liga' 0;
-  letter-spacing: -0.006em;
   white-space: normal;
   overflow-wrap: anywhere;
   text-align: center;
@@ -55,8 +53,7 @@
 }
 
 .ads-button--appearance-neutral {
-  /* Figma regular-shadow/x-small. */
-  --ads-button-raised-shadow: 0 1px 2px rgb(10 13 20 / 3%);
+  --ads-button-raised-shadow: var(--ads-shadow-regular-shadow-x-small);
   --ads-button-solid: var(--ads-color-bg-surface-800);
   --ads-button-solid-hover: var(--ads-color-bg-strong-950);
   --ads-button-tint: var(--ads-color-bg-weak-50);
@@ -125,6 +122,12 @@
 
 .ads-button--size-2x-small {
   --ads-button-height: 28px;
+}
+
+.ads-button--full-width {
+  display: flex;
+  inline-size: 100%;
+  max-inline-size: none;
 }
 
 .ads-button--icon-only {
@@ -197,7 +200,7 @@
   block-size: 20px;
   border: 2px solid currentColor;
   border-inline-end-color: transparent;
-  border-radius: 50%;
+  border-radius: var(--ads-radius-full);
   pointer-events: none;
   animation: ads-button-spin 800ms linear infinite;
 }

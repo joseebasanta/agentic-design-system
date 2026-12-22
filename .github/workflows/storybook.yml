@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-      - codex/sync-figma-colors
   workflow_dispatch:
 
 permissions:
@@ -26,8 +25,9 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run tokens:check
-      - run: npm run build-storybook
+      - run: npx playwright install --with-deps chromium
+      # The same gate as pull requests; publishing never skips the checks.
+      - run: npm run verify
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         with:
           path: storybook-static

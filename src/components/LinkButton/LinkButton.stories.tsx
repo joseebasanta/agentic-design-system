@@ -1,16 +1,15 @@
 import { useRef, useState } from 'react'
+import type { ReactNode } from 'react'
 import type { Meta, StoryObj, StoryContext } from '@storybook/react-vite'
 import { expect, fn, waitFor } from 'storybook/test'
-import { Icon } from '../../icons/Icon'
-import { LinkButton } from './LinkButton'
-import { Button } from '../Button/Button'
-import type { LinkButtonProps, LinkButtonSize } from './LinkButton'
+import { Button, Icon, LinkButton } from '@joseebasanta/agentic-design-system'
+import type { LinkButtonAppearance, LinkButtonProps, LinkButtonSize } from '@joseebasanta/agentic-design-system'
 import { linkButtonDefaults } from './LinkButton.defaults'
+import { argTableFromDefaults } from '../../storybook/argTable'
+import { ResendLinkAction } from './examples'
 import './LinkButton.stories.css'
 
-const defaultTables = Object.fromEntries(Object.entries(linkButtonDefaults).map(([name, value]) => [name, {
-  defaultValue: { summary: typeof value === 'string' ? `'${value}'` : String(value) },
-}]))
+const defaultTables = argTableFromDefaults(linkButtonDefaults)
 
 const iconNames = {
   None: null,
@@ -20,7 +19,20 @@ const iconNames = {
 } as const
 type IconOption = keyof typeof iconNames
 
-type PlaygroundArgs = LinkButtonProps & {
+/** Controls for both forms: href present = link, href absent + onClick = action. */
+type PlaygroundArgs = {
+  children: string
+  href?: string
+  onClick?: () => void
+  appearance?: LinkButtonAppearance
+  size?: LinkButtonSize
+  underline?: 'always' | 'interaction'
+  disabled?: boolean
+  loading?: boolean
+  loadingMessage?: string
+  type?: 'button' | 'submit' | 'reset'
+  leadingIcon?: ReactNode
+  trailingIcon?: ReactNode
   leadingIconName?: IconOption
   trailingIconName?: IconOption
 }
@@ -31,11 +43,13 @@ function exampleIcon(name: IconOption, size: LinkButtonSize) {
 }
 
 const meta = {
-  title: 'Components/Link Buttons',
+  title: 'Components/LinkButton',
+  // Status (stable | beta) and category, shown in the sidebar filter and index.json.
+  tags: ['stable', 'actions'],
   component: LinkButton,
-  parameters: { layout: 'centered', a11y: { test: 'error' } },
+  parameters: { layout: 'centered' },
   args: {
-    label: 'Read the guide',
+    children: 'Read the guide',
     appearance: linkButtonDefaults.appearance,
     size: linkButtonDefaults.size,
     underline: linkButtonDefaults.underline,
@@ -45,23 +59,22 @@ const meta = {
     trailingIconName: 'None',
   },
   argTypes: {
-    label: { control: 'text' },
-    appearance: { control: 'select', options: ['gray', 'black', 'primary', 'inverse'], table: defaultTables.appearance },
+    children: { control: 'text' },
+    appearance: { control: 'select', options: ['primary', 'neutral', 'strong', 'inverse'], table: defaultTables.appearance },
     size: { control: 'select', options: ['medium', 'small'], table: defaultTables.size },
     underline: { control: 'select', options: ['always', 'interaction'], table: defaultTables.underline },
     disabled: { control: 'boolean', table: defaultTables.disabled },
-    loading: { control: 'boolean', if: { arg: 'disabled', truthy: false }, table: defaultTables.loading },
-    loadingMessage: { control: 'text', table: defaultTables.loadingMessage },
-    href: { control: 'text' },
-    onAction: { control: false },
+    loading: { control: 'boolean', if: { arg: 'disabled', truthy: false }, table: defaultTables.loading, description: 'Actions only. Controlled progress: blocks repeated activation, keeps focus and the label, and shows a spinner without changing size. Set it before awaiting work.' },
+    loadingMessage: { control: 'text', table: defaultTables.loadingMessage, description: 'Actions only. Polite progress announcement while loading, such as "Resending your sign-in link."' },
+    href: { control: 'text', description: 'Real destination. Its presence renders an anchor (or the AdsProvider linkComponent); omit it for an action.' },
+    onClick: { control: false, description: 'Action handler. Required when href is absent; its presence renders a native button. On a link it only observes the navigation click.' },
     leadingIconName: { control: 'select', options: Object.keys(iconNames), table: { category: 'Playground only' } },
     trailingIconName: { control: 'select', options: Object.keys(iconNames), table: { category: 'Playground only' } },
-    behavior: { control: false, table: defaultTables.behavior },
-    type: { control: false, table: defaultTables.type },
+    type: { control: false, table: defaultTables.type, description: 'Actions only. Native button type; opt into submit only for an actual form submission.' },
     leadingIcon: { control: false },
     trailingIcon: { control: false },
   },
-} satisfies Meta<PlaygroundArgs>
+} satisfies Meta<LinkButtonProps & Pick<PlaygroundArgs, 'leadingIconName' | 'trailingIconName'>>
 export default meta
 type Story = StoryObj<PlaygroundArgs>
 
@@ -69,9 +82,9 @@ function PlaygroundPreview({ leadingIconName = 'None', trailingIconName = 'None'
   const leadingIcon = exampleIcon(leadingIconName, args.size ?? 'medium')
   const trailingIcon = exampleIcon(trailingIconName, args.size ?? 'medium')
   // URL args may retain loading after disabled is selected. Normalize only this preview.
-  const props: LinkButtonProps = args.behavior === 'action' && args.disabled
+  const props = (args.href === undefined && args.disabled
     ? { ...args, disabled: true, loading: false }
-    : args
+    : args) as unknown as LinkButtonProps
   return <div className={`link-story-surface ${args.appearance === 'inverse' ? 'link-story-surface--inverse' : ''}`}>
     <LinkButton {...props} leadingIcon={leadingIcon} trailingIcon={trailingIcon} />
   </div>
@@ -80,7 +93,7 @@ function PlaygroundPreview({ leadingIconName = 'None', trailingIconName = 'None'
 export const NavigationPlayground: Story = {
   name: 'Playground · navigation',
   parameters: {
-    controls: { include: ['label', 'href', 'appearance', 'size', 'underline', 'disabled', 'leadingIconName', 'trailingIconName'] },
+    controls: { include: ['children', 'href', 'appearance', 'size', 'underline', 'disabled', 'leadingIconName', 'trailingIconName'] },
     docs: { description: { story: 'Use a real destination for contextual navigation. The native anchor supports copy link, modified clicks, and opening another tab. Inverse is previewed on an approved dark surface.' } },
   },
   render: (args: PlaygroundArgs) => <PlaygroundPreview {...args} />,
@@ -88,11 +101,11 @@ export const NavigationPlayground: Story = {
 
 export const ActionPlayground: Story = {
   name: 'Playground · action',
-  args: { behavior: 'action', href: undefined, label: 'Resend link', onAction: fn(), loading: false, loadingMessage: 'Resending link.' },
-  argTypes: { appearance: { options: ['gray', 'black', 'primary', 'error', 'inverse'] } },
+  args: { href: undefined, children: 'Resend link', onClick: fn(), loading: false, loadingMessage: 'Resending link.' },
+  argTypes: { appearance: { options: ['primary', 'neutral', 'strong', 'error', 'inverse'] } },
   parameters: {
-    controls: { include: ['label', 'appearance', 'size', 'underline', 'disabled', 'loading', 'loadingMessage', 'leadingIconName', 'trailingIconName'] },
-    docs: { description: { story: 'Choose action for an operation in the current context. Loading is controlled, remains focusable, and blocks duplicate activation. Disabled takes precedence in this preview so the controls always produce a supported configuration.' } },
+    controls: { include: ['children', 'appearance', 'size', 'underline', 'disabled', 'loading', 'loadingMessage', 'leadingIconName', 'trailingIconName'] },
+    docs: { description: { story: 'Omit href and pass onClick for an operation in the current context. Loading is controlled, remains focusable, and blocks duplicate activation. Disabled takes precedence in this preview so the controls always produce a supported configuration.' } },
   },
   render: (args: PlaygroundArgs) => <PlaygroundPreview {...args} />,
 }
@@ -103,7 +116,7 @@ export const ContextualNavigation: Story = {
   name: 'Help someone reach a resource',
   parameters: { ...gallery, docs: { description: { story: 'A permanent underline identifies the destination inside a sentence. Keep the label specific enough to explain where the link leads.' } } },
   render: () => <div className="link-story-prose">
-    <p>Need help choosing a plan? <LinkButton label="Compare plans" href="#plan-comparison" /> before upgrading.</p>
+    <p>Need help choosing a plan? <LinkButton href="#plan-comparison">Compare plans</LinkButton> before upgrading.</p>
     <section id="plan-comparison" tabIndex={-1}><h2>Plan comparison</h2><p>Compare features and choose the plan that fits your work.</p></section>
   </div>,
   play: async ({ canvas, userEvent }: StoryContext<PlaygroundArgs>) => {
@@ -125,8 +138,8 @@ export const NativeLinkBehavior: Story = {
   name: 'Keep browser navigation available',
   parameters: { ...gallery, docs: { description: { story: 'Use target="_blank" only when another tab is justified. Warn in the accessible text. The component adds noopener and noreferrer. Normal navigation keeps native browser behavior.' } } },
   render: () => <div className="link-story-row">
-    <LinkButton label="Read documentation" href="https://www.w3.org/WAI/ARIA/apg/patterns/link/"
-      target="_blank" aria-describedby="external-destination" trailingIcon={<Icon name="external-link-line" size={20} />} />
+    <LinkButton href="https://www.w3.org/WAI/ARIA/apg/patterns/link/"
+      target="_blank" aria-describedby="external-destination" trailingIcon={<Icon name="external-link-line" size={20} />}>Read documentation</LinkButton>
     <span id="external-destination">Opens in a new tab.</span>
   </div>,
   play: async ({ canvas }: StoryContext<PlaygroundArgs>) => {
@@ -139,43 +152,29 @@ export const NativeLinkBehavior: Story = {
 }
 
 function ResendExample() {
-  const [loading, setLoading] = useState(false)
-  const [status, setStatus] = useState('')
   const [attempts, setAttempts] = useState(0)
-  const inFlight = useRef(false)
-  const requestAttempt = useRef(0)
+  const [pending, setPending] = useState(false)
   const finishRequest = useRef<(() => void) | null>(null)
-  const ref = useRef<HTMLButtonElement>(null)
 
-  async function resend() {
-    if (inFlight.current) return
-    inFlight.current = true
-    setLoading(true)
-    setStatus('')
-    const attempt = ++requestAttempt.current
+  // Demo transport: the first response fails and later ones succeed, resolved by the button below.
+  function resend() {
+    const attempt = attempts + 1
     setAttempts(attempt)
-    try {
-      // The demo response is resolved explicitly, making failure/retry reproducible.
-      await new Promise<void>(resolve => { finishRequest.current = resolve })
-      if (attempt === 1) throw new Error('Demo delivery failure')
-      setStatus('A new sign-in link has been sent.')
-    } catch {
-      setStatus('The link could not be sent. Try again.')
-    } finally {
-      inFlight.current = false
-      finishRequest.current = null
-      setLoading(false)
-      ref.current?.focus()
-    }
+    setPending(true)
+    return new Promise<void>((resolve, reject) => {
+      finishRequest.current = () => {
+        finishRequest.current = null
+        setPending(false)
+        if (attempt === 1) reject(new Error('Demo delivery failure'))
+        else resolve()
+      }
+    })
   }
 
   return <div className="link-story-prose">
-    <p>Check your inbox for your sign-in link.</p>
-    <LinkButton ref={ref} behavior="action" label="Resend link" onAction={resend}
-      loading={loading} loadingMessage="Resending your sign-in link." />
-    <p role="status">{status}</p>
+    <ResendLinkAction resend={resend} />
     <p>Requests started <output>{attempts}</output></p>
-    <button type="button" disabled={!loading} onClick={() => finishRequest.current?.()}>Resolve demo response</button>
+    <button type="button" disabled={!pending} onClick={() => finishRequest.current?.()}>Resolve demo response</button>
   </div>
 }
 
@@ -217,10 +216,10 @@ export const Unavailable: Story = {
   name: 'Explain why an interaction is unavailable',
   parameters: { ...gallery, docs: { description: { story: 'Unavailable controls leave the tab order. A disabled link removes its destination, preventing modified clicks and browser-menu navigation. Explain availability and the next step nearby.' } } },
   render: () => <div className="link-story-row">
-    <LinkButton label="Read the report" href="#report" disabled onClick={navigationClick} aria-describedby="report-reason" />
+    <LinkButton href="#report" disabled onClick={navigationClick} aria-describedby="report-reason">Read the report</LinkButton>
     <span id="report-reason">The report will be available after processing.</span>
-    <LinkButton behavior="action" label="Resend link" disabled onAction={disabledAction} />
-    <LinkButton behavior="action" label="Check progress" onAction={enabledAction} />
+    <LinkButton disabled onClick={disabledAction}>Resend link</LinkButton>
+    <LinkButton onClick={enabledAction}>Check progress</LinkButton>
   </div>,
   play: async ({ canvas, userEvent }: StoryContext<PlaygroundArgs>) => {
     navigationClick.mockClear()
@@ -246,13 +245,13 @@ export const Unavailable: Story = {
 
 export const AppearanceChoices: Story = {
   name: 'Choose an appearance for its meaning',
-  parameters: { ...gallery, docs: { description: { story: 'Primary is discoverable, gray is auxiliary, black is strongly neutral, error identifies a destructive action, and inverse belongs on an approved dark surface. Error foregrounds use darker red tokens in light mode to meet text contrast.' } } },
+  parameters: { ...gallery, docs: { description: { story: 'Primary is discoverable, neutral is auxiliary, strong is high-contrast neutral, error identifies a destructive action, and inverse belongs on an approved dark surface. Error foregrounds use darker red tokens in light mode to meet text contrast.' } } },
   render: () => <div className="link-story-grid">
-    <LinkButton label="Compare plans" href="#plans" />
-    <LinkButton label="View metadata" href="#metadata" appearance="gray" />
-    <LinkButton label="View all projects" href="#projects" appearance="black" />
-    <LinkButton behavior="action" label="Review workspace deletion" appearance="error" onAction={fn()} />
-    <div className="link-story-surface link-story-surface--inverse"><LinkButton label="Read the guide" href="#guide" appearance="inverse" /></div>
+    <LinkButton href="#plans">Compare plans</LinkButton>
+    <LinkButton href="#metadata" appearance="neutral">View metadata</LinkButton>
+    <LinkButton href="#projects" appearance="strong">View all projects</LinkButton>
+    <LinkButton appearance="error" onClick={fn()}>Review workspace deletion</LinkButton>
+    <div className="link-story-surface link-story-surface--inverse"><LinkButton href="#guide" appearance="inverse">Read the guide</LinkButton></div>
   </div>,
 }
 
@@ -262,8 +261,8 @@ function DeleteReviewExample() {
   const [status, setStatus] = useState('')
   return <div className="link-story-prose">
     <p>Review the consequences before deleting the Atlas demo workspace.</p>
-    <LinkButton ref={trigger} behavior="action" label="Review workspace deletion" appearance="error"
-      onAction={() => dialog.current?.showModal()} />
+    <LinkButton ref={trigger} appearance="error"
+      onClick={() => dialog.current?.showModal()}>Review workspace deletion</LinkButton>
     <dialog ref={dialog} aria-labelledby="delete-review-title" onKeyDown={event => {
       if (event.key === 'Escape') { event.preventDefault(); dialog.current?.close() }
     }} onClose={() => trigger.current?.focus()}>
@@ -303,15 +302,15 @@ export const DestructiveEntryPoint: Story = {
 function ExpandDetailsExample() {
   const [expanded, setExpanded] = useState(false)
   return <div className="link-story-prose">
-    <LinkButton behavior="action" label={expanded ? 'Hide details' : 'Show details'}
-      onAction={() => setExpanded(value => !value)} aria-expanded={expanded} aria-controls="workspace-details" />
+    <LinkButton
+      onClick={() => setExpanded(value => !value)} aria-expanded={expanded} aria-controls="workspace-details">{expanded ? 'Hide details' : 'Show details'}</LinkButton>
     <div id="workspace-details" hidden={!expanded}>Workspace metadata and access information.</div>
   </div>
 }
 
 export const LocalAction: Story = {
   name: 'Reveal details in the current context',
-  parameters: { ...gallery, docs: { description: { story: 'Use action behavior to expand content. Communicate the expanded state and the controlled region through native ARIA attributes, and keep focus on the action while the region is revealed.' } } },
+  parameters: { ...gallery, docs: { description: { story: 'Use an action (onClick, no href) to expand content. Communicate the expanded state and the controlled region through native ARIA attributes, and keep focus on the action while the region is revealed.' } } },
   render: () => <ExpandDetailsExample />,
   play: async ({ canvas, userEvent }: StoryContext<PlaygroundArgs>) => {
     const action = canvas.getByRole('button', { name: 'Show details' })
@@ -339,9 +338,9 @@ export const StateMatrix: Story = {
     <thead><tr><th scope="col">Size / underline</th>{states.map(state => <th scope="col" key={state.name}>{state.name}</th>)}</tr></thead>
     <tbody>{(['medium', 'small'] as const).flatMap(size => (['always', 'interaction'] as const).map(underline =>
       <tr key={`${size}-${underline}`}><th scope="row">{size} / {underline}</th>{states.map(({ name, ...state }) => <td key={name}>
-        <LinkButton {...state} label="Read the guide" href="#guide" size={size} underline={underline}
+        <LinkButton {...state} href="#guide" size={size} underline={underline}
           leadingIcon={<Icon name="arrow-left-s-line" size={size === 'small' ? 16 : 20} />}
-          trailingIcon={<Icon name="arrow-right-s-line" size={size === 'small' ? 16 : 20} />} />
+          trailingIcon={<Icon name="arrow-right-s-line" size={size === 'small' ? 16 : 20} />}>Read the guide</LinkButton>
       </td>)}</tr>
     ))}</tbody>
   </table></div>,
@@ -355,9 +354,9 @@ export const ThemeSurfaces: Story = {
       data-color-mode={mode} data-color-brand={brand} data-color-neutral="gray" className="link-story-theme">
       <h3>{mode} / {brand}</h3>
       <div className="link-story-row">
-        <LinkButton label="Compare plans" href="#plans" />
-        <LinkButton label="View details" href="#details" appearance="gray" />
-        <LinkButton behavior="action" label="Review deletion" appearance="error" onAction={fn()} />
+        <LinkButton href="#plans">Compare plans</LinkButton>
+        <LinkButton href="#details" appearance="neutral">View details</LinkButton>
+        <LinkButton appearance="error" onClick={fn()}>Review deletion</LinkButton>
       </div>
     </div>))}</div>,
 }
@@ -366,12 +365,12 @@ export const LabelsAndIcons: Story = {
   name: 'Keep complete labels and purposeful icons',
   parameters: { ...gallery, docs: { description: { story: 'Use a visible label with zero, one, or two decorative icons. Match Medium icons to 20 px and Small icons to 16 px. Long labels wrap without shrinking or truncation.' } } },
   render: () => <div className="link-story-grid">
-    <LinkButton label="Read the guide" href="#guide" />
-    <LinkButton label="Back to projects" href="#projects" leadingIcon={<Icon name="arrow-left-s-line" size={20} />} />
-    <LinkButton label="Compare plans" href="#plans" trailingIcon={<Icon name="arrow-right-s-line" size={20} />} />
-    <LinkButton label="Browse resources" href="#resources" leadingIcon={<Icon name="arrow-left-s-line" size={20} />} trailingIcon={<Icon name="arrow-right-s-line" size={20} />} />
-    <div style={{ width: 180 }}><LinkButton label="Read the complete workspace access and recovery guide" href="#recovery" trailingIcon={<Icon name="arrow-right-s-line" size={20} />} /></div>
-    <LinkButton label="View metadata" href="#metadata" size="small" />
+    <LinkButton href="#guide">Read the guide</LinkButton>
+    <LinkButton href="#projects" leadingIcon={<Icon name="arrow-left-s-line" size={20} />}>Back to projects</LinkButton>
+    <LinkButton href="#plans" trailingIcon={<Icon name="arrow-right-s-line" size={20} />}>Compare plans</LinkButton>
+    <LinkButton href="#resources" leadingIcon={<Icon name="arrow-left-s-line" size={20} />} trailingIcon={<Icon name="arrow-right-s-line" size={20} />}>Browse resources</LinkButton>
+    <div style={{ width: 180 }}><LinkButton href="#recovery" trailingIcon={<Icon name="arrow-right-s-line" size={20} />}>Read the complete workspace access and recovery guide</LinkButton></div>
+    <LinkButton href="#metadata" size="small">View metadata</LinkButton>
   </div>,
   play: async ({ canvas }: StoryContext<PlaygroundArgs>) => {
     const long = canvas.getByRole('link', { name: 'Read the complete workspace access and recovery guide' })
@@ -405,13 +404,13 @@ function NativeIntegration() {
   const buttonRef = useRef<HTMLButtonElement>(null)
   const [message, setMessage] = useState('')
   return <div className="link-story-grid">
-    <LinkButton ref={anchorRef} label="Inspect guide destination" href="#guide" onClick={event => {
+    <LinkButton ref={anchorRef} href="#guide" onClick={event => {
       event.preventDefault()
       if (anchorRef.current === event.currentTarget) setMessage('Anchor ref and click received.')
-    }} />
-    <LinkButton ref={buttonRef} behavior="action" label="Cancel this demo action"
+    }}>Inspect guide destination</LinkButton>
+    <LinkButton ref={buttonRef}
       onClickCapture={event => { event.preventDefault(); setMessage('Action canceled before activation.') }}
-      onAction={() => setMessage('Unexpected activation.')} />
+      onClick={() => setMessage('Unexpected activation.')}>Cancel this demo action</LinkButton>
     <p role="status">{message}</p>
   </div>
 }

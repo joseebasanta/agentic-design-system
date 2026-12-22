@@ -1,0 +1,97 @@
+import { ArgTypes, Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
+import * as AlertStories from './Alert.stories'
+
+<Meta of={AlertStories} name="Docs" />
+
+# Alert
+
+An inline message about the current context: an error after a failed sign-in, a warning before a risky step, a success after saving, or news about a feature. It stays until the person acts or dismisses it.
+
+## Import
+
+```tsx
+import { Alert } from '@joseebasanta/agentic-design-system'
+import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
+```
+
+## Use when
+
+- A form or step failed as a whole: "Incorrect email or password." (`status="error"`, `announce`).
+- Something needs attention before continuing: a trial ending, a permission missing (`warning`).
+- Confirming a result that stays on screen (`success`), giving context (`information`), or announcing a feature (`feature`).
+
+## Don't use when
+
+| Situation | Use instead |
+| --- | --- |
+| An error about one field | `TextInput` `error` |
+| A short, temporary confirmation in a corner | A toast (not built yet) |
+| Confirming a destructive action | A dialog with `Button` (see Button's DeleteWorkspaceDialog example) |
+
+## Do / Don't
+
+```tsx
+// Do: say what happened and what to do next
+<Alert status="error" announce actions={<LinkButton href="/reset">Reset password</LinkButton>}>
+  Incorrect email or password.
+</Alert>
+
+// Do: the owner controls dismissal
+{showTrial && <Alert status="warning" onDismiss={() => setShowTrial(false)}>Your trial ends in 3 days.</Alert>}
+
+// Don't: announce an alert that was already on the page at load
+<Alert status="information" announce>Welcome back.</Alert>
+
+// Don't: change the icon for error, warning, success or information
+<Alert status="error" icon="flashlight-fill">…</Alert>
+```
+
+## Props
+
+<Description of={AlertStories} />
+<ArgTypes of={AlertStories} />
+
+- `children` is the message; `title` is optional (its own line in `large`, inline before the message otherwise).
+- The status is part of the accessible text through the icon's name ("Error", "Warning", …). Translate it with `statusLabel`.
+- `announce` sets `role="alert"` (error, warning) or `role="status"` (others). Leave it off for alerts present at page load.
+- `onDismiss` adds a close button named by `dismissLabel`. The component keeps no visible state.
+- Links in `actions` take the alert's text color.
+- `className`, `style` and native attributes go to the root.
+
+<Canvas of={AlertStories.Playground} />
+<Controls of={AlertStories.Playground} />
+
+## Examples
+
+<Canvas of={AlertStories.FailedSignIn} />
+
+The dismissible example is a real component, `examples/TrialNotice.tsx`:
+
+<Canvas of={AlertStories.Dismissible} />
+<Canvas of={AlertStories.MatrixSmall} />
+<Canvas of={AlertStories.MatrixXSmall} />
+<Canvas of={AlertStories.MatrixLarge} />
+<Canvas of={AlertStories.ThemeSurfaces} />
+
+## Accessibility
+
+- The status icon has an accessible name, so color is never the only signal.
+- With `announce`, keep the Alert element mounted or mount it together with its message so screen readers pick it up.
+- After dismissing, move focus somewhere sensible (the example moves it to the page heading).
+- The close button has a 24 px target and a focus outline.
+
+## Figma
+
+Source: **Alert & Notification & Toast [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=169-2399)
+
+| Figma property | Code |
+| --- | --- |
+| Status = Error / Warning / Success / Information / Feature | `status` = `error` / `warning` / `success` / `information` / `feature` |
+| Style = Filled / Light / Lighter / Stroke | `visualStyle` = `filled` / `light` / `lighter` / `stroke` |
+| Size = X-Small (32) / Small (36) / Large | `size` = `x-small` / `small` / `large` |
+| Left icon (on/off) | `hideIcon` |
+| Left icon swap (Feature only) | `icon` |
+| Link button(s) | `actions` |
+| Dismiss icon | `onDismiss` |
+
+Differences from Figma (reasons in `DECISIONS.md`): filled error, warning and success use darker shades (red-700, orange-800, green-800) so white text reaches 4.5:1; the description is fully opaque on filled; notification and toast behavior (position, timing, stacking) is not built.

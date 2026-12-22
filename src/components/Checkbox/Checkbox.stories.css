@@ -1,0 +1,4 @@
+.checkbox-story-stack { display: grid; justify-items: start; gap: 16px; inline-size: min(100%, 24rem); }
+.checkbox-story-matrix { display: grid; grid-template-columns: repeat(4, auto); justify-items: start; gap: 16px 32px; padding: 4px; }
+.checkbox-story-theme { display: grid; gap: 12px; padding: 16px; background: var(--ads-color-bg-white-0); color: var(--ads-color-text-strong-950); }
+.checkbox-story-row { display: flex; flex-wrap: wrap; gap: 16px; }

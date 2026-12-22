@@ -7,4 +7,5 @@ export const buttonDefaults = {
   loadingMessage: 'Action in progress.',
   disabled: false,
   type: 'button',
+  fullWidth: false,
 } as const

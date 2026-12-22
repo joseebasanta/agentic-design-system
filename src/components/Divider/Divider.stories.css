@@ -1,0 +1,4 @@
+.divider-story-stack { display: grid; gap: 32px; inline-size: min(100%, 30rem); padding: 4px; }
+.divider-story-menu { display: grid; inline-size: min(100%, 21rem); padding: 8px; border: 1px solid var(--ads-color-stroke-soft-200); border-radius: 16px; background: var(--ads-color-bg-white-0); }
+.divider-story-item { padding: 8px; color: var(--ads-color-text-strong-950); }
+.divider-story-theme { display: grid; gap: 16px; padding: 16px; background: var(--ads-color-bg-white-0); }

@@ -1,0 +1,3 @@
+.text-input-story-stack { display: grid; gap: 20px; inline-size: min(100%, 22rem); }
+.text-input-story-matrix { display: grid; grid-template-columns: repeat(3, minmax(14rem, 1fr)); gap: 20px; padding: 4px; }
+.text-input-story-theme { display: grid; gap: 16px; padding: 16px; background: var(--ads-color-bg-white-0); color: var(--ads-color-text-strong-950); }

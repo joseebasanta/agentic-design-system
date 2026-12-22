@@ -1,0 +1,85 @@
+# API conventions
+
+Every component in this system follows these rules. They exist so a person or a
+coding agent that knows one component can predict the others.
+
+## Names
+
+| Concept | Prop | Never |
+| --- | --- | --- |
+| Visible label | `children` (a string for buttons and links) | `label`, `text`, `title` (exceptions below) |
+| Form control label | `label` on `TextInput` and `Checkbox`, because an input has no content | `children`, `placeholder` as the only label |
+| Message | `children` on `Alert`, with an optional `title` | `message`, `text` |
+| Field error | `error` (a string that says how to fix the value; sets `aria-invalid`) | `invalid`, `errorMessage`, `status` |
+| Helper text | `hint` (fields), `description` (Checkbox), `sublabel` (short muted text after a label) | `helperText`, `caption` |
+| Dismiss | `onDismiss` + `dismissLabel` | `onClose`, `closable` |
+| Action | `onClick` | `onAction`, `onPress`, `onSelect` |
+| Navigation | `href` | `to`, `url`, `behavior="navigation"` |
+| Meaning | `appearance`: `primary`, `neutral`, `error` (+ component-specific `strong`, `inverse`, `basic`); `status` for messages (`error`, `warning`, `success`, `information`, `feature`) | `variant`, `color`, `gray`, `black` |
+| Shape of a non-interactive element | `variant` (only Divider: `line`, `line-spacing`, `text-line`, `text`, `solid-text`) | `type` |
+| Emphasis | `visualStyle`: `filled`, `stroke`, `lighter`, `ghost` (Alert adds `light`) | `kind`, `fill` |
+| Size | `size`: `medium`, `small`, `x-small`, `2x-small` (Alert adds `large` for its stacked layout) | `sm`, `md`, `lg` |
+| Fill the container | `fullWidth` | `block`, `stretch` |
+| Pending work | `loading` + `loadingMessage` | `busy`, `pending` |
+| Unavailable | `disabled` (+ `aria-describedby` pointing to a reason) | `inactive` |
+| Icons | `leadingIcon`, `trailingIcon`, or `icon` on icon-only controls, as `<Icon name size />` | raw `<svg>`, image URLs |
+
+## Element follows from props
+
+A component that can navigate or act infers its element:
+
+- `href` present → `<a>` (or the `linkComponent` from `AdsProvider`, e.g. a router link).
+- `href` absent → `<button type="button">` that requires `onClick`.
+
+Form controls (`TextInput`, `Checkbox`) always render their native input.
+Native attributes, events and `ref` go to that input; `className` and `style`
+go to the root wrapper, which holds the label and messages.
+
+There is no `behavior` or `as` prop. TypeScript rejects action-only props
+(`loading`, `type`) on links.
+
+## Pass-through
+
+- `className` and `style` are merged onto the root element.
+- Refs point at the rendered native element.
+- Native attributes and events pass through unless the component owns them
+  (for example `role`, `aria-busy`, `type` on ProviderAuthButton). Owned props
+  are ignored with a development warning.
+
+## Errors
+
+Components never throw for usage mistakes. In development they call
+`console.warn` once per message, prefixed `[agentic-design-system] <Component>:`,
+and name the fix. Production builds (`NODE_ENV=production`) skip the checks.
+
+## Defaults
+
+Runtime defaults live in `<Component>.defaults.ts`. Docs tables read the same
+object, so the documented default and the runtime default cannot drift.
+
+## Styling
+
+- Components ship self-contained CSS that uses only `--ads-*` tokens. Consumers
+  do not need Tailwind.
+- Product code should also use tokens: `var(--ads-spacing-12)`,
+  `var(--ads-color-text-strong-950)`, `ads-type-label-sm`. The shared stylelint
+  config (`@joseebasanta/agentic-design-system/stylelint`) rejects raw hex,
+  rgb/hsl and raw spacing values.
+
+## Adding a component
+
+Copy the structure of `src/components/LinkButton/`:
+
+```
+Name/
+  Name.tsx            component + JSDoc (purpose, when to use, @example with package import)
+  Name.defaults.ts    runtime defaults, read by docs
+  Name.contract.ts    getNameIssues(props): string[] for devWarn
+  Name.css            token-only styles
+  Name.stories.tsx    title 'Components/Name', imports from the package name
+  Name.mdx            purpose, import, use when / don't, do / don't, props, examples, a11y, Figma
+  examples/           stateful flows as real components
+  index.ts            public exports
+```
+
+Then export it from `src/index.ts`.

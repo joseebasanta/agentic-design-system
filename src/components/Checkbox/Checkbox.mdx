@@ -1,0 +1,90 @@
+import { ArgTypes, Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
+import * as CheckboxStories from './Checkbox.stories'
+
+<Meta of={CheckboxStories} name="Docs" />
+
+# Checkbox
+
+A native checkbox with a visible label, for an independent yes/no choice or one of several independent options.
+
+## Import
+
+```tsx
+import { Checkbox } from '@joseebasanta/agentic-design-system'
+import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
+```
+
+## Use when
+
+- A setting or consent that is on or off: "Remember me", "Email me about updates".
+- Choosing any number of options from a list; group them in a `<fieldset>` with a `<legend>`.
+- A parent "select all" over a list (`indeterminate` while some are selected).
+
+## Don't use when
+
+| Situation | Use instead |
+| --- | --- |
+| Exactly one choice from a list | Native radio buttons (no design-system component yet) |
+| A setting that applies immediately, like a switch | A toggle switch (no design-system component yet) |
+| Submitting or confirming | `Button` |
+
+## Do / Don't
+
+```tsx
+// Do: controlled, with onChange
+<Checkbox label="Email me about product updates" checked={subscribed}
+  onChange={(event) => setSubscribed(event.target.checked)} />
+
+// Do: uncontrolled in a form
+<Checkbox label="Remember me" name="remember" defaultChecked />
+
+// Don't: checked without onChange (it cannot change)
+<Checkbox label="Remember me" checked />
+
+// Don't: a checkbox that acts like a button
+<Checkbox label="Delete" onChange={deleteItem} />
+```
+
+## Props
+
+<Description of={CheckboxStories} />
+<ArgTypes of={CheckboxStories} />
+
+- `label` is required and becomes the accessible name; the whole row is the `<label>`, so clicking the text toggles the box.
+- `description` is linked with `aria-describedby` and makes the label medium weight, as in Figma.
+- `indeterminate` sets the DOM property (announced as "mixed"). A click still toggles `checked`; update both in `onChange`.
+- Native input attributes, events and `ref` go to the `<input type="checkbox">`. `className` and `style` go to the root `<label>`.
+
+<Canvas of={CheckboxStories.Playground} />
+<Controls of={CheckboxStories.Playground} />
+
+## Examples
+
+<Canvas of={CheckboxStories.LabelAndDescription} />
+
+The group example is a real component, `examples/NotificationChannels.tsx`:
+
+<Canvas of={CheckboxStories.SelectAll} />
+<Canvas of={CheckboxStories.StateMatrix} />
+<Canvas of={CheckboxStories.ThemeSurfaces} />
+
+## Accessibility
+
+- It is a native checkbox: Space toggles it, forms submit it, and screen readers announce checked, not checked or mixed.
+- The 20 px control and the label together form the click target.
+- Keyboard focus shows a 2 px outline with 2 px offset (added; Figma's focus state only changes the ring color).
+- Disabled checkboxes leave the tab order; explain why nearby.
+
+## Figma
+
+Source: **Checkbox [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=227-2002) · **Checkbox Label [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=231-4897)
+
+| Figma property | Code |
+| --- | --- |
+| Active = On / Off | `checked` / `defaultChecked` |
+| Indeterminate = On | `indeterminate` |
+| State = Hover / Focus | Native `:hover` / `:focus-visible` |
+| State = Disabled | `disabled` |
+| Label / Sublabel / Description | `label` / `sublabel` / `description` |
+
+Differences from Figma (reasons in `DECISIONS.md`): the box is drawn with tokens so it follows color mode and brand; check and minus glyphs are the exact Figma paths; a focus outline was added; Badge, Link Button and Flip from Checkbox Label are not built (compose them next to the checkbox).

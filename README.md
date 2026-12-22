@@ -9,25 +9,67 @@ npm install
 npm run storybook
 ```
 
-Storybook opens at [http://localhost:6006](http://localhost:6006). The Button and IconButton implementation, API docs, and Figma variant stories live in `src/components/Button/`. Add each new component and its `*.stories.tsx` file under `src/components/`.
+Storybook opens at [http://localhost:6006](http://localhost:6006). Add each new component and its `*.stories.tsx` file under `src/components/`.
 
-## Button behavior and documentation
+## Use it in a product
 
-Review **Components → Button → Docs** for the action hierarchy, destructive confirmation, async submission, complete labels, and specific mistakes with alternatives. **Components → IconButton → Docs** provides the compact-action API. Both pages use component and prop JSDoc; their Default columns read the shared runtime values in `src/components/Button/Button.defaults.ts`.
+The package is built with `npm run build:lib` and verified with `npm run test:package`, which installs the packed tarball into a fresh Vite app and checks strict TypeScript, a production build and the dev server. It is not published yet; until it is, install a packed copy:
 
-Use controlled `loading` with an action-specific `loadingMessage` while a request runs. Busy buttons retain focus and their accessible names, keep their dimensions, and block activation. Guard the owning form's submit handler synchronously too. Labeled buttons wrap and grow above their size minimum; icon buttons remain square. Request results and confirmation belong to the owning flow.
+```bash
+npm run build:lib && npm pack
+```
 
-Run `npm test -- src/components/Button/Button.stories.tsx src/components/Button/IconButton.stories.tsx` for focused browser checks. The MDX page records known Figma contrast failures; the project's Accessibility panel keeps them visible under its existing `todo` policy. Passing interaction tests does not establish WCAG conformance.
+```bash
+npm install ../agentic-design-system/joseebasanta-agentic-design-system-0.0.0.tgz
+```
 
-## Link Buttons
+Then, once at the app root:
 
-Review **Components → Link Buttons → Docs** for contextual navigation, local actions, appearance choices, focus, unavailable states, progress, and specific mistakes with alternatives. The implementation and English documentation live in `src/components/LinkButton/`. Use `href` for navigation or `behavior="action"` with `onAction` for an operation. Defaults use Primary, a permanent underline, Medium, and no icons. Run `npm test -- src/components/LinkButton/LinkButton.stories.tsx` for the focused interaction and accessibility checks. The Docs page records the reviewed differences from Figma.
+```tsx
+import '@joseebasanta/agentic-design-system/styles.css'
+import { AdsProvider } from '@joseebasanta/agentic-design-system'
+import { Link } from 'your-router' // optional: every href renders through it
 
-## Provider authentication buttons
+<AdsProvider linkComponent={Link}>{app}</AdsProvider>
+```
 
-Review **Components → Provider Auth Button → Docs** for provider-based sign-in/registration, native action versus navigation, pending and unavailable behavior, complete labels, and mistakes with alternatives. Implementation, prop JSDoc, focused stories, and MDX live in `src/components/ProviderAuthButton/`. The reviewed contract requires an explicit `provider` and localized `label`; it has one standard provider treatment, 44 px targets, and no default identity. The application owns the enabled provider subset and authentication integration. Stories mock sign-in and never contact a real provider.
+| Entry | Contents |
+| --- | --- |
+| `@joseebasanta/agentic-design-system` | Components, `Icon`, `AdsProvider` and their types |
+| `…/styles.css` | Tokens (`--ads-*`), fonts, type roles (`ads-type-*`) and all component styles. No Tailwind needed |
+| `…/tokens` | Token data: `colorTokens`, `spacingTokens`, `radiusTokens`, `shadowTokens`, `motionDurations` and helpers |
+| `…/icons` | `iconCatalog`: every icon name with its category and Figma node |
+| `…/tailwind.css` | Optional Tailwind v4 `@theme` mappings, e.g. `bg-ads-bg-weak-50`, `p-ads-12` |
+| `…/stylelint` | Shared config that rejects raw colors and spacing in product CSS |
 
-Run `npm test -- src/components/ProviderAuthButton/ProviderAuthButton.stories.tsx` for the focused browser checks. After `npm run build-storybook`, run `npm run test:provider-auth` to verify the rendered API/default tables, source marks, text contrast, motion preferences, forced colors, and narrow/zoomed layouts. The component's Accessibility checks use `error` without changing the global policy. The Docs page records intentional differences from Figma's Social Buttons [1.1] and the SDK/asset integration boundary.
+React 19 is a peer dependency. Icons load as one lazy chunk the first time an `Icon` renders and are applied as CSS masks from `data:` URLs, so a strict Content-Security-Policy needs `img-src data:`. To publish to GitHub Packages, remove `"private": true` from `package.json`; `publishConfig` already points there.
+
+## For coding agents
+
+- Working in this repo: read `AGENTS.md` (commands, rules, component folder layout).
+- Using the library: the Storybook site serves `llms.txt`, `llms-full.txt` (every component page with props and example code), `manifests/components.full.json` and `tokens.md`. During development, `npm run storybook` also serves a Storybook MCP server at `http://localhost:6006/mcp`.
+- Token reference: `docs/tokens.md` (generated; ships in the package under `docs/`).
+
+## Components
+
+| Component | Use for | Docs |
+| --- | --- | --- |
+| `Button` / `IconButton` | Actions: save, submit, cancel, delete, compact utilities | **Components → Button** |
+| `FancyButton` | The same actions as `Button` with a raised, gradient look | **Components → FancyButton** |
+| `LinkButton` | Contextual links (`href`) and low-emphasis inline actions (`onClick`) | **Components → LinkButton** |
+| `ProviderAuthButton` | “Continue with Google/Apple/GitHub…” sign-in and sign-up entry | **Components → ProviderAuthButton** |
+| `TextInput` | A labeled single-line field with hint and validation error | **Components → TextInput** |
+| `Checkbox` | An independent on/off choice, or a “select all” parent (`indeterminate`) | **Components → Checkbox** |
+| `Divider` | A rule, “or” between alternatives, or a short section label | **Components → Divider** |
+| `Alert` | An inline error, warning, success, information or feature message | **Components → Alert** |
+
+Not sure which one to use? **Patterns → Choosing an action** maps intents to components, and **Patterns → Sign in** shows them together in one form (`src/patterns/SignIn/SignInForm.tsx`).
+
+All components follow one API convention (`docs/api-conventions.md`): the label is `children` (form controls take `label`), an action is `onClick`, navigation is `href`, and `href` decides whether an anchor or a button renders. Each component page follows the same order: purpose, import, use when / don't, do / don't code, props, examples, accessibility, Figma mapping. Review history and the reasons for differences from Figma live in `DECISIONS.md`.
+
+Stateful flows (async save, destructive confirmation, resend with retry) are real components under each component's `examples/` folder and import only from `@joseebasanta/agentic-design-system`, so they can be copied into a product as-is.
+
+Run `npm test -- src/components/<Name>` for focused browser checks. After `npm run build-storybook`, `npm run test:provider-auth` verifies the rendered ProviderAuthButton docs, source marks, contrast, motion preferences, forced colors and narrow/zoomed layouts.
 
 ## Color foundations
 

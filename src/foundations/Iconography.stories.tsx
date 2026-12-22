@@ -94,8 +94,8 @@ export const Usage: Story = {
       <p><Icon name="information-line" size={20} /> Your changes are saved automatically.</p>
       <Button leadingIcon={<Icon name="add-line" size={20} />}>Add member</Button>
       <IconButton aria-label="Copy link" icon={<Icon name="file-copy-line" size={20} />} appearance="neutral" visualStyle="ghost" />
-      <div className="iconography-docs__sizes text-ads-state-success-base">
-        {([16, 20, 24] as const).map((size) => <span key={size}><Icon name="verified-line" size={size} /> {size} px</span>)}
+      <div className="iconography-docs__sizes">
+        {([16, 20, 24] as const).map((size) => <span key={size}><Icon name="verified-line" size={size} className="text-ads-state-success-base" /> {size} px</span>)}
       </div>
     </div>
   ),

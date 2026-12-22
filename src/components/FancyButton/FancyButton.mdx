@@ -1,0 +1,141 @@
+import { ArgTypes, Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
+import * as FancyButtonStories from './FancyButton.stories'
+
+<Meta of={FancyButtonStories} name="Docs" />
+
+# FancyButton
+
+Performs a clearly named action, like `Button`, with a raised look: a gradient, a top highlight, a ring and a shadow. Renders a native `<button>` with `type="button"` by default.
+
+## Import
+
+```tsx
+import { FancyButton } from '@joseebasanta/agentic-design-system'
+import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
+```
+
+## Use when
+
+- The design shows the raised gradient look for an action. It can be used anywhere `Button` can.
+- One action should lead a screen or group, such as Continue, Verify or Create project.
+- A full-width submit action ends a short form. Figma's product screens use it this way for sign-in, onboarding and verification.
+
+## Don't use when
+
+| Situation | Use instead |
+| --- | --- |
+| Going to another page or URL | `LinkButton href` (an anchor) |
+| Signing in with Google, Apple, GitHub and similar | `ProviderAuthButton` |
+| The action is only an icon | `IconButton` with `aria-label` |
+| You need a lighter, ghost or 28 px (`2x-small`) button | `Button` |
+| A low-emphasis action inside text (“Resend code”) | `LinkButton onClick` |
+
+## Button or FancyButton?
+
+They mean the same thing and behave the same way. The difference is visual, so follow the design. If the design doesn't show the raised look, use `Button`: it covers every style and size.
+
+| | `Button` | `FancyButton` |
+| --- | --- | --- |
+| Look | Flat | Gradient, highlight, ring and shadow |
+| Props | `appearance` and `visualStyle` | `appearance` only |
+| Sizes | 40, 36, 32, 28 px | 40, 36, 32 px |
+| Supporting action | `appearance="neutral" visualStyle="stroke"` | `appearance="basic"` |
+| Loading, disabled, keyboard, wrapping | Same | Same |
+
+<Canvas of={FancyButtonStories.LeadWithOneAction} />
+
+## Choose an appearance
+
+| appearance | Use when | Emphasis | Examples |
+| --- | --- | --- | --- |
+| `primary` | The action advances or completes the task | Dominant | Continue, Verify, Create project |
+| `neutral` | It is the main action, but brand color is not wanted | Dominant | Open dashboard |
+| `error` | It removes data, access or another valuable resource | Dominant | Delete workspace, Revoke access |
+| `basic` | It supports or dismisses, beside one of the others | Supporting | Cancel, Back, Skip |
+
+<Canvas of={FancyButtonStories.ChooseAnAppearance} />
+
+## Do / Don't
+
+```tsx
+// Do: one raised action with a quiet one beside it
+<FancyButton appearance="basic">Back</FancyButton>
+<FancyButton type="submit">Continue</FancyButton>
+
+// Do: a specific progress message while the request runs
+<FancyButton type="submit" fullWidth loading={verifying} loadingMessage="Verifying your code.">Verify</FancyButton>
+
+// Do: name what a destructive action removes
+<FancyButton appearance="error">Delete Atlas workspace</FancyButton>
+```
+
+| Don't | Why | Do this instead |
+| --- | --- | --- |
+| Put two raised or filled buttons in one group | They compete, and people can't tell which step is next | Keep one, and make the other `basic` or a `stroke` Button |
+| Turn the button `error` after a failed request | Red means the action destroys something, so a retry looks dangerous | Keep `primary` and show the problem on the field or in an `Alert` |
+| Use `disabled` while a request runs | The button loses keyboard focus and nothing is announced | Use `loading` with `loadingMessage` |
+| Rely on `loading` alone to prevent a double submit | It blocks the button, but Enter in a field or `requestSubmit()` still submits the form | Also guard the form's `onSubmit`, as in the verification example |
+| Navigate from `onClick` | People lose open-in-new-tab, copy link and link semantics | Use `LinkButton href` |
+| Label a destructive action “OK” or “Yes” | Out of context, the label hides the consequence | Repeat the action and object: “Delete Atlas workspace” |
+| Pass `appearance="destructive"` or `visualStyle` | Those are Figma's and Button's names. FancyButton warns and falls back | Use `appearance="error"` or `appearance="basic"` |
+| Override the fill color with `style` or `className` | The label contrast is only checked for the built-in colors | Change the brand theme, or use another `appearance` |
+
+## Props
+
+<Description of={FancyButtonStories} />
+<ArgTypes of={FancyButtonStories} />
+
+- `className`, `style`, refs, form attributes and native events pass to the `<button>`.
+- Icons go in `leadingIcon` / `trailingIcon` as `<Icon size={20} />`; they are decorative.
+- In development the component warns about an empty label, `loading` without `loadingMessage`, and unsupported values. It never throws.
+
+<Canvas of={FancyButtonStories.Playground} />
+<Controls of={FancyButtonStories.Playground} />
+
+## Examples
+
+**Verify a code** (`VerifyCodeForm`) is a real component in `src/components/FancyButton/examples/` that imports only from the package. It sets `loading` before awaiting, guards the form's `onSubmit`, puts a wrong code on the field and keeps the value for a retry.
+
+<Canvas of={FancyButtonStories.AsyncSubmission} />
+
+**Destructive actions.** For irreversible deletion, use a confirmation dialog. `DeleteWorkspaceDialog` on the Button page has the full focus and Escape handling; the same structure works with these two buttons.
+
+<Canvas of={FancyButtonStories.ConfirmDestruction} />
+
+**Pending and unavailable** are different states.
+
+<Canvas of={FancyButtonStories.PendingAndUnavailable} />
+
+<Canvas of={FancyButtonStories.SizesAndIcons} />
+<Canvas of={FancyButtonStories.LongLabels} />
+<Canvas of={FancyButtonStories.ThemeSurfaces} />
+<Canvas of={FancyButtonStories.StateMatrix} />
+
+## Accessibility
+
+- The visible label is the accessible name. Icons are hidden from assistive technology.
+- Labels keep at least 4.5:1 contrast against the gradient in Blue, Purple, Orange and Sky, light and dark, in the default and hover states. A test measures this, because axe can't check text on a gradient. Disabled labels are exempt.
+- Keyboard focus shows a solid 2 px outline with a 2 px gap.
+- `loading` keeps focus, size and the name; sets `aria-busy` and `aria-disabled`; blocks click, Enter and Space; announces `loadingMessage` politely.
+- `disabled` removes the button from the tab order. Explain why nearby.
+- Reduced motion turns off the hover transition and the spinner rotation. Forced-colors mode drops the gradient.
+
+## Figma
+
+Source: **Fancy Buttons [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=181-5291) · [guidelines](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=2972-34659) · [usage example](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=3969-30780)
+
+| Figma property | Code |
+| --- | --- |
+| Type = Primary / Neutral / Destructive / Basic | `appearance` = `primary` / `neutral` / `error` / `basic` |
+| Size = Medium (40) / Small (36) / X-Small (32) | `size` = `medium` / `small` / `x-small` |
+| State = Hover / Disabled | Real hover state / `disabled` |
+| Left Icon, Pick Left / Right Icon, Pick Right | `leadingIcon` / `trailingIcon` |
+| Edit Text | `children` |
+
+Differences from Figma (reasons in `DECISIONS.md`):
+
+- Primary and error fills are darker, and Orange and Sky have a softer highlight, so white labels reach 4.5:1.
+- The default is `primary` with no icons and no placeholder label. Figma defaults to Neutral with both icons on.
+- Small and X-Small Neutral labels are readable in dark mode. In Figma they turn white on white.
+- Neutral has a visible hover in dark mode.
+- Focus, `loading`, `fullWidth` and wrapping labels were added.

@@ -1,44 +1,112 @@
 {
-  "name": "agentic-design-system",
+  "name": "@joseebasanta/agentic-design-system",
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "description": "React components, design tokens and usage rules for the Agentic Design System. Built for people and coding agents.",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/joseebasanta/agentic-design-system.git"
+  },
+  "homepage": "https://joseebasanta.github.io/agentic-design-system/",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./tokens": {
+      "types": "./dist/types/tokens/index.d.ts",
+      "import": "./dist/tokens.js"
+    },
+    "./icons": {
+      "types": "./dist/types/icons/catalog.d.ts",
+      "import": "./dist/icons.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./tailwind.css": "./dist/tailwind.css",
+    "./stylelint": "./config/stylelint.mjs",
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/types/index.d.ts",
+  "files": [
+    "dist",
+    "config/stylelint.mjs",
+    "docs",
+    "DECISIONS.md",
+    "README.md"
+  ],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "stylelint": ">=16",
+    "stylelint-declaration-strict-value": "^1.10.0"
+  },
+  "peerDependenciesMeta": {
+    "stylelint": {
+      "optional": true
+    },
+    "stylelint-declaration-strict-value": {
+      "optional": true
+    }
+  },
   "scripts": {
-    "tokens:build": "node scripts/build-color-tokens.mjs && node scripts/build-typography-tokens.mjs && node scripts/build-shadow-tokens.mjs && node scripts/build-motion-tokens.mjs && node scripts/build-radius-tokens.mjs && node scripts/build-spacing-tokens.mjs",
-    "tokens:check": "node scripts/build-color-tokens.mjs --check && node scripts/build-typography-tokens.mjs --check && node scripts/build-shadow-tokens.mjs --check && node scripts/build-motion-tokens.mjs --check && node scripts/build-radius-tokens.mjs --check && node scripts/build-spacing-tokens.mjs --check",
+    "tokens:build": "node scripts/build-color-tokens.mjs && node scripts/build-typography-tokens.mjs && node scripts/build-shadow-tokens.mjs && node scripts/build-motion-tokens.mjs && node scripts/build-radius-tokens.mjs && node scripts/build-spacing-tokens.mjs && node scripts/build-agent-docs.mjs tokens",
+    "tokens:check": "node scripts/build-color-tokens.mjs --check && node scripts/build-typography-tokens.mjs --check && node scripts/build-shadow-tokens.mjs --check && node scripts/build-motion-tokens.mjs --check && node scripts/build-radius-tokens.mjs --check && node scripts/build-spacing-tokens.mjs --check && node scripts/build-agent-docs.mjs tokens --check",
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "lint": "oxlint",
+    "lint": "oxlint && stylelint \"src/**/*.css\"",
     "preview": "vite preview",
     "test": "vitest run --project=storybook",
+    "test:visual": "vitest run --project=visual",
+    "test:visual:update": "vitest run --project=visual --update",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build",
+    "build-storybook": "storybook build && node scripts/build-agent-docs.mjs llms",
     "test:motion": "node scripts/check-motion.mjs",
-    "test:provider-auth": "node scripts/check-provider-auth.mjs"
-  },
-  "dependencies": {
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "test:provider-auth": "node scripts/check-provider-auth.mjs",
+    "typecheck": "tsc -b",
+    "test:built": "npm run test:motion && npm run test:provider-auth",
+    "verify": "npm run lint && npm run check:components && npm run typecheck && npm run tokens:check && npm test && npm run build-storybook && npm run test:built && npm run build:lib && npm run test:package",
+    "build:lib": "vite build -c vite.lib.config.ts && npm run build:types",
+    "build:types": "tsc -p tsconfig.lib.json && node scripts/finish-lib-types.mjs",
+    "test:package": "node scripts/check-package.mjs",
+    "check:components": "node scripts/check-components.mjs",
+    "new:component": "node scripts/new-component.mjs",
+    "figma:drift": "node scripts/check-figma-drift.mjs"
   },
   "devDependencies": {
-    "@storybook/addon-a11y": "^10.6.7",
-    "@storybook/addon-docs": "^10.6.7",
-    "@storybook/addon-vitest": "^10.6.7",
-    "@storybook/react-vite": "^10.6.7",
+    "@storybook/addon-a11y": "^11.0.7",
+    "@storybook/addon-docs": "^11.0.7",
+    "@storybook/addon-mcp": "^11.0.7",
+    "@storybook/addon-vitest": "^11.0.7",
+    "@storybook/react-vite": "^11.0.7",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^24.19.2",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "@typescript/native": "npm:typescript@~7.0.2",
     "@vitejs/plugin-react": "^6.1.2",
-    "@vitest/browser-playwright": "latest",
-    "@vitest/coverage-v8": "latest",
+    "@vitest/browser-playwright": "4.1.10",
+    "@vitest/coverage-v8": "4.1.10",
     "oxlint": "^1.90.0",
-    "playwright": "latest",
-    "storybook": "^10.6.7",
+    "playwright": "1.65.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remark-gfm": "^4.0.1",
+    "storybook": "^11.0.7",
+    "storybook-addon-pseudo-states": "^11.0.7",
+    "stylelint": "18.2.0",
+    "stylelint-declaration-strict-value": "1.13.0",
     "tailwindcss": "^4.3.5",
-    "typescript": "~7.0.2",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
     "vite": "^8.3.6",
-    "vitest": "latest",
-    "storybook-addon-pseudo-states": "^10.6.7"
+    "vitest": "4.1.10"
   }
 }
