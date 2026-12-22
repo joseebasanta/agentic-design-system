@@ -1,0 +1,35 @@
+/* Component color mappings. Figma's fills (primary-base, state-error-base) leave
+ * the white label below 4.5:1 once the highlight is added, so code uses darker
+ * shades. Ratios and reasons are in DECISIONS.md, "FancyButton".
+ */
+:root, [data-color-scope] {
+  /* blue-700 and purple-700; Orange and Sky are overridden below. */
+  --ads-fancy-button-primary: var(--ads-color-primary-darker);
+  --ads-fancy-button-primary-sheen: var(--ads-color-alpha-white-alpha-16);
+  --ads-fancy-button-primary-sheen-hover: var(--ads-color-alpha-white-alpha-24);
+  --ads-fancy-button-primary-focus: var(--ads-fancy-button-primary);
+  --ads-fancy-button-error: var(--ads-color-red-800);
+  --ads-fancy-button-error-focus: var(--ads-fancy-button-error);
+  --ads-fancy-button-neutral-shade-hover: transparent;
+}
+
+/* The 900 shades still need a softer highlight to keep the label at 4.5:1 on hover. */
+:root[data-color-brand='orange'], [data-color-scope][data-color-brand='orange'] {
+  --ads-fancy-button-primary: var(--ads-color-orange-900);
+  --ads-fancy-button-primary-sheen: var(--ads-color-alpha-white-alpha-10);
+  --ads-fancy-button-primary-sheen-hover: var(--ads-color-alpha-white-alpha-16);
+}
+
+:root[data-color-brand='sky'], [data-color-scope][data-color-brand='sky'] {
+  --ads-fancy-button-primary: var(--ads-color-sky-900);
+  --ads-fancy-button-primary-sheen: var(--ads-color-alpha-white-alpha-10);
+  --ads-fancy-button-primary-sheen-hover: var(--ads-color-alpha-white-alpha-16);
+}
+
+/* Dark: the focus outline needs a brighter color against the page, and Neutral is
+ * white, so its hover is shaded because a white highlight cannot show. */
+:root[data-color-mode='dark'], [data-color-scope][data-color-mode='dark'] {
+  --ads-fancy-button-primary-focus: var(--ads-color-primary-base);
+  --ads-fancy-button-error-focus: var(--ads-color-state-error-base);
+  --ads-fancy-button-neutral-shade-hover: var(--ads-color-alpha-black-alpha-16);
+}

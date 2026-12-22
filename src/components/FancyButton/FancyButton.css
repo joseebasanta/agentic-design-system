@@ -1,0 +1,105 @@
+/* The raised surface on top of Button.css, which owns layout, sizes, icons,
+ * loading, disabled and the label colors. Two classes per selector, so these
+ * rules win whatever order the files load in. */
+
+/* Registered so the highlight can fade; a plain custom property would jump. */
+@property --ads-fancy-button-sheen {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+@property --ads-fancy-button-shade {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+.ads-button.ads-fancy-button {
+  --ads-fancy-button-solid: var(--ads-fancy-button-primary);
+  --ads-fancy-button-rest-sheen: var(--ads-fancy-button-primary-sheen);
+  --ads-fancy-button-hover-sheen: var(--ads-fancy-button-primary-sheen-hover);
+  --ads-fancy-button-hover-shade: transparent;
+  --ads-fancy-button-outline: var(--ads-fancy-button-primary-focus);
+  /* The ring follows the fill. Geometry and strength match Figma's effect style. */
+  --ads-fancy-button-shadow: 0 1px 2px 0 var(--ads-color-alpha-black-alpha-24), 0 0 0 1px var(--ads-fancy-button-solid);
+  --ads-fancy-button-sheen: var(--ads-fancy-button-rest-sheen);
+  --ads-fancy-button-shade: transparent;
+  /* Figma's linear/12 stroke. There is no 12% white token. */
+  --ads-fancy-button-rim: color-mix(in srgb, var(--ads-color-static-static-white) 12%, transparent);
+
+  /* Button.css reads these. */
+  --ads-button-bg: var(--ads-fancy-button-solid);
+  --ads-button-hover-bg: var(--ads-fancy-button-solid);
+  --ads-button-border: transparent;
+  --ads-button-shadow: var(--ads-fancy-button-shadow);
+  --ads-button-hover-shadow: var(--ads-fancy-button-shadow);
+  --ads-button-gap: var(--ads-spacing-4);
+
+  /* From the top: the fill inside the 1 px edge, then the edge highlight, then the highlight over the whole button. */
+  background-image:
+    linear-gradient(var(--ads-fancy-button-sheen), var(--ads-fancy-button-shade)),
+    linear-gradient(var(--ads-fancy-button-solid), var(--ads-fancy-button-solid)),
+    linear-gradient(var(--ads-fancy-button-rim), transparent),
+    linear-gradient(var(--ads-fancy-button-sheen), var(--ads-fancy-button-shade));
+  background-origin: border-box;
+  background-clip: padding-box, padding-box, border-box, border-box;
+  transition:
+    --ads-fancy-button-sheen var(--ads-motion-duration-fast) var(--ads-motion-easing-ease-out),
+    --ads-fancy-button-shade var(--ads-motion-duration-fast) var(--ads-motion-easing-ease-out),
+    background-color var(--ads-motion-duration-fast) var(--ads-motion-easing-ease-out),
+    color var(--ads-motion-duration-fast) var(--ads-motion-easing-ease-out),
+    box-shadow var(--ads-motion-duration-fast) var(--ads-motion-easing-ease-out);
+}
+
+.ads-button.ads-fancy-button--neutral {
+  --ads-fancy-button-solid: var(--ads-color-bg-strong-950);
+  --ads-fancy-button-rest-sheen: var(--ads-color-alpha-white-alpha-16);
+  --ads-fancy-button-hover-sheen: var(--ads-color-alpha-white-alpha-24);
+  --ads-fancy-button-hover-shade: var(--ads-fancy-button-neutral-shade-hover);
+  --ads-fancy-button-outline: var(--ads-color-stroke-strong-950);
+  --ads-fancy-button-shadow: var(--ads-shadow-components-fancy-buttons-neutral);
+}
+
+.ads-button.ads-fancy-button--error {
+  --ads-fancy-button-solid: var(--ads-fancy-button-error);
+  --ads-fancy-button-rest-sheen: var(--ads-color-alpha-white-alpha-16);
+  --ads-fancy-button-hover-sheen: var(--ads-color-alpha-white-alpha-24);
+  --ads-fancy-button-outline: var(--ads-fancy-button-error-focus);
+}
+
+/* Basic is flat: a white surface with a gray ring that both go away on hover. */
+.ads-button.ads-fancy-button--basic {
+  --ads-fancy-button-solid: var(--ads-color-bg-white-0);
+  --ads-fancy-button-outline: var(--ads-color-stroke-strong-950);
+  --ads-fancy-button-shadow: var(--ads-shadow-components-fancy-buttons-stroke);
+  --ads-button-hover-bg: var(--ads-color-bg-weak-50);
+  --ads-button-hover-shadow: none;
+  background-image: none;
+}
+
+.ads-button.ads-fancy-button:hover:not(:disabled):not([aria-disabled='true']) {
+  --ads-fancy-button-sheen: var(--ads-fancy-button-hover-sheen);
+  --ads-fancy-button-shade: var(--ads-fancy-button-hover-shade);
+}
+
+/* Figma has no Focus variant. The surface stays as it is and gains a solid outline. */
+.ads-button.ads-fancy-button:focus-visible {
+  background-color: var(--ads-button-bg);
+  outline: 2px solid var(--ads-fancy-button-outline);
+  outline-offset: 2px;
+  box-shadow: var(--ads-fancy-button-shadow);
+}
+
+.ads-button.ads-fancy-button:disabled,
+.ads-button.ads-fancy-button[aria-disabled='true']:not([data-loading]) {
+  background-image: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ads-button.ads-fancy-button { transition: none; }
+}
+
+/* Forced colors replace the background color but keep gradients, which would hide the label. */
+@media (forced-colors: active) {
+  .ads-button.ads-fancy-button { background-image: none; }
+}

@@ -15,7 +15,7 @@ coding agent that knows one component can predict the others.
 | Dismiss | `onDismiss` + `dismissLabel` | `onClose`, `closable` |
 | Action | `onClick` | `onAction`, `onPress`, `onSelect` |
 | Navigation | `href` | `to`, `url`, `behavior="navigation"` |
-| Meaning | `appearance`: `primary`, `neutral`, `error` (+ component-specific `strong`, `inverse`); `status` for messages (`error`, `warning`, `success`, `information`, `feature`) | `variant`, `color`, `gray`, `black` |
+| Meaning | `appearance`: `primary`, `neutral`, `error` (+ component-specific `strong`, `inverse`, `basic`); `status` for messages (`error`, `warning`, `success`, `information`, `feature`) | `variant`, `color`, `gray`, `black` |
 | Shape of a non-interactive element | `variant` (only Divider: `line`, `line-spacing`, `text-line`, `text`, `solid-text`) | `type` |
 | Emphasis | `visualStyle`: `filled`, `stroke`, `lighter`, `ghost` (Alert adds `light`) | `kind`, `fill` |
 | Size | `size`: `medium`, `small`, `x-small`, `2x-small` (Alert adds `large` for its stacked layout) | `sm`, `md`, `lg` |

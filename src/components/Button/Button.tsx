@@ -86,7 +86,11 @@ export interface IconButtonProps extends ButtonBaseProps {
   icon: ReactNode
 }
 
-function ButtonBase({
+/**
+ * Shared button behavior: loading, disabled, keyboard guards and the status
+ * region. Internal: FancyButton reuses it, and index.ts does not export it.
+ */
+export function ButtonBase({
   appearance = buttonDefaults.appearance,
   visualStyle = buttonDefaults.visualStyle,
   size = buttonDefaults.size,
@@ -148,7 +152,8 @@ function ButtonBase({
   </>
 }
 
-function ButtonIcon({ children }: { children: ReactNode }) {
+/** Decorative 20 px icon slot. Internal, like ButtonBase. */
+export function ButtonIcon({ children }: { children: ReactNode }) {
   return <span className="ads-button__icon" aria-hidden="true">{children}</span>
 }
 

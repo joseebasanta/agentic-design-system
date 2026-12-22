@@ -222,3 +222,53 @@ in development and never thrown, so a mistake cannot take a product page down.
   because alerts present at page load should not interrupt.
 - **Icons:** fixed per status, as the Figma guidelines require. Only `feature`
   accepts another icon; the contract warns otherwise.
+
+## FancyButton (Figma: Fancy Buttons [1.1])
+
+- **Observed in Figma:** 36 variants: four types, three states and three sizes.
+  The component description is empty. The guidelines say it shares Button's
+  properties (three types, four styles, four states, icon-only), but the set has
+  no Style, Focus or icon-only; the set wins. Outside the prototype frame, all 26
+  instances in the file are Primary, Medium, full width and without icons, on
+  sign-in, onboarding and verification screens.
+- **Usage (owner decision, 22 Dec 2026):** allowed anywhere Button is, not only on
+  those screens. All four types are built.
+- **Separate component:** it reuses `ButtonBase`, so loading, disabled and keyboard
+  behavior exist once. One `appearance` prop, without `visualStyle`, leaves no
+  unsupported combination. Destructive is `error`, as in Button. `basic` is
+  specific to this component because it is an emphasis, not a meaning.
+- **Darker fills (owner decision, 22 Dec 2026):** the white label must reach 4.5:1
+  over the gradient, on hover too. Flat ratios for Figma's fills are 5.10 (Blue),
+  4.79 (Purple), 2.79 (Orange), 2.53 (Sky) and 3.66 (Destructive; 4.15 in dark), and
+  the white highlight lowers them further.
+
+  | Fill | Figma | Code | White label on the flat fill |
+  | --- | --- | --- | --- |
+  | Blue | blue-500 | blue-700 | 7.26 |
+  | Purple | purple-500 | purple-700 | 7.93 |
+  | Orange | orange-500 | orange-900 | 6.71 |
+  | Sky | sky-600 | sky-900 | 6.42 |
+  | Destructive | red-500 light, red-600 dark | red-800 | 6.98 |
+
+  Orange and Sky also use a 10 % highlight (16 % on hover) instead of 16 % and
+  24 %. The ThemeSurfaces story measures every combination.
+- **Ring and shadow:** Neutral and Basic use the generated shadow tokens. The
+  Primary and Destructive tokens contain Figma's fill color, so their ring would
+  not match the darker fill; code draws the same geometry with
+  `alpha-black-alpha-24` and the fill color.
+- **Edge highlight:** Figma's `linear/12` has no 12 % white token; code mixes it from
+  `static-white`.
+- **Dark Neutral:** Figma's Small and X-Small labels use `static-white` on a surface
+  that turns white (1:1). Every size uses `text-white-0`, as Medium does. Hover adds
+  `alpha-black-alpha-16` at the bottom, because a white highlight does not show on
+  white.
+- **Focus:** Figma has no Focus variant. Button's focus ring is a 10 % tint, so
+  FancyButton uses a solid 2 px outline with a 2 px gap, as Checkbox does.
+- **Gap:** 4 px at every size, as in Figma. Button uses 2 px at X-Small.
+- **Changed defaults:** `primary`, no icons, no placeholder label.
+
+## Storybook docs tables
+
+MDX has no table syntax of its own, so every Markdown table on the docs pages
+showed as raw `|` text. `.storybook/main.ts` now passes `remark-gfm` to
+`@storybook/addon-docs`, the option Storybook documents for this.

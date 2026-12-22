@@ -175,6 +175,7 @@ ${[...families].map(([family, steps]) => `- \`--ads-color-${family}-*\`: ${steps
 
 const componentPages = [
   ['Button', 'src/components/Button/Button.mdx', 'components-button'],
+  ['FancyButton', 'src/components/FancyButton/FancyButton.mdx', 'components-fancybutton'],
   ['LinkButton', 'src/components/LinkButton/LinkButton.mdx', 'components-linkbutton'],
   ['ProviderAuthButton', 'src/components/ProviderAuthButton/ProviderAuthButton.mdx', 'components-providerauthbutton'],
   ['TextInput', 'src/components/TextInput/TextInput.mdx', 'components-textinput'],

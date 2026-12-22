@@ -25,6 +25,7 @@ import * as AlertStories from '../components/Alert/Alert.stories'
 import * as ButtonStories from '../components/Button/Button.stories'
 import * as CheckboxStories from '../components/Checkbox/Checkbox.stories'
 import * as DividerStories from '../components/Divider/Divider.stories'
+import * as FancyButtonStories from '../components/FancyButton/FancyButton.stories'
 import * as LinkButtonStories from '../components/LinkButton/LinkButton.stories'
 import * as ProviderAuthButtonStories from '../components/ProviderAuthButton/ProviderAuthButton.stories'
 import * as TextInputStories from '../components/TextInput/TextInput.stories'
@@ -36,6 +37,7 @@ const alert = composeStories(AlertStories)
 const button = composeStories(ButtonStories)
 const checkbox = composeStories(CheckboxStories)
 const divider = composeStories(DividerStories)
+const fancyButton = composeStories(FancyButtonStories)
 const linkButton = composeStories(LinkButtonStories)
 // The union props of ProviderAuthButton defeat composeStories' typing; the stories are plain components here.
 const providerAuthButton = composeStories(ProviderAuthButtonStories) as unknown as Record<string, ComponentType>
@@ -50,6 +52,8 @@ const cases = {
   'checkbox-states': checkbox.StateMatrix,
   'checkbox-themes': checkbox.ThemeSurfaces,
   'divider-variants': divider.Variants,
+  'fancy-button-states': fancyButton.StateMatrix,
+  'fancy-button-themes': fancyButton.ThemeSurfaces,
   'link-button-states': linkButton.StateMatrix,
   'link-button-themes': linkButton.ThemeSurfaces,
   'provider-auth-button-profiles': providerAuthButton.ProviderProfiles,
@@ -77,6 +81,30 @@ async function settled() {
     .every((icon) => icon.style.maskImage !== '')).toBe(true)
   await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
 }
+
+// The pseudo-states addon does not run here, so "Hover" and "Focus-visible" columns
+// render the default state. This checks FancyButton's :hover with a real pointer.
+test('FancyButton changes under a real pointer', async () => {
+  const container = document.createElement('div')
+  container.dataset.colorScope = ''
+  document.body.append(container)
+  root = createRoot(container)
+  await act(async () => root!.render(<fancyButton.ChooseAnAppearance />))
+  const surface = (button: Element) => {
+    const { backgroundImage, backgroundColor } = getComputedStyle(button)
+    return backgroundImage + backgroundColor
+  }
+  for (const mode of ['light', 'dark']) {
+    container.dataset.colorMode = mode
+    for (const button of container.querySelectorAll('button')) {
+      await page.elementLocator(document.body).hover({ position: { x: 1, y: 1 } })
+      await Promise.all(button.getAnimations().map((animation) => animation.finished))
+      const rest = surface(button)
+      await page.elementLocator(button).hover()
+      await expect.poll(() => surface(button), { message: `${mode} ${button.textContent}` }).not.toBe(rest)
+    }
+  }
+})
 
 describe('visual regression', () => {
   for (const [name, Story] of Object.entries(cases)) {

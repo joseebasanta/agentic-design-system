@@ -8,6 +8,7 @@
  * Token data and helpers live at '@joseebasanta/agentic-design-system/tokens'.
  */
 export * from './components/Button'
+export * from './components/FancyButton'
 export * from './components/LinkButton'
 export * from './components/ProviderAuthButton'
 export * from './components/TextInput'

@@ -1,4 +1,5 @@
 import type { StorybookConfig } from '@storybook/react-vite';
+import remarkGfm from 'remark-gfm';
 
 const config: StorybookConfig = {
   "stories": [
@@ -8,7 +9,11 @@ const config: StorybookConfig = {
   "addons": [
     "@storybook/addon-vitest",
     "@storybook/addon-a11y",
-    "@storybook/addon-docs",
+    {
+      name: "@storybook/addon-docs",
+      // MDX has no table syntax of its own; without this, Markdown tables render as raw | text.
+      options: { mdxPluginOptions: { mdxCompileOptions: { remarkPlugins: [remarkGfm] } } },
+    },
     "storybook-addon-pseudo-states",
     // Serves an MCP endpoint at /mcp on the dev server (npm run storybook) so coding
     // agents can list components, read their docs and props, and get story URLs.

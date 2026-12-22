@@ -430,6 +430,52 @@
           "type": "BOOLEAN"
         }
       }
+    },
+    "FancyButton": {
+      "node": "181:5291",
+      "name": "Fancy Buttons [1.1]",
+      "properties": {
+        "✏️ Edit Text": {
+          "type": "TEXT"
+        },
+        "➡️ Pick Right": {
+          "type": "INSTANCE_SWAP"
+        },
+        "➡️ Right Icon": {
+          "type": "BOOLEAN"
+        },
+        "⬅️ Left Icon": {
+          "type": "BOOLEAN"
+        },
+        "⬅️ Pick Left": {
+          "type": "INSTANCE_SWAP"
+        },
+        "📌 State": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Disabled",
+            "Hover"
+          ]
+        },
+        "📏 Size": {
+          "type": "VARIANT",
+          "options": [
+            "Medium (40)",
+            "Small (36)",
+            "X-Small (32)"
+          ]
+        },
+        "🧩 Type": {
+          "type": "VARIANT",
+          "options": [
+            "Basic",
+            "Destructive",
+            "Neutral",
+            "Primary"
+          ]
+        }
+      }
     }
   }
 }
