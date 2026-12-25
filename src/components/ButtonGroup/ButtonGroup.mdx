@@ -1,0 +1,109 @@
+import { Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
+import * as ButtonGroupStories from './ButtonGroup.stories'
+
+<Meta of={ButtonGroupStories} name="Docs" />
+
+# ButtonGroup
+
+Two to six small buttons that belong together, joined in one border. Use it to pick one option, turn things on, or act on the same item.
+
+## Import
+
+```tsx
+import { ButtonGroup, ButtonGroupItem } from '@joseebasanta/agentic-design-system'
+import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
+```
+
+## Use when
+
+- People pick one option and the content changes at once: a time range, a view.
+- Several things turn on and off together: bold, italic, underline.
+- Small actions belong to the same item: like, comment, share, or previous and next.
+
+## Don't use when
+
+| Situation | Use instead |
+| --- | --- |
+| The main action of a form or page, or "Save" and "Cancel" | `Button`, one for each action |
+| One icon-only action | `IconButton` |
+| Links to other pages | `LinkButton` with `href` |
+| Filters above a feed | `ActivityFeedFilter` |
+| Options in a form that people send later | `Checkbox` |
+
+## Do / Don't
+
+```tsx
+// Do: say which option is on
+<ButtonGroup aria-label="View">
+  <ButtonGroupItem aria-pressed={view === 'grid'} onClick={() => setView('grid')}>Grid</ButtonGroupItem>
+  <ButtonGroupItem aria-pressed={view === 'list'} onClick={() => setView('list')}>List</ButtonGroupItem>
+</ButtonGroup>
+
+// Do: keep the label when only the icon shows
+<ButtonGroupItem iconOnly leadingIcon={<Icon name="bold" />} aria-pressed={bold} onClick={toggleBold}>Bold</ButtonGroupItem>
+
+// Don't: change the label when it turns on. "Bold, pressed" already says it.
+<ButtonGroupItem aria-pressed={bold} onClick={toggleBold}>{bold ? 'Remove bold' : 'Bold'}</ButtonGroupItem>
+
+// Don't: put unrelated actions together
+<ButtonGroup aria-label="Actions">
+  <ButtonGroupItem onClick={save}>Save</ButtonGroupItem>
+  <ButtonGroupItem onClick={deleteAll}>Delete all</ButtonGroupItem>
+</ButtonGroup>
+```
+
+## Props
+
+<Canvas of={ButtonGroupStories.Playground} />
+<Controls of={ButtonGroupStories.Playground} />
+
+- `ButtonGroupItem` has its own page with its props.
+- The active look follows `aria-pressed` or `aria-expanded`. There is no `active` prop.
+- Your state decides if one or several can be on.
+- `2x-small` is 24 px here, and 28 px in `Button`.
+- `className`, `style` and native attributes go to the root `<div>`.
+
+## Examples
+
+### Pick a time range
+
+<Description of={ButtonGroupStories.PickOne} />
+<Canvas of={ButtonGroupStories.PickOne} />
+
+### Act on a post
+
+<Description of={ButtonGroupStories.RelatedActions} />
+<Canvas of={ButtonGroupStories.RelatedActions} />
+
+### Go to the previous or next card
+
+<Description of={ButtonGroupStories.PreviousNext} />
+<Canvas of={ButtonGroupStories.PreviousNext} />
+
+## Accessibility
+
+- It is a `role="group"` with a required name. Use `aria-labelledby` when a visible heading says the same.
+- Every item is a native button and a tab stop. Enter and Space work; arrow keys do nothing.
+- `aria-pressed` tells screen readers which buttons are on. Leave it out on buttons that do something once.
+- Use `aria-disabled` when pressing the button is what makes it unavailable, so people on a keyboard keep their place.
+- `2x-small` buttons are 24 px high, the smallest size WCAG allows. Use a larger size on phones.
+- When space is tight, the padding shrinks and long labels wrap, but the buttons stay in one row. On a phone, use few buttons, short labels or only icons.
+
+## Figma
+
+Source: **Button Group [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=493-8644), **Button Group Items [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=226-4669)
+
+| Figma property | Code |
+| --- | --- |
+| Quantity = 02 to 06 | The number of `ButtonGroupItem`s |
+| Size = Small / X-Small / 2X-Small | `size` = `small` / `x-small` / `2x-small`, on the group |
+| Items stretched to fill | `fullWidth` |
+| Item: Edit Text | `children` |
+| Item: Left Icon, Pick Left | `leadingIcon` |
+| Item: Right Icon, Pick Right | `trailingIcon` |
+| Item: Only Icon, Pick Icon | `iconOnly` with `leadingIcon` |
+| Item: State = Active | `aria-pressed` or `aria-expanded` |
+| Item: State = Disabled | `disabled` or `aria-disabled` |
+| Item: State = Hover | Built in |
+
+Differences from Figma (reasons in `DECISIONS.md`): a keyboard focus outline was added, and the lines next to a disabled button stay.

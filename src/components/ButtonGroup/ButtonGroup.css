@@ -1,0 +1,184 @@
+/* Tokens only (var(--ads-*)); text styles come from ads-type-* classes. */
+.ads-button-group {
+  --ads-button-group-height: 36px;
+  --ads-button-group-line: 20px;
+  --ads-button-group-icon: 20px;
+  --ads-button-group-radius: var(--ads-radius-8);
+  --ads-button-group-gap: var(--ads-spacing-8);
+  --ads-button-group-padding: var(--ads-spacing-16);
+  --ads-button-group-padding-one-icon: var(--ads-spacing-14);
+  --ads-button-group-padding-two-icons: var(--ads-spacing-8);
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  border-radius: var(--ads-button-group-radius);
+  background-color: var(--ads-color-bg-white-0);
+}
+
+.ads-button-group--x-small {
+  --ads-button-group-height: 32px;
+  --ads-button-group-gap: var(--ads-spacing-6);
+  --ads-button-group-padding: var(--ads-spacing-14);
+  --ads-button-group-padding-one-icon: var(--ads-spacing-12);
+  --ads-button-group-padding-two-icons: var(--ads-spacing-6);
+}
+
+.ads-button-group--2x-small {
+  --ads-button-group-height: 24px;
+  --ads-button-group-line: 16px;
+  --ads-button-group-icon: 16px;
+  --ads-button-group-radius: var(--ads-radius-6);
+  --ads-button-group-gap: var(--ads-spacing-4);
+  --ads-button-group-padding: var(--ads-spacing-12);
+  --ads-button-group-padding-one-icon: var(--ads-spacing-10);
+  --ads-button-group-padding-two-icons: var(--ads-spacing-4);
+}
+
+.ads-button-group--full-width { display: flex; }
+
+/* The Figma border sits inside the frame, on top of the buttons, and adds no width. */
+.ads-button-group::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border: 1px solid var(--ads-color-stroke-soft-200);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* The side padding is two grid columns, because a column can shrink on a narrow screen and padding cannot. */
+.ads-button-group-item {
+  --ads-button-group-item-padding: var(--ads-button-group-padding);
+  position: relative;
+  display: inline-grid;
+  flex: 0 1 auto;
+  grid-template-columns: minmax(var(--ads-spacing-4), var(--ads-button-group-item-padding)) auto minmax(var(--ads-spacing-4), var(--ads-button-group-item-padding));
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-block-size: var(--ads-button-group-height);
+  margin: 0;
+  padding-block: calc((var(--ads-button-group-height) - var(--ads-button-group-line)) / 2);
+  padding-inline: 0;
+  border: 0;
+  border-radius: 0;
+  background-color: var(--ads-color-bg-white-0);
+  color: var(--ads-color-text-sub-600);
+  cursor: pointer;
+  transition-property: background-color, color;
+  transition-duration: var(--ads-motion-duration-fast);
+  transition-timing-function: var(--ads-motion-easing-ease-out);
+}
+
+.ads-button-group-item--one-icon { --ads-button-group-item-padding: var(--ads-button-group-padding-one-icon); }
+.ads-button-group-item--two-icons { --ads-button-group-item-padding: var(--ads-button-group-padding-two-icons); }
+
+.ads-button-group-item--icon-only {
+  flex-shrink: 0;
+  grid-template-columns: 0 auto 0;
+  min-inline-size: var(--ads-button-group-height);
+}
+
+.ads-button-group-item__content {
+  display: flex;
+  grid-column: 2;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ads-button-group-gap);
+}
+
+.ads-button-group--full-width .ads-button-group-item { flex: 1 1 0; }
+
+.ads-button-group-item:first-child {
+  border-start-start-radius: var(--ads-button-group-radius);
+  border-end-start-radius: var(--ads-button-group-radius);
+}
+
+.ads-button-group-item:last-child {
+  border-start-end-radius: var(--ads-button-group-radius);
+  border-end-end-radius: var(--ads-button-group-radius);
+}
+
+/* The line between two buttons. It adds no width either. */
+.ads-button-group-item + .ads-button-group-item::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  border-inline-start: 1px solid var(--ads-color-stroke-soft-200);
+  pointer-events: none;
+}
+
+.ads-button-group-item:hover { background-color: var(--ads-color-bg-weak-50); }
+
+.ads-button-group-item[aria-expanded='true'],
+.ads-button-group-item[aria-pressed='true'] {
+  background-color: var(--ads-color-bg-weak-50);
+  color: var(--ads-color-text-strong-950);
+}
+
+/* Figma has no Focus variant. Inside the button, so the neighbors never cover it. */
+.ads-button-group-item:focus-visible {
+  z-index: 2;
+  outline: 2px solid var(--ads-color-stroke-strong-950);
+  outline-offset: -2px;
+}
+
+.ads-button-group-item.ads-button-group-item:disabled,
+.ads-button-group-item.ads-button-group-item[aria-disabled='true'] {
+  background-color: var(--ads-color-bg-weak-50);
+  color: var(--ads-color-text-disabled-300);
+  cursor: not-allowed;
+}
+
+.ads-button-group-item__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--ads-button-group-icon);
+  block-size: var(--ads-button-group-icon);
+  pointer-events: none;
+}
+
+/* Icon writes its size inline. Overriding it means the caller never has to match the group size. */
+.ads-button-group-item__icon > * {
+  inline-size: 100% !important;
+  block-size: 100% !important;
+}
+
+.ads-button-group-item__label { text-align: center; }
+
+.ads-button-group-item__visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ads-button-group-item { transition: none; }
+}
+
+/* Icons are masks painted with background-color, which forced colors would hide. */
+@media (forced-colors: active) {
+  .ads-button-group-item .ads-icon { background-color: ButtonText; }
+  .ads-button-group-item[aria-expanded='true'],
+  .ads-button-group-item[aria-pressed='true'] { background-color: Highlight; color: HighlightText; forced-color-adjust: none; }
+  .ads-button-group-item[aria-expanded='true'] .ads-icon,
+  .ads-button-group-item[aria-pressed='true'] .ads-icon { background-color: HighlightText; }
+  .ads-button-group-item.ads-button-group-item:disabled,
+  .ads-button-group-item.ads-button-group-item[aria-disabled='true'] { background-color: ButtonFace; color: GrayText; }
+  .ads-button-group-item.ads-button-group-item:disabled .ads-icon,
+  .ads-button-group-item.ads-button-group-item[aria-disabled='true'] .ads-icon { background-color: GrayText; }
+  .ads-button-group-item:focus-visible { outline-color: Highlight; }
+  .ads-button-group-item[aria-expanded='true']:focus-visible,
+  .ads-button-group-item[aria-pressed='true']:focus-visible { outline-color: HighlightText; }
+}

@@ -29,6 +29,8 @@ import * as BadgeStories from '../components/Badge/Badge.stories'
 import * as BannerStories from '../components/Banner/Banner.stories'
 import * as BreadcrumbItemStories from '../components/Breadcrumbs/BreadcrumbItem.stories'
 import * as BreadcrumbsStories from '../components/Breadcrumbs/Breadcrumbs.stories'
+import * as ButtonGroupItemStories from '../components/ButtonGroup/ButtonGroupItem.stories'
+import * as ButtonGroupStories from '../components/ButtonGroup/ButtonGroup.stories'
 import * as ButtonStories from '../components/Button/Button.stories'
 import * as CheckboxStories from '../components/Checkbox/Checkbox.stories'
 import * as CompactButtonStories from '../components/CompactButton/CompactButton.stories'
@@ -49,6 +51,8 @@ const avatar = composeStories(AvatarStories)
 const banner = composeStories(BannerStories)
 const breadcrumbItem = composeStories(BreadcrumbItemStories)
 const breadcrumbs = composeStories(BreadcrumbsStories)
+const buttonGroup = composeStories(ButtonGroupStories)
+const buttonGroupItem = composeStories(ButtonGroupItemStories)
 const button = composeStories(ButtonStories)
 const checkbox = composeStories(CheckboxStories)
 const compactButton = composeStories(CompactButtonStories)
@@ -85,6 +89,10 @@ const cases = {
   'breadcrumbs-dividers': breadcrumbs.DividerMatrix,
   'breadcrumbs-themes': breadcrumbs.ThemeSurfaces,
   'breadcrumbs-wrapping': breadcrumbs.Wrapping,
+  'button-group-layouts': buttonGroup.Layouts,
+  'button-group-sizes': buttonGroup.SizeMatrix,
+  'button-group-states': buttonGroupItem.StateMatrix,
+  'button-group-themes': buttonGroup.ThemeSurfaces,
   'button-medium': button.MatrixMedium,
   'button-sizes': button.Sizes,
   'checkbox-states': checkbox.StateMatrix,

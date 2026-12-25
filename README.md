@@ -70,6 +70,7 @@ React 19 is a peer dependency. Icons load as one lazy chunk the first time an `I
 | `Badge` / `StatusBadge` | A small label or number next to something: "New", 4 unread. `StatusBadge` says what state something is in: "Paid", "Failed" | **Components → Badge** |
 | `Banner` | A message about the whole page or product, across the top: an outage, maintenance, news | **Components → Banner** |
 | `Breadcrumbs` | Where the current page is, with links to the levels above it | **Components → Breadcrumbs** |
+| `ButtonGroup` | Small buttons that belong together: pick a view, format text, go back or forward | **Components → ButtonGroup** |
 
 Not sure which one to use? **Patterns → Choosing an action** maps intents to components, and **Patterns → Sign in** shows them together in one form (`src/patterns/SignIn/SignInForm.tsx`).
 

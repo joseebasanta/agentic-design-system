@@ -13,6 +13,8 @@ coding agent that knows one component can predict the others.
 | Floating message | `toast(message, options)` and `notify(title, options)`, with `Toaster` once at the app root. Options use the `Alert` names, plus `description`, `duration` and `id` | `showToast`, `toast.success`, `<Toast>` |
 | Section that opens | `title` and `children` on `AccordionItem` | `heading`, `summary`, `content` |
 | Level in a path | `children` and `href` on `BreadcrumbItem`; the last one without `href` is the current page | `active`, `current`, `items` |
+| Buttons joined together | `ButtonGroupItem`s in a `ButtonGroup`, which has the `size` and the name | `buttons`, `options`, `value` |
+| Only the icon shows | `iconOnly`, with the label still in `children` | `hideLabel`, `text={false}` |
 | Mark between levels | `divider` on `Breadcrumbs`: `arrow`, `slash`, `dot` | `separator` |
 | Row in a feed | `title` (a sentence with `<strong>` names), `time` and `dateTime` on `ActivityFeedItem`; details are `children` | `actor`, `verb`, `timestamp`, `description` |
 | A person | `name`, `src` and `fallback` on `Avatar`. `color` is allowed there because it has no meaning; `topStatus`, `bottomStatus` and `company` are the corners | `alt`, `initials`, `image`, `status` |
@@ -29,7 +31,7 @@ coding agent that knows one component can predict the others.
 | Meaning | `appearance`: `primary`, `neutral`, `error` (+ component-specific `strong`, `inverse`, `basic`); `status` for messages (`error`, `warning`, `success`, `information`, `feature`); `StatusBadge` and `ActivityFeedStatus` add `pending` (waiting or running), `StatusBadge` adds `disabled` (off, canceled, expired) and has no `feature`, and an `ActivityFeedItem` icon adds `neutral` | `variant`, `color`, `gray`, `black` |
 | Shape of a non-interactive element | `variant` (only Divider: `line`, `line-spacing`, `text-line`, `text`, `solid-text`) | `type` |
 | Emphasis | `visualStyle`: `filled`, `stroke`, `lighter`, `ghost` (Alert, Badge and Banner add `light`; CompactButton adds `raised` for a surface with a soft shadow) | `kind`, `fill` |
-| Size | `size`: `medium`, `small`, `x-small`, `2x-small` (Alert adds `large` for its stacked layout). CompactButton is its own scale: `large` 24 px, `medium` 20 px. `Avatar` and `Icon` take pixels: `size={40}` | `sm`, `md`, `lg` |
+| Size | `size`: `medium`, `small`, `x-small`, `2x-small` (Alert adds `large` for its stacked layout). ButtonGroup starts at `small`, and its `2x-small` is 24 px. CompactButton is its own scale: `large` 24 px, `medium` 20 px. `Avatar` and `Icon` take pixels: `size={40}` | `sm`, `md`, `lg` |
 | Fill the container | `fullWidth` | `block`, `stretch` |
 | Pending work | `loading` + `loadingMessage` | `busy`, `pending` |
 | On or open, for a button | `aria-pressed` or `aria-expanded`; the active look follows | `active`, `selected`, `isOpen` |
