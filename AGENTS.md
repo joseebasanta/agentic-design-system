@@ -62,9 +62,9 @@ intended change and say so in the commit message.
 ## Building a component
 
 Follow `.claude/skills/build-component/SKILL.md` (in Claude Code: `/build-component`).
-Define the component and get the owner's answers before writing code, then build, document
-and review it. The token audit runs only when the component needs a token that is missing
-or different in code.
+Answer the design questions yourself, as a product designer, and show the definition before
+writing code. Then build, document and review it. The token audit runs only when the
+component needs a token that is missing or different in code.
 
 ## Component folder
 
