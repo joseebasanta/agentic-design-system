@@ -223,6 +223,8 @@ in development and never thrown, so a mistake cannot take a product page down.
   because alerts present at page load should not interrupt.
 - **Icons:** fixed per status, as the Figma guidelines require. Only `feature`
   accepts another icon; the contract warns otherwise.
+- **High contrast (fixed 25 Dec 2026):** the close icon had no forced color, so it
+  disappeared in Windows high-contrast mode. It now uses `ButtonText`, as in Banner.
 
 ## FancyButton (Figma: Fancy Buttons [1.1])
 
