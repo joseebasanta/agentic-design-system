@@ -1,4 +1,4 @@
-import { ArgTypes, Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
+import { Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
 import * as LinkStories from './LinkButton.stories'
 
 <Meta of={LinkStories} name="Docs" />
@@ -59,18 +59,13 @@ For client-side routing, wrap the app in `AdsProvider linkComponent={YourRouterL
 
 ## Props
 
-<Description of={LinkStories} />
-<ArgTypes of={LinkStories} />
+<Canvas of={LinkStories.NavigationPlayground} />
+<Controls of={LinkStories.NavigationPlayground} />
 
 - `href` present → anchor. `href` absent → `<button type="button">` that requires `onClick`.
 - `loading`, `loadingMessage` and `type` apply to actions only; TypeScript rejects them on links.
 - `className`, `style`, refs, native attributes and event handlers pass to the rendered element.
 - In development the component warns (never throws) about empty labels, `href="#"`, error links, and disabled + loading together.
-
-<Canvas of={LinkStories.NavigationPlayground} />
-<Controls of={LinkStories.NavigationPlayground} />
-<Canvas of={LinkStories.ActionPlayground} />
-<Controls of={LinkStories.ActionPlayground} />
 
 ## Appearance
 
@@ -86,19 +81,17 @@ A failed request keeps the original appearance; report the failure nearby.
 
 ## Examples
 
+### Link inside text
+
+<Description of={LinkStories.ContextualNavigation} />
 <Canvas of={LinkStories.ContextualNavigation} />
-<Canvas of={LinkStories.NativeLinkBehavior} />
-<Canvas of={LinkStories.LocalAction} />
 
-The async example is a real component, `examples/ResendLinkAction.tsx`, importing only from the package:
+### Resend a link
 
+<Description of={LinkStories.AsyncAction} />
 <Canvas of={LinkStories.AsyncAction} />
-<Canvas of={LinkStories.DestructiveEntryPoint} />
-<Canvas of={LinkStories.Unavailable} />
-<Canvas of={LinkStories.LabelsAndIcons} />
-<Canvas of={LinkStories.StateMatrix} />
-<Canvas of={LinkStories.ThemeSurfaces} />
-<Canvas of={LinkStories.RefAndNativeEvents} />
+
+In the sidebar: [Open a new tab](?path=/story/components-linkbutton--native-link-behavior) shows how to warn about it.
 
 ## Accessibility
 

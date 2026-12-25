@@ -32,13 +32,18 @@ const meta = {
 export default meta
 type Story = StoryObj<CheckboxProps>
 
-export const Playground: Story = {}
-
 const gallery = { layout: 'padded', controls: { disable: true } }
 
+/** Try every prop. The label is required. */
+export const Playground: Story = { tags: ['!manifest'] }
+
+/**
+ * Say what turning it on does; add a description only if the label is not enough. Clicking the
+ * text also toggles the box.
+ */
 export const LabelAndDescription: Story = {
-  name: 'Label the choice and explain it',
-  parameters: { ...gallery, docs: { description: { story: 'Clicking the label toggles the box. A description is linked with aria-describedby and makes the label medium weight.' } } },
+  name: 'Label and description',
+  parameters: gallery,
   render: () => <div className="checkbox-story-stack">
     <Checkbox label="Remember me" name="remember" />
     <Checkbox label="Share usage data" sublabel="(Optional)" description="Helps us improve the product. You can turn it off at any time." />
@@ -58,9 +63,14 @@ export const LabelAndDescription: Story = {
   },
 }
 
+/**
+ * Use `indeterminate` on the parent when only some of its options are on. Clicking the parent
+ * selects or clears all of them. Copy `examples/NotificationChannels.tsx`: it is an example, not a
+ * package export.
+ */
 export const SelectAll: Story = {
-  name: 'Show a partly selected group',
-  parameters: { ...gallery, docs: { description: { story: 'A real component, `examples/NotificationChannels.tsx`. The parent is indeterminate (announced as mixed) while some children are checked; activating it selects or clears all.' } } },
+  name: 'Select all',
+  parameters: gallery,
   render: () => <NotificationChannels />,
   play: async ({ canvas, userEvent }: StoryContext<CheckboxProps>) => {
     const all = canvas.getByRole<HTMLInputElement>('checkbox', { name: 'All notifications' })
@@ -75,17 +85,24 @@ export const SelectAll: Story = {
   },
 }
 
+// Tests and Figma matrices. Hidden from the sidebar, docs page and agent manifest;
+// they still run in every check. Turn on the test-only tag in the sidebar filter to see them.
+
 function Controlled() {
   const [checked, setChecked] = useState(true)
   return <Checkbox label="Email me about product updates" checked={checked} onChange={(event) => setChecked(event.target.checked)} />
 }
 
+/**
+ * Unchecked, checked and mixed in default, hover, focus and disabled. Hover and focus are forced
+ * for review.
+ */
 export const StateMatrix: Story = {
   name: 'Figma Matrix · states',
+  tags: ['test-only', '!manifest'],
   parameters: {
     ...gallery,
     pseudo: { hover: '.checkbox-story-hover', focusVisible: '.checkbox-story-focus .ads-checkbox__input' },
-    docs: { description: { story: 'Unchecked, checked and mixed in default, hover, focus and disabled. Hover and focus are forced for review.' } },
   },
   render: () => <div className="checkbox-story-matrix">
     {(['default', 'hover', 'focus', 'disabled'] as const).flatMap(state => [
@@ -103,9 +120,11 @@ export const StateMatrix: Story = {
   },
 }
 
+/** The box is drawn with tokens, so it follows color mode and brand. */
 export const ThemeSurfaces: Story = {
   name: 'Follow the color mode and brand',
-  parameters: { ...gallery, docs: { description: { story: 'The box is drawn with tokens, so it follows color mode and brand.' } } },
+  tags: ['test-only', '!manifest'],
+  parameters: gallery,
   render: () => <div className="checkbox-story-row">{(['light', 'dark'] as const).flatMap(mode => (['blue', 'purple'] as const).map(brand =>
     <div key={`${mode}-${brand}`} data-color-scope="" data-color-mode={mode} data-color-brand={brand} data-color-neutral="gray" className="checkbox-story-theme">
       <Checkbox label={`${mode} / ${brand}`} defaultChecked />

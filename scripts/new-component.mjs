@@ -134,13 +134,25 @@ const meta = {
 export default meta
 type Story = StoryObj<${name}Props>
 
-export const Playground: Story = {}
+/** Try every prop. TODO: say what the defaults are. */
+export const Playground: Story = { tags: ['!manifest'] }
 
 const gallery = { layout: 'padded', controls: { disable: true } }
 
+/** TODO: when to use this, and why. Agents may read only the first 90 characters. */
+export const MainUse: Story = {
+  name: 'TODO: a real use, such as Save a form',
+  parameters: gallery,
+  render: () => <${name}>TODO</${name}>,
+}
+
+// Tests and Figma matrices. Hidden from the sidebar, docs page and agent manifest;
+// they still run in every check. Turn on the test-only tag in the sidebar filter to see them.
+
 export const Sizes: Story = {
   name: 'Figma Matrix · sizes',
-  parameters: { ...gallery, docs: { description: { story: 'TODO: the Figma matrix this story reproduces.' } } },
+  tags: ['test-only', '!manifest'],
+  parameters: gallery,
   render: () => <div className="${kebab(name)}-story-row">
     <${name} size="medium">Medium</${name}>
     <${name} size="small">Small</${name}>
@@ -154,7 +166,7 @@ export const Sizes: Story = {
 `,
   [`${name}.stories.css`]: `.${kebab(name)}-story-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
 `,
-  [`${name}.mdx`]: `import { ArgTypes, Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
+  [`${name}.mdx`]: `import { Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
 import * as ${name}Stories from './${name}.stories'
 
 <Meta of={${name}Stories} name="Docs" />
@@ -191,15 +203,15 @@ import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
 
 ## Props
 
-<Description of={${name}Stories} />
-<ArgTypes of={${name}Stories} />
-
 <Canvas of={${name}Stories.Playground} />
 <Controls of={${name}Stories.Playground} />
 
 ## Examples
 
-<Canvas of={${name}Stories.Sizes} />
+### TODO: a real use
+
+<Description of={${name}Stories.MainUse} />
+<Canvas of={${name}Stories.MainUse} />
 
 ## Accessibility
 

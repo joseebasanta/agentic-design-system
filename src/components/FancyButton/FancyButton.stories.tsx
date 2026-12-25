@@ -56,19 +56,25 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
+const gallery = { layout: 'padded', controls: { disable: true } }
+
+/** Try every prop. By default the button is medium and primary, with no icons. */
 export const Playground: Story = {
+  tags: ['!manifest'],
   parameters: {
     controls: { include: ['children', 'appearance', 'size', 'fullWidth', 'leadingIcon', 'trailingIcon', 'loading', 'loadingMessage', 'disabled', 'type'] },
-    docs: { description: { story: 'Every FancyButton prop. With no props it is a medium primary button with no icons.' } },
   },
   render: (args) => <FancyButton {...args} />,
 }
 
-const gallery = { layout: 'padded', controls: { disable: true } }
-
+/**
+ * Use one FancyButton for the main action and a quieter one beside it. The gradient draws the eye,
+ * so a second raised or filled button would compete. The quiet one can be FancyButton `basic` or
+ * Button `stroke`.
+ */
 export const LeadWithOneAction: Story = {
-  name: 'Lead with one raised action',
-  parameters: { ...gallery, docs: { description: { story: 'Use FancyButton for the action that moves the task forward and a quieter one beside it. The gradient draws the eye, so a second raised or filled button would compete with it. The supporting action can be FancyButton `basic` or Button `stroke`.' } } },
+  name: 'Lead with one action',
+  parameters: gallery,
   render: () => <div className="fancy-story-grid">
     <section className="fancy-story-guide" aria-labelledby="fancy-lead-basic">
       <h3 id="fancy-lead-basic">Create your workspace</h3>
@@ -89,9 +95,13 @@ export const LeadWithOneAction: Story = {
   </div>,
 }
 
+/**
+ * Choose by what the action does, not by the color you want. Primary, neutral and error lead;
+ * basic supports.
+ */
 export const ChooseAnAppearance: Story = {
-  name: 'Choose an appearance for its meaning',
-  parameters: { ...gallery, docs: { description: { story: 'Pick the appearance from what the action does, not from the color you want. Primary, neutral and error are dominant; basic is the supporting one.' } } },
+  name: 'Choose the appearance',
+  parameters: gallery,
   render: () => <div className="fancy-story-choices">
     <FancyButton appearance="primary">Create project</FancyButton>
     <p><strong>primary</strong>: advances or completes the task.</p>
@@ -104,27 +114,19 @@ export const ChooseAnAppearance: Story = {
   </div>,
 }
 
-export const ConfirmDestruction: Story = {
-  name: 'Name what a destructive action removes',
-  parameters: { ...gallery, docs: { description: { story: 'The label repeats the consequence, so the button makes sense without the text above it. For irreversible deletion put these actions in a confirmation dialog; the Button page has a complete one with focus and Escape handling.' } } },
-  render: () => <section className="fancy-story-guide" aria-labelledby="fancy-delete">
-    <h3 id="fancy-delete">Delete the Atlas workspace?</h3>
-    <p>This permanently removes the workspace and all its files.</p>
-    <div className="fancy-story-row">
-      <FancyButton appearance="basic">Cancel</FancyButton>
-      <FancyButton appearance="error">Delete Atlas workspace</FancyButton>
-    </div>
-  </section>,
-}
-
 const verifyRequest = fn(async (code: string) => {
   await new Promise((resolve) => setTimeout(resolve, 400))
   return code === '123456'
 })
 
+/**
+ * Set `loading` before you await, so the code is sent only once. A wrong code shows an error on
+ * the field and keeps the value. Try 123456 to succeed. Copy `examples/VerifyCodeForm.tsx`: it is
+ * an example, not a package export.
+ */
 export const AsyncSubmission: Story = {
-  name: 'Verify a code once and report the result',
-  parameters: { ...gallery, docs: { description: { story: 'A full-width submit action, as Figma uses it on sign-in and verification screens. The form sets `loading` before awaiting and guards every submission path. Use 123456 to succeed; any other code shows a field error and keeps the value.' } } },
+  name: 'Verify a code',
+  parameters: gallery,
   render: () => <VerifyCodeForm verifyCode={verifyRequest} />,
   play: async ({ canvas, userEvent }) => {
     verifyRequest.mockClear()
@@ -162,12 +164,38 @@ export const AsyncSubmission: Story = {
   },
 }
 
+/**
+ * Say in the label what will be deleted, so the button makes sense on its own. If it cannot be
+ * undone, put these buttons in a confirmation dialog. The Button page has a complete one.
+ */
+export const ConfirmDestruction: Story = {
+  name: 'Confirm a deletion',
+  parameters: gallery,
+  render: () => <section className="fancy-story-guide" aria-labelledby="fancy-delete">
+    <h3 id="fancy-delete">Delete the Atlas workspace?</h3>
+    <p>This permanently removes the workspace and all its files.</p>
+    <div className="fancy-story-row">
+      <FancyButton appearance="basic">Cancel</FancyButton>
+      <FancyButton appearance="error">Delete Atlas workspace</FancyButton>
+    </div>
+  </section>,
+}
+
+// Tests and Figma matrices. Hidden from the sidebar, docs page and agent manifest;
+// they still run in every check. Turn on the test-only tag in the sidebar filter to see them.
+
 const blockedClick = fn()
+
 const allowedClick = fn()
 
+/**
+ * `loading` means the action is running: it keeps focus and its place in the tab order. `disabled`
+ * means the action cannot be used yet: it leaves the tab order, so say why nearby.
+ */
 export const PendingAndUnavailable: Story = {
   name: 'Tell pending from unavailable',
-  parameters: { ...gallery, docs: { description: { story: '`loading` means the action is running: it keeps focus and its place in the tab order. `disabled` means the action cannot be used yet: it leaves the tab order, so say why nearby.' } } },
+  tags: ['test-only', '!manifest'],
+  parameters: gallery,
   render: () => <div className="fancy-story-guide">
     <div className="fancy-story-row">
       <FancyButton loading loadingMessage="Creating your project." onClick={blockedClick}>Create project</FancyButton>
@@ -205,9 +233,14 @@ export const PendingAndUnavailable: Story = {
   },
 }
 
+/**
+ * Labels wrap and the button grows. They never truncate, because a cut-off label can hide what the
+ * action does. Allow for longer text in other languages.
+ */
 export const LongLabels: Story = {
   name: 'Keep the whole label in narrow spaces',
-  parameters: { ...gallery, docs: { description: { story: 'Labels wrap and the button grows. They never truncate, because a cut-off label can hide what the action does. Allow for longer text in other languages.' } } },
+  tags: ['test-only', '!manifest'],
+  parameters: gallery,
   render: () => <div className="fancy-story-narrow">
     <FancyButton fullWidth trailingIcon={icons['Arrow right']}>Create workspace and invite every member</FancyButton>
     <FancyButton fullWidth appearance="basic">ZurArbeitsbereichsverwaltungZurückkehren</FancyButton>
@@ -223,9 +256,14 @@ export const LongLabels: Story = {
   },
 }
 
+/**
+ * Use medium for the main action of a page or form, and small or x-small where nearby controls are
+ * that height. Icons are decorative and optional, so the label must make sense without them.
+ */
 export const SizesAndIcons: Story = {
   name: 'Choose a size and optional icons',
-  parameters: { ...gallery, docs: { description: { story: 'Use medium for the main action of a page or form, and small or x-small where nearby controls are that height. Icons are decorative and optional, so the label must make sense without them.' } } },
+  tags: ['test-only', '!manifest'],
+  parameters: gallery,
   render: () => <div className="fancy-story-grid">{fancyButtonSizes.map((size) =>
     <div className="fancy-story-row" key={size}>
       <FancyButton size={size}>{sizeLabels[size]}</FancyButton>
@@ -256,11 +294,17 @@ const states = [
   { name: 'Focus-visible', className: 'fancy-story-focus' },
   { name: 'Disabled', disabled: true },
 ] as const
+
 const pseudo = { hover: '.fancy-story-hover', focusVisible: '.fancy-story-focus' }
 
+/**
+ * All 36 Figma variants, plus the focus state Figma does not have. Primary and error fills are
+ * darker than in Figma so the white label is readable.
+ */
 export const StateMatrix: Story = {
   name: 'Figma Matrix · types, sizes and states',
-  parameters: { ...gallery, pseudo, docs: { description: { story: 'All 36 Figma variants, plus the focus state Figma does not have. Primary and error fills are darker than in Figma so the white label is readable.' } } },
+  tags: ['test-only', '!manifest'],
+  parameters: { ...gallery, pseudo },
   render: () => <div className="fancy-story-table-scroll"><table className="fancy-story-table">
     <caption>Fancy Buttons [1.1]</caption>
     <thead><tr><th scope="col">Appearance</th><th scope="col">Size</th>{states.map(({ name }) => <th scope="col" key={name}>{name}</th>)}</tr></thead>
@@ -328,9 +372,14 @@ function labelContrast(button: HTMLElement, { fill, sheen, shade, ink }: Look) {
 
 const themeLabels: Record<FancyButtonAppearance, string> = { primary: 'Continue', neutral: 'Open', error: 'Delete', basic: 'Cancel' }
 
+/**
+ * Each theme shows the default row above the hover row. Every label keeps at least 4.5:1 contrast
+ * against the gradient behind it, in all four brands and both modes.
+ */
 export const ThemeSurfaces: Story = {
   name: 'Use readable colors in every theme',
-  parameters: { ...gallery, pseudo, docs: { description: { story: 'Each theme shows the default row above the hover row. Every label keeps at least 4.5:1 contrast against the gradient behind it, in all four brands and both modes.' } } },
+  tags: ['test-only', '!manifest'],
+  parameters: { ...gallery, pseudo },
   render: () => <div className="fancy-story-themes">{(['blue', 'purple', 'orange', 'sky'] as const).flatMap((brand) =>
     (['light', 'dark'] as const).map((mode) => <div key={`${mode}-${brand}`} data-color-scope=""
       data-color-mode={mode} data-color-brand={brand} data-color-neutral="gray" className="fancy-story-theme">
@@ -356,9 +405,15 @@ export const ThemeSurfaces: Story = {
   },
 }
 
+/**
+ * TypeScript rejects most mistakes. In development the component also warns once per problem
+ * (console.warn, never a crash) and renders a safe result, for JavaScript callers and values that
+ * come from data. Production builds skip the checks.
+ */
 export const ContractWarnings: Story = {
   name: 'Catch unsupported usage during development',
-  parameters: { ...gallery, docs: { description: { story: 'TypeScript rejects most mistakes. In development the component also warns once per problem (console.warn, never a crash) and renders a safe result, for JavaScript callers and values that come from data. Production builds skip the checks.' } } },
+  tags: ['test-only', '!manifest'],
+  parameters: gallery,
   render: () => {
     // What an untyped caller might pass: Figma's own names and Button's props.
     const untyped = { appearance: 'destructive', size: '2x-small', visualStyle: 'ghost' } as unknown as Partial<FancyButtonProps>

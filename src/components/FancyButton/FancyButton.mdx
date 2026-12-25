@@ -1,4 +1,4 @@
-import { ArgTypes, Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
+import { Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
 import * as FancyButtonStories from './FancyButton.stories'
 
 <Meta of={FancyButtonStories} name="Docs" />
@@ -82,34 +82,21 @@ They mean the same thing and behave the same way. The difference is visual, so f
 
 ## Props
 
-<Description of={FancyButtonStories} />
-<ArgTypes of={FancyButtonStories} />
+<Canvas of={FancyButtonStories.Playground} />
+<Controls of={FancyButtonStories.Playground} />
 
 - `className`, `style`, refs, form attributes and native events pass to the `<button>`.
 - Icons go in `leadingIcon` / `trailingIcon` as `<Icon size={20} />`; they are decorative.
 - In development the component warns about an empty label, `loading` without `loadingMessage`, and unsupported values. It never throws.
 
-<Canvas of={FancyButtonStories.Playground} />
-<Controls of={FancyButtonStories.Playground} />
-
 ## Examples
 
-**Verify a code** (`VerifyCodeForm`) is a real component in `src/components/FancyButton/examples/` that imports only from the package. It sets `loading` before awaiting, guards the form's `onSubmit`, puts a wrong code on the field and keeps the value for a retry.
+### Verify a code
 
+<Description of={FancyButtonStories.AsyncSubmission} />
 <Canvas of={FancyButtonStories.AsyncSubmission} />
 
-**Destructive actions.** For irreversible deletion, use a confirmation dialog. `DeleteWorkspaceDialog` on the Button page has the full focus and Escape handling; the same structure works with these two buttons.
-
-<Canvas of={FancyButtonStories.ConfirmDestruction} />
-
-**Pending and unavailable** are different states.
-
-<Canvas of={FancyButtonStories.PendingAndUnavailable} />
-
-<Canvas of={FancyButtonStories.SizesAndIcons} />
-<Canvas of={FancyButtonStories.LongLabels} />
-<Canvas of={FancyButtonStories.ThemeSurfaces} />
-<Canvas of={FancyButtonStories.StateMatrix} />
+In the sidebar: [Confirm a deletion](?path=/story/components-fancybutton--confirm-destruction) shows how to label a destructive action.
 
 ## Accessibility
 

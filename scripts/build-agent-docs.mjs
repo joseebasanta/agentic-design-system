@@ -211,6 +211,8 @@ const maxUnion = 30
 function compactUnions(value) {
   if (Array.isArray(value)) return value.map(compactUnions)
   if (!value || typeof value !== 'object') return value
+  const summary = typeof value.summary === 'string' ? value.summary.split(' | ') : []
+  if (summary.length > maxUnion) return { ...value, summary: `${summary.slice(0, 5).join(' | ')} | … (${summary.length} values)` }
   if (value.name === 'enum' && Array.isArray(value.value) && value.value.length > maxUnion) {
     const shown = value.value.slice(0, 5).map((item) => item.value)
     return { ...value, raw: `${shown.join(' | ')} | … (${value.value.length} values)`, value: value.value.slice(0, 5), valueCount: value.value.length }
@@ -220,7 +222,38 @@ function compactUnions(value) {
 
 // Storybook 11 (react-component-meta) and 10 (react-docgen) store props differently.
 const entryProps = (entry) => entry?.docgen?.reactComponentMeta?.props ?? entry?.reactDocgen?.props ?? {}
-const entryStories = (entry) => Object.values(entry?.stories ?? {})
+// The Storybook 11 payload nests the story map: entry.stories = { id, import, stories }.
+const entryStories = (entry) => Object.values(entry?.stories?.stories ?? entry?.stories ?? {})
+
+// A story that renders a component from examples/ would only show agents `<SaveSettingsForm />`,
+// and Storybook would claim the package exports it. When the description names the file
+// (`examples/SaveSettingsForm.tsx`), use its source as the code and correct the import line.
+function inlineExamples(manifest) {
+  const exported = publicExports()
+  const packageImport = new RegExp(`import \\{([^}]*)\\} from '${packageName}';\\n?`)
+  for (const entry of Object.values(manifest)) {
+    const payload = entry.stories?.stories ? entry.stories : entry
+    for (const story of entryStories(entry)) {
+      delete story.template
+      const file = story.description?.match(/`(examples\/\w+\.tsx)`/)?.[1]
+      if (file) story.snippet = read(join(dirname(payload.path), file)).trim()
+    }
+    if (typeof payload.import === 'string') {
+      payload.import = payload.import.replace(packageImport, (line, list) => {
+        const names = list.split(',').map((name) => name.trim()).filter((name) => exported.has(name))
+        return names.length ? line.replace(list, ` ${names.join(', ')} `) : ''
+      })
+    }
+  }
+}
+
+// Runtime names exported by src/index.ts, following its `export *` lines.
+function publicExports(file = 'src/index.ts') {
+  const source = read(file)
+  const names = [...source.matchAll(/^export \{([^}]*)\}/gm)].flatMap((match) => match[1].split(',').map((name) => name.trim()))
+  const nested = [...source.matchAll(/^export \* from '\.\/(.+)'/gm)].flatMap((match) => [...publicExports(join(dirname(file), match[1], 'index.ts'))])
+  return new Set([...names, ...nested].filter(Boolean))
+}
 
 function propsTable(entry) {
   const props = entryProps(entry)
@@ -243,13 +276,14 @@ function mdxToMarkdown(mdx, entries) {
   return (start > 0 ? mdx.slice(start) : mdx)
     .replace(/^<Meta .*\/>$/gm, '')
     .replace(/^<Description .*\/>$/gm, '')
-    .replace(/^<Controls .*\/>$/gm, '')
-    .replace(/^<ArgTypes of=\{(\w+)\} \/>$/gm, () => entries.map((entry) => (entries.length > 1 ? `### ${entry.name}\n\n` : '') + propsTable(entry)).join('\n\n'))
+    .replace(/^<Controls .*\/>$/gm, () => entries.map((entry) => (entries.length > 1 ? `**${entry.name}**\n\n` : '') + propsTable(entry)).join('\n\n'))
     .replace(/^<Canvas of=\{\w+\.(\w+)\} \/>$/gm, (_, exportName) => {
+      // Playground stories carry '!manifest', so they have no entry here.
       const story = entries.map((entry) => stories.get(storyId(exportName, entry.id))).find(Boolean)
-      if (!story?.snippet || /^Playground/.test(story.name)) return ''
-      return `Example: ${story.name}\n\n\`\`\`tsx\n${story.snippet}\n\`\`\``
+      if (!story?.snippet) return ''
+      return [story.description, `\`\`\`tsx\n${story.snippet}\n\`\`\``].filter(Boolean).join('\n\n')
     })
+    .replaceAll('](?path=', `](${storybookUrl}?path=`)
     .replace(/\n{3,}/g, '\n\n')
     .trim()
 }
@@ -258,6 +292,7 @@ function llms(out) {
   const manifestPath = join(root, out, 'manifests/components.json')
   if (!existsSync(manifestPath)) throw new Error(`${manifestPath} is missing. Run storybook build with features.componentsManifest first.`)
   const resolved = compactUnions(resolveRefs(JSON.parse(readFileSync(manifestPath, 'utf8')), dirname(manifestPath)))
+  inlineExamples(resolved.components)
   writeFileSync(join(root, out, 'manifests/components.full.json'), JSON.stringify(resolved, null, 2) + '\n')
   const manifest = resolved.components
   const docsUrl = (id) => `${storybookUrl}?path=/docs/${id}--docs`

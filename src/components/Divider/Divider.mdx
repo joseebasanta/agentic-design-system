@@ -1,4 +1,4 @@
-import { ArgTypes, Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
+import { Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
 import * as DividerStories from './Divider.stories'
 
 <Meta of={DividerStories} name="Docs" />
@@ -45,21 +45,24 @@ import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
 
 ## Props
 
-<Description of={DividerStories} />
-<ArgTypes of={DividerStories} />
+<Canvas of={DividerStories.Playground} />
+<Controls of={DividerStories.Playground} />
 
 - `line` and `line-spacing` render `role="separator"`. Text variants render their text normally (so it is read) and hide the rules.
 - Text is styled uppercase by CSS; write it in normal case.
 - `className`, `style` and native attributes go to the root.
 
-<Canvas of={DividerStories.Playground} />
-<Controls of={DividerStories.Playground} />
-
 ## Examples
 
+### Choose a variant
+
+<Description of={DividerStories.Variants} />
 <Canvas of={DividerStories.Variants} />
+
+### Group menu items
+
+<Description of={DividerStories.InAMenu} />
 <Canvas of={DividerStories.InAMenu} />
-<Canvas of={DividerStories.ThemeSurfaces} />
 
 ## Accessibility
 

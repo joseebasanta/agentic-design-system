@@ -42,15 +42,21 @@ const meta = {
 export default meta
 type Story = StoryObj<AlertProps>
 
+const gallery = { layout: 'padded', controls: { disable: true } }
+
+/** Try every status, style and size. */
 export const Playground: Story = {
+  tags: ['!manifest'],
   render: (args) => <div className="alert-story-stack"><Alert {...args} onDismiss={fn()} /></div>,
 }
 
-const gallery = { layout: 'padded', controls: { disable: true } }
-
+/**
+ * Say what went wrong and offer a next step, close to the form. `announce` makes screen readers
+ * read the alert when it appears.
+ */
 export const FailedSignIn: Story = {
-  name: 'Report a failed sign-in',
-  parameters: { ...gallery, docs: { description: { story: 'An error near the form. `announce` makes it role="alert" so screen readers read it when it appears. The status is part of the accessible text ("Error").' } } },
+  name: 'Report an error',
+  parameters: gallery,
   render: () => <div className="alert-story-stack">
     <Alert status="error" announce actions={<LinkButton href="#reset">Reset password</LinkButton>}>Incorrect email or password.</Alert>
   </div>,
@@ -62,9 +68,13 @@ export const FailedSignIn: Story = {
   },
 }
 
+/**
+ * Pass `onDismiss` to show a close button. You remove the alert, then move focus to a sensible
+ * place. Copy `examples/TrialNotice.tsx`: it is an example, not a package export.
+ */
 export const Dismissible: Story = {
-  name: 'Let people dismiss a notice',
-  parameters: { ...gallery, docs: { description: { story: 'A real component, `examples/TrialNotice.tsx`. `onDismiss` shows a close button; the owner removes the alert and moves focus to a sensible place.' } } },
+  name: 'Dismiss a notice',
+  parameters: gallery,
   render: () => <TrialNotice />,
   play: async ({ canvas, userEvent }: StoryContext<AlertProps>) => {
     await expect(canvas.getByText('Your trial ends in 3 days')).toBeVisible()
@@ -74,7 +84,11 @@ export const Dismissible: Story = {
   },
 }
 
+// Tests and Figma matrices. Hidden from the sidebar, docs page and agent manifest;
+// they still run in every check. Turn on the test-only tag in the sidebar filter to see them.
+
 const statuses: AlertStatus[] = ['error', 'warning', 'success', 'information', 'feature']
+
 const styles: AlertVisualStyle[] = ['filled', 'light', 'lighter', 'stroke']
 
 function Matrix({ size }: { size: AlertSize }) {
@@ -91,6 +105,7 @@ function Matrix({ size }: { size: AlertSize }) {
 
 export const MatrixSmall: Story = {
   name: 'Figma Matrix · Small',
+  tags: ['test-only', '!manifest'],
   parameters: gallery,
   render: () => <Matrix size="small" />,
   play: async ({ canvasElement }) => {
@@ -101,6 +116,7 @@ export const MatrixSmall: Story = {
 
 export const MatrixXSmall: Story = {
   name: 'Figma Matrix · X-Small',
+  tags: ['test-only', '!manifest'],
   parameters: gallery,
   render: () => <Matrix size="x-small" />,
   play: async ({ canvasElement }) => {
@@ -111,13 +127,19 @@ export const MatrixXSmall: Story = {
 
 export const MatrixLarge: Story = {
   name: 'Figma Matrix · Large',
+  tags: ['test-only', '!manifest'],
   parameters: gallery,
   render: () => <Matrix size="large" />,
 }
 
+/**
+ * Filled alerts use darker shades (red-700, orange-800, green-800) so white text meets 4.5:1.
+ * Tinted styles follow the state tokens in both modes.
+ */
 export const ThemeSurfaces: Story = {
   name: 'Use readable colors in every theme',
-  parameters: { ...gallery, docs: { description: { story: 'Filled alerts use darker shades (red-700, orange-800, green-800) so white text meets 4.5:1. Tinted styles follow the state tokens in both modes.' } } },
+  tags: ['test-only', '!manifest'],
+  parameters: gallery,
   render: () => <div className="alert-story-columns">{(['light', 'dark'] as const).map(mode =>
     <div key={mode} data-color-scope="" data-color-mode={mode} data-color-brand="blue" data-color-neutral="gray" className="alert-story-theme">
       {statuses.map(status => <Alert key={status} status={status} visualStyle="lighter">{`${mode} · ${status}`}</Alert>)}

@@ -272,3 +272,22 @@ in development and never thrown, so a mistake cannot take a product page down.
 MDX has no table syntax of its own, so every Markdown table on the docs pages
 showed as raw `|` text. `.storybook/main.ts` now passes `remark-gfm` to
 `@storybook/addon-docs`, the option Storybook documents for this.
+
+## Fewer stories (2026-12)
+
+- **Problem:** Button had 15 stories and 10 previews, and the props table appeared
+  twice. Most stories were tests or Figma matrices. Agents got full code for only the
+  first three, which were Playground, a style grid and a size grid.
+- **Decision:** at most 5 visible stories, 4 previews and one props table per component,
+  checked by `check:components`. No story was deleted. The others carry `test-only`
+  (filtered from the sidebar, left out of docs) and `!manifest` (left out for agents).
+  They still run in the browser, axe and visual tests.
+- **References:** Storybook's AI guidance (one use case per story, explain why in JSDoc).
+  Adobe's Spectrum 2 Button has 2 stories; GitHub's Primer separates Playground,
+  features and examples.
+- **Fixed for agents:** story explanations were in `parameters.docs.description.story`,
+  which the manifest drops. `llms-full.txt` contained no story code, because the script
+  did not follow Storybook 11's nested story data. The manifest told agents to import example components such as
+  `SaveSettingsForm` from the package; `components.full.json` now has their source and
+  the right import. Storybook's own `components.json` and the MCP server still list that
+  import, so the story text says the file is not a package export.

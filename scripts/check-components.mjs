@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Checks every folder in src/components against the conventions in AGENTS.md:
 // required files, registration (index, README, agent docs, DECISIONS), story
-// title and tags, MDX sections, prop JSDoc, devWarn contract and CSS prefixes.
+// title and tags, a short story list and page, MDX sections, prop JSDoc, devWarn contract and CSS prefixes.
 // Runs in `npm run verify`. Usage: node scripts/check-components.mjs [Name...]
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
@@ -12,6 +12,10 @@ const read = path => readFileSync(join(root, path), 'utf8')
 export const statusTags = ['stable', 'beta']
 export const categoryTags = ['actions', 'forms', 'layout', 'feedback']
 export const mdxSections = ['Import', 'Use when', "Don't use when", 'Do / Don\'t', 'Props', 'Examples', 'Accessibility', 'Figma']
+
+// Keep pages short: a few real examples, everything else tagged 'test-only'.
+export const maxVisibleStories = 5
+export const maxCanvases = 4
 
 export const kebab = name => name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase()
 
@@ -44,6 +48,35 @@ function propsWithoutDocs(source) {
   return missing
 }
 
+/** Every story in a file, with its tags and the JSDoc above it. */
+function storiesIn(source) {
+  const starts = [...source.matchAll(/^export const (\w+)(?:: \w+)? = \{/gm)]
+  return starts.map((match, index) => {
+    const body = source.slice(match.index, starts[index + 1]?.index)
+    const story = body.slice(0, body.search(/^\}|\}$/m) + 1)
+    return {
+      name: match[1],
+      tags: [...(story.match(/^ {2}tags: \[([^\]]*)\]|= \{ tags: \[([^\]]*)\]/m)?.slice(1).join('') ?? '').matchAll(/'([^']+)'/g)].map((tag) => tag[1]),
+      doc: source.slice(0, match.index).match(/\/\*\*(?:(?!\*\/)[\s\S])*\*\/\n$/)?.[0] ?? '',
+    }
+  })
+}
+
+/** Simplicity rules for one stories file. See "Stories" in AGENTS.md. */
+function storyProblems(source, file) {
+  const problems = []
+  const stories = storiesIn(source)
+  const visible = stories.filter((story) => !story.tags.includes('test-only'))
+  if (visible.length > maxVisibleStories) problems.push(`${file} shows ${visible.length} stories (max ${maxVisibleStories}); tag the ones that only test with ['test-only', '!manifest']`)
+  for (const { name, tags, doc } of stories) {
+    if (tags.includes('test-only') && !tags.includes('!manifest')) problems.push(`${file}: ${name} is test-only, so it also needs '!manifest'`)
+    if (/Playground$/.test(name) && !tags.includes('!manifest')) problems.push(`${file}: ${name} needs '!manifest', so agents get the real examples first`)
+    if (!tags.includes('test-only') && !doc) problems.push(`${file}: ${name} has no JSDoc saying when and why to use it`)
+  }
+  if (/description:\s*\{\s*story:/.test(source)) problems.push(`${file} uses parameters.docs.description.story, which agents never receive; write JSDoc above the story`)
+  return problems
+}
+
 export function checkComponent(name) {
   const dir = `src/components/${name}`
   const problems = []
@@ -66,7 +99,21 @@ export function checkComponent(name) {
   if (new RegExp(`from '\\./${name}'`).test(stories)) problems.push(`stories import ./${name} directly; use the package name`)
   if (!/\bplay:/.test(stories)) problems.push('stories have no play test')
 
+  const files = readdirSync(join(root, dir))
+  const storyFiles = files.filter((file) => file.endsWith('.stories.tsx'))
+  for (const file of storyFiles) problems.push(...storyProblems(read(`${dir}/${file}`), file))
+  const shown = storyFiles.flatMap((file) => storiesIn(read(`${dir}/${file}`))).filter((story) => !story.tags.includes('test-only'))
+  if (files.includes('examples')) {
+    for (const file of readdirSync(join(root, dir, 'examples')).filter((entry) => entry.endsWith('.tsx'))) {
+      if (!shown.some((story) => story.doc.replace(/\s*\n \* /g, ' ').includes(`\`examples/${file}\``))) problems.push(`no visible story names \`examples/${file}\` in its JSDoc; agents get that file as the example code`)
+    }
+  }
+
   const mdx = read(`${dir}/${name}.mdx`)
+  const canvases = [...mdx.matchAll(/<Canvas of=\{\w+\.(\w+)\}/g)].map((match) => match[1])
+  if (canvases.length > maxCanvases) problems.push(`MDX shows ${canvases.length} previews (max ${maxCanvases}); link the others or leave them in the sidebar`)
+  for (const canvas of canvases) if (!shown.some((story) => story.name === canvas)) problems.push(`MDX previews ${canvas}, which is test-only or missing`)
+  if ((mdx.match(/<(?:Controls|ArgTypes)\b/g) ?? []).length !== 1 || !mdx.includes('<Controls ')) problems.push('MDX needs exactly one props table: <Controls of={…Playground} />')
   if (!new RegExp(`^# ${name}\\b`, 'm').test(mdx)) problems.push(`MDX has no "# ${name}" title`)
   for (const section of mdxSections) {
     if (!mdx.includes(`\n## ${section}\n`)) problems.push(`MDX is missing the "## ${section}" section`)

@@ -17,23 +17,29 @@ const meta = {
   args: { variant: dividerDefaults.variant, children: 'or' },
   argTypes: {
     variant: { control: 'select', options: ['line', 'line-spacing', 'text-line', 'text', 'solid-text'], table: defaultTables.variant },
-    children: { control: 'text', if: { arg: 'variant', neq: 'line' } },
+    children: { control: 'text' },
   },
 } satisfies Meta<DividerProps>
 export default meta
 type Story = StoryObj<DividerProps>
 
+const gallery = { layout: 'padded', controls: { disable: true } }
+
+/** Try each variant. Text appears only in the text variants. */
 export const Playground: Story = {
+  tags: ['!manifest'],
   render: ({ children, ...args }) => <div className="divider-story-stack">
     <Divider {...args}>{args.variant === 'line' || args.variant === 'line-spacing' ? undefined : children}</Divider>
   </div>,
 }
 
-const gallery = { layout: 'padded', controls: { disable: true } }
-
+/**
+ * Use a line to separate, and a text variant to name what comes next. In order: line, line with
+ * spacing, text and line, text, solid text, and a line with a button.
+ */
 export const Variants: Story = {
-  name: 'Figma Matrix · types',
-  parameters: { ...gallery, docs: { description: { story: 'Line, line with spacing, text and line, text, solid text, and text and line with a button in the center.' } } },
+  name: 'Choose a variant',
+  parameters: gallery,
   render: () => <div className="divider-story-stack">
     <Divider />
     <Divider variant="line-spacing" />
@@ -55,9 +61,10 @@ export const Variants: Story = {
   },
 }
 
+/** Use `text` to name a group of menu items, and `line-spacing` between items. */
 export const InAMenu: Story = {
-  name: 'Group items in a menu',
-  parameters: { ...gallery, docs: { description: { story: 'line-spacing separates groups of menu items; text labels a group.' } } },
+  name: 'Group menu items',
+  parameters: gallery,
   render: () => <div className="divider-story-menu">
     <Divider variant="text">Recipients</Divider>
     <div className="divider-story-item ads-type-paragraph-sm">James Brown</div>
@@ -68,9 +75,14 @@ export const InAMenu: Story = {
   </div>,
 }
 
+// Tests and Figma matrices. Hidden from the sidebar, docs page and agent manifest;
+// they still run in every check. Turn on the test-only tag in the sidebar filter to see them.
+
+/** Divider text uses text-sub-600 so the 11–12 px uppercase labels meet 4.5:1. */
 export const ThemeSurfaces: Story = {
   name: 'Use readable colors in every theme',
-  parameters: { ...gallery, docs: { description: { story: 'Divider text uses text-sub-600 so the 11–12 px uppercase labels meet 4.5:1.' } } },
+  tags: ['test-only', '!manifest'],
+  parameters: gallery,
   render: () => <div className="divider-story-stack">{(['light', 'dark'] as const).map(mode =>
     <div key={mode} data-color-scope="" data-color-mode={mode} data-color-brand="blue" data-color-neutral="gray" className="divider-story-theme">
       <Divider variant="text-line">or</Divider>

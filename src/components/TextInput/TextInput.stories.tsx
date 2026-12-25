@@ -42,17 +42,23 @@ const meta = {
 export default meta
 type Story = StoryObj<PlaygroundArgs>
 
+const gallery = { layout: 'padded', controls: { disable: true } }
+
+/** Try every prop. The label is required. */
 export const Playground: Story = {
+  tags: ['!manifest'],
   render: ({ leadingIconName = 'None', ...args }: PlaygroundArgs) => <div className="text-input-story-stack">
     <TextInput {...args} leadingIcon={leadingIconName === 'None' ? undefined : <Icon name={leadingIconName} size={20} />} />
   </div>,
 }
 
-const gallery = { layout: 'padded', controls: { disable: true } }
-
+/**
+ * Always show a label; a hint helps before typing, and an error says how to fix the value. The
+ * error replaces the hint. Both are read aloud with the field.
+ */
 export const LabelHintAndError: Story = {
-  name: 'Connect the label, hint and error',
-  parameters: { ...gallery, docs: { description: { story: 'The label names the input, the hint and error are linked with aria-describedby, and error sets aria-invalid. The error replaces the hint and says how to fix the value.' } } },
+  name: 'Label, hint and error',
+  parameters: gallery,
   render: () => <div className="text-input-story-stack">
     <TextInput label="Full name" autoComplete="name" hint="As it appears on your ID." />
     <TextInput label="Email" type="email" required defaultValue="sophia@" error="Enter an email address like name@company.com." />
@@ -72,9 +78,14 @@ export const LabelHintAndError: Story = {
 
 const onEmailSubmit = fn()
 
+/**
+ * Check the value when the form is sent, not while people type. Show the error, move focus to the
+ * field, and clear the error once the value is fixed. Copy `examples/EmailField.tsx`: it is an
+ * example, not a package export.
+ */
 export const ValidateOnSubmit: Story = {
-  name: 'Validate when the form is submitted',
-  parameters: { ...gallery, docs: { description: { story: 'A real component, `examples/EmailField.tsx`. Validate on submit, show the error, move focus to the field, and clear the error as soon as the value is fixed.' } } },
+  name: 'Validate on submit',
+  parameters: gallery,
   render: () => <div className="text-input-story-stack"><EmailField onSubmit={onEmailSubmit} /></div>,
   play: async ({ canvas, userEvent }: StoryContext<PlaygroundArgs>) => {
     onEmailSubmit.mockClear()
@@ -90,14 +101,21 @@ export const ValidateOnSubmit: Story = {
   },
 }
 
+// Tests and Figma matrices. Hidden from the sidebar, docs page and agent manifest;
+// they still run in every check. Turn on the test-only tag in the sidebar filter to see them.
+
 const sizes: TextInputSize[] = ['medium', 'small', 'x-small']
 
+/**
+ * Placeholder, hover, focus, filled, error and disabled at each size. Hover and focus are forced
+ * for review.
+ */
 export const StateMatrix: Story = {
   name: 'Figma Matrix · states and sizes',
+  tags: ['test-only', '!manifest'],
   parameters: {
     ...gallery,
     pseudo: { hover: '.text-input-story-hover .ads-text-input__field', focusWithin: '.text-input-story-focus .ads-text-input__field' },
-    docs: { description: { story: 'Placeholder, hover, focus, filled, error and disabled at each size. Hover and focus are forced for review.' } },
   },
   render: () => <div className="text-input-story-matrix">{sizes.map(size => <div key={size} className="text-input-story-stack">
     <TextInput size={size} label={`Placeholder · ${size}`} placeholder="Placeholder text" leadingIcon={<Icon name="user-6-line" size={20} />} />
@@ -114,9 +132,11 @@ export const StateMatrix: Story = {
   },
 }
 
+/** Error messages use red-700 in light mode and red-300 in dark mode so 12 px text meets 4.5:1. */
 export const ThemeSurfaces: Story = {
   name: 'Use readable colors in every theme',
-  parameters: { ...gallery, docs: { description: { story: 'Error messages use red-700 in light mode and red-300 in dark mode so 12 px text meets 4.5:1.' } } },
+  tags: ['test-only', '!manifest'],
+  parameters: gallery,
   render: () => <div className="text-input-story-matrix">{(['light', 'dark'] as const).map(mode =>
     <div key={mode} data-color-scope="" data-color-mode={mode} data-color-brand="blue" data-color-neutral="gray" className="text-input-story-theme">
       <TextInput label={`Email · ${mode}`} type="email" placeholder="name@company.com" hint="We'll send a sign-in link." />

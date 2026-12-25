@@ -90,17 +90,183 @@ const pseudoStates = {
   focusVisible: '.button-story-focus',
 }
 
+/** Try every prop. By default the button is medium, primary and filled, with no icons. */
 export const Playground: Story = {
+  tags: ['!manifest'],
   parameters: {
     controls: {
       include: ['appearance', 'visualStyle', 'size', 'disabled', 'children', 'loading', 'loadingMessage', 'type', 'fullWidth', 'leadingIcon', 'trailingIcon'],
     },
-    docs: { description: { story: 'Explore the real Button props. Defaults have a visible label and no icons; use the separate IconButton page for compact named actions.' } },
   },
   render: (args) => <Button {...args} />,
 }
 
+/**
+ * Use one filled button for the main action and quieter ones beside it. Save changes leads. Cancel
+ * is `stroke`, Preview is `lighter`, and the icon-only utility is `ghost`.
+ */
+export const ActionHierarchy: Story = {
+  name: 'Choose the emphasis',
+  parameters: gallery,
+  render: () => <div className="button-guide">
+    <h2>One clear next step</h2>
+    <p>Use a dominant filled action with a quieter supporting action.</p>
+    <div className="button-guide__actions">
+      <Button appearance="neutral" visualStyle="stroke">Cancel</Button>
+      <Button>Save changes</Button>
+    </div>
+    <div className="button-guide__supporting">
+      <Button appearance="neutral" visualStyle="lighter">Preview changes</Button>
+      <IconButton appearance="neutral" visualStyle="ghost" icon={icons.Copy} aria-label="Copy link" />
+    </div>
+    <p>A request failure belongs in feedback beside the form. Keep Save changes productive instead of turning it red.</p>
+  </div>,
+}
+
+const saveRequest = fn(async (_name: string, fail: boolean) => {
+  await new Promise((resolve) => setTimeout(resolve, 650))
+  if (fail) throw new Error('Your changes could not be saved. Try again.')
+})
+
+/**
+ * Set `loading` before you await, so the form is sent only once. The button keeps its size, name
+ * and focus. If saving fails, the form keeps the value and shows the error nearby; the button
+ * stays primary. Copy `examples/SaveSettingsForm.tsx`: it is an example, not a package export.
+ */
+export const AsyncSubmission: Story = {
+  name: 'Save a form',
+  parameters: gallery,
+  render: function SaveExample() {
+    const [fail, setFail] = useState(false)
+    return <div className="button-guide">
+      <h2>Save once and report the outcome</h2>
+      <SaveSettingsForm saveChanges={(name) => saveRequest(name, fail)} />
+      <fieldset className="button-guide__scenario"><legend>Example scenario</legend>
+        <label><input type="checkbox" checked={fail} onChange={(event) => setFail(event.target.checked)} /> Simulate a failed request</label>
+      </fieldset>
+    </div>
+  },
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    saveRequest.mockClear()
+    const button = canvas.getByRole('button', { name: 'Save changes' })
+    const form = canvas.getByRole('form', { name: 'Project settings' }) as HTMLFormElement
+    const input = canvas.getByRole('textbox', { name: 'Project name' })
+    await userEvent.clear(input)
+    await userEvent.type(input, 'My project')
+    const before = button.getBoundingClientRect()
+    await userEvent.click(button)
+    await expect(button).toHaveAttribute('aria-busy', 'true')
+    await expect(button).toHaveAttribute('aria-disabled', 'true')
+    await expect(button).not.toBeDisabled()
+    await expect(button).toHaveFocus()
+    await expect(button).toHaveAccessibleName('Save changes')
+    await expect(button.getBoundingClientRect().width).toBe(before.width)
+    await expect(button.getBoundingClientRect().height).toBe(before.height)
+    button.click()
+    form.requestSubmit()
+    await userEvent.keyboard('{Enter} ')
+    await expect(saveRequest).toHaveBeenCalledTimes(1)
+    await waitFor(() => expect(canvasElement).toHaveTextContent('Changes saved.'))
+    await expect(button).not.toHaveAttribute('aria-busy')
+    await userEvent.click(canvas.getByRole('checkbox', { name: 'Simulate a failed request' }))
+    await userEvent.click(button)
+    await expect(await canvas.findByRole('alert')).toHaveTextContent('Your changes could not be saved. Try again.')
+    await expect(input).toHaveValue('My project')
+    await expect(button).not.toHaveAttribute('aria-busy')
+    await userEvent.click(canvas.getByRole('checkbox', { name: 'Simulate a failed request' }))
+    await userEvent.click(button)
+    await waitFor(() => expect(canvasElement).toHaveTextContent('Changes saved.'))
+    await expect(saveRequest).toHaveBeenCalledTimes(3)
+  },
+}
+
+/**
+ * Ask before deleting something that cannot be undone. Name what will be deleted. Cancel gets
+ * focus first, and Escape cancels. Small removals with a working Undo don't need a dialog. Copy
+ * `examples/DeleteWorkspaceDialog.tsx`: it is an example, not a package export.
+ */
+export const DestructiveConfirmation: Story = {
+  name: 'Confirm a deletion',
+  parameters: { ...gallery, ...knownContrastIssue },
+  render: function DeleteExample() {
+    const [deleted, setDeleted] = useState(false)
+    return <div className="button-guide">
+      <h2>Confirm irreversible destruction</h2>
+      <p>Deleting a workspace removes its files. Review the consequences before the final action.</p>
+      <DeleteWorkspaceDialog workspace="Atlas" onDelete={() => setDeleted(true)} />
+      <p role="status">{deleted ? 'Atlas workspace deleted.' : ''}</p>
+      {deleted && <Button appearance="neutral" visualStyle="ghost" onClick={() => setDeleted(false)}>Reset example</Button>}
+    </div>
+  },
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const trigger = canvas.getByRole('button', { name: 'Delete workspace' })
+    await userEvent.click(trigger)
+    const dialog = canvas.getByRole('dialog', { name: 'Delete Atlas workspace?' })
+    await expect(dialog).toBeVisible()
+    await expect(within(dialog).getByRole('button', { name: 'Cancel' })).toHaveFocus()
+    await userEvent.keyboard('{Escape}')
+    await waitFor(() => expect(dialog).not.toBeVisible())
+    await expect(trigger).toHaveFocus()
+    await userEvent.click(trigger)
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }))
+    await expect(trigger).toHaveFocus()
+    await userEvent.click(trigger)
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Delete Atlas workspace' }))
+    await waitFor(() => expect(canvasElement).toHaveTextContent('Atlas workspace deleted.'))
+    await userEvent.click(canvas.getByRole('button', { name: 'Reset example' }))
+    // A previous destructive return value must never turn Escape into confirmation.
+    await userEvent.click(trigger)
+    await userEvent.keyboard('{Escape}')
+    await waitFor(() => expect(dialog).not.toBeVisible())
+    await expect(trigger).not.toBeDisabled()
+  },
+}
+
+const blockedClick = fn()
+
+const blockedCapture = fn()
+
+/**
+ * Use `loading` while work is running, and `disabled` when the action is not available yet.
+ * Loading keeps keyboard focus. Disabled leaves the tab order, so explain why nearby. Use
+ * `aria-disabled` alone to block the action but keep it reachable by keyboard.
+ */
+export const LoadingAndUnavailable: Story = {
+  name: 'Loading or disabled',
+  parameters: gallery,
+  render: () => <div className="button-guide">
+    <p>Saving is pending. Publishing is unavailable until the required information is complete.</p>
+    <div className="button-guide__actions">
+      <Button loading loadingMessage="Saving changes." onClick={blockedClick} onClickCapture={blockedCapture}>Save changes</Button>
+      <Button disabled>Publish project</Button>
+      <Button appearance="neutral" visualStyle="stroke" aria-disabled="true" onClick={blockedClick}>Export report</Button>
+    </div>
+    <p>Export becomes available when a report has been generated.</p>
+  </div>,
+  play: async ({ canvas, userEvent }) => {
+    blockedClick.mockClear()
+    blockedCapture.mockClear()
+    const busy = canvas.getByRole('button', { name: 'Save changes' })
+    const unavailable = canvas.getByRole('button', { name: 'Export report' })
+    busy.focus()
+    await userEvent.keyboard('{Enter} ')
+    await userEvent.click(busy)
+    busy.click()
+    await expect(blockedClick).not.toHaveBeenCalled()
+    await expect(blockedCapture).not.toHaveBeenCalled()
+    await userEvent.tab()
+    await expect(unavailable).toHaveFocus()
+    await userEvent.keyboard('{Enter} ')
+    await userEvent.click(unavailable)
+    await expect(blockedClick).not.toHaveBeenCalled()
+  },
+}
+
+// Tests and Figma matrices. Hidden from the sidebar, docs page and agent manifest;
+// they still run in every check. Turn on the test-only tag in the sidebar filter to see them.
+
 export const AppearancesAndStyles: Story = {
+  tags: ['test-only', '!manifest'],
   parameters: { ...gallery, ...knownContrastIssue },
   render: () => (
     <div className="button-story-table-scroll">
@@ -128,6 +294,7 @@ export const AppearancesAndStyles: Story = {
 }
 
 export const Sizes: Story = {
+  tags: ['test-only', '!manifest'],
   parameters: gallery,
   render: () => (
     <div className="button-story-samples">
@@ -154,6 +321,7 @@ export const Sizes: Story = {
 }
 
 export const IconConfigurations: Story = {
+  tags: ['test-only', '!manifest'],
   parameters: gallery,
   render: () => (
     <div className="button-story-samples">
@@ -177,6 +345,7 @@ export const IconConfigurations: Story = {
 }
 
 export const States: Story = {
+  tags: ['test-only', '!manifest'],
   parameters: { ...gallery, pseudo: pseudoStates },
   render: () => (
     <div className="button-story-samples">
@@ -230,32 +399,38 @@ const matrix = { ...gallery, ...knownContrastIssue, pseudo: pseudoStates }
 
 export const MatrixMedium: Story = {
   name: 'Figma Matrix · Medium',
+  tags: ['test-only', '!manifest'],
   parameters: matrix,
   render: () => <VariantMatrix size="medium" />,
 }
 
 export const MatrixSmall: Story = {
   name: 'Figma Matrix · Small',
+  tags: ['test-only', '!manifest'],
   parameters: matrix,
   render: () => <VariantMatrix size="small" />,
 }
 
 export const MatrixXSmall: Story = {
   name: 'Figma Matrix · X-Small',
+  tags: ['test-only', '!manifest'],
   parameters: matrix,
   render: () => <VariantMatrix size="x-small" />,
 }
 
 export const Matrix2XSmall: Story = {
   name: 'Figma Matrix · 2X-Small',
+  tags: ['test-only', '!manifest'],
   parameters: matrix,
   render: () => <VariantMatrix size="2x-small" />,
 }
 
 const onDisabledClick = fn()
+
 const onIconClick = fn()
 
 export const Interaction: Story = {
+  tags: ['test-only', '!manifest'],
   parameters: gallery,
   render: ({ onClick }) => (
     <div className="button-story-samples">
@@ -298,121 +473,15 @@ export const Interaction: Story = {
   },
 }
 
-/** A decision example: meaning and emphasis are independent. */
-export const ActionHierarchy: Story = {
-  name: 'Choose meaning and emphasis',
-  parameters: { ...gallery, docs: { description: { story: 'Save changes is the dominant productive action. Cancel supports it without competing. Ghost is for a local utility; Lighter is a tonal supporting option. These are contract examples, not evidence of a particular shipped product flow.' } } },
-  render: () => <div className="button-guide">
-    <h2>One clear next step</h2>
-    <p>Use a dominant filled action with a quieter supporting action.</p>
-    <div className="button-guide__actions">
-      <Button appearance="neutral" visualStyle="stroke">Cancel</Button>
-      <Button>Save changes</Button>
-    </div>
-    <div className="button-guide__supporting">
-      <Button appearance="neutral" visualStyle="lighter">Preview changes</Button>
-      <IconButton appearance="neutral" visualStyle="ghost" icon={icons.Copy} aria-label="Copy link" />
-    </div>
-    <p>A request failure belongs in feedback beside the form. Keep Save changes productive instead of turning it red.</p>
-  </div>,
-}
-
-function DestructiveExample() {
-  const [deleted, setDeleted] = useState(false)
-  return <div className="button-guide">
-    <h2>Confirm irreversible destruction</h2>
-    <p>Deleting a workspace removes its files. Review the consequences before the final action.</p>
-    <DeleteWorkspaceDialog workspace="Atlas" onDelete={() => setDeleted(true)} />
-    <p role="status">{deleted ? 'Atlas workspace deleted.' : ''}</p>
-    {deleted && <Button appearance="neutral" visualStyle="ghost" onClick={() => setDeleted(false)}>Reset example</Button>}
-  </div>
-}
-
-export const DestructiveConfirmation: Story = {
-  name: 'Confirm high-impact destruction',
-  parameters: { ...gallery, ...knownContrastIssue, docs: { description: { story: 'Use confirmation for irreversible, bulk, account-wide, or other high-impact destruction. Name the affected resource and consequence. Cancel receives initial focus; Escape cancels. A reversible low-impact removal with working Undo can skip this dialog.' } } },
-  render: () => <DestructiveExample />,
-  play: async ({ canvas, canvasElement, userEvent }) => {
-    const trigger = canvas.getByRole('button', { name: 'Delete workspace' })
-    await userEvent.click(trigger)
-    const dialog = canvas.getByRole('dialog', { name: 'Delete Atlas workspace?' })
-    await expect(dialog).toBeVisible()
-    await expect(within(dialog).getByRole('button', { name: 'Cancel' })).toHaveFocus()
-    await userEvent.keyboard('{Escape}')
-    await waitFor(() => expect(dialog).not.toBeVisible())
-    await expect(trigger).toHaveFocus()
-    await userEvent.click(trigger)
-    await userEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }))
-    await expect(trigger).toHaveFocus()
-    await userEvent.click(trigger)
-    await userEvent.click(within(dialog).getByRole('button', { name: 'Delete Atlas workspace' }))
-    await waitFor(() => expect(canvasElement).toHaveTextContent('Atlas workspace deleted.'))
-    await userEvent.click(canvas.getByRole('button', { name: 'Reset example' }))
-    // A previous destructive return value must never turn Escape into confirmation.
-    await userEvent.click(trigger)
-    await userEvent.keyboard('{Escape}')
-    await waitFor(() => expect(dialog).not.toBeVisible())
-    await expect(trigger).not.toBeDisabled()
-  },
-}
-
-const saveRequest = fn(async (_name: string, fail: boolean) => {
-  await new Promise((resolve) => setTimeout(resolve, 650))
-  if (fail) throw new Error('Your changes could not be saved. Try again.')
-})
-
-function AsyncSaveExample() {
-  const [fail, setFail] = useState(false)
-  return <div className="button-guide">
-    <h2>Save once and report the outcome</h2>
-    <SaveSettingsForm saveChanges={(name) => saveRequest(name, fail)} />
-    <fieldset className="button-guide__scenario"><legend>Example scenario</legend>
-      <label><input type="checkbox" checked={fail} onChange={(event) => setFail(event.target.checked)} /> Simulate a failed request</label>
-    </fieldset>
-  </div>
-}
-
-export const AsyncSubmission: Story = {
-  name: 'Save asynchronously without duplicate requests',
-  parameters: { ...gallery, docs: { description: { story: 'The form sets loading before awaiting work and uses a synchronous ref guard for every submission path. Try repeated clicks, Enter, or Space during loading. The spinner keeps the button width and accessible name; failures keep the entered value and allow retry. Use the scenario control to try failure.' } } },
-  render: () => <AsyncSaveExample />,
-  play: async ({ canvas, canvasElement, userEvent }) => {
-    saveRequest.mockClear()
-    const button = canvas.getByRole('button', { name: 'Save changes' })
-    const form = canvas.getByRole('form', { name: 'Project settings' }) as HTMLFormElement
-    const input = canvas.getByRole('textbox', { name: 'Project name' })
-    await userEvent.clear(input)
-    await userEvent.type(input, 'My project')
-    const before = button.getBoundingClientRect()
-    await userEvent.click(button)
-    await expect(button).toHaveAttribute('aria-busy', 'true')
-    await expect(button).toHaveAttribute('aria-disabled', 'true')
-    await expect(button).not.toBeDisabled()
-    await expect(button).toHaveFocus()
-    await expect(button).toHaveAccessibleName('Save changes')
-    await expect(button.getBoundingClientRect().width).toBe(before.width)
-    await expect(button.getBoundingClientRect().height).toBe(before.height)
-    button.click()
-    form.requestSubmit()
-    await userEvent.keyboard('{Enter} ')
-    await expect(saveRequest).toHaveBeenCalledTimes(1)
-    await waitFor(() => expect(canvasElement).toHaveTextContent('Changes saved.'))
-    await expect(button).not.toHaveAttribute('aria-busy')
-    await userEvent.click(canvas.getByRole('checkbox', { name: 'Simulate a failed request' }))
-    await userEvent.click(button)
-    await expect(await canvas.findByRole('alert')).toHaveTextContent('Your changes could not be saved. Try again.')
-    await expect(input).toHaveValue('My project')
-    await expect(button).not.toHaveAttribute('aria-busy')
-    await userEvent.click(canvas.getByRole('checkbox', { name: 'Simulate a failed request' }))
-    await userEvent.click(button)
-    await waitFor(() => expect(canvasElement).toHaveTextContent('Changes saved.'))
-    await expect(saveRequest).toHaveBeenCalledTimes(3)
-  },
-}
-
+/**
+ * Stack the actions when space is limited. The full label wraps and grows above its size minimum;
+ * it never truncates or shrinks its font. This includes a long unbroken word and both icon slots,
+ * so translated text stays within the container.
+ */
 export const LongLabels: Story = {
   name: 'Keep complete labels at narrow widths',
-  parameters: { ...gallery, docs: { description: { story: 'Stack the actions when space is limited. The full label wraps and grows above its size minimum; it never truncates or shrinks its font. This includes a long unbroken word and both icon slots, so translated text stays within the container.' } } },
+  tags: ['test-only', '!manifest'],
+  parameters: gallery,
   render: () => <div className="button-guide button-guide--narrow">
     <h2>Keep the action understandable</h2>
     <div className="button-guide__stack">
@@ -429,38 +498,5 @@ export const LongLabels: Story = {
       await expect(getComputedStyle(label).fontSize).toBe('14px')
       await expect(getComputedStyle(label).textOverflow).not.toBe('ellipsis')
     }
-  },
-}
-
-const blockedClick = fn()
-const blockedCapture = fn()
-export const LoadingAndUnavailable: Story = {
-  name: 'Distinguish pending from unavailable',
-  parameters: { ...gallery, docs: { description: { story: 'Loading describes work already in progress and remains focusable. Native disabled describes an unavailable action and skips the tab order. aria-disabled alone also blocks this component, while keeping it discoverable in the tab order; explain why in adjacent text.' } } },
-  render: () => <div className="button-guide">
-    <p>Saving is pending. Publishing is unavailable until the required information is complete.</p>
-    <div className="button-guide__actions">
-      <Button loading loadingMessage="Saving changes." onClick={blockedClick} onClickCapture={blockedCapture}>Save changes</Button>
-      <Button disabled>Publish project</Button>
-      <Button appearance="neutral" visualStyle="stroke" aria-disabled="true" onClick={blockedClick}>Export report</Button>
-    </div>
-    <p>Export becomes available when a report has been generated.</p>
-  </div>,
-  play: async ({ canvas, userEvent }) => {
-    blockedClick.mockClear()
-    blockedCapture.mockClear()
-    const busy = canvas.getByRole('button', { name: 'Save changes' })
-    const unavailable = canvas.getByRole('button', { name: 'Export report' })
-    busy.focus()
-    await userEvent.keyboard('{Enter} ')
-    await userEvent.click(busy)
-    busy.click()
-    await expect(blockedClick).not.toHaveBeenCalled()
-    await expect(blockedCapture).not.toHaveBeenCalled()
-    await userEvent.tab()
-    await expect(unavailable).toHaveFocus()
-    await userEvent.keyboard('{Enter} ')
-    await userEvent.click(unavailable)
-    await expect(blockedClick).not.toHaveBeenCalled()
   },
 }
