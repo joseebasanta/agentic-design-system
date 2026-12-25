@@ -1,0 +1,123 @@
+import { Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
+import * as ToasterStories from './Toaster.stories'
+
+<Meta of={ToasterStories} name="Docs" />
+
+# Toaster
+
+Shows short messages that float over the page: a toast to confirm what the person just did, or a notification for news they did not ask for. Render it once, then call `toast()` or `notify()` from anywhere.
+
+## Import
+
+```tsx
+import { Toaster, toast, notify } from '@joseebasanta/agentic-design-system'
+import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
+
+// Once, at the app root, after your app
+<App />
+<Toaster />
+```
+
+## Use when
+
+| The person needs to | Use | Where it shows |
+| --- | --- | --- |
+| Know that their action worked | `toast('Changes saved.')` | Bottom center, one line |
+| Undo what they just did | `toast()` with `actions` | Bottom center, until closed |
+| Hear about something that happened in the background | `notify('Payment received', { description })` | A corner, with room for detail |
+
+## Don't use when
+
+| Situation | Use instead |
+| --- | --- |
+| They must read it or fix something before going on | `Alert`, next to the thing it is about |
+| An error about one field | `TextInput` `error` |
+| A decision they must make | A dialog with `Button` |
+| Something happens inside an open modal dialog | `Alert` inside the dialog. The browser puts modal dialogs above everything else |
+| A history they can return to | `ActivityFeed` |
+
+## Do / Don't
+
+```tsx
+// Do: a few words that say what happened
+toast('Changes saved.', { status: 'success' })
+
+// Do: one id for an action people repeat, so the messages do not pile up
+toast('Changes saved.', { status: 'success', id: 'save' })
+
+// Do: close the toast when its action is done
+const close = toast('Project archived.', {
+  actions: <LinkButton onClick={() => { restore(); close() }}>Undo</LinkButton>,
+})
+
+// Don't: a time limit on an error or an action. They stay until closed by default
+toast('Could not save.', { status: 'error', duration: 5000 })
+
+// Don't: the only copy of something important. Keep it on the page too
+
+// Don't: a toast for what people can already see, such as a new row in a list
+```
+
+## Props
+
+<Canvas of={ToasterStories.Playground} />
+<Controls of={ToasterStories.Playground} />
+
+**`toast(message, options)`** and **`notify(title, options)`** both return a function that closes the message.
+
+| Option | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `status` | `error`, `warning`, `success`, `information`, `feature` | `information` | What the message means, as on `Alert` |
+| `description` | string | none | `notify()` only: one or two lines under the title |
+| `actions` | node | none | One or two `LinkButton`s. The message then stays until closed |
+| `duration` | milliseconds | 5000 for a toast, 8000 for a notification | `Infinity` keeps it until closed. Errors and messages with `actions` already do this |
+| `id` | string | none | Replaces the message with the same id |
+| `visualStyle` | `stroke`, `filled`, `light`, `lighter` | `stroke` | Emphasis, as on `Alert`. Keep `filled` for the most serious news |
+| `icon`, `hideIcon`, `statusLabel` | as on `Alert` | | |
+
+- **At most three** toasts and three notifications show at once. When a fourth arrives, the oldest timed one leaves. Messages that must stay come back when there is room.
+- **The timer waits** while the pointer or keyboard focus is on a message, and while the tab is hidden. Then the full time starts again.
+- `Toaster` follows the theme of the place where you render it. Keep it outside elements with a CSS `transform`, or it is positioned inside them.
+- On small screens, notifications sit above toasts.
+
+## Examples
+
+### Confirm an action
+
+<Description of={ToasterStories.ConfirmAction} />
+<Canvas of={ToasterStories.ConfirmAction} />
+
+### Offer undo
+
+<Description of={ToasterStories.OfferUndo} />
+<Canvas of={ToasterStories.OfferUndo} />
+
+### Report background work
+
+<Description of={ToasterStories.ReportNews} />
+<Canvas of={ToasterStories.ReportNews} />
+
+## Accessibility
+
+- Screen readers announce each message when they finish what they are saying. A message never takes focus.
+- <kbd>F8</kbd> moves focus to the newest message, <kbd>Tab</kbd> goes to its buttons, and <kbd>Esc</kbd> closes it. Focus then goes to the next message, or back to where the person was.
+- Every message has a close button.
+- With reduced motion turned on, messages fade without moving.
+- Translate `label`, `dismissLabel` and each message's `statusLabel`.
+
+## Figma
+
+Source: **Alert & Notification & Toast [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=169-2399) · [notification prototype](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=3245-12657) · [toast prototype](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=3245-12765)
+
+Figma draws all three with one component. In code, `Alert` stays in the page, and `Toaster` floats the same shape.
+
+| Figma | Code |
+| --- | --- |
+| Toast: Size = Small (36), bottom center | `toast(message)` |
+| Notification: Size = Large, in a corner | `notify(title)`; `notificationPosition` picks the corner |
+| Status, Style | `status`, `visualStyle` |
+| Edit Text, Edit Description | the first argument, `description` |
+| Link button(s) | `actions` |
+| Dismiss icon | always shown |
+
+Differences from Figma (reasons in `DECISIONS.md`): older toasts in a stack do not fade; the close button is always there; messages move 16 px in 300 ms instead of sliding in from outside the screen; there is a solid surface behind tinted styles in dark mode.

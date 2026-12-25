@@ -192,6 +192,7 @@ const componentPages = [
   ['CompactButton', 'src/components/CompactButton/CompactButton.mdx', 'components-compactbutton'],
   ['Accordion', 'src/components/Accordion/Accordion.mdx', 'components-accordion'],
   ['ActivityFeed', 'src/components/ActivityFeed/ActivityFeed.mdx', 'components-activityfeed'],
+  ['Toaster', 'src/components/Toaster/Toaster.mdx', 'components-toaster'],
 ]
 
 function firstParagraph(mdx) {

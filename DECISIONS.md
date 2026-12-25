@@ -205,8 +205,9 @@ in development and never thrown, so a mistake cannot take a product page down.
 ## Alert (Figma: Alert & Notification & Toast [1.1])
 
 - **Scope:** the inline Alert only. Notification and toast behavior (corner
-  position, timing, stacking) is not built; the same visual can be reused when
-  it is.
+  position, timing, stacking) is `Toaster`, which shows this same Alert.
+- **Title weight (fixed 25 Dec 2026):** the title is Label/Small (500) as in Figma. A
+  `font-weight: inherit` had turned it into regular text.
 - **Filled contrast:** white text on `state-*-base` is below 4.5:1 for error
   (3.66), warning (2.78) and success (2.35). Filled uses red-700 (5.26),
   orange-800 (4.93) and green-800 (5.72). Information (blue-500, 5.10) and
@@ -417,3 +418,38 @@ The agent answered the step 3 questions as product designer (25 Dec 2026).
 - **Not built (open):** the Blocks frames show a smaller 24 px avatar, icons without a
   circle with the date on a second line, and a comment with its author. They are drawn by
   hand, not variants. Decide when a product screen needs them.
+
+## Toaster (Figma: Alert & Notification & Toast [1.1])
+
+The agent answered the step 3 questions as product designer (25 Dec 2026).
+
+- **One Figma component, two in code:** Alert, notification and toast look the same but
+  behave differently. An Alert belongs to a place in the page and its owner removes it. The
+  other two belong to the window, share a queue and leave on their own. Adding that to
+  `Alert` would give every Alert props that do nothing. `Toaster` renders `Alert`, so a
+  change to the look reaches all three.
+- **Functions, not elements:** `toast()` and `notify()` work anywhere, also outside React
+  (API clients, agent runs). Two names, because the Figma guidelines give them two jobs.
+- **Position:** from the prototypes. Toasts are centered 40 px from the bottom (3245:12853);
+  notifications are 390 px wide and 32 px from both edges (3245:12712). Toasts do not move;
+  the guidelines say "corners" for notifications, so `notificationPosition` has four. Under
+  1024 px both do not fit side by side, so notifications go above toasts.
+- **Time:** Figma says they "automatically disappear" and gives no time. Code uses 5 s for a
+  toast and 8 s for a notification, which has more text. Errors and messages with actions
+  stay, and the timer waits while people use a message (WCAG 2.2.1).
+- **Limit of three each**, as many as the guidelines show. Messages that must stay are never
+  dropped, only kept back until there is room.
+- **No fading stack:** the guidelines draw older toasts at lower opacity. That text falls
+  below 4.5:1 while people still need it. Only a message that is leaving fades.
+- **Close button always shown:** the toast prototype has none, the guidelines do. Without it
+  a message that stays could not be closed.
+- **Gap of 14 px** between messages, measured in the guidelines image, which has no layer to read.
+- **Motion:** Figma uses Smart Animate (Quick, 744 ms) from outside the screen. Code moves
+  16 px in 300 ms and leaves in 200 ms, from the motion tokens, and only fades with reduced motion.
+- **Solid surface under light and lighter:** in dark mode those tokens are translucent, and
+  page content would show through a floating message.
+- **Never interrupts:** the area is `aria-live="polite"`, also for errors, which stay until
+  closed. Use `Alert` with `announce` for something that must interrupt.
+- **`F8`** reaches the messages, as in Radix UI, which the Figma overview names as the base.
+- **Known limit:** a modal `<dialog>` covers the messages, because browsers put it above the
+  page. Use an `Alert` in the dialog.

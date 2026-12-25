@@ -10,6 +10,7 @@ coding agent that knows one component can predict the others.
 | Visible label | `children` (a string for buttons and links) | `label`, `text`, `title` (exceptions below) |
 | Form control label | `label` on `TextInput` and `Checkbox`, because an input has no content | `children`, `placeholder` as the only label |
 | Message | `children` on `Alert`, with an optional `title` | `message`, `text` |
+| Floating message | `toast(message, options)` and `notify(title, options)`, with `Toaster` once at the app root. Options use the `Alert` names, plus `description`, `duration` and `id` | `showToast`, `toast.success`, `<Toast>` |
 | Section that opens | `title` and `children` on `AccordionItem` | `heading`, `summary`, `content` |
 | Row in a feed | `title` (a sentence with `<strong>` names), `time` and `dateTime` on `ActivityFeedItem`; details are `children` | `actor`, `verb`, `timestamp`, `description` |
 | Controls placed inside a message or row | `actions` | `action`, `buttons`, `menu` |

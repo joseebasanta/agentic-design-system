@@ -131,7 +131,7 @@ Read with the Figma MCP tools (`get_design_context`, `get_variable_defs`,
 | TextInput | 266:5251 |
 | Checkbox | 227:2002 (Checkbox Label 231:4897) |
 | Divider | 414:4401 |
-| Alert | 169:2399 |
+| Alert / Toaster | 169:2399 (Notification prototype 3245:12657, Toast prototype 3245:12765) |
 | Accordion | 210:4022 |
 | ActivityFeed / ActivityFeedItem | 166035:46833 (File 165967:4028, Comment 166017:612, Status 166035:47290, Filter 165967:3881) |
 

@@ -25,7 +25,7 @@ import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
 | Situation | Use instead |
 | --- | --- |
 | An error about one field | `TextInput` `error` |
-| A short, temporary confirmation in a corner | A toast (not built yet) |
+| A short confirmation or news that floats over the page | `toast()` or `notify()`, with `Toaster` |
 | Confirming a destructive action | A dialog with `Button` (see Button's DeleteWorkspaceDialog example) |
 
 ## Do / Don't
@@ -91,4 +91,4 @@ Source: **Alert & Notification & Toast [1.1]** · [component](https://www.figma.
 | Link button(s) | `actions` |
 | Dismiss icon | `onDismiss` |
 
-Differences from Figma (reasons in `DECISIONS.md`): filled error, warning and success use darker shades (red-700, orange-800, green-800) so white text reaches 4.5:1; the description is fully opaque on filled; notification and toast behavior (position, timing, stacking) is not built.
+Differences from Figma (reasons in `DECISIONS.md`): filled error, warning and success use darker shades (red-700, orange-800, green-800) so white text reaches 4.5:1; the description is fully opaque on filled. Notifications and toasts, which Figma draws with this same component, are `Toaster` in code.

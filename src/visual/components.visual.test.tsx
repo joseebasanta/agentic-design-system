@@ -32,6 +32,7 @@ import * as FancyButtonStories from '../components/FancyButton/FancyButton.stori
 import * as LinkButtonStories from '../components/LinkButton/LinkButton.stories'
 import * as ProviderAuthButtonStories from '../components/ProviderAuthButton/ProviderAuthButton.stories'
 import * as TextInputStories from '../components/TextInput/TextInput.stories'
+import * as ToasterStories from '../components/Toaster/Toaster.stories'
 
 // Tell React this is a test environment so act() flushes without warnings.
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
@@ -48,6 +49,7 @@ const linkButton = composeStories(LinkButtonStories)
 // The union props of ProviderAuthButton defeat composeStories' typing; the stories are plain components here.
 const providerAuthButton = composeStories(ProviderAuthButtonStories) as unknown as Record<string, ComponentType>
 const textInput = composeStories(TextInputStories)
+const toaster = composeStories(ToasterStories)
 
 const cases = {
   'accordion-states': accordion.StateMatrix,
@@ -72,6 +74,10 @@ const cases = {
   'provider-auth-button-profiles': providerAuthButton.ProviderProfiles,
   'text-input-states': textInput.StateMatrix,
   'text-input-themes': textInput.ThemeSurfaces,
+  'toaster-placement': toaster.FigmaPlacement,
+  'toaster-narrow': toaster.NarrowScreen,
+  'toaster-light': toaster.LightTheme,
+  'toaster-dark': toaster.DarkTheme,
 }
 
 let root: Root | undefined
