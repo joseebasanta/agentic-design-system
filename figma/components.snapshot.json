@@ -663,6 +663,177 @@
           ]
         }
       }
+    },
+    "Avatar": {
+      "node": "245:18786",
+      "name": "Avatar [1.1]",
+      "properties": {
+        "⚪️ Solid BG": {
+          "type": "VARIANT",
+          "options": [
+            "Off",
+            "On"
+          ]
+        },
+        "✏️ Text": {
+          "type": "VARIANT",
+          "options": [
+            "Off",
+            "On"
+          ]
+        },
+        "🏞️ Image": {
+          "type": "VARIANT",
+          "options": [
+            "Off",
+            "On"
+          ]
+        },
+        "👤 Persona": {
+          "type": "VARIANT",
+          "options": [
+            "Arthur Taylor",
+            "Emma Wright",
+            "James Brown",
+            "Juma Omondi",
+            "Laura Perez",
+            "Lena Müller",
+            "Matthew Johnson",
+            "Natalia Nowak",
+            "Nuray Aksoy",
+            "Ravi Patel",
+            "Sophia Williams",
+            "Wei Chen"
+          ]
+        },
+        "👨🏻 Memoji": {
+          "type": "VARIANT",
+          "options": [
+            "Off",
+            "On"
+          ]
+        },
+        "💠 Icon": {
+          "type": "VARIANT",
+          "options": [
+            "Off",
+            "On"
+          ]
+        },
+        "📏 Size": {
+          "type": "VARIANT",
+          "options": [
+            "20",
+            "24",
+            "32",
+            "40",
+            "48",
+            "56",
+            "64",
+            "72",
+            "80"
+          ]
+        },
+        "🔼 Top Status": {
+          "type": "BOOLEAN"
+        },
+        "🔽 Bottom Status": {
+          "type": "BOOLEAN"
+        },
+        "🖌️ Illustration": {
+          "type": "VARIANT",
+          "options": [
+            "Off",
+            "On"
+          ]
+        }
+      }
+    },
+    "AvatarTopStatus": {
+      "node": "245:18697",
+      "name": "Top Status [1.1]",
+      "properties": {
+        "🧩 Type": {
+          "type": "VARIANT",
+          "options": [
+            "✅ Verified",
+            "❌ Remove",
+            "➕ Add",
+            "⭐️ Favorite",
+            "📌 Pin",
+            "🔔 Notification"
+          ]
+        }
+      }
+    },
+    "AvatarBottomStatus": {
+      "node": "245:18721",
+      "name": "Bottom Status [1.1]",
+      "properties": {
+        "🏢 Pick Company": {
+          "type": "INSTANCE_SWAP"
+        },
+        "🧩 Type": {
+          "type": "VARIANT",
+          "options": [
+            "⚪️ Offline",
+            "🏢 Company",
+            "🔴 Busy",
+            "🟡 Away",
+            "🟢 Online"
+          ]
+        }
+      }
+    },
+    "AvatarGroup": {
+      "node": "581:6198",
+      "name": "Avatar Group [1.1]",
+      "properties": {
+        "✏️ Edit Number": {
+          "type": "TEXT"
+        },
+        "👁️ Show More": {
+          "type": "BOOLEAN"
+        },
+        "📏 Size": {
+          "type": "VARIANT",
+          "options": [
+            "20",
+            "24",
+            "32",
+            "40",
+            "48",
+            "56",
+            "64",
+            "72",
+            "80"
+          ]
+        }
+      }
+    },
+    "CompactAvatarGroup": {
+      "node": "2906:14962",
+      "name": "Compact Avatar Group [1.1]",
+      "properties": {
+        "✏️ Edit Number": {
+          "type": "TEXT"
+        },
+        "🏵️ Style": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Stroke"
+          ]
+        },
+        "📏 Size": {
+          "type": "VARIANT",
+          "options": [
+            "24",
+            "32",
+            "40"
+          ]
+        }
+      }
     }
   }
 }

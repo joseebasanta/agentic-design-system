@@ -1,0 +1,6 @@
+.avatar-story-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+.avatar-story-matrix { display: grid; gap: 24px; inline-size: max-content; }
+.avatar-story-matrix > div { display: flex; gap: 24px; align-items: center; }
+.avatar-story-surface { padding: 24px; background: var(--ads-color-bg-white-0); }
+.avatar-story-soft { padding: 24px; background: var(--ads-color-bg-weak-50); }
+.avatar-story-card { inline-size: 280px; border-radius: 16px; background: var(--ads-color-bg-white-0); }

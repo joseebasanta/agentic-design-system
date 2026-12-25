@@ -178,6 +178,7 @@ const companions = {
   Button: ['components-iconbutton'],
   Accordion: ['components-accordionitem'],
   ActivityFeed: ['item', 'file', 'comment', 'status', 'filter'].map((part) => `components-activityfeed${part}`),
+  Avatar: ['components-avatargroup', 'components-compactavatargroup'],
 }
 
 const componentPages = [
@@ -193,6 +194,7 @@ const componentPages = [
   ['Accordion', 'src/components/Accordion/Accordion.mdx', 'components-accordion'],
   ['ActivityFeed', 'src/components/ActivityFeed/ActivityFeed.mdx', 'components-activityfeed'],
   ['Toaster', 'src/components/Toaster/Toaster.mdx', 'components-toaster'],
+  ['Avatar', 'src/components/Avatar/Avatar.mdx', 'components-avatar'],
 ]
 
 function firstParagraph(mdx) {
