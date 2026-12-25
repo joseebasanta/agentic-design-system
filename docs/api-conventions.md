@@ -14,6 +14,8 @@ coding agent that knows one component can predict the others.
 | Section that opens | `title` and `children` on `AccordionItem` | `heading`, `summary`, `content` |
 | Row in a feed | `title` (a sentence with `<strong>` names), `time` and `dateTime` on `ActivityFeedItem`; details are `children` | `actor`, `verb`, `timestamp`, `description` |
 | A person | `name`, `src` and `fallback` on `Avatar`. `color` is allowed there because it has no meaning; `topStatus`, `bottomStatus` and `company` are the corners | `alt`, `initials`, `image`, `status` |
+| Label or count next to something | `children` on `Badge`: a word, or a number (round shape). `color` is allowed there because it has no meaning; `aria-label` says a number in words | `count`, `label`, `tag`, `appearance` |
+| State of something | `status` and `children` on `StatusBadge` | `state`, `color`, `completed`, `failed` |
 | Several people | `Avatar` children, with `max` and `total`, on `AvatarGroup` and `CompactAvatarGroup` | `count`, `surplus`, `users` |
 | Controls placed inside a message or row | `actions` | `action`, `buttons`, `menu` |
 | Open state of a section | `defaultOpen`, or `open` + `onOpenChange` | `isOpen`, `expanded`, `onToggle` |
@@ -22,9 +24,9 @@ coding agent that knows one component can predict the others.
 | Dismiss | `onDismiss` + `dismissLabel` | `onClose`, `closable` |
 | Action | `onClick` | `onAction`, `onPress`, `onSelect` |
 | Navigation | `href` | `to`, `url`, `behavior="navigation"` |
-| Meaning | `appearance`: `primary`, `neutral`, `error` (+ component-specific `strong`, `inverse`, `basic`); `status` for messages (`error`, `warning`, `success`, `information`, `feature`); `ActivityFeedStatus` adds `pending`, and an `ActivityFeedItem` icon adds `neutral` | `variant`, `color`, `gray`, `black` |
+| Meaning | `appearance`: `primary`, `neutral`, `error` (+ component-specific `strong`, `inverse`, `basic`); `status` for messages (`error`, `warning`, `success`, `information`, `feature`); `StatusBadge` and `ActivityFeedStatus` add `pending` (waiting or running), `StatusBadge` adds `disabled` (off, canceled, expired) and has no `feature`, and an `ActivityFeedItem` icon adds `neutral` | `variant`, `color`, `gray`, `black` |
 | Shape of a non-interactive element | `variant` (only Divider: `line`, `line-spacing`, `text-line`, `text`, `solid-text`) | `type` |
-| Emphasis | `visualStyle`: `filled`, `stroke`, `lighter`, `ghost` (Alert adds `light`; CompactButton adds `raised` for a surface with a soft shadow) | `kind`, `fill` |
+| Emphasis | `visualStyle`: `filled`, `stroke`, `lighter`, `ghost` (Alert and Badge add `light`; CompactButton adds `raised` for a surface with a soft shadow) | `kind`, `fill` |
 | Size | `size`: `medium`, `small`, `x-small`, `2x-small` (Alert adds `large` for its stacked layout). CompactButton is its own scale: `large` 24 px, `medium` 20 px. `Avatar` and `Icon` take pixels: `size={40}` | `sm`, `md`, `lg` |
 | Fill the container | `fullWidth` | `block`, `stretch` |
 | Pending work | `loading` + `loadingMessage` | `busy`, `pending` |

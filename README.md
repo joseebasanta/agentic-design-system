@@ -67,6 +67,7 @@ React 19 is a peer dependency. Icons load as one lazy chunk the first time an `I
 | `ActivityFeed` / `ActivityFeedItem` | Who did what, and when: project activity, the history of a record, an agent's steps. With `ActivityFeedFile`, `ActivityFeedComment`, `ActivityFeedStatus` and `ActivityFeedFilter` | **Components → ActivityFeed** |
 | `Toaster` | Floating messages: `toast()` confirms an action, `notify()` brings news in a corner | **Components → Toaster** |
 | `Avatar` / `AvatarGroup` | A person as a photo, initials or icon, with an optional status. `AvatarGroup` and `CompactAvatarGroup` show several and count the rest | **Components → Avatar** |
+| `Badge` / `StatusBadge` | A small label or number next to something: "New", 4 unread. `StatusBadge` says what state something is in: "Paid", "Failed" | **Components → Badge** |
 
 Not sure which one to use? **Patterns → Choosing an action** maps intents to components, and **Patterns → Sign in** shows them together in one form (`src/patterns/SignIn/SignInForm.tsx`).
 

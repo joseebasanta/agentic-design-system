@@ -1,0 +1,30 @@
+/* Text on lighter and stroke. Figma uses state-*-base, which is between 1.7:1 (yellow) and 4.5:1
+ * (blue) on its own tint. These are the lightest shades of the same color that reach 4.5:1. */
+:root, [data-color-scope] {
+  --ads-badge-ink-gray: var(--ads-color-reference-neutral-600);
+  --ads-badge-ink-blue: var(--ads-color-blue-500);
+  --ads-badge-ink-orange: var(--ads-color-orange-800);
+  --ads-badge-ink-red: var(--ads-color-red-700);
+  --ads-badge-ink-green: var(--ads-color-green-800);
+  --ads-badge-ink-yellow: var(--ads-color-yellow-900);
+  --ads-badge-ink-purple: var(--ads-color-purple-600);
+  --ads-badge-ink-sky: var(--ads-color-sky-900);
+  --ads-badge-ink-pink: var(--ads-color-pink-800);
+  --ads-badge-ink-teal: var(--ads-color-teal-800);
+  --ads-badge-light-ink-purple: var(--ads-color-state-feature-dark);
+}
+
+/* On dark tints state-*-dark is a bright shade that passes, except purple (3.9:1). */
+:root[data-color-mode='dark'], [data-color-scope][data-color-mode='dark'] {
+  --ads-badge-ink-gray: var(--ads-color-state-faded-dark);
+  --ads-badge-ink-blue: var(--ads-color-state-information-dark);
+  --ads-badge-ink-orange: var(--ads-color-state-warning-dark);
+  --ads-badge-ink-red: var(--ads-color-state-error-dark);
+  --ads-badge-ink-green: var(--ads-color-state-success-dark);
+  --ads-badge-ink-yellow: var(--ads-color-state-away-dark);
+  --ads-badge-ink-purple: var(--ads-color-purple-300);
+  --ads-badge-ink-sky: var(--ads-color-state-verified-dark);
+  --ads-badge-ink-pink: var(--ads-color-state-highlighted-dark);
+  --ads-badge-ink-teal: var(--ads-color-state-stable-dark);
+  --ads-badge-light-ink-purple: var(--ads-color-purple-300);
+}

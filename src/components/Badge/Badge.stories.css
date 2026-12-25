@@ -1,0 +1,6 @@
+.badge-story-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+.badge-story-matrix { display: grid; gap: 12px; inline-size: max-content; }
+.badge-story-matrix > div { display: flex; gap: 12px; align-items: center; }
+.badge-story-panel { inline-size: 320px; max-inline-size: 100%; }
+.badge-story-surface { padding: 24px; background: var(--ads-color-bg-white-0); }
+.badge-story-narrow { inline-size: 96px; }

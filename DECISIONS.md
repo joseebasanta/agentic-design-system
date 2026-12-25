@@ -366,7 +366,7 @@ The agent answered the step 3 questions as product designer (25 Dec 2026).
 - **Motion:** Figma's 200 ms ease-out, for the color, the height and the plus to minus.
 - **Not built (open):** the Blocks frames show joined rows in one card, arrows instead of a
   plus, and badges beside the title. They are drawn by hand, not variants. Decide when a
-  product screen needs them; Badge does not exist in code yet.
+  product screen needs them. `Badge` can go in the title.
 - **Not built:** a disabled section. It does not exist in Figma, and a title that never
   opens tells people nothing.
 
@@ -489,3 +489,36 @@ The agent answered the step 3 questions as product designer (25 Dec 2026).
 - **The white icon** is about 1.2:1 on gray. It is a placeholder that says nothing by itself, so
   it follows Figma, and the name is there for screen readers.
 - **Status shadow:** Figma has a raw 4 % shadow with no variable. Code mixes it from `static-black`.
+
+## Badge (Figma: Badge [1.1], Status Badge [1.1])
+
+The agent answered the step 3 questions as product designer (25 Dec 2026).
+
+- **Observed in Figma:** 490 badges and 8 status badges outside the documentation frames. Most
+  badges are Lighter, at 20 px and without an icon. Number badges are nearly all red and filled, in
+  menus and tabs. Status badges are nearly all Stroke with an icon, in tables.
+- **Two components:** a `Badge` color has no meaning, and a `StatusBadge` color does. One component
+  would need both `color` and `status`.
+- **`color` keeps the Figma names**, as in Avatar, because it has no meaning.
+- **Defaults follow use, not Figma's first variant:** `lighter`, `medium` and gray, where Figma starts
+  with Filled, Small and Gray. `StatusBadge` starts with `stroke`, as in Figma.
+- **Text contrast:** Figma's text on Lighter and Stroke is 1.7:1 (yellow) to 4.5:1 (blue). Code uses
+  the lightest shade of the same color that reaches 4.5:1 in light mode, and `state-*-dark` in dark
+  mode. Borders keep the Figma color; dots and icons follow the text. The values are in
+  `Badge.tokens.css`.
+- **Purple in dark mode** uses `purple-300`, because `state-feature-dark` is 3.9:1 on its own tint.
+- **Filled contrast:** white text needs 4.5:1, so filled uses gray-600, orange-800, red-700, green-800,
+  yellow-900, sky-800, pink-700 and teal-800. Blue and purple keep the Figma color. Alert does the same.
+- **A short number becomes round by itself:** Figma has a Number switch. In code the switch could be
+  wrong, so 1 to 3 digits with an optional "+" decide it. A year such as 2026 keeps the normal shape.
+- **Numbers grow wider:** Figma only draws one digit. Two or more get 4 px at the sides.
+- **`aria-label` is read as text:** a `span` has no role, so browsers ignore `aria-label` on it. The
+  component hides the visible number and adds the words as hidden text.
+- **Pending is `warning`:** Figma's Pending is the orange triangle, which Alert and ActivityFeedStatus
+  call `warning`. The same picture keeps the same name.
+- **`pending` was added:** it uses the clock and yellow from ActivityFeedStatus. Without it, "In
+  progress" would show a warning sign.
+- **Light is `lighter`:** Status Badge's Light uses the lighter color, so it has the same name as in Badge.
+- **Status icons keep the Figma colors.** They are decorative, because the words are always there.
+- **Not clickable:** Figma has no hover, focus or press. A badge goes inside a button or a link.
+- **Disabled contrast** is 1.5:1 as in Figma. WCAG makes an exception for unavailable things.

@@ -25,6 +25,7 @@ import * as AccordionStories from '../components/Accordion/Accordion.stories'
 import * as ActivityFeedStories from '../components/ActivityFeed/ActivityFeed.stories'
 import * as AlertStories from '../components/Alert/Alert.stories'
 import * as AvatarStories from '../components/Avatar/Avatar.stories'
+import * as BadgeStories from '../components/Badge/Badge.stories'
 import * as ButtonStories from '../components/Button/Button.stories'
 import * as CheckboxStories from '../components/Checkbox/Checkbox.stories'
 import * as CompactButtonStories from '../components/CompactButton/CompactButton.stories'
@@ -48,7 +49,8 @@ const compactButton = composeStories(CompactButtonStories)
 const divider = composeStories(DividerStories)
 const fancyButton = composeStories(FancyButtonStories)
 const linkButton = composeStories(LinkButtonStories)
-// The union props of ProviderAuthButton defeat composeStories' typing; the stories are plain components here.
+// Union props defeat composeStories' typing; the stories are plain components here.
+const badge = composeStories(BadgeStories) as unknown as Record<string, ComponentType>
 const providerAuthButton = composeStories(ProviderAuthButtonStories) as unknown as Record<string, ComponentType>
 const textInput = composeStories(TextInputStories)
 const toaster = composeStories(ToasterStories)
@@ -66,6 +68,10 @@ const cases = {
   'avatar-statuses': avatar.StatusMatrix,
   'avatar-groups': avatar.GroupMatrix,
   'avatar-themes': avatar.ThemeSurfaces,
+  'badge-colors': badge.ColorMatrix,
+  'badge-sizes': badge.SizeMatrix,
+  'badge-statuses': badge.StatusMatrix,
+  'badge-themes': badge.ThemeSurfaces,
   'button-medium': button.MatrixMedium,
   'button-sizes': button.Sizes,
   'checkbox-states': checkbox.StateMatrix,
