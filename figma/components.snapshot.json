@@ -517,6 +517,39 @@
           ]
         }
       }
+    },
+    "Accordion": {
+      "node": "210:4022",
+      "name": "Accordion [1.1]",
+      "properties": {
+        "🔀 Change Icon": {
+          "type": "INSTANCE_SWAP"
+        },
+        "⬅️ Left Icon": {
+          "type": "BOOLEAN"
+        },
+        "✏️ Edit Title": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Description": {
+          "type": "TEXT"
+        },
+        "📌 State": {
+          "type": "VARIANT",
+          "options": [
+            "Active",
+            "Default",
+            "Hover"
+          ]
+        },
+        "🔄 Flip Icon": {
+          "type": "VARIANT",
+          "options": [
+            "Off",
+            "On"
+          ]
+        }
+      }
     }
   }
 }

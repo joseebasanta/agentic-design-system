@@ -1,0 +1,114 @@
+import { Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
+import * as AccordionStories from './Accordion.stories'
+
+<Meta of={AccordionStories} name="Docs" />
+
+# Accordion
+
+A list of titled sections that open and close, so people scan the titles and open only what they need: FAQs, product details, long settings.
+
+## Import
+
+```tsx
+import { Accordion, AccordionItem, Icon } from '@joseebasanta/agentic-design-system'
+import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
+```
+
+## Use when
+
+- There are two or more sections, and most people need only one or two of them.
+- Each title is enough to decide whether to open it.
+- The page would be too long to scan with everything open.
+
+## Don't use when
+
+| Situation | Use instead |
+| --- | --- |
+| Most people need all the content | Normal headings and text |
+| One small toggle beside a heading or in a card | `CompactButton` with `aria-expanded` |
+| An error, warning or something people must not miss | `Alert`, outside the accordion |
+| Going to another page | `LinkButton href` |
+| Steps that must be done in order | Show the steps, one after the other |
+
+## Do / Don't
+
+```tsx
+// Do: titles that say what is inside
+<Accordion>
+  <AccordionItem title="How can I track my order?">We email you a tracking link.</AccordionItem>
+  <AccordionItem title="How do I reset my password?">Select "Forgot password?".</AccordionItem>
+</Accordion>
+
+// Do: match the page's headings. Under an h3, use 4
+<Accordion headingLevel={4}>…</Accordion>
+
+// Do: open a section from code, for example when a field inside has an error
+<AccordionItem title="Delivery address" open={open} onOpenChange={setOpen}>…</AccordionItem>
+
+// Don't: vague titles
+<AccordionItem title="More information">…</AccordionItem>
+
+// Don't: an icon on only some of the items
+
+// Don't: singleOpen for content people compare, such as plans
+
+// Don't: an accordion inside an accordion; use headings, or split the page
+```
+
+## Props
+
+<Canvas of={AccordionStories.Playground} />
+<Controls of={AccordionStories.Playground} />
+
+### AccordionItem
+
+It takes a required `title` and `children`, and optionally `leadingIcon`, `defaultOpen`, `open` and `onOpenChange`. See the [AccordionItem page](?path=/docs/components-accordionitem--docs).
+
+- `className`, `style`, `ref` and native attributes go to the outer `<div>` of each component.
+- Item icons are always 20 px, so `<Icon size>` is not needed.
+- In development both components warn (never throw) about missing text and props that do not work together.
+
+## Examples
+
+### Answer common questions
+
+<Description of={AccordionStories.AnswerQuestions} />
+<Canvas of={AccordionStories.AnswerQuestions} />
+
+### Open the section with the error
+
+<Description of={AccordionStories.OpenTheError} />
+<Canvas of={AccordionStories.OpenTheError} />
+
+### Show details in a wide row
+
+<Description of={AccordionStories.WideDetails} />
+<Canvas of={AccordionStories.WideDetails} />
+
+In the sidebar: [Keep only one open](?path=/story/components-accordion--one-at-a-time) shows `singleOpen`.
+
+## Accessibility
+
+- Each title is a real heading with a button inside. Set `headingLevel` to one below the heading above the accordion.
+- Tab moves between titles, and Enter or Space opens and closes. Screen readers announce "expanded" or "collapsed".
+- Closed content is hidden from the keyboard and screen readers, and it is not found by the browser's page search.
+- A closed section still submits its form fields. Use `noValidate` and open the section with the error yourself, because the browser cannot show its own message there.
+- Focus shows a 2 px outline around the item. Text keeps 4.5:1 and icons 3:1 in light and dark. Windows high contrast mode uses system colors.
+- Reduced motion turns off the opening animation.
+
+## Figma
+
+Source: **Accordion [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=210-4022) · [guidelines](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=2859-6035) · [examples](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=2878-905)
+
+One Figma instance is one `AccordionItem`. `Accordion` is the frame around them, with a 10 px gap.
+
+| Figma property | Code |
+| --- | --- |
+| Edit Title | `title` |
+| Edit Description | `children` |
+| Left Icon, Change Icon | `leadingIcon` |
+| Flip Icon = On | `togglePosition="start"` on `Accordion` |
+| State = Active | `defaultOpen`, or `open` with `onOpenChange` |
+| State = Hover | Native `:hover` |
+
+Differences from Figma (reasons in `DECISIONS.md`): the closed plus is darker; a focus outline was added; only the title row is clickable when open; joined rows, arrows and badges from the Blocks frames are not built.

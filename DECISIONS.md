@@ -330,3 +330,41 @@ The owner asked for best-practice answers to the step 3 questions (25 Dec 2026).
 - **Not built:** loading and links. Neither exists in Figma.
 - **Hover on gray:** Hover uses `bg-weak-50`, as in Figma, so on a `weak-50` surface only
   the icon color changes.
+
+## Accordion (Figma: Accordion [1.1])
+
+The agent answered the step 3 questions as product designer (25 Dec 2026).
+
+- **Observed in Figma:** 6 variants: three states, and Flip Icon on or off. The component
+  description is empty; the overview names FAQs, product descriptions and content-heavy
+  pages. The page has 26 instances outside the component set, all 440 px wide with a 10 px
+  gap: 12 with an icon, 6 without, and 8 with Flip Icon on. The four Blocks frames use no
+  instances.
+- **Two components:** a Figma instance is one section. Code adds `Accordion` around them
+  for what must be the same in every section: heading level, plus side and `singleOpen`.
+- **`title` and `children`:** the same split as Alert. `title` is text only, because it is
+  the name of a button inside a heading.
+- **Flip Icon → `togglePosition="start"`:** the variant has no left icon, so `leadingIcon`
+  is ignored there, with a warning.
+- **Active → `defaultOpen`, or `open` with `onOpenChange`:** the open look cannot appear
+  without the state that screen readers announce.
+- **Several open by default:** the prototype opens and closes each section on its own.
+  `singleOpen` is opt-in, because closing another section moves the page and stops people
+  from comparing.
+- **Click area:** in Figma the whole open card is the button. In code only the title row
+  is, so text can be selected and links and fields inside work. The hover look still covers
+  the whole item.
+- **Closed plus:** Figma uses `icon-soft-400`, about 2.5:1 on white. It is the only sign
+  that the row opens, so code uses `icon-sub-600` in every state (WCAG 1.4.11, 3:1).
+- **Focus:** Figma has no Focus variant. Code uses a solid 2 px outline with a 2 px gap
+  around the whole item.
+- **Button and heading, not `<details>`:** `<details>` cannot animate its height in every
+  supported browser, and screen readers do not all report a heading inside `<summary>`.
+  The cost: the browser's page search does not find closed content.
+- **No `role="region"`:** many regions fill the landmark list of a screen reader.
+- **Motion:** Figma's 200 ms ease-out, for the color, the height and the plus to minus.
+- **Not built (open):** the Blocks frames show joined rows in one card, arrows instead of a
+  plus, and badges beside the title. They are drawn by hand, not variants. Decide when a
+  product screen needs them; Badge does not exist in code yet.
+- **Not built:** a disabled section. It does not exist in Figma, and a title that never
+  opens tells people nothing.

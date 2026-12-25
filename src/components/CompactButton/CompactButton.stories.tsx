@@ -5,6 +5,7 @@ import type { CompactButtonProps, CompactButtonSize } from '@joseebasanta/agenti
 import { compactButtonDefaults } from './CompactButton.defaults'
 import { compactButtonAppearances, compactButtonSizes, compactButtonVisualStyles, getCompactButtonIssues } from './CompactButton.contract'
 import { argTableFromDefaults } from '../../storybook/argTable'
+import { contrastRatio } from '../../storybook/contrast'
 import { AttachmentList, CollapsibleSection, SeatStepper } from './examples'
 import './CompactButton.stories.css'
 
@@ -255,26 +256,6 @@ export const StateMatrix: Story = {
   },
 }
 
-type RGBA = [number, number, number, number]
-
-/** Let the browser turn any CSS color into sRGB numbers. */
-function toRgba(color: string): RGBA {
-  const context = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!
-  context.fillStyle = color
-  context.fillRect(0, 0, 1, 1)
-  const [r, g, b, a] = context.getImageData(0, 0, 1, 1).data
-  return [r, g, b, a / 255]
-}
-
-function over(top: RGBA, below: RGBA): RGBA {
-  return [0, 1, 2].map((channel) => top[channel] * top[3] + below[channel] * (1 - top[3])).concat(1) as RGBA
-}
-
-function luminance(rgb: readonly number[]) {
-  const [r, g, b] = rgb.map((value) => value / 255).map((c) => c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b
-}
-
 /** Every icon keeps at least 3:1 contrast in both modes and neutrals. axe does not check icons. */
 export const ThemeSurfaces: Story = {
   name: 'Use readable icons in every theme',
@@ -297,16 +278,15 @@ export const ThemeSurfaces: Story = {
     await expect(buttons).toHaveLength(56)
     for (const button of buttons) {
       const style = getComputedStyle(button)
-      const surface = toRgba(getComputedStyle(button.parentElement!).backgroundColor)
-      const read = (name: string) => toRgba(style.getPropertyValue(name))
+      const surface = getComputedStyle(button.parentElement!).backgroundColor
+      const read = (name: string) => style.getPropertyValue(name)
       for (const [state, ink, fill] of [
-        ['now', toRgba(style.color), toRgba(style.backgroundColor)],
+        ['now', style.color, style.backgroundColor],
         // The pseudo-states addon forces :hover only after play ends, so read its variables.
         ['hover', read('--ads-compact-button-hover-ink'), read('--ads-compact-button-hover-bg')],
       ] as const) {
-        const [a, b] = [luminance(ink), luminance(over(fill, surface))]
         const where = `${button.closest('.compact-story-theme')!.querySelector('h3')!.textContent}: ${button.getAttribute('aria-label')}, ${state}`
-        await expect((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05), where).toBeGreaterThanOrEqual(3)
+        await expect(contrastRatio(ink, fill, surface), where).toBeGreaterThanOrEqual(3)
       }
     }
   },

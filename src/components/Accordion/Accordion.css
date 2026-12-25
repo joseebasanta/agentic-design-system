@@ -1,0 +1,145 @@
+.ads-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ads-spacing-10);
+}
+
+.ads-accordion-item {
+  --ads-accordion-icon-size: 20px;
+  /* Figma's 14 px, minus the 1 px border. */
+  --ads-accordion-inset: calc(var(--ads-spacing-14) - 1px);
+  --ads-accordion-icon-column: calc(var(--ads-accordion-icon-size) + var(--ads-spacing-10));
+  position: relative;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  /* Always present, so the size never changes and forced colors shows an edge. */
+  border: 1px solid var(--ads-color-stroke-soft-200);
+  border-radius: var(--ads-radius-10);
+  background-color: var(--ads-color-bg-white-0);
+  box-shadow: var(--ads-shadow-regular-shadow-x-small);
+  transition-property: background-color, border-color, box-shadow;
+  transition-duration: var(--ads-motion-duration-fast);
+  transition-timing-function: var(--ads-motion-easing-ease-out);
+}
+
+.ads-accordion-item:hover,
+.ads-accordion-item--open {
+  border-color: transparent;
+  background-color: var(--ads-color-bg-weak-50);
+  box-shadow: none;
+}
+
+.ads-accordion-item__heading {
+  margin: 0;
+  font: inherit;
+}
+
+.ads-accordion-item__trigger {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ads-spacing-10);
+  box-sizing: border-box;
+  inline-size: 100%;
+  margin: 0;
+  padding: var(--ads-accordion-inset);
+  border: 0;
+  background: none;
+  color: var(--ads-color-text-strong-950);
+  text-align: start;
+  cursor: pointer;
+  transition: padding-block-end var(--ads-motion-duration-fast) var(--ads-motion-easing-ease-out);
+}
+
+/* The 6 px gap below an open title belongs to the content, so focus rings there are not cut. */
+.ads-accordion-item--open > .ads-accordion-item__heading > .ads-accordion-item__trigger { padding-block-end: 0; }
+
+.ads-accordion-item__trigger:focus-visible { outline: none; }
+
+/* Figma has no Focus variant. The ring goes around the whole item, not only the title row. */
+.ads-accordion-item__trigger:focus-visible::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: var(--ads-radius-10);
+  outline: 2px solid var(--ads-color-stroke-strong-950);
+  outline-offset: 2px;
+  pointer-events: none;
+}
+
+.ads-accordion-item__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--ads-accordion-icon-size);
+  block-size: var(--ads-accordion-icon-size);
+  color: var(--ads-color-icon-sub-600);
+}
+
+/* Without this, the icons sit on a text baseline, a pixel too low. */
+.ads-accordion-item__toggle .ads-motion-dissolve > span { display: grid; }
+
+/* Icon writes its size inline. Overriding it means the caller never has to match 20. */
+.ads-accordion-item__leading > * {
+  inline-size: 100% !important;
+  block-size: 100% !important;
+}
+
+.ads-accordion-item__title {
+  flex: 1;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Animates between no height and the content's own height. */
+.ads-accordion-item__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  /* Keeps closed content away from the keyboard and screen readers. */
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--ads-motion-duration-fast) var(--ads-motion-easing-ease-out),
+    visibility 0s var(--ads-motion-duration-fast);
+}
+
+.ads-accordion-item--open > .ads-accordion-item__panel {
+  grid-template-rows: 1fr;
+  /* Not "visible": that would show an open item nested in a closed one. */
+  visibility: inherit;
+  /* No delay, so code can move focus into the section as soon as it opens. */
+  transition-delay: 0s;
+}
+
+.ads-accordion-item__clip {
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow: hidden;
+}
+
+.ads-accordion-item__content {
+  padding-block: var(--ads-spacing-6) var(--ads-accordion-inset);
+  padding-inline: var(--ads-accordion-inset);
+  color: var(--ads-color-text-sub-600);
+  overflow-wrap: anywhere;
+}
+
+/* Line the content up with the title. */
+.ads-accordion-item--with-icon > .ads-accordion-item__panel > .ads-accordion-item__clip > .ads-accordion-item__content,
+.ads-accordion-item--toggle-start > .ads-accordion-item__panel > .ads-accordion-item__clip > .ads-accordion-item__content {
+  padding-inline-start: calc(var(--ads-accordion-inset) + var(--ads-accordion-icon-column));
+}
+
+.ads-accordion-item--toggle-end > .ads-accordion-item__panel > .ads-accordion-item__clip > .ads-accordion-item__content {
+  padding-inline-end: calc(var(--ads-accordion-inset) + var(--ads-accordion-icon-column));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ads-accordion-item,
+  .ads-accordion-item__trigger,
+  .ads-accordion-item__panel { transition: none; }
+}
+
+/* Icons are masks painted with background-color, which forced colors would hide. */
+@media (forced-colors: active) {
+  .ads-accordion-item__trigger .ads-icon { background-color: ButtonText; }
+  .ads-accordion-item__trigger:focus-visible::after { outline-color: Highlight; }
+}

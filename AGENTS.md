@@ -132,6 +132,7 @@ Read with the Figma MCP tools (`get_design_context`, `get_variable_defs`,
 | Checkbox | 227:2002 (Checkbox Label 231:4897) |
 | Divider | 414:4401 |
 | Alert | 169:2399 |
+| Accordion | 210:4022 |
 
 `.github/workflows/figma-drift.yml` runs the drift check weekly. When Figma adds,
 removes or renames a property or variant option, update the component, its MDX
