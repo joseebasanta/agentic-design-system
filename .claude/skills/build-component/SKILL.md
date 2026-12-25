@@ -1,6 +1,6 @@
 ---
 name: build-component
-description: Build a new design system component from Figma in Storybook, or bring an existing one back in line with Figma. Use when asked to build, add, create or rebuild a component in this repository, with or without a Figma link. Defines the component's rules first, then builds, documents and reviews it.
+description: Build a new design system component from Figma in Storybook, or bring an existing one back in line with Figma. Use when asked to build, add, create or rebuild a component in this repository, with or without a Figma link. Answers the design questions as a product designer first, then builds, documents and reviews it.
 ---
 
 # Build a component from Figma
@@ -48,8 +48,17 @@ with the same value exists. Use that token and record the mapping in `DECISIONS.
 
 ## 3. Define the component
 
-Answer these from Figma (descriptions, properties, variants, states, bindings and real
-instances in the file), existing code, and the docs.
+Act as a world-class product designer and answer these questions yourself, following best
+practice for a general-purpose design system that people and coding agents both use. The
+owner gave this role to you (25 Dec 2026), so do not ask for it again.
+
+Base each answer on evidence, in this order:
+
+1. **Figma:** descriptions, guidelines, properties, variants, states and bindings. Count
+   the real instances in the file too: which variants, icons and places are used most.
+2. **This system:** existing components, `docs/api-conventions.md` and `DECISIONS.md`.
+   Stay consistent with them unless there is a strong reason not to.
+3. **Best practice:** WCAG 2.2, WAI-ARIA patterns and established design systems.
 
 | Define | Questions |
 | --- | --- |
@@ -65,20 +74,23 @@ instances in the file), existing code, and the docs.
 Then show the owner a short definition, before writing code:
 
 - **Confirmed:** each rule with its source (Figma node, code file or owner decision).
-- **Recommended:** what you suggest where the sources are silent, marked as a suggestion.
-  Include the code prop for each Figma property, using `docs/api-conventions.md`.
-- **Conflicts:** where Figma, code and docs disagree.
-- **Questions:** only those that change correct use or behavior, each with your
-  recommended answer.
+- **Decided:** your answer where the sources are silent, with the reason. Include the code
+  prop for each Figma property, using `docs/api-conventions.md`.
+- **Conflicts:** where Figma, code and docs disagree, and which one you followed.
 
-Do not invent product rules. **Wait for the owner's answers before step 4.** If nothing
-is open, ask for a go-ahead on the definition.
+**Then go on to step 4 without waiting.** The owner can change any decision afterwards.
+Stop and ask only when the choice is not a design question or is hard to undo:
+
+- It changes or removes something in a component that already exists.
+- It needs a new or changed token (steps 1–2), or a change in Figma.
+- It depends on facts only the owner has, such as legal text, brand rules or a business
+  policy. Never make these up.
 
 ## 4. Build it in Storybook
 
 1. For a new component, run
    `npm run new:component -- <Name> --category <category> --figma <node-id>`.
-2. Fill in every TODO from the agreed definition:
+2. Fill in every TODO from the definition:
 
    | From step 3 | Goes in |
    | --- | --- |
@@ -87,7 +99,7 @@ is open, ask for a go-ahead on the definition.
    | When to use it, alternatives, mistakes and reasons | `<Name>.mdx` |
    | Real uses | Visible stories, and `examples/` |
    | Variants, sizes and states | `test-only` stories with play tests |
-   | Owner decisions (with the date) and differences from Figma | `DECISIONS.md` |
+   | Decisions (yours or the owner's, with the date and reason) and differences from Figma | `DECISIONS.md` |
 
 3. Add the component to the Figma table in `AGENTS.md` and to
    `src/visual/components.visual.test.tsx`.
@@ -101,10 +113,12 @@ is open, ask for a go-ahead on the definition.
    check. A check that did not run is not a pass.
 4. Give the owner this checklist, with the state of each item:
    - [ ] Tokens are connected and render correctly in light and dark.
-   - [ ] Properties, variants and behavior follow the agreed definition.
+   - [ ] Properties, variants and behavior follow the definition.
    - [ ] Examples show correct use, and unsupported combinations are explained.
    - [ ] Documentation matches the code, and `DECISIONS.md` records the key decisions.
    - [ ] Open questions are listed, and a person has reviewed the changes.
+
+   Name the decisions from step 3 that most deserve a second look.
 5. If the owner's feedback would apply to the next component too, propose adding it to
    this file or to `AGENTS.md`.
 

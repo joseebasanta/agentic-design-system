@@ -62,9 +62,9 @@ intended change and say so in the commit message.
 ## Building a component
 
 Follow `.claude/skills/build-component/SKILL.md` (in Claude Code: `/build-component`).
-Define the component and get the owner's answers before writing code, then build, document
-and review it. The token audit runs only when the component needs a token that is missing
-or different in code.
+Answer the design questions yourself, as a product designer, and show the definition before
+writing code. Then build, document and review it. The token audit runs only when the
+component needs a token that is missing or different in code.
 
 ## Component folder
 
@@ -132,6 +132,7 @@ Read with the Figma MCP tools (`get_design_context`, `get_variable_defs`,
 | Checkbox | 227:2002 (Checkbox Label 231:4897) |
 | Divider | 414:4401 |
 | Alert | 169:2399 |
+| Accordion | 210:4022 |
 
 `.github/workflows/figma-drift.yml` runs the drift check weekly. When Figma adds,
 removes or renames a property or variant option, update the component, its MDX

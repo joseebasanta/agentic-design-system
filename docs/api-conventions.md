@@ -10,6 +10,8 @@ coding agent that knows one component can predict the others.
 | Visible label | `children` (a string for buttons and links) | `label`, `text`, `title` (exceptions below) |
 | Form control label | `label` on `TextInput` and `Checkbox`, because an input has no content | `children`, `placeholder` as the only label |
 | Message | `children` on `Alert`, with an optional `title` | `message`, `text` |
+| Section that opens | `title` and `children` on `AccordionItem` | `heading`, `summary`, `content` |
+| Open state of a section | `defaultOpen`, or `open` + `onOpenChange` | `isOpen`, `expanded`, `onToggle` |
 | Field error | `error` (a string that says how to fix the value; sets `aria-invalid`) | `invalid`, `errorMessage`, `status` |
 | Helper text | `hint` (fields), `description` (Checkbox), `sublabel` (short muted text after a label) | `helperText`, `caption` |
 | Dismiss | `onDismiss` + `dismissLabel` | `onClose`, `closable` |
@@ -21,7 +23,7 @@ coding agent that knows one component can predict the others.
 | Size | `size`: `medium`, `small`, `x-small`, `2x-small` (Alert adds `large` for its stacked layout). CompactButton is its own scale: `large` 24 px, `medium` 20 px | `sm`, `md`, `lg` |
 | Fill the container | `fullWidth` | `block`, `stretch` |
 | Pending work | `loading` + `loadingMessage` | `busy`, `pending` |
-| On or open | `aria-pressed` or `aria-expanded`; the active look follows | `active`, `selected`, `isOpen` |
+| On or open, for a button | `aria-pressed` or `aria-expanded`; the active look follows | `active`, `selected`, `isOpen` |
 | Round corners | `fullRadius` | `rounded`, `pill`, `circle` |
 | Unavailable | `disabled` (+ `aria-describedby` pointing to a reason) | `inactive` |
 | Icons | `leadingIcon`, `trailingIcon`, or `icon` on icon-only controls, as `<Icon name size />` | raw `<svg>`, image URLs |

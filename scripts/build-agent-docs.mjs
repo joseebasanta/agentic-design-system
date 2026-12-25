@@ -173,6 +173,9 @@ ${[...families].map(([family, steps]) => `- \`--ads-color-${family}-*\`: ${steps
 
 // ---------------------------------------------------------------- llms
 
+// Pages that also document a second component, which has its own stories file.
+const companions = { Button: 'components-iconbutton', Accordion: 'components-accordionitem' }
+
 const componentPages = [
   ['Button', 'src/components/Button/Button.mdx', 'components-button'],
   ['FancyButton', 'src/components/FancyButton/FancyButton.mdx', 'components-fancybutton'],
@@ -183,6 +186,7 @@ const componentPages = [
   ['Divider', 'src/components/Divider/Divider.mdx', 'components-divider'],
   ['Alert', 'src/components/Alert/Alert.mdx', 'components-alert'],
   ['CompactButton', 'src/components/CompactButton/CompactButton.mdx', 'components-compactbutton'],
+  ['Accordion', 'src/components/Accordion/Accordion.mdx', 'components-accordion'],
 ]
 
 function firstParagraph(mdx) {
@@ -327,7 +331,7 @@ ${componentPages.map(([name, path, id]) => `- [${name}](${docsUrl(id)}): ${first
     `# API conventions\n\n${read('docs/api-conventions.md').replace(/^# .*\n/, '')}`,
     mdxToMarkdown(read('src/patterns/ChoosingAnAction.mdx'), []),
     ...componentPages.map(([name, path, id]) => {
-      const entries = [manifest[id], name === 'Button' ? manifest['components-iconbutton'] : undefined].filter(Boolean)
+      const entries = [manifest[id], manifest[companions[name]]].filter(Boolean)
       return mdxToMarkdown(read(path), entries)
     }),
     `# Patterns / Sign in\n\nSource: \`src/patterns/SignIn/SignInForm.tsx\`\n\n\`\`\`tsx\n${read('src/patterns/SignIn/SignInForm.tsx')}\`\`\``,
