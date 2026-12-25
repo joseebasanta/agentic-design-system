@@ -476,6 +476,47 @@
           ]
         }
       }
+    },
+    "CompactButton": {
+      "node": "189:3646",
+      "name": "Compact Button [1.1]",
+      "properties": {
+        "⭕️ Full Radius": {
+          "type": "VARIANT",
+          "options": [
+            "Off",
+            "On"
+          ]
+        },
+        "🏵️ Style": {
+          "type": "VARIANT",
+          "options": [
+            "Ghost",
+            "Modifiable",
+            "Stroke",
+            "White"
+          ]
+        },
+        "💠 Pick Icon": {
+          "type": "INSTANCE_SWAP"
+        },
+        "📌 State": {
+          "type": "VARIANT",
+          "options": [
+            "Active",
+            "Default",
+            "Disabled",
+            "Hover"
+          ]
+        },
+        "📏 Size": {
+          "type": "VARIANT",
+          "options": [
+            "Large (24)",
+            "Medium (20)"
+          ]
+        }
+      }
     }
   }
 }

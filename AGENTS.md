@@ -124,6 +124,7 @@ Read with the Figma MCP tools (`get_design_context`, `get_variable_defs`,
 | Component | Figma node |
 | --- | --- |
 | Button / IconButton | Buttons [1.1] |
+| CompactButton | 189:3646 |
 | FancyButton | 181:5291 |
 | LinkButton | 168:4889 |
 | ProviderAuthButton | Social Buttons [1.1] |

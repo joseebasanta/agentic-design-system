@@ -55,6 +55,7 @@ React 19 is a peer dependency. Icons load as one lazy chunk the first time an `I
 | Component | Use for | Docs |
 | --- | --- | --- |
 | `Button` / `IconButton` | Actions: save, submit, cancel, delete, compact utilities | **Components → Button** |
+| `CompactButton` | A 24 or 20 px icon-only action inside a row, card, field or heading | **Components → CompactButton** |
 | `FancyButton` | The same actions as `Button` with a raised, gradient look | **Components → FancyButton** |
 | `LinkButton` | Contextual links (`href`) and low-emphasis inline actions (`onClick`) | **Components → LinkButton** |
 | `ProviderAuthButton` | “Continue with Google/Apple/GitHub…” sign-in and sign-up entry | **Components → ProviderAuthButton** |

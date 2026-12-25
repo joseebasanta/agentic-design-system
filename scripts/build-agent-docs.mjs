@@ -182,6 +182,7 @@ const componentPages = [
   ['Checkbox', 'src/components/Checkbox/Checkbox.mdx', 'components-checkbox'],
   ['Divider', 'src/components/Divider/Divider.mdx', 'components-divider'],
   ['Alert', 'src/components/Alert/Alert.mdx', 'components-alert'],
+  ['CompactButton', 'src/components/CompactButton/CompactButton.mdx', 'components-compactbutton'],
 ]
 
 function firstParagraph(mdx) {
