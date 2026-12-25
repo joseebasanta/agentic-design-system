@@ -936,6 +936,52 @@
           ]
         }
       }
+    },
+    "Banner": {
+      "node": "224:2249",
+      "name": "Banner [1.1]",
+      "properties": {
+        "✏️ Edit Description": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Text": {
+          "type": "TEXT"
+        },
+        "✖️ Dismiss Icon": {
+          "type": "BOOLEAN"
+        },
+        "✨ Status": {
+          "type": "VARIANT",
+          "options": [
+            "ℹ️ Information",
+            "✴️ Warning",
+            "❇️ Success",
+            "🆘 Error",
+            "🚀 Feature"
+          ]
+        },
+        "⬅️ Left Icon": {
+          "type": "BOOLEAN"
+        },
+        "⬅️ Pick Left": {
+          "type": "INSTANCE_SWAP"
+        },
+        "🏵️ Style": {
+          "type": "VARIANT",
+          "options": [
+            "Filled",
+            "Light",
+            "Lighter",
+            "Stroke"
+          ]
+        },
+        "📝 Description": {
+          "type": "BOOLEAN"
+        },
+        "🔗 Link Button": {
+          "type": "BOOLEAN"
+        }
+      }
     }
   }
 }

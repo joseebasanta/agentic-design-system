@@ -26,6 +26,7 @@ import * as ActivityFeedStories from '../components/ActivityFeed/ActivityFeed.st
 import * as AlertStories from '../components/Alert/Alert.stories'
 import * as AvatarStories from '../components/Avatar/Avatar.stories'
 import * as BadgeStories from '../components/Badge/Badge.stories'
+import * as BannerStories from '../components/Banner/Banner.stories'
 import * as ButtonStories from '../components/Button/Button.stories'
 import * as CheckboxStories from '../components/Checkbox/Checkbox.stories'
 import * as CompactButtonStories from '../components/CompactButton/CompactButton.stories'
@@ -43,6 +44,7 @@ const accordion = composeStories(AccordionStories)
 const activityFeed = composeStories(ActivityFeedStories)
 const alert = composeStories(AlertStories)
 const avatar = composeStories(AvatarStories)
+const banner = composeStories(BannerStories)
 const button = composeStories(ButtonStories)
 const checkbox = composeStories(CheckboxStories)
 const compactButton = composeStories(CompactButtonStories)
@@ -72,6 +74,9 @@ const cases = {
   'badge-sizes': badge.SizeMatrix,
   'badge-statuses': badge.StatusMatrix,
   'badge-themes': badge.ThemeSurfaces,
+  'banner-styles': banner.StyleMatrix,
+  'banner-parts': banner.PartsMatrix,
+  'banner-themes': banner.ThemeSurfaces,
   'button-medium': button.MatrixMedium,
   'button-sizes': button.Sizes,
   'checkbox-states': checkbox.StateMatrix,

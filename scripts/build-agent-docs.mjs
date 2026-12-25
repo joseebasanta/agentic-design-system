@@ -197,6 +197,7 @@ const componentPages = [
   ['Toaster', 'src/components/Toaster/Toaster.mdx', 'components-toaster'],
   ['Avatar', 'src/components/Avatar/Avatar.mdx', 'components-avatar'],
   ['Badge', 'src/components/Badge/Badge.mdx', 'components-badge'],
+  ['Banner', 'src/components/Banner/Banner.mdx', 'components-banner'],
 ]
 
 function firstParagraph(mdx) {
