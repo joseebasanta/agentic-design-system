@@ -125,9 +125,10 @@ export const ColorMatrix: Story = {
   tags: ['test-only', '!manifest'],
   parameters: gallery,
   render: () => <div className="badge-story-matrix">
-    {badgeColors.map((color) => <div key={color}>
-      {badgeVisualStyles.map((visualStyle) => <div key={visualStyle} className="badge-story-row">{kinds({ color, visualStyle })}</div>)}
-    </div>)}
+    {/* Two styles per row, so the picture fits in the window of the visual test. */}
+    {[badgeVisualStyles.slice(0, 2), badgeVisualStyles.slice(2)].flatMap((styles) => badgeColors.map((color) => <div key={color + styles[0]}>
+      {styles.map((visualStyle) => <div key={visualStyle} className="badge-story-row">{kinds({ color, visualStyle })}</div>)}
+    </div>))}
   </div>,
   play: async ({ canvasElement }: Context) => {
     const style = (color: string, visualStyle: string) =>
