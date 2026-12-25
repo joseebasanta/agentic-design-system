@@ -1,0 +1,6 @@
+.toaster-story-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+/* Containment makes the fixed Toaster fill this box instead of the window. */
+.toaster-story-screen { position: relative; contain: layout; box-sizing: border-box; border: 1px solid var(--ads-color-stroke-soft-200); background: var(--ads-color-bg-white-0); }
+.toaster-story-screen--wide { inline-size: 1280px; block-size: 520px; }
+.toaster-story-screen--narrow { inline-size: 375px; block-size: 560px; }
+.toaster-story-themes { display: grid; gap: 16px; }
