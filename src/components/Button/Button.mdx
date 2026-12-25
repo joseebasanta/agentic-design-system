@@ -1,4 +1,4 @@
-import { ArgTypes, Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
+import { Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
 import * as ButtonStories from './Button.stories'
 import * as IconButtonStories from './IconButton.stories'
 
@@ -71,39 +71,30 @@ import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
 
 ## Props
 
-<Description of={ButtonStories} />
-<ArgTypes of={ButtonStories} />
+<Canvas of={ButtonStories.Playground} />
+<Controls of={ButtonStories.Playground} />
 
 - `className`, `style`, refs, form attributes and native events pass to the `<button>`.
 - Icons go in `leadingIcon` / `trailingIcon` as `<Icon size={20} />`; they are decorative.
 - In development the component warns about an empty label and about `loading` without `loadingMessage`.
 
-<Canvas of={ButtonStories.Playground} />
-<Controls of={ButtonStories.Playground} />
-
 ### IconButton
 
-<Description of={IconButtonStories} />
-<ArgTypes of={IconButtonStories} />
-<Canvas of={IconButtonStories.NamedUtility} />
+It takes the same props, except that `icon` and `aria-label` are required and there is no label, `leadingIcon`, `trailingIcon` or `fullWidth`. See the [IconButton page](?path=/docs/components-iconbutton--docs).
 
 ## Examples
 
-Both flows below are real components in `src/components/Button/examples/`, importing only from the package.
+### Save a form
 
-**Save once and report the outcome** (`SaveSettingsForm`): set `loading` before awaiting, guard the form's `onSubmit` with a ref so Enter and `requestSubmit()` can't double-submit, keep the input on failure.
-
+<Description of={ButtonStories.AsyncSubmission} />
 <Canvas of={ButtonStories.AsyncSubmission} />
 
-**Confirm irreversible destruction** (`DeleteWorkspaceDialog`): name the resource and consequence, Cancel first with initial focus, Escape cancels, final action labeled “Delete Atlas workspace”.
+### Confirm a deletion
 
+<Description of={ButtonStories.DestructiveConfirmation} />
 <Canvas of={ButtonStories.DestructiveConfirmation} />
 
-<Canvas of={ButtonStories.LoadingAndUnavailable} />
-<Canvas of={ButtonStories.LongLabels} />
-<Canvas of={ButtonStories.Sizes} />
-<Canvas of={ButtonStories.IconConfigurations} />
-<Canvas of={ButtonStories.AppearancesAndStyles} />
+In the sidebar: [Loading or disabled](?path=/story/components-button--loading-and-unavailable) shows when to use each state.
 
 Narrow layouts: stack the group.
 
@@ -134,4 +125,4 @@ Source: **Buttons [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45
 | Leading / Trailing icon | `leadingIcon` / `trailingIcon` |
 | Icon Only | `IconButton` |
 
-The Matrix stories cover all 384 Figma combinations. Differences from Figma (reasons in `DECISIONS.md`): `loading`, `fullWidth` and wrapping labels were added; React defaults have no icons and no placeholder label.
+The Matrix stories cover all 384 Figma combinations; turn on `test-only` in the sidebar filter to see them. Differences from Figma (reasons in `DECISIONS.md`): `loading`, `fullWidth` and wrapping labels were added; React defaults have no icons and no placeholder label.

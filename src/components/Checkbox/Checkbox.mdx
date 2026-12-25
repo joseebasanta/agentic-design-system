@@ -1,4 +1,4 @@
-import { ArgTypes, Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
+import { Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
 import * as CheckboxStories from './Checkbox.stories'
 
 <Meta of={CheckboxStories} name="Docs" />
@@ -47,26 +47,25 @@ import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
 
 ## Props
 
-<Description of={CheckboxStories} />
-<ArgTypes of={CheckboxStories} />
+<Canvas of={CheckboxStories.Playground} />
+<Controls of={CheckboxStories.Playground} />
 
 - `label` is required and becomes the accessible name; the whole row is the `<label>`, so clicking the text toggles the box.
 - `description` is linked with `aria-describedby` and makes the label medium weight, as in Figma.
 - `indeterminate` sets the DOM property (announced as "mixed"). A click still toggles `checked`; update both in `onChange`.
 - Native input attributes, events and `ref` go to the `<input type="checkbox">`. `className` and `style` go to the root `<label>`.
 
-<Canvas of={CheckboxStories.Playground} />
-<Controls of={CheckboxStories.Playground} />
-
 ## Examples
 
+### Label and description
+
+<Description of={CheckboxStories.LabelAndDescription} />
 <Canvas of={CheckboxStories.LabelAndDescription} />
 
-The group example is a real component, `examples/NotificationChannels.tsx`:
+### Select all
 
+<Description of={CheckboxStories.SelectAll} />
 <Canvas of={CheckboxStories.SelectAll} />
-<Canvas of={CheckboxStories.StateMatrix} />
-<Canvas of={CheckboxStories.ThemeSurfaces} />
 
 ## Accessibility
 

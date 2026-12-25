@@ -23,6 +23,10 @@ const config: StorybookConfig = {
   // Writes manifests/components.json (props, descriptions, examples) for agents and MCP clients.
   // Its fields are $ref links; scripts/build-agent-docs.mjs inlines them into components.full.json.
   features: { componentsManifest: true },
+  // Test-only stories (Figma matrices, themes, edge cases) run in every check but stay out of
+  // the sidebar and docs pages, so people and agents see a few real examples. The sidebar's
+  // tag filter brings them back. They also carry '!manifest', which hides them from agents.
+  tags: { 'test-only': { defaultFilterSelection: 'exclude', hideFromAutodocs: true } },
   // The manifest reads types with react-component-meta through the TypeScript 6 compiler
   // API (the `typescript` package is TypeScript 6; `tsc` comes from @typescript/native, 7).
   // Controls and the args table use react-docgen.

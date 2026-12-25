@@ -1,4 +1,4 @@
-import { ArgTypes, Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
+import { Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
 import * as AuthStories from './ProviderAuthButton.stories'
 
 <Meta of={AuthStories} name="Docs" />
@@ -59,33 +59,32 @@ Labels: “Sign in with …” needs an existing account, “Sign up with …”
 
 ## Props
 
-<Description of={AuthStories} />
-
-<ArgTypes of={AuthStories} include={['provider', 'children', 'onClick', 'href', 'iconOnly', 'fullWidth', 'disabled', 'loading', 'loadingMessage', 'aria-describedby']} />
+<Canvas of={AuthStories.Playground} />
+<Controls of={AuthStories.Playground} />
 
 - `href` present → anchor (HTTP(S) route only; unsafe or `#` destinations render as unavailable). `href` absent → native button that requires `onClick`.
 - `loading` and `loadingMessage` apply to `onClick` actions only.
 - `className`, `style`, `id`, refs, `data-*` and compatible native events pass through. The component sets `type`, `role`, `aria-label`, `title`, `target` and `tabIndex` itself; passed values are ignored with a dev warning.
 - In development the component warns (never throws) about missing or vague labels, unknown providers, unsafe destinations, `disabled` without `aria-describedby`, `loading` without `loadingMessage`, and the removed `label` / `onAction` / `behavior` props.
 
-<Canvas of={AuthStories.Playground} />
-<Controls of={AuthStories.Playground} />
-<Canvas of={AuthStories.ContractChecks} />
-
 ## Examples
 
-<Canvas of={AuthStories.ProviderProfiles} />
-<Canvas of={AuthStories.ActionSemantics} />
-<Canvas of={AuthStories.NavigationSemantics} />
+### Offer compact methods
 
-The owning flow locks one attempt synchronously, sets `loading` before awaiting, makes competing methods unavailable with a reason, keeps entered email on cancel or failure, and returns focus to the initiating control.
-
-<Canvas of={AuthStories.PendingAndRecovery} />
-<Canvas of={AuthStories.UnavailableMethod} />
+<Description of={AuthStories.SupplementaryIcons} />
 <Canvas of={AuthStories.SupplementaryIcons} />
-<Canvas of={AuthStories.CompleteLabels} />
-<Canvas of={AuthStories.InteractionStates} />
-<Canvas of={AuthStories.CaptureCancellation} />
+
+### Progress, cancel and retry
+
+<Description of={AuthStories.PendingAndRecovery} />
+<Canvas of={AuthStories.PendingAndRecovery} />
+
+### Available providers
+
+<Description of={AuthStories.ProviderProfiles} />
+<Canvas of={AuthStories.ProviderProfiles} />
+
+In the sidebar: [Start from a link](?path=/story/components-providerauthbutton--navigation-semantics) shows a server route.
 
 ## Accessibility
 

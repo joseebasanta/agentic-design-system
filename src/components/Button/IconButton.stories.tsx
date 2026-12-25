@@ -41,9 +41,12 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
+/**
+ * Name the action, not the picture: "Copy link", not "File icon". Use a familiar icon for a
+ * frequent action. If the action needs explaining, use a Button with a label.
+ */
 export const NamedUtility: Story = {
-  name: 'Name a compact utility action',
-  parameters: { docs: { description: { story: 'Use a familiar glyph for a frequent compact action. Name it Copy link, not File copy icon. A tooltip can help recognition, but does not replace the accessible name. Use a labeled Button when the action or consequence needs explanation.' } } },
+  name: 'Name the action',
   play: async ({ args, canvas, userEvent }) => {
     const button = canvas.getByRole('button', { name: 'Copy link' })
     await expect(button).toHaveAttribute('type', 'button')
@@ -55,10 +58,13 @@ export const NamedUtility: Story = {
   },
 }
 
+/**
+ * Loading swaps the icon for a spinner and keeps the size, name and focus. It also blocks more
+ * clicks. Report the result nearby.
+ */
 export const PendingUtility: Story = {
-  name: 'Keep a pending icon action named and square',
+  name: 'Show progress',
   args: { loading: true },
-  parameters: { docs: { description: { story: 'Loading replaces the glyph visually with a spinner while the accessible name remains Copy link. The button stays focusable and blocks activation. Announce the result in the owning flow.' } } },
   play: async ({ args, canvas, userEvent }) => {
     const button = canvas.getByRole('button', { name: 'Copy link' })
     await expect(button.getBoundingClientRect().width).toBe(40)

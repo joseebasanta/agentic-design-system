@@ -1,4 +1,4 @@
-import { ArgTypes, Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
+import { Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
 import * as TextInputStories from './TextInput.stories'
 
 <Meta of={TextInputStories} name="Docs" />
@@ -47,8 +47,8 @@ import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
 
 ## Props
 
-<Description of={TextInputStories} />
-<ArgTypes of={TextInputStories} />
+<Canvas of={TextInputStories.Playground} />
+<Controls of={TextInputStories.Playground} />
 
 - `label` is required and becomes the accessible name. Form controls take `label` (not `children`) because an input has no content.
 - `error` sets `aria-invalid`, shows the error style and replaces `hint`. Both are linked with `aria-describedby` (your own `aria-describedby` is kept).
@@ -56,18 +56,17 @@ import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
 - The root fills its container's width.
 - In development the component warns (never throws) about a missing label, a placeholder that repeats the label, and an empty error.
 
-<Canvas of={TextInputStories.Playground} />
-<Controls of={TextInputStories.Playground} />
-
 ## Examples
 
+### Label, hint and error
+
+<Description of={TextInputStories.LabelHintAndError} />
 <Canvas of={TextInputStories.LabelHintAndError} />
 
-The form example is a real component, `examples/EmailField.tsx`, importing only from the package:
+### Validate on submit
 
+<Description of={TextInputStories.ValidateOnSubmit} />
 <Canvas of={TextInputStories.ValidateOnSubmit} />
-<Canvas of={TextInputStories.StateMatrix} />
-<Canvas of={TextInputStories.ThemeSurfaces} />
 
 ## Accessibility
 

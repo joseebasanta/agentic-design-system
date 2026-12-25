@@ -18,10 +18,13 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
+/** Start here for a sign-in screen: every part comes from the package, with real validation. */
 export const Default: Story = {}
 
+/** Empty fields show an error when the form is sent, and focus moves to the first one. */
 export const FieldErrors: Story = {
-  name: 'Show field errors on submit',
+  name: 'Show field errors',
+  tags: ['!autodocs'],
   play: async ({ args, canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Sign in' }))
     const email = canvas.getByRole('textbox', { name: /Email/ })
@@ -31,8 +34,10 @@ export const FieldErrors: Story = {
   },
 }
 
+/** A wrong password shows one Alert above the form, not an error on each field. */
 export const WrongPassword: Story = {
   name: 'Report a failed sign-in',
+  tags: ['!autodocs'],
   play: async ({ args, canvas, userEvent }) => {
     await userEvent.type(canvas.getByRole('textbox', { name: /Email/ }), 'sophia@acme.com')
     await userEvent.type(canvas.getByLabelText(/Password/), 'wrong')
@@ -45,6 +50,8 @@ export const WrongPassword: Story = {
 
 export const Providers: Story = {
   name: 'Continue with a provider',
+  // Looks the same as Default after it runs. It only tests the provider and the link.
+  tags: ['test-only', '!manifest'],
   play: async ({ args, canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Continue with Google' }))
     await expect(args.startProvider).toHaveBeenCalledWith('google')

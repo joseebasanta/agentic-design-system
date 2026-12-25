@@ -1,4 +1,4 @@
-import { ArgTypes, Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
+import { Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
 import * as AlertStories from './Alert.stories'
 
 <Meta of={AlertStories} name="Docs" />
@@ -48,8 +48,8 @@ import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
 
 ## Props
 
-<Description of={AlertStories} />
-<ArgTypes of={AlertStories} />
+<Canvas of={AlertStories.Playground} />
+<Controls of={AlertStories.Playground} />
 
 - `children` is the message; `title` is optional (its own line in `large`, inline before the message otherwise).
 - The status is part of the accessible text through the icon's name ("Error", "Warning", …). Translate it with `statusLabel`.
@@ -58,20 +58,17 @@ import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
 - Links in `actions` take the alert's text color.
 - `className`, `style` and native attributes go to the root.
 
-<Canvas of={AlertStories.Playground} />
-<Controls of={AlertStories.Playground} />
-
 ## Examples
 
+### Report an error
+
+<Description of={AlertStories.FailedSignIn} />
 <Canvas of={AlertStories.FailedSignIn} />
 
-The dismissible example is a real component, `examples/TrialNotice.tsx`:
+### Dismiss a notice
 
+<Description of={AlertStories.Dismissible} />
 <Canvas of={AlertStories.Dismissible} />
-<Canvas of={AlertStories.MatrixSmall} />
-<Canvas of={AlertStories.MatrixXSmall} />
-<Canvas of={AlertStories.MatrixLarge} />
-<Canvas of={AlertStories.ThemeSurfaces} />
 
 ## Accessibility
 

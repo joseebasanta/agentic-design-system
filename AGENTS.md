@@ -74,7 +74,8 @@ src/components/<Name>/
   <Name>.defaults.ts    runtime defaults; Storybook's Default column reads them
   <Name>.contract.ts    get<Name>Issues(props): string[] for devWarn
   <Name>.css            tokens only; prefix classes with ads-<name>
-  <Name>.stories.tsx    title 'Components/<Name>', tags [status, category], play tests
+  <Name>.stories.tsx    title 'Components/<Name>', tags [status, category], play tests;
+                        up to 5 visible stories, the rest 'test-only' (see Stories)
   <Name>.stories.css    story layout only (not linted)
   <Name>.mdx            Purpose, Import, Use when, Don't use when, Do / Don't, Props,
                         Examples, Accessibility, Figma
@@ -82,10 +83,29 @@ src/components/<Name>/
   index.ts              public exports
 ```
 
+### Stories
+
+A component page shows a few real examples. Everything else is a test and stays hidden.
+
+- **At most 5 visible stories:** Playground first, then real uses, best one first. Agents
+  get full code for only the first three; `'!manifest'` on Playground keeps it out of that count.
+- **Tag tests** (Figma matrices, sizes, themes, long labels, edge cases) with
+  `tags: ['test-only', '!manifest']` and put them last in the file. They still run in
+  `npm test` and the visual tests. To see them, turn on `test-only` in the sidebar's tag filter.
+- **Explain with JSDoc above the story:** when and why, in plain words, key point first.
+  Both the page and the agent manifest read it. Agents never receive
+  `parameters.docs.description.story`.
+- **Name the example file** in that JSDoc (`` `examples/SaveSettingsForm.tsx` ``) when a story
+  renders one. `build-agent-docs` then gives agents its source instead of a bare tag.
+- **At most 4 previews and one props table** in the MDX: `<Controls of={…Playground} />`.
+  Put `<Description of={…} />` above each example's `<Canvas>`.
+
+`npm run check:components` enforces these limits.
+
 Fill in every TODO, add the component to `src/visual/components.visual.test.tsx`
 once it matches Figma, then run `npm run test:visual:update` and `npm run verify`.
 
-Story tags: status `stable` or `beta`, and a category (`actions`, `forms`,
+Tags on the stories file: status `stable` or `beta`, and a category (`actions`, `forms`,
 `layout`, `feedback`). Foundation pages carry `!manifest` so only components appear
 in the components manifest.
 
