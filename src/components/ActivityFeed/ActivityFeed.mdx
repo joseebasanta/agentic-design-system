@@ -1,0 +1,137 @@
+import { Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
+import * as ActivityFeedStories from './ActivityFeed.stories'
+
+<Meta of={ActivityFeedStories} name="Docs" />
+
+# ActivityFeed
+
+A list of things that happened, in time order: who did what, and when. Use it for project activity, the history of a record, or the steps an agent took.
+
+## Import
+
+```tsx
+import {
+  ActivityFeed, ActivityFeedItem, // the list and one row
+  ActivityFeedFile, ActivityFeedComment, ActivityFeedStatus, // details inside a row
+  ActivityFeedFilter, // buttons above the list
+} from '@joseebasanta/agentic-design-system'
+import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
+```
+
+## Use when
+
+- People want to know what changed, who changed it and when.
+- The order in time matters.
+- The rows are different things: a file, a comment, a result.
+
+## Don't use when
+
+| Situation | Use instead |
+| --- | --- |
+| People must act on it now | `Alert`, near the thing it is about |
+| Rows with the same columns, to compare or sort | A table |
+| A conversation where people write back and forth | A chat or comment thread |
+| Steps that people still have to do | A numbered list or a stepper |
+
+## Do / Don't
+
+```tsx
+// Do: one sentence, with the names in <strong>
+<ActivityFeedItem
+  avatar="WC"
+  title={<><strong>Wei Chen</strong> uploaded <strong>Q2 financial report</strong></>}
+  time="4 min ago"
+  dateTime="2026-03-21T03:12Z"
+/>
+
+// Do: an icon when it was not a person
+<ActivityFeedItem
+  icon={<Icon name="robot-2-line" />}
+  title={<><strong>Report agent</strong> read 14 contracts</>}
+  time="10:03"
+/>
+
+// Do: say which row a button belongs to
+<CompactButton
+  size="medium"
+  fullRadius
+  icon={<Icon name="more-2-line" />}
+  aria-label="More for Q2 financial report"
+  onClick={openMenu}
+/>
+
+// Do: results that make sense without the icon
+<ActivityFeedStatus status="error">2 tasks failed</ActivityFeedStatus>
+
+// Don't: a color that the words do not explain
+<ActivityFeedStatus status="error">12 tasks</ActivityFeedStatus>
+
+// Don't: a filter with no matching activity. Leave it out
+
+// Don't: an empty list. Say "No activity yet."
+```
+
+## Props
+
+<Canvas of={ActivityFeedStories.Playground} />
+<Controls of={ActivityFeedStories.Playground} />
+
+| Part | What it is | Props |
+| --- | --- | --- |
+| [ActivityFeedItem](?path=/docs/components-activityfeeditem--docs) | One row | `title` and `time`, then `avatar` or `icon` (with `status`), `dateTime`, `actions`, `children` |
+| [ActivityFeedFile](?path=/docs/components-activityfeedfile--docs) | A file to download | `children`, `sublabel`, `href` or `onClick`, `downloadLabel` |
+| [ActivityFeedComment](?path=/docs/components-activityfeedcomment--docs) | What someone wrote | `children`, `actions` |
+| [ActivityFeedStatus](?path=/docs/components-activityfeedstatus--docs) | How it ended | `children`, `status`: `success`, `warning`, `pending`, `error` |
+| [ActivityFeedFilter](?path=/docs/components-activityfeedfilter--docs) | A button above the list | `children`, `aria-pressed`, `onClick`, `leadingIcon` |
+
+- A row takes any mix of files, comments and results, or your own content. They wrap onto new lines.
+- Your code sorts the rows, and writes and updates the time text.
+- `className`, `style`, `ref` and native attributes go to the outer element of each part.
+- Icon sizes are fixed, so `<Icon size>` is not needed.
+- In development every part warns (never throws) about missing text and props that do not work together.
+
+## Examples
+
+### Show project activity
+
+<Description of={ActivityFeedStories.ProjectActivity} />
+<Canvas of={ActivityFeedStories.ProjectActivity} />
+
+### Show what an agent did
+
+<Description of={ActivityFeedStories.AgentSteps} />
+<Canvas of={ActivityFeedStories.AgentSteps} />
+
+### Show the history of a record
+
+<Description of={ActivityFeedStories.RecordHistory} />
+<Canvas of={ActivityFeedStories.RecordHistory} />
+
+## Accessibility
+
+- The feed is an ordered list, so screen readers say how many activities there are. Write a heading above it, or give it an `aria-label`.
+- Avatars, row icons and result icons are decorative. The words must say it all.
+- The download control is named after its file. Set `downloadLabel` to translate it.
+- Name every "More" button after its row, or people hear "More" many times.
+- Put the filters in a `<div role="group">` with an `aria-label`. `aria-pressed` tells screen readers which one is on.
+- When rows arrive while people watch, as in an agent run, add `aria-live="polite"` to the feed. Do not add it to a busy team feed.
+- Focus shows a 2 px outline. Text keeps 4.5:1 and controls 3:1 in light, dark and every brand. Windows high contrast mode uses system colors.
+
+## Figma
+
+Source: **Activity Feed [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=166035-46833) · [guidelines](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=165978-43417) · [examples](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=165978-43503)
+
+One Figma instance is one `ActivityFeedItem`. `ActivityFeed` is the frame around them, with the line and the 32 px gap.
+
+| Figma | Code |
+| --- | --- |
+| Text Left, Text Center, Text Right, Show Last Text | One `title`, with the names in `<strong>` |
+| Avatar / Icon | `avatar` / `icon` |
+| Show Button | `actions` |
+| Type, Double File | What you put inside the row |
+| [File Items](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=165967-4028): Edit Text, Edit Sublabel | `ActivityFeedFile`: `children`, `sublabel` (without the parentheses) |
+| [Comment Items](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=166017-612): Edit Text | `ActivityFeedComment`: `children` |
+| [Task Status Items](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=166035-47290): State | `ActivityFeedStatus`: `status` |
+| [Selected Filter](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=165967-3881): Edit Text, Left Icon, State = Active | `ActivityFeedFilter`: `children`, `leadingIcon`, `aria-pressed` |
+
+Differences from Figma (reasons in `DECISIONS.md`): times, file sizes and download icons are darker; the selected filter uses a darker brand color; a focus outline was added; the comment changes color only while the pointer is on Reply. Avatar Group is not built yet, and photos go in `avatar` until there is an Avatar component.

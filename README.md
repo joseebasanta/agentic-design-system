@@ -64,6 +64,7 @@ React 19 is a peer dependency. Icons load as one lazy chunk the first time an `I
 | `Divider` | A rule, “or” between alternatives, or a short section label | **Components → Divider** |
 | `Alert` | An inline error, warning, success, information or feature message | **Components → Alert** |
 | `Accordion` / `AccordionItem` | Titled sections that open and close: FAQs, product details, long settings | **Components → Accordion** |
+| `ActivityFeed` / `ActivityFeedItem` | Who did what, and when: project activity, the history of a record, an agent's steps. With `ActivityFeedFile`, `ActivityFeedComment`, `ActivityFeedStatus` and `ActivityFeedFilter` | **Components → ActivityFeed** |
 
 Not sure which one to use? **Patterns → Choosing an action** maps intents to components, and **Patterns → Sign in** shows them together in one form (`src/patterns/SignIn/SignInForm.tsx`).
 

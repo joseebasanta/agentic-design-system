@@ -368,3 +368,52 @@ The agent answered the step 3 questions as product designer (25 Dec 2026).
   product screen needs them; Badge does not exist in code yet.
 - **Not built:** a disabled section. It does not exist in Figma, and a title that never
   opens tells people nothing.
+
+## ActivityFeed (Figma: Activity Feed [1.1])
+
+The agent answered the step 3 questions as product designer (25 Dec 2026).
+
+- **Observed in Figma:** five sets. Activity Feed is one row, in five types. File Items,
+  Comment Items and Task Status Items go inside a row. Selected Filter goes above the feed
+  (all 10 instances). The Examples page has 12 rows and mixes the types.
+- **A list, a row and small parts, not a `type` prop:** the five types share the same
+  avatar, sentence, time and button. Only the content below changes, so it is `children`.
+  A row can then hold two files and a comment, which no Figma type allows. Double File is
+  simply a second file.
+- **`ActivityFeed` draws the line:** in Figma it is a loose line drawn next to the
+  instances. In code every row draws its part, 4 px away from the avatars. This looks the
+  same as Figma's line behind white rings, and also works on a colored background. The line
+  runs beside the details of the last row, as in Figma.
+- **One `title`, not three texts:** Text Left, Center and Right fix the word order, which
+  breaks in other languages, and cannot say "Report **#442** sent for review" as in the
+  Blocks frames. `<strong>` marks the names.
+- **`avatar` and `icon` are open slots:** Avatar, Avatar Group and Key Icons are separate
+  Figma components that are not in code. Initials and photos work today, and an Avatar
+  component can go in the same place later. The background is `bg-soft-200`; Figma's colors
+  belong to each sample person. Key Icons' nine colors become six meanings (`status`).
+- **The Avatar Group type is not built**, because it needs Avatar and Compact Avatar Group.
+- **Time and file size:** Figma uses `text-soft-400`, about 2.5:1 on white. Code uses
+  `text-sub-600`. The download icon is a control, so it uses `icon-sub-600` (3:1), and
+  `icon-strong-950` on hover. Paperclip, speech bubble and filter icons keep `icon-soft-400`,
+  because the text beside them says the same.
+- **Selected filter color:** `primary-base` on its own 10 % tint is 4.49:1 in blue, 4.17 in
+  purple, 2.52 in orange and 2.36 in sky. `ActivityFeed.tokens.css` maps the first shade of
+  each brand that passes 4.5:1, as LinkButton does.
+- **Filters are toggle buttons:** `aria-pressed`, like CompactButton. Tabs would promise
+  arrow keys and panels. The Figma name says "Selected", but one component covers both looks.
+- **Comment hover:** Figma's Hover variant changes the bubble and Reply together. In code
+  this happens when the pointer is on Reply. The rest of the bubble does nothing, so it
+  must not look like a button.
+- **Download:** `href` gives a link and `onClick` a button. The link is a plain `<a>` and not
+  the `AdsProvider` link, because a router cannot open a file.
+- **`<ol>`, not `role="feed"`:** that role is for pages that load more while people scroll,
+  and needs its own keyboard commands.
+- **Outlines for files and results:** their Figma stroke is outside the box. An outline takes
+  no space and stays visible in forced colors.
+- **Focus:** Figma has no Focus variants. Code uses a solid 2 px outline: with a 2 px gap on
+  filters, and inside its box on the download control.
+- **Long comments:** Figma only shows one line. When the text fills the width, Reply moves
+  below it, as in the Blocks frame.
+- **Not built (open):** the Blocks frames show a smaller 24 px avatar, icons without a
+  circle with the date on a second line, and a comment with its author. They are drawn by
+  hand, not variants. Decide when a product screen needs them.

@@ -1,0 +1,347 @@
+@import './ActivityFeed.tokens.css';
+
+.ads-activity-feed {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ads-activity-feed-item {
+  --ads-activity-feed-marker: 32px;
+  --ads-activity-feed-gap: var(--ads-spacing-32);
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ads-spacing-16);
+  min-inline-size: 0;
+}
+
+.ads-activity-feed-item:not(:last-child) { padding-block-end: var(--ads-activity-feed-gap); }
+
+/* The line between avatars. Figma draws one long line and hides it behind white rings;
+ * stopping 4 px before each avatar looks the same on any background. */
+.ads-activity-feed-item::before {
+  content: '';
+  position: absolute;
+  inset-block: calc(var(--ads-activity-feed-marker) + var(--ads-spacing-4)) var(--ads-spacing-4);
+  inset-inline-start: calc(var(--ads-activity-feed-marker) / 2);
+  border-inline-start: 1px solid var(--ads-color-stroke-soft-200);
+}
+
+.ads-activity-feed-item:last-child::before { inset-block-end: 0; }
+.ads-activity-feed-item--title-only:last-child::before { display: none; }
+
+.ads-activity-feed-item__marker {
+  display: grid;
+  flex: none;
+  grid-template: 100% / 100%;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: var(--ads-activity-feed-marker);
+  block-size: var(--ads-activity-feed-marker);
+  overflow: hidden;
+  border-radius: var(--ads-radius-full);
+  background-color: var(--ads-color-bg-soft-200);
+  color: var(--ads-color-text-strong-950);
+}
+
+.ads-activity-feed-item__marker > img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.ads-activity-feed-item__marker--icon {
+  border: 1px solid var(--ads-color-stroke-soft-200);
+  background-color: var(--ads-color-bg-white-0);
+  box-shadow: var(--ads-shadow-regular-shadow-x-small);
+}
+
+/* Icon writes its size inline. Overriding it means the caller never has to match 20. */
+.ads-activity-feed-item__marker--icon > * {
+  inline-size: 20px !important;
+  block-size: 20px !important;
+}
+
+.ads-activity-feed-item__marker--neutral { color: var(--ads-color-icon-sub-600); }
+.ads-activity-feed-item__marker--information { color: var(--ads-color-state-information-base); }
+.ads-activity-feed-item__marker--success { color: var(--ads-color-state-success-base); }
+.ads-activity-feed-item__marker--warning { color: var(--ads-color-state-warning-base); }
+.ads-activity-feed-item__marker--error { color: var(--ads-color-state-error-base); }
+.ads-activity-feed-item__marker--feature { color: var(--ads-color-state-feature-base); }
+
+.ads-activity-feed-item__content {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+/* Centers one line of text on the avatar. */
+.ads-activity-feed-item--title-only > .ads-activity-feed-item__content,
+.ads-activity-feed-item--title-only > .ads-activity-feed-item__actions { padding-block-start: var(--ads-spacing-6); }
+
+.ads-activity-feed-item__title {
+  color: var(--ads-color-text-sub-600);
+  overflow-wrap: anywhere;
+}
+
+.ads-activity-feed-item__title strong {
+  color: var(--ads-color-text-strong-950);
+  font-weight: 500;
+}
+
+/* A link in the sentence breaks across lines like the words around it. */
+.ads-activity-feed-item__title :is(.ads-link-button, .ads-link-button__content) { display: inline; }
+
+/* LinkButton keeps a 24 px target; this stops it from making the 20 px line taller. */
+.ads-activity-feed-comment__actions > .ads-link-button { margin-block: calc(-1 * var(--ads-spacing-2)); }
+
+.ads-activity-feed-item__dot {
+  display: inline-block;
+  inline-size: 3px;
+  block-size: 3px;
+  margin-inline: var(--ads-spacing-4);
+  border-radius: var(--ads-radius-full);
+  background-color: var(--ads-color-text-disabled-300);
+  /* Half the height of the capitals. */
+  vertical-align: 0.25em;
+}
+
+.ads-activity-feed-item__time { white-space: nowrap; }
+
+.ads-activity-feed-item__details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ads-spacing-8);
+  margin-block-start: var(--ads-spacing-8);
+}
+
+.ads-activity-feed-item__actions {
+  display: flex;
+  flex: none;
+  gap: var(--ads-spacing-4);
+}
+
+/* ---------------------------------------------------------------- file and status */
+
+/* Figma's stroke sits outside the 28 px box. An outline takes no space, follows the corners and
+ * stays visible in forced colors. */
+.ads-activity-feed-file,
+.ads-activity-feed-status {
+  display: flex;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-block-size: 28px;
+  border-radius: var(--ads-radius-8);
+  outline: 1px solid var(--ads-color-stroke-soft-200);
+  background-color: var(--ads-color-bg-white-0);
+  box-shadow: var(--ads-shadow-regular-shadow-x-small);
+  color: var(--ads-color-text-sub-600);
+}
+
+.ads-activity-feed-file__name,
+.ads-activity-feed-status {
+  gap: var(--ads-spacing-6);
+  padding-block: var(--ads-spacing-4);
+  padding-inline: var(--ads-spacing-6) var(--ads-spacing-10);
+}
+
+.ads-activity-feed-file__name {
+  display: flex;
+  min-inline-size: 0;
+}
+
+.ads-activity-feed-file__icon,
+.ads-activity-feed-comment__icon {
+  flex: none;
+  color: var(--ads-color-icon-soft-400);
+}
+
+.ads-activity-feed-file__text,
+.ads-activity-feed-status__text {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.ads-activity-feed-file__sublabel { white-space: nowrap; }
+
+.ads-activity-feed-file__download {
+  display: grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: 29px;
+  margin: 0;
+  margin-inline-start: -1px;
+  padding: 0;
+  border: 0;
+  border-inline-start: 1px solid var(--ads-color-stroke-soft-200);
+  border-start-end-radius: var(--ads-radius-8);
+  border-end-end-radius: var(--ads-radius-8);
+  background-color: transparent;
+  color: var(--ads-color-icon-sub-600);
+  cursor: pointer;
+  transition-property: background-color, color;
+  transition-duration: var(--ads-motion-duration-fast);
+  transition-timing-function: var(--ads-motion-easing-ease-out);
+}
+
+.ads-activity-feed-file__download > * {
+  inline-size: 18px !important;
+  block-size: 18px !important;
+}
+
+.ads-activity-feed-file__download:hover {
+  background-color: var(--ads-color-bg-weak-50);
+  color: var(--ads-color-icon-strong-950);
+}
+
+.ads-activity-feed-status__icon { flex: none; }
+.ads-activity-feed-status__icon--success { color: var(--ads-color-state-success-base); }
+.ads-activity-feed-status__icon--warning { color: var(--ads-color-state-warning-base); }
+.ads-activity-feed-status__icon--pending { color: var(--ads-color-state-away-base); }
+.ads-activity-feed-status__icon--error { color: var(--ads-color-state-error-base); }
+
+/* ---------------------------------------------------------------- comment */
+
+.ads-activity-feed-comment {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ads-spacing-6);
+  box-sizing: border-box;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  /* Figma's 8 and 14 px, minus the 1 px border. */
+  padding: calc(var(--ads-spacing-8) - 1px);
+  padding-inline-end: calc(var(--ads-spacing-14) - 1px);
+  border: 1px solid var(--ads-color-stroke-soft-200);
+  border-radius: var(--ads-radius-12);
+  border-start-start-radius: var(--ads-radius-4);
+  background-color: var(--ads-color-bg-white-0);
+  box-shadow: var(--ads-shadow-regular-shadow-x-small);
+  color: var(--ads-color-text-sub-600);
+  transition-property: background-color, border-color;
+  transition-duration: var(--ads-motion-duration-fast);
+  transition-timing-function: var(--ads-motion-easing-ease-out);
+}
+
+/* The bubble is not a button, so it only reacts while the pointer is on Reply. */
+.ads-activity-feed-comment:has(.ads-activity-feed-comment__actions > :hover) {
+  border-color: transparent;
+  background-color: var(--ads-color-bg-weak-50);
+}
+
+/* Text that fills the width pushes the actions onto their own line. */
+.ads-activity-feed-comment__content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ads-spacing-6);
+  min-inline-size: 0;
+}
+
+.ads-activity-feed-comment__text {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.ads-activity-feed-comment__actions {
+  display: flex;
+  flex: none;
+  gap: var(--ads-spacing-8);
+}
+
+/* ---------------------------------------------------------------- filter */
+
+.ads-activity-feed-filter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ads-spacing-6);
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  min-block-size: 28px;
+  margin: 0;
+  /* Figma's 4 and 10 px, minus the 1 px border. */
+  padding: calc(var(--ads-spacing-4) - 1px) calc(var(--ads-spacing-10) - 1px);
+  /* Always present, so the size never changes and forced colors shows an edge. */
+  border: 1px solid var(--ads-color-stroke-soft-200);
+  border-radius: var(--ads-radius-8);
+  background-color: var(--ads-color-bg-white-0);
+  color: var(--ads-color-text-sub-600);
+  cursor: pointer;
+  transition-property: background-color, border-color, color;
+  transition-duration: var(--ads-motion-duration-fast);
+  transition-timing-function: var(--ads-motion-easing-ease-out);
+}
+
+.ads-activity-feed-filter__icon {
+  display: grid;
+  flex: none;
+  inline-size: 18px;
+  block-size: 18px;
+  color: var(--ads-color-icon-soft-400);
+}
+
+.ads-activity-feed-filter__icon > * {
+  inline-size: 100% !important;
+  block-size: 100% !important;
+}
+
+.ads-activity-feed-filter__label {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.ads-activity-feed-filter:hover {
+  border-color: transparent;
+  background-color: var(--ads-color-bg-weak-50);
+}
+
+.ads-activity-feed-filter[aria-pressed='true'] {
+  border-color: transparent;
+  background-color: var(--ads-color-primary-alpha-10);
+  color: var(--ads-activity-feed-filter-selected);
+}
+
+.ads-activity-feed-filter[aria-pressed='true'] > .ads-activity-feed-filter__icon { color: inherit; }
+
+/* Figma has no Focus variants. */
+.ads-activity-feed-filter:focus-visible,
+.ads-activity-feed-file__download:focus-visible {
+  outline: 2px solid var(--ads-color-stroke-strong-950);
+  outline-offset: 2px;
+}
+
+/* Inside its box, so the ring does not cover the file name. */
+.ads-activity-feed-file__download:focus-visible {
+  outline-offset: -2px;
+  border-radius: var(--ads-radius-8);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ads-activity-feed-file__download,
+  .ads-activity-feed-comment,
+  .ads-activity-feed-filter { transition: none; }
+}
+
+/* Icons are masks painted with background-color, which forced colors would hide. */
+@media (forced-colors: active) {
+  .ads-activity-feed-item__marker { border: 1px solid CanvasText; }
+  .ads-activity-feed-item__marker .ads-icon,
+  .ads-activity-feed-item__dot,
+  .ads-activity-feed-file__icon,
+  .ads-activity-feed-comment__icon,
+  .ads-activity-feed-status__icon { background-color: CanvasText; }
+  .ads-activity-feed-file__download .ads-icon { background-color: LinkText; }
+  .ads-activity-feed-file__download[type='button'] .ads-icon,
+  .ads-activity-feed-filter .ads-icon { background-color: ButtonText; }
+  .ads-activity-feed-filter[aria-pressed='true'] {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+  .ads-activity-feed-filter[aria-pressed='true'] .ads-icon { background-color: HighlightText; }
+  .ads-activity-feed-filter:focus-visible,
+  .ads-activity-feed-file__download:focus-visible { outline-color: Highlight; }
+}

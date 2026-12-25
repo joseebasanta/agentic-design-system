@@ -550,6 +550,119 @@
           ]
         }
       }
+    },
+    "ActivityFeed": {
+      "node": "166035:46833",
+      "name": "Activity Feed [1.1]",
+      "properties": {
+        "✏️ Text Left": {
+          "type": "TEXT"
+        },
+        "✏️ Text Center": {
+          "type": "TEXT"
+        },
+        "✏️ Text Right": {
+          "type": "TEXT"
+        },
+        "👁️ Show Button": {
+          "type": "BOOLEAN"
+        },
+        "👁️ Show Last Text": {
+          "type": "BOOLEAN"
+        },
+        "👨🏻 Avatar": {
+          "type": "BOOLEAN"
+        },
+        "💠 Icon": {
+          "type": "BOOLEAN"
+        },
+        "💷 Double File": {
+          "type": "BOOLEAN"
+        },
+        "🧩 Type": {
+          "type": "VARIANT",
+          "options": [
+            "◻️ Default",
+            "👨🏻‍🦰 Avatar Group",
+            "💬 Comment",
+            "📎 File",
+            "🛎️ Tasks"
+          ]
+        }
+      }
+    },
+    "ActivityFeedFilter": {
+      "node": "165967:3881",
+      "name": "Activity Feed Selected Filter [1.1]",
+      "properties": {
+        "✏️ Edit Text": {
+          "type": "TEXT"
+        },
+        "⬅️ Pick Left": {
+          "type": "INSTANCE_SWAP"
+        },
+        "⬅️ Left Icon": {
+          "type": "BOOLEAN"
+        },
+        "📌 State": {
+          "type": "VARIANT",
+          "options": [
+            "Active",
+            "Default",
+            "Hover"
+          ]
+        }
+      }
+    },
+    "ActivityFeedFile": {
+      "node": "165967:4028",
+      "name": "Activity Feed File Items [1.1]",
+      "properties": {
+        "✏️ Edit Text": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Sublabel": {
+          "type": "TEXT"
+        },
+        "📌 State": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Hover"
+          ]
+        }
+      }
+    },
+    "ActivityFeedComment": {
+      "node": "166017:612",
+      "name": "Activity Feed Comment Items [1.1]",
+      "properties": {
+        "✏️ Edit Text": {
+          "type": "TEXT"
+        },
+        "📌 State": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Hover"
+          ]
+        }
+      }
+    },
+    "ActivityFeedStatus": {
+      "node": "166035:47290",
+      "name": "Activity Feed Task Status Items [1.1]",
+      "properties": {
+        "📌 State": {
+          "type": "VARIANT",
+          "options": [
+            "🔴 Error",
+            "🟠 Warning",
+            "🟡 Pending",
+            "🟢 Success"
+          ]
+        }
+      }
     }
   }
 }

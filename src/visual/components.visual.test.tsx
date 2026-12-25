@@ -22,6 +22,7 @@ import { page } from 'vitest/browser'
 import { composeStories } from '@storybook/react-vite'
 import '../index.css'
 import * as AccordionStories from '../components/Accordion/Accordion.stories'
+import * as ActivityFeedStories from '../components/ActivityFeed/ActivityFeed.stories'
 import * as AlertStories from '../components/Alert/Alert.stories'
 import * as ButtonStories from '../components/Button/Button.stories'
 import * as CheckboxStories from '../components/Checkbox/Checkbox.stories'
@@ -36,6 +37,7 @@ import * as TextInputStories from '../components/TextInput/TextInput.stories'
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
 const accordion = composeStories(AccordionStories)
+const activityFeed = composeStories(ActivityFeedStories)
 const alert = composeStories(AlertStories)
 const button = composeStories(ButtonStories)
 const checkbox = composeStories(CheckboxStories)
@@ -50,6 +52,9 @@ const textInput = composeStories(TextInputStories)
 const cases = {
   'accordion-states': accordion.StateMatrix,
   'accordion-themes': accordion.ThemeSurfaces,
+  'activity-feed-types': activityFeed.TypeMatrix,
+  'activity-feed-parts': activityFeed.PartsMatrix,
+  'activity-feed-themes': activityFeed.ThemeSurfaces,
   'alert-small': alert.MatrixSmall,
   'alert-large': alert.MatrixLarge,
   'alert-themes': alert.ThemeSurfaces,

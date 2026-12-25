@@ -11,13 +11,15 @@ coding agent that knows one component can predict the others.
 | Form control label | `label` on `TextInput` and `Checkbox`, because an input has no content | `children`, `placeholder` as the only label |
 | Message | `children` on `Alert`, with an optional `title` | `message`, `text` |
 | Section that opens | `title` and `children` on `AccordionItem` | `heading`, `summary`, `content` |
+| Row in a feed | `title` (a sentence with `<strong>` names), `time` and `dateTime` on `ActivityFeedItem`; details are `children` | `actor`, `verb`, `timestamp`, `description` |
+| Controls placed inside a message or row | `actions` | `action`, `buttons`, `menu` |
 | Open state of a section | `defaultOpen`, or `open` + `onOpenChange` | `isOpen`, `expanded`, `onToggle` |
 | Field error | `error` (a string that says how to fix the value; sets `aria-invalid`) | `invalid`, `errorMessage`, `status` |
 | Helper text | `hint` (fields), `description` (Checkbox), `sublabel` (short muted text after a label) | `helperText`, `caption` |
 | Dismiss | `onDismiss` + `dismissLabel` | `onClose`, `closable` |
 | Action | `onClick` | `onAction`, `onPress`, `onSelect` |
 | Navigation | `href` | `to`, `url`, `behavior="navigation"` |
-| Meaning | `appearance`: `primary`, `neutral`, `error` (+ component-specific `strong`, `inverse`, `basic`); `status` for messages (`error`, `warning`, `success`, `information`, `feature`) | `variant`, `color`, `gray`, `black` |
+| Meaning | `appearance`: `primary`, `neutral`, `error` (+ component-specific `strong`, `inverse`, `basic`); `status` for messages (`error`, `warning`, `success`, `information`, `feature`); `ActivityFeedStatus` adds `pending`, and an `ActivityFeedItem` icon adds `neutral` | `variant`, `color`, `gray`, `black` |
 | Shape of a non-interactive element | `variant` (only Divider: `line`, `line-spacing`, `text-line`, `text`, `solid-text`) | `type` |
 | Emphasis | `visualStyle`: `filled`, `stroke`, `lighter`, `ghost` (Alert adds `light`; CompactButton adds `raised` for a surface with a soft shadow) | `kind`, `fill` |
 | Size | `size`: `medium`, `small`, `x-small`, `2x-small` (Alert adds `large` for its stacked layout). CompactButton is its own scale: `large` 24 px, `medium` 20 px | `sm`, `md`, `lg` |
