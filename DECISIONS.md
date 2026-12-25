@@ -223,6 +223,8 @@ in development and never thrown, so a mistake cannot take a product page down.
   because alerts present at page load should not interrupt.
 - **Icons:** fixed per status, as the Figma guidelines require. Only `feature`
   accepts another icon; the contract warns otherwise.
+- **High contrast (fixed 25 Dec 2026):** the close icon had no forced color, so it
+  disappeared in Windows high-contrast mode. It now uses `ButtonText`, as in Banner.
 
 ## FancyButton (Figma: Fancy Buttons [1.1])
 
@@ -522,3 +524,31 @@ The agent answered the step 3 questions as product designer (25 Dec 2026).
 - **Status icons keep the Figma colors.** They are decorative, because the words are always there.
 - **Not clickable:** Figma has no hover, focus or press. A badge goes inside a button or a link.
 - **Disabled contrast** is 1.5:1 as in Figma. WCAG makes an exception for unavailable things.
+
+## Banner (Figma: Banner [1.1])
+
+The agent answered the step 3 questions as product designer (25 Dec 2026).
+
+- **Observed in Figma:** 20 variants (5 statuses, 4 styles), one size. The only 6 real uses are in
+  the examples frame: error, warning and feature, all Filled, centered, dismissible and with 10 px
+  corners inside a page frame.
+- **Own component, not an Alert size:** an Alert belongs to one place in the page, a Banner to the
+  whole page. A Banner is also centered, square and a landmark. Both share the status names, icons
+  and prop names, so a status always reads the same.
+- **`filled` by default,** where Alert has `lighter`: it is Figma's first variant and every real use.
+- **`align`:** Figma says to change Auto layout for a left-aligned banner, so it is a real option.
+  `start` follows the reading direction.
+- **`inset`:** the component has square corners and every example overrides them to 10 px. Not
+  called `rounded`, which is on the list of names to avoid. Stroke has a line below; with `inset`
+  it goes around, because a line only below rounded corners looks broken.
+- **Filled contrast:** the same darker shades as Alert (red-700, orange-800, green-800). Feature
+  uses neutral-600 (6.7:1) because white on `state-faded-base` is 4.23:1.
+- **Feature is gray here and purple in Alert.** Both follow their own Figma component.
+- **Close icon:** Figma has 48 % black and 72 % white. Code uses `icon-sub-600` and full white, as
+  in Alert, to stay well above 3:1.
+- **A named region:** people using a screen reader can jump to it, and it stays outside the page
+  header. It is not `role="banner"`, which means the site header. `announce` puts the live role
+  inside, so the region stays.
+- **Narrow screens:** Figma only draws 868 and 1440 px. The side space goes from 48 to 16 px, the
+  text wraps, the action moves below it and the close button stays on the first line.
+- **Not sticky, one at a time:** where a banner sits belongs to the page layout.

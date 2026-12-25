@@ -1,0 +1,111 @@
+import { Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
+import * as BannerStories from './Banner.stories'
+
+<Meta of={BannerStories} name="Docs" />
+
+# Banner
+
+A message about the whole page or product, in a strip across the top: an outage, planned maintenance, a lost connection or a new feature. It stays until the problem ends or the person closes it.
+
+## Import
+
+```tsx
+import { Banner } from '@joseebasanta/agentic-design-system'
+import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
+```
+
+## Use when
+
+- Something affects everyone on the page: a service is down (`error`), the connection is lost or maintenance is coming (`warning`).
+- There is news about the product (`feature`), or a change people should know about (`information`).
+- Something is back to normal after a problem (`success`).
+
+## Don't use when
+
+| Situation | Use instead |
+| --- | --- |
+| The message is about one form, card or section | `Alert`, next to it |
+| Confirming what someone just did | `toast()`, with `Toaster` |
+| Something finished in the background | `notify()`, with `Toaster` |
+| An error about one field | `TextInput` `error` |
+
+## Do / Don't
+
+```tsx
+// Do: say what is wrong, what it means and where to follow it
+<Banner status="error" title="Payments are not working"
+  actions={<LinkButton href="/status">See status</LinkButton>}>
+  No one was charged. We are fixing it.
+</Banner>
+
+// Do: remember that the person closed it
+{showNews && (
+  <Banner status="feature" title="New: payroll insights"
+    dismissLabel="Dismiss payroll insights news" onDismiss={closeNews} />
+)}
+
+// Don't: stack banners. Show the most urgent one.
+<Banner status="error">…</Banner>
+<Banner status="feature">…</Banner>
+
+// Don't: let people close a problem that is still there
+<Banner status="error" title="Payments are not working" onDismiss={hide} />
+
+// Don't: announce a banner that is there when the page loads
+<Banner status="information" announce>Welcome back.</Banner>
+```
+
+## Props
+
+<Canvas of={BannerStories.Playground} />
+<Controls of={BannerStories.Playground} />
+
+- Pass a `title`, a message as `children`, or both. Keep them to one line on a desktop screen.
+- Put the banner at the top of the page, above the header. It fills the width and does not stick by itself.
+- Use `inset` only when there is space around the banner.
+- `onDismiss` adds a close button. The component keeps no state.
+- `className`, `style` and native attributes go to the root `<section>`.
+
+## Examples
+
+### Report a service problem
+
+<Description of={BannerStories.ServiceProblem} />
+<Canvas of={BannerStories.ServiceProblem} />
+
+### Share news people can close
+
+<Description of={BannerStories.DismissibleNews} />
+<Canvas of={BannerStories.DismissibleNews} />
+
+### Tell people they are offline
+
+<Description of={BannerStories.LostConnection} />
+<Canvas of={BannerStories.LostConnection} />
+
+## Accessibility
+
+- The banner is a region named after its `title`, or its status when there is no title, so screen reader users can jump to it. Pass `aria-label` for another name.
+- The status icon has a name ("Error", "Warning", …), so color is never the only signal. Translate it with `statusLabel`.
+- `announce` reads the banner when it appears: at once for error and warning (`role="alert"`), at the next pause for the others (`role="status"`).
+- After someone closes the banner, move focus somewhere sensible, such as the page heading.
+- The close button is 24 px and has a focus outline. White text on filled is at least 4.5:1.
+
+## Figma
+
+Source: **Banner [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=224-2249)
+
+| Figma property | Code |
+| --- | --- |
+| Status = Error / Warning / Success / Information / Feature | `status` = `error` / `warning` / `success` / `information` / `feature` |
+| Style = Filled / Light / Lighter / Stroke | `visualStyle` = `filled` / `light` / `lighter` / `stroke` |
+| Edit Text | `title` |
+| Description, Edit Description | `children` |
+| Left Icon (on/off) | `hideIcon` |
+| Pick Left (Feature only) | `icon` |
+| Link Button | `actions` |
+| Dismiss Icon | `onDismiss` |
+| Alignment, set in Auto layout | `align` = `center` / `start` |
+| 10 px corners, set by hand in the examples | `inset` |
+
+Differences from Figma (reasons in `DECISIONS.md`): filled error, warning, success and feature use darker shades so white text reaches 4.5:1; the close icon is darker on light styles and fully white on filled; the space at the sides gets smaller on narrow screens, where the text wraps and the action moves below it.

@@ -1,0 +1,6 @@
+.banner-story-page { display: grid; }
+.banner-story-page > div { padding: 24px; }
+.banner-story-matrix { display: grid; grid-template-columns: repeat(2, 640px); gap: 8px; }
+.banner-story-themes { display: grid; grid-template-columns: repeat(2, 620px); }
+.banner-story-theme { display: grid; gap: 8px; padding: 16px; background: var(--ads-color-bg-white-0); }
+.banner-story-widths { display: grid; gap: 12px; justify-items: start; }

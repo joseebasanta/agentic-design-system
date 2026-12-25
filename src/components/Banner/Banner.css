@@ -1,0 +1,156 @@
+/* Filled backgrounds use darker shades than state-*-base so white text reaches
+ * 4.5:1, the same ones as Alert (see DECISIONS.md). Feature is gray, as in Figma. */
+.ads-banner {
+  --ads-banner-base: var(--ads-color-state-information-base);
+  --ads-banner-light: var(--ads-color-state-information-light);
+  --ads-banner-lighter: var(--ads-color-state-information-lighter);
+  --ads-banner-filled: var(--ads-color-blue-500);
+  --ads-banner-surface: var(--ads-banner-filled);
+  --ads-banner-ink: var(--ads-color-text-strong-950);
+  --ads-banner-icon: var(--ads-banner-base);
+  --ads-banner-dismiss: var(--ads-color-icon-sub-600);
+  /* 48 px as in Figma; less when the banner is narrow, to leave room for the text. */
+  --ads-banner-gutter: clamp(var(--ads-spacing-16), 6%, var(--ads-spacing-48));
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  padding-block: var(--ads-spacing-12);
+  padding-inline: var(--ads-banner-gutter);
+  background: var(--ads-banner-surface);
+  color: var(--ads-banner-ink);
+  overflow-wrap: anywhere;
+}
+
+.ads-banner--error {
+  --ads-banner-base: var(--ads-color-state-error-base);
+  --ads-banner-light: var(--ads-color-state-error-light);
+  --ads-banner-lighter: var(--ads-color-state-error-lighter);
+  --ads-banner-filled: var(--ads-color-red-700);
+}
+
+.ads-banner--warning {
+  --ads-banner-base: var(--ads-color-state-warning-base);
+  --ads-banner-light: var(--ads-color-state-warning-light);
+  --ads-banner-lighter: var(--ads-color-state-warning-lighter);
+  --ads-banner-filled: var(--ads-color-orange-800);
+}
+
+.ads-banner--success {
+  --ads-banner-base: var(--ads-color-state-success-base);
+  --ads-banner-light: var(--ads-color-state-success-light);
+  --ads-banner-lighter: var(--ads-color-state-success-lighter);
+  --ads-banner-filled: var(--ads-color-green-800);
+}
+
+.ads-banner--feature {
+  --ads-banner-base: var(--ads-color-state-faded-base);
+  --ads-banner-light: var(--ads-color-state-faded-light);
+  --ads-banner-lighter: var(--ads-color-state-faded-lighter);
+  --ads-banner-filled: var(--ads-color-reference-neutral-600);
+}
+
+.ads-banner--filled {
+  --ads-banner-ink: var(--ads-color-static-static-white);
+  --ads-banner-icon: var(--ads-color-static-static-white);
+  --ads-banner-dismiss: var(--ads-color-static-static-white);
+}
+
+.ads-banner--light { --ads-banner-surface: var(--ads-banner-light); }
+.ads-banner--lighter { --ads-banner-surface: var(--ads-banner-lighter); }
+
+/* Inside strokes, as in Figma, so the height matches the other styles. */
+.ads-banner--stroke {
+  --ads-banner-surface: var(--ads-color-bg-white-0);
+  box-shadow: inset 0 -1px 0 0 var(--ads-color-stroke-soft-200);
+}
+
+.ads-banner--inset { border-radius: var(--ads-radius-10); }
+.ads-banner--stroke.ads-banner--inset { box-shadow: inset 0 0 0 1px var(--ads-color-stroke-soft-200); }
+
+.ads-banner--dismissible { padding-inline-end: var(--ads-spacing-48); }
+
+.ads-banner__content {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--ads-spacing-12);
+}
+
+.ads-banner--start .ads-banner__content { justify-content: flex-start; }
+
+.ads-banner__icon {
+  flex: none;
+  color: var(--ads-banner-icon);
+}
+
+/* The action follows the message, and moves below it when they do not fit on one line. */
+.ads-banner__body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ads-spacing-8) var(--ads-spacing-12);
+  min-inline-size: 0;
+}
+
+.ads-banner__message { min-inline-size: 0; }
+.ads-banner__title { display: inline; }
+
+/* 4 px and a space on each side make the 8 px gap of Figma. */
+.ads-banner__separator { margin-inline: var(--ads-spacing-4); }
+
+/* 24 px targets overlap the padding so the banner stays 44 px, as in Figma. */
+.ads-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ads-spacing-12);
+  margin-block: calc(-1 * var(--ads-spacing-2));
+}
+
+/* Links inside take the banner's text color, as in Figma. */
+.ads-banner .ads-link-button {
+  --ads-link-button-ink: currentColor;
+  --ads-link-button-hover-ink: currentColor;
+  --ads-link-button-focus-ink: currentColor;
+}
+
+/* A 20 px icon 12 px from the corner, in a 24 px target. */
+.ads-banner__dismiss {
+  position: absolute;
+  inset-block-start: var(--ads-spacing-10);
+  inset-inline-end: var(--ads-spacing-10);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 24px;
+  block-size: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ads-radius-4);
+  background: transparent;
+  color: var(--ads-banner-dismiss);
+  cursor: pointer;
+}
+
+.ads-banner__dismiss:hover { color: var(--ads-banner-ink); }
+.ads-banner__dismiss:focus-visible { outline: 2px solid currentColor; outline-offset: 0; }
+
+.ads-banner__visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (forced-colors: active) {
+  .ads-banner { border: 1px solid CanvasText; }
+  .ads-banner__icon { background-color: CanvasText; }
+  .ads-banner__dismiss .ads-icon { background-color: ButtonText; }
+  .ads-banner__dismiss:focus-visible { outline-color: Highlight; }
+}
