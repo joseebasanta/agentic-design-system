@@ -22,6 +22,8 @@ Pick the component from what the control does, not how it should look. The eleme
 | See what happened, who did it and when | `ActivityFeed` | `ActivityFeedItem` with `title`, `time` and `avatar` or `icon` |
 | Recognize who did or owns something | `Avatar` | `name`, `src`; `aria-hidden` next to the written name |
 | See who takes part, in little space | `AvatarGroup`, or `CompactAvatarGroup` in a row or card | `aria-label`, `total` |
+| Notice something new, or how many there are | `Badge` | `children`, `color`; `aria-label` for a number |
+| See what state something is in ("Paid", "Failed") | `StatusBadge` | `status`, `children` |
 | Show one kind of thing in a feed | `ActivityFeedFilter` | `children`, `aria-pressed`, `onClick` |
 | Be told something, next to what it is about | `Alert` | `status`, `announce`, `actions` |
 | Know that their action worked, or undo it | `toast()` with `Toaster` | `status`, `actions`, `id` |

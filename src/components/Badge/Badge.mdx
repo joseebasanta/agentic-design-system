@@ -1,0 +1,131 @@
+import { Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
+import * as BadgeStories from './Badge.stories'
+import * as StatusBadgeStories from './StatusBadge.stories'
+
+<Meta of={BadgeStories} name="Docs" />
+
+# Badge
+
+A small label or number next to something, such as "New" or 4 unread messages. `StatusBadge` says what state something is in, such as "Paid" or "Failed".
+
+## Import
+
+```tsx
+import { Badge, StatusBadge } from '@joseebasanta/agentic-design-system'
+import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
+```
+
+## Use when
+
+- Something needs one extra word: "New", "Pro", "Beta", a category.
+- People should see how many things wait for them: `Badge` with a number.
+- Each row or page has a state that changes: `StatusBadge`.
+
+## Don't use when
+
+| Situation | Use instead |
+| --- | --- |
+| The message needs a sentence, or the person must act | `Alert` |
+| It filters, opens or removes something | `Button`, or `ActivityFeedFilter` in a feed |
+| It tells the result of one activity in a feed | `ActivityFeedStatus` |
+| It shows if a person is online | `Avatar` with `bottomStatus` |
+
+## Do / Don't
+
+```tsx
+// Do: one or two words
+<Badge color="blue">New</Badge>
+
+// Do: say what a number means
+<Badge color="red" visualStyle="filled" aria-label="4 unread messages">{4}</Badge>
+
+// Do: use StatusBadge for a state, so it always looks the same
+<StatusBadge status="success">Paid</StatusBadge>
+
+// Do: put the badge inside the button or link
+<a href="/inbox">Inbox <Badge aria-label="4 unread">{4}</Badge></a>
+
+// Don't: onClick on the badge. The keyboard cannot reach it
+<Badge onClick={open}>Filters</Badge>
+
+// Don't: a color that says more than the words
+<Badge color="red">Invoice 204</Badge>
+
+// Don't: a badge with 0. Show nothing
+```
+
+## Props
+
+<Canvas of={BadgeStories.Playground} />
+<Controls of={BadgeStories.Playground} />
+
+| Part | What it is | Props |
+| --- | --- | --- |
+| [StatusBadge](?path=/docs/components-statusbadge--docs) | The state of something | `children`, `status`: `success`, `warning`, `pending`, `error`, `information`, `disabled`; `visualStyle`: `stroke` (default), `lighter`; `dot` |
+
+- A number up to 999, with or without "+", gets the round shape. With a dot or an icon it keeps the normal shape.
+- Use one of `dot`, `leadingIcon` and `trailingIcon`. The badge sets the size of the icon.
+- `small` shows its text in capitals. Write it normally: "New", not "NEW".
+- Text that does not fit ends with "…". Keep it to one or two words.
+- `className`, `style`, `ref` and native attributes go to the outer element.
+- In development each part warns (never throws) about missing words and props that do not work together.
+
+### Which status
+
+| Status | Use it for | Example words |
+| --- | --- | --- |
+| `success` | It finished well, or it works | Paid, Active, Completed |
+| `warning` | It needs attention | Needs review, Expiring |
+| `pending` | It is waiting or running | In progress, Processing |
+| `error` | It failed | Failed, Overdue |
+| `information` | A neutral fact | Refunded, Scheduled |
+| `disabled` | It is off or no longer counts | Canceled, Inactive, Expired |
+
+## Examples
+
+### Count unread messages
+
+<Description of={BadgeStories.CountUnread} />
+<Canvas of={BadgeStories.CountUnread} />
+
+### Show the state of each payment
+
+<Description of={StatusBadgeStories.StatesInATable} />
+<Canvas of={StatusBadgeStories.StatesInATable} />
+
+### Show if a number went up or down
+
+<Description of={BadgeStories.NumberWithTrend} />
+<Canvas of={BadgeStories.NumberWithTrend} />
+
+## Accessibility
+
+- A badge is plain text, so screen readers read it with the text around it. It is never focused.
+- `aria-label` on `Badge` replaces the visible text for screen readers. Use it for numbers and arrows.
+- Icons and dots are decorative. The words always say the meaning, so color is never the only sign.
+- A badge does not announce changes. When a new number matters, use `toast()` or `notify()`.
+- Text has at least 4.5:1 contrast in every color, style and mode, except `disabled`. Say in the text or nearby why something is unavailable.
+- Windows high contrast mode draws an outline.
+
+## Figma
+
+Source: **Badge [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=118-2324) · **Status Badge [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=171-5100) · [guidelines](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=2939-19593) · [examples](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=2939-19642)
+
+| Figma: Badge | Code |
+| --- | --- |
+| Edit Text / Edit Number | `children` |
+| Number = On | A short number as `children` |
+| Type = Basic / With Dot / Left Icon / Right Icon, Pick Icon | Nothing / `dot` / `leadingIcon` / `trailingIcon` |
+| Style = Filled / Light / Lighter / Stroke | `visualStyle` |
+| Color | `color` |
+| Size = Medium (20) / Small (16) | `size` = `medium` / `small` |
+| Disabled | `disabled` |
+
+| Figma: Status Badge | Code |
+| --- | --- |
+| Edit Badge | `children` |
+| Status = Completed / Pending / Failed / Information / Disabled | `status` = `success` / `warning` / `error` / `information` / `disabled` |
+| Style = Stroke / Light | `visualStyle` = `stroke` / `lighter` |
+| With Dot | `dot` |
+
+Differences from Figma (reasons in `DECISIONS.md`): text is darker on `lighter` and `stroke`; most `filled` backgrounds are darker; `pending` with a clock was added; numbers grow wider than a circle; a high contrast outline was added.

@@ -834,6 +834,108 @@
           ]
         }
       }
+    },
+    "Badge": {
+      "node": "118:2324",
+      "name": "Badge [1.1]",
+      "properties": {
+        "⏺️ Number": {
+          "type": "VARIANT",
+          "options": [
+            "Off",
+            "On"
+          ]
+        },
+        "✏️ Edit Number": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Text": {
+          "type": "TEXT"
+        },
+        "🎨 Color": {
+          "type": "VARIANT",
+          "options": [
+            "💔 Red",
+            "💙 Blue",
+            "💚 Green",
+            "💛 Yellow",
+            "💜 Purple",
+            "🧡 Orange",
+            "🩵 Sky",
+            "🩵 Teal",
+            "🩶 Gray",
+            "🩷 Pink"
+          ]
+        },
+        "🏵️ Style": {
+          "type": "VARIANT",
+          "options": [
+            "Filled",
+            "Light",
+            "Lighter",
+            "Stroke"
+          ]
+        },
+        "💠 Pick Icon": {
+          "type": "INSTANCE_SWAP"
+        },
+        "📏 Size": {
+          "type": "VARIANT",
+          "options": [
+            "Medium (20)",
+            "Small (16)"
+          ]
+        },
+        "🚫 Disabled": {
+          "type": "VARIANT",
+          "options": [
+            "Off",
+            "On"
+          ]
+        },
+        "🧩 Type": {
+          "type": "VARIANT",
+          "options": [
+            "• With Dot",
+            "➡️ Right Icon",
+            "⬅️ Left Icon",
+            "📂 Basic"
+          ]
+        }
+      }
+    },
+    "StatusBadge": {
+      "node": "171:5100",
+      "name": "Status Badge [1.1]",
+      "properties": {
+        "• With Dot": {
+          "type": "VARIANT",
+          "options": [
+            "Off",
+            "On"
+          ]
+        },
+        "✏️ Edit Badge": {
+          "type": "TEXT"
+        },
+        "✨ Status": {
+          "type": "VARIANT",
+          "options": [
+            "⚪️ Disabled",
+            "✴️ Pending",
+            "❇️ Completed",
+            "🆘 Failed",
+            "🚹 Information"
+          ]
+        },
+        "🏵️ Style": {
+          "type": "VARIANT",
+          "options": [
+            "Light",
+            "Stroke"
+          ]
+        }
+      }
     }
   }
 }

@@ -1,0 +1,269 @@
+/* Text colors on lighter and stroke are in Badge.tokens.css, because they change with the color mode.
+ * Filled backgrounds use darker shades than state-*-base so white text reaches 4.5:1 (see DECISIONS.md). */
+.ads-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ads-spacing-2);
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  /* No fixed height, so the badge grows with the text size of the browser. */
+  padding: var(--ads-spacing-2) var(--ads-spacing-8);
+  border-radius: var(--ads-radius-full);
+  background-color: var(--ads-badge-surface);
+  color: var(--ads-badge-text);
+  vertical-align: middle;
+}
+
+.ads-badge--gray {
+  --ads-badge-base: var(--ads-color-state-faded-base);
+  --ads-badge-solid: var(--ads-color-reference-neutral-600);
+  --ads-badge-light: var(--ads-color-state-faded-light);
+  --ads-badge-light-ink: var(--ads-color-state-faded-dark);
+  --ads-badge-lighter: var(--ads-color-state-faded-lighter);
+  --ads-badge-ink: var(--ads-badge-ink-gray);
+}
+
+.ads-badge--blue {
+  --ads-badge-base: var(--ads-color-state-information-base);
+  --ads-badge-solid: var(--ads-color-blue-500);
+  --ads-badge-light: var(--ads-color-state-information-light);
+  --ads-badge-light-ink: var(--ads-color-state-information-dark);
+  --ads-badge-lighter: var(--ads-color-state-information-lighter);
+  --ads-badge-ink: var(--ads-badge-ink-blue);
+}
+
+.ads-badge--orange {
+  --ads-badge-base: var(--ads-color-state-warning-base);
+  --ads-badge-solid: var(--ads-color-orange-800);
+  --ads-badge-light: var(--ads-color-state-warning-light);
+  --ads-badge-light-ink: var(--ads-color-state-warning-dark);
+  --ads-badge-lighter: var(--ads-color-state-warning-lighter);
+  --ads-badge-ink: var(--ads-badge-ink-orange);
+}
+
+.ads-badge--red {
+  --ads-badge-base: var(--ads-color-state-error-base);
+  --ads-badge-solid: var(--ads-color-red-700);
+  --ads-badge-light: var(--ads-color-state-error-light);
+  --ads-badge-light-ink: var(--ads-color-state-error-dark);
+  --ads-badge-lighter: var(--ads-color-state-error-lighter);
+  --ads-badge-ink: var(--ads-badge-ink-red);
+}
+
+.ads-badge--green {
+  --ads-badge-base: var(--ads-color-state-success-base);
+  --ads-badge-solid: var(--ads-color-green-800);
+  --ads-badge-light: var(--ads-color-state-success-light);
+  --ads-badge-light-ink: var(--ads-color-state-success-dark);
+  --ads-badge-lighter: var(--ads-color-state-success-lighter);
+  --ads-badge-ink: var(--ads-badge-ink-green);
+}
+
+.ads-badge--yellow {
+  --ads-badge-base: var(--ads-color-state-away-base);
+  --ads-badge-solid: var(--ads-color-yellow-900);
+  --ads-badge-light: var(--ads-color-state-away-light);
+  --ads-badge-light-ink: var(--ads-color-state-away-dark);
+  --ads-badge-lighter: var(--ads-color-state-away-lighter);
+  --ads-badge-ink: var(--ads-badge-ink-yellow);
+}
+
+.ads-badge--purple {
+  --ads-badge-base: var(--ads-color-state-feature-base);
+  --ads-badge-solid: var(--ads-color-purple-500);
+  --ads-badge-light: var(--ads-color-state-feature-light);
+  --ads-badge-light-ink: var(--ads-badge-light-ink-purple);
+  --ads-badge-lighter: var(--ads-color-state-feature-lighter);
+  --ads-badge-ink: var(--ads-badge-ink-purple);
+}
+
+.ads-badge--sky {
+  --ads-badge-base: var(--ads-color-state-verified-base);
+  --ads-badge-solid: var(--ads-color-sky-800);
+  --ads-badge-light: var(--ads-color-state-verified-light);
+  --ads-badge-light-ink: var(--ads-color-state-verified-dark);
+  --ads-badge-lighter: var(--ads-color-state-verified-lighter);
+  --ads-badge-ink: var(--ads-badge-ink-sky);
+}
+
+.ads-badge--pink {
+  --ads-badge-base: var(--ads-color-state-highlighted-base);
+  --ads-badge-solid: var(--ads-color-pink-700);
+  --ads-badge-light: var(--ads-color-state-highlighted-light);
+  --ads-badge-light-ink: var(--ads-color-state-highlighted-dark);
+  --ads-badge-lighter: var(--ads-color-state-highlighted-lighter);
+  --ads-badge-ink: var(--ads-badge-ink-pink);
+}
+
+.ads-badge--teal {
+  --ads-badge-base: var(--ads-color-state-stable-base);
+  --ads-badge-solid: var(--ads-color-teal-800);
+  --ads-badge-light: var(--ads-color-state-stable-light);
+  --ads-badge-light-ink: var(--ads-color-state-stable-dark);
+  --ads-badge-lighter: var(--ads-color-state-stable-lighter);
+  --ads-badge-ink: var(--ads-badge-ink-teal);
+}
+
+.ads-badge--filled { --ads-badge-surface: var(--ads-badge-solid); --ads-badge-text: var(--ads-color-static-static-white); }
+.ads-badge--light { --ads-badge-surface: var(--ads-badge-light); --ads-badge-text: var(--ads-badge-light-ink); }
+.ads-badge--lighter { --ads-badge-surface: var(--ads-badge-lighter); --ads-badge-text: var(--ads-badge-ink); }
+
+/* Inside stroke, as in Figma, so the size matches the other styles. */
+.ads-badge--stroke {
+  --ads-badge-surface: transparent;
+  --ads-badge-text: var(--ads-badge-ink);
+  box-shadow: inset 0 0 0 1px var(--ads-badge-base);
+}
+
+.ads-badge--disabled {
+  --ads-badge-surface: transparent;
+  --ads-badge-text: var(--ads-color-text-disabled-300);
+  box-shadow: inset 0 0 0 1px var(--ads-color-stroke-soft-200);
+}
+
+.ads-badge--with-dot { gap: 0; padding-inline-start: var(--ads-spacing-2); }
+.ads-badge--small.ads-badge--with-dot { padding-inline-start: 0; }
+.ads-badge--with-leading-icon { padding-inline-start: var(--ads-spacing-4); }
+.ads-badge--with-trailing-icon { padding-inline-end: var(--ads-spacing-4); }
+
+/* A circle for one digit that grows for "12" and "99+". */
+.ads-badge--count {
+  justify-content: center;
+  min-inline-size: 20px;
+  padding-inline: var(--ads-spacing-4);
+  font-variant-numeric: tabular-nums;
+}
+
+.ads-badge--small.ads-badge--count { min-inline-size: 16px; }
+
+/* Only the sides are clipped, so accents on capitals stay visible. */
+.ads-badge__text,
+.ads-status-badge__text {
+  min-inline-size: 0;
+  overflow-x: clip;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ads-badge__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 16px;
+  block-size: 16px;
+}
+
+/* The badge sets the size, whatever the icon asks for. */
+.ads-badge__icon > .ads-icon {
+  inline-size: 100% !important;
+  block-size: 100% !important;
+}
+
+.ads-badge--small .ads-badge__icon { inline-size: 12px; block-size: 12px; }
+
+.ads-badge__dot,
+.ads-status-badge__dot {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 16px;
+}
+
+.ads-badge__dot::before,
+.ads-status-badge__dot::before {
+  inline-size: 4px;
+  block-size: 4px;
+  border-radius: var(--ads-radius-full);
+  background-color: currentColor;
+  content: '';
+}
+
+.ads-badge__visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------------------------------------------------------------- status badge */
+
+.ads-status-badge {
+  --ads-status-badge-text: var(--ads-color-text-sub-600);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ads-spacing-4);
+  flex: none;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  padding-block: var(--ads-spacing-4);
+  padding-inline: var(--ads-spacing-4) var(--ads-spacing-8);
+  border-radius: var(--ads-radius-6);
+  color: var(--ads-status-badge-text);
+  vertical-align: middle;
+}
+
+.ads-status-badge--success {
+  --ads-status-badge-base: var(--ads-color-state-success-base);
+  --ads-status-badge-lighter: var(--ads-color-state-success-lighter);
+  --ads-status-badge-ink: var(--ads-badge-ink-green);
+}
+
+.ads-status-badge--warning {
+  --ads-status-badge-base: var(--ads-color-state-warning-base);
+  --ads-status-badge-lighter: var(--ads-color-state-warning-lighter);
+  --ads-status-badge-ink: var(--ads-badge-ink-orange);
+}
+
+.ads-status-badge--pending {
+  --ads-status-badge-base: var(--ads-color-state-away-base);
+  --ads-status-badge-lighter: var(--ads-color-state-away-lighter);
+  --ads-status-badge-ink: var(--ads-badge-ink-yellow);
+}
+
+.ads-status-badge--error {
+  --ads-status-badge-base: var(--ads-color-state-error-base);
+  --ads-status-badge-lighter: var(--ads-color-state-error-lighter);
+  --ads-status-badge-ink: var(--ads-badge-ink-red);
+}
+
+.ads-status-badge--information {
+  --ads-status-badge-base: var(--ads-color-state-information-base);
+  --ads-status-badge-lighter: var(--ads-color-state-information-lighter);
+  --ads-status-badge-ink: var(--ads-badge-ink-blue);
+}
+
+.ads-status-badge--disabled {
+  --ads-status-badge-base: var(--ads-color-state-faded-base);
+  --ads-status-badge-lighter: var(--ads-color-state-faded-lighter);
+  --ads-status-badge-ink: var(--ads-color-text-sub-600);
+}
+
+.ads-status-badge--stroke {
+  background-color: var(--ads-color-bg-white-0);
+  box-shadow: inset 0 0 0 1px var(--ads-color-stroke-soft-200);
+}
+
+.ads-status-badge--lighter {
+  --ads-status-badge-text: var(--ads-status-badge-ink);
+  background-color: var(--ads-status-badge-lighter);
+}
+
+.ads-status-badge--with-dot { gap: var(--ads-spacing-2); }
+.ads-status-badge__icon { flex: none; color: var(--ads-status-badge-base); }
+.ads-status-badge__dot { color: var(--ads-status-badge-base); }
+.ads-status-badge__dot::before { inline-size: 6px; block-size: 6px; }
+
+@media (forced-colors: active) {
+  .ads-badge, .ads-status-badge { outline: 1px solid CanvasText; outline-offset: -1px; }
+  .ads-badge--disabled { outline-color: GrayText; color: GrayText; }
+  .ads-badge__dot::before, .ads-status-badge__dot::before { background-color: CanvasText; forced-color-adjust: none; }
+  .ads-badge .ads-icon, .ads-status-badge__icon { background-color: CanvasText; }
+  .ads-badge--disabled .ads-badge__dot::before, .ads-badge--disabled .ads-icon { background-color: GrayText; }
+}
