@@ -982,6 +982,62 @@
           "type": "BOOLEAN"
         }
       }
+    },
+    "Breadcrumbs": {
+      "node": "447:8832",
+      "name": "Breadcrumbs Group [1.1]",
+      "properties": {
+        "✌️ Quantity": {
+          "type": "VARIANT",
+          "options": [
+            "03",
+            "04",
+            "05"
+          ]
+        },
+        "➖ Divider": {
+          "type": "VARIANT",
+          "options": [
+            "Arrow",
+            "Dot",
+            "Slash"
+          ]
+        }
+      }
+    },
+    "BreadcrumbItem": {
+      "node": "447:8767",
+      "name": "Breadcrumb Items [1.1]",
+      "properties": {
+        "✏️ Edit Text": {
+          "type": "TEXT"
+        },
+        "💠 Icon": {
+          "type": "VARIANT",
+          "options": [
+            "Off",
+            "On"
+          ]
+        },
+        "💠 Pick Icon": {
+          "type": "INSTANCE_SWAP"
+        },
+        "📌 State": {
+          "type": "VARIANT",
+          "options": [
+            "Active",
+            "Default",
+            "Hover"
+          ]
+        },
+        "📝 Text": {
+          "type": "VARIANT",
+          "options": [
+            "Off",
+            "On"
+          ]
+        }
+      }
     }
   }
 }
