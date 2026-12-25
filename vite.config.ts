@@ -1,16 +1,35 @@
 /// <reference types="vitest/config" />
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
+import { readdirSync } from 'node:fs';
 import { defineConfig } from 'vite';
+import type { Plugin } from 'vite';
 
 // https://vite.dev/config/
 import path from 'node:path';
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
 import { playwright } from '@vitest/browser-playwright';
 
+// src/icons/assets.ts imports every icon as its own module. Vitest opens a new page for each test
+// file, so 30 files made about 100,000 requests, and Chromium sometimes dropped the connection
+// ("Browser connection was closed while running tests"). In tests, one module lists the same URLs.
+function testIconUrls(): Plugin {
+  const icons = path.join(import.meta.dirname, 'src/icons');
+  return {
+    name: 'ads-test-icon-urls',
+    enforce: 'pre',
+    load(id) {
+      if (id !== path.join(icons, 'assets.ts')) return;
+      const names = readdirSync(path.join(icons, 'svg')).filter((file) => file.endsWith('.svg')).map((file) => file.slice(0, -4));
+      return `const names = new Set(${JSON.stringify(names)});
+export function resolveIconUrl(name) { return names.has(name) ? \`/src/icons/svg/\${name}.svg\` : undefined }`;
+    },
+  };
+}
+
 // More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), process.env.VITEST ? testIconUrls() : undefined],
   resolve: {
     // Examples and stories import the package exactly as a consumer would.
     alias: [
