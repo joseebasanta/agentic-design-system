@@ -173,8 +173,12 @@ ${[...families].map(([family, steps]) => `- \`--ads-color-${family}-*\`: ${steps
 
 // ---------------------------------------------------------------- llms
 
-// Pages that also document a second component, which has its own stories file.
-const companions = { Button: 'components-iconbutton', Accordion: 'components-accordionitem' }
+// Pages that also document other components, which have their own stories files.
+const companions = {
+  Button: ['components-iconbutton'],
+  Accordion: ['components-accordionitem'],
+  ActivityFeed: ['item', 'file', 'comment', 'status', 'filter'].map((part) => `components-activityfeed${part}`),
+}
 
 const componentPages = [
   ['Button', 'src/components/Button/Button.mdx', 'components-button'],
@@ -187,6 +191,7 @@ const componentPages = [
   ['Alert', 'src/components/Alert/Alert.mdx', 'components-alert'],
   ['CompactButton', 'src/components/CompactButton/CompactButton.mdx', 'components-compactbutton'],
   ['Accordion', 'src/components/Accordion/Accordion.mdx', 'components-accordion'],
+  ['ActivityFeed', 'src/components/ActivityFeed/ActivityFeed.mdx', 'components-activityfeed'],
 ]
 
 function firstParagraph(mdx) {
@@ -331,7 +336,7 @@ ${componentPages.map(([name, path, id]) => `- [${name}](${docsUrl(id)}): ${first
     `# API conventions\n\n${read('docs/api-conventions.md').replace(/^# .*\n/, '')}`,
     mdxToMarkdown(read('src/patterns/ChoosingAnAction.mdx'), []),
     ...componentPages.map(([name, path, id]) => {
-      const entries = [manifest[id], manifest[companions[name]]].filter(Boolean)
+      const entries = [id, ...(companions[name] ?? [])].map((key) => manifest[key]).filter(Boolean)
       return mdxToMarkdown(read(path), entries)
     }),
     `# Patterns / Sign in\n\nSource: \`src/patterns/SignIn/SignInForm.tsx\`\n\n\`\`\`tsx\n${read('src/patterns/SignIn/SignInForm.tsx')}\`\`\``,

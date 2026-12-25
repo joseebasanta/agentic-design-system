@@ -133,6 +133,7 @@ Read with the Figma MCP tools (`get_design_context`, `get_variable_defs`,
 | Divider | 414:4401 |
 | Alert | 169:2399 |
 | Accordion | 210:4022 |
+| ActivityFeed / ActivityFeedItem | 166035:46833 (File 165967:4028, Comment 166017:612, Status 166035:47290, Filter 165967:3881) |
 
 `.github/workflows/figma-drift.yml` runs the drift check weekly. When Figma adds,
 removes or renames a property or variant option, update the component, its MDX

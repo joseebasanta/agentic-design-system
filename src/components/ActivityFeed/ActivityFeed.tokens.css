@@ -1,0 +1,25 @@
+/* Selected filter text. Figma uses primary-base, which is below 4.5:1 on its own tint in every
+ * brand (blue 4.49, purple 4.17, orange 2.52, sky 2.36). These shades pass in light and dark. */
+:root, [data-color-scope] {
+  --ads-activity-feed-filter-selected: var(--ads-color-blue-600);
+  --ads-activity-feed-filter-selected-dark: var(--ads-color-blue-300);
+}
+
+:root[data-color-brand='purple'], [data-color-scope][data-color-brand='purple'] {
+  --ads-activity-feed-filter-selected: var(--ads-color-purple-600);
+  --ads-activity-feed-filter-selected-dark: var(--ads-color-purple-300);
+}
+
+:root[data-color-brand='orange'], [data-color-scope][data-color-brand='orange'] {
+  --ads-activity-feed-filter-selected: var(--ads-color-orange-900);
+  --ads-activity-feed-filter-selected-dark: var(--ads-color-orange-300);
+}
+
+:root[data-color-brand='sky'], [data-color-scope][data-color-brand='sky'] {
+  --ads-activity-feed-filter-selected: var(--ads-color-sky-900);
+  --ads-activity-feed-filter-selected-dark: var(--ads-color-sky-300);
+}
+
+:root[data-color-mode='dark'], [data-color-scope][data-color-mode='dark'] {
+  --ads-activity-feed-filter-selected: var(--ads-activity-feed-filter-selected-dark);
+}
