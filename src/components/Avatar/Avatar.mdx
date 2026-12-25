@@ -1,0 +1,121 @@
+import { Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
+import * as AvatarStories from './Avatar.stories'
+import * as AvatarGroupStories from './AvatarGroup.stories'
+import * as CompactAvatarGroupStories from './CompactAvatarGroup.stories'
+
+<Meta of={AvatarStories} name="Docs" />
+
+# Avatar
+
+A small round picture of a person: a photo, their initials or an icon. Use it to show who did, wrote or owns something. `AvatarGroup` and `CompactAvatarGroup` show several people.
+
+## Import
+
+```tsx
+import { Avatar, AvatarGroup, CompactAvatarGroup } from '@joseebasanta/agentic-design-system'
+import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
+```
+
+## Use when
+
+- People need to recognize a person at a glance: a list, a comment, a profile.
+- You want to show whether someone is online, verified or a favorite.
+- You want to show who takes part in something: `AvatarGroup`, or `CompactAvatarGroup` in a row or a card.
+
+## Don't use when
+
+| Situation | Use instead |
+| --- | --- |
+| A company, product or file | Its logo or an `Icon` |
+| An agent or a system | `<Icon name="robot-2-line" />`, so people know it is not a person |
+| Something to press | A `<button>` or `<a>` with the avatar inside |
+| People must read or pick every name | A list with names |
+
+## Do / Don't
+
+```tsx
+// Do: on its own, it says the name and the status
+<Avatar name="Sophia Williams" src="/people/sophia.jpg" bottomStatus="online" />
+
+// Do: next to the name, hide it so the name is not said twice
+<Avatar aria-hidden name="Emma Wright" color="sky" /> Emma Wright
+
+// Do: nobody yet
+<Avatar name="Unassigned" fallback="icon" />
+
+// Do: a button around the avatar, with the action in its name
+<button type="button" aria-label="Remove Emma Wright" onClick={remove}>
+  <Avatar aria-hidden name="Emma Wright" topStatus="remove" />
+</button>
+
+// Do: name the group, and pass the number of all people
+<AvatarGroup aria-label="Reviewers" total={13}>{reviewers}</AvatarGroup>
+
+// Don't: onClick on the avatar. The keyboard cannot reach it
+<Avatar name="Emma Wright" onClick={open} />
+
+// Don't: a status inside a group. The next avatar covers it
+
+// Don't: a color with a meaning, such as red for "blocked"
+```
+
+## Props
+
+<Canvas of={AvatarStories.Playground} />
+<Controls of={AvatarStories.Playground} />
+
+| Part | What it is | Props |
+| --- | --- | --- |
+| [AvatarGroup](?path=/docs/components-avatargroup--docs) | Overlapping avatars, then "+9" | `children`, `aria-label`, `size` (40), `max` (4), `total`, `moreLabel` |
+| [CompactAvatarGroup](?path=/docs/components-compactavatargroup--docs) | A small pill for rows and cards | The same, with `size` 24 (default), 32 or 40, `max` (3) and `visualStyle`: `raised`, `stroke` |
+
+- Without `src`, or when the picture cannot load, the initials show. A name without letters shows the icon.
+- A group sets the size of its avatars and counts the rest. When everyone fits, there is no number.
+- `topStatus` and `bottomStatus` can show together. `company` replaces `bottomStatus`.
+- `className`, `style`, `ref` and native attributes go to the outer element.
+- In development each part warns (never throws) about a missing name and props that do not work together.
+
+## Examples
+
+### Show people in a list
+
+<Description of={AvatarStories.RecipientsInAList} />
+<Canvas of={AvatarStories.RecipientsInAList} />
+
+### Show the members of a project
+
+<Description of={AvatarGroupStories.MembersOfAProject} />
+<Canvas of={AvatarGroupStories.MembersOfAProject} />
+
+### Show who a report was shared with
+
+<Description of={CompactAvatarGroupStories.SharedWithPeople} />
+<Canvas of={CompactAvatarGroupStories.SharedWithPeople} />
+
+## Accessibility
+
+- An avatar is an image named "Sophia Williams, online". Add `aria-hidden` when the name is written next to it.
+- Hidden avatars hide their status too, so say the status in the text.
+- Online, busy and away differ only by color. Write the word next to the avatar when it matters.
+- To translate the name of an avatar with a status, set its `aria-label`. For "9 more", set `moreLabel` on the group.
+- A group is a list. Screen readers say its name, each person and "9 more". It needs `aria-label` or `aria-labelledby`.
+- `add` and `remove` say nothing by themselves. The button around the avatar needs an `aria-label`.
+- Avatars and "+9" cannot be focused. Put a link such as "See all 13 members" next to the group.
+- Initials keep 4.5:1 on every color. The white icon does not, so the name is always there for screen readers. Windows high contrast mode draws an outline.
+
+## Figma
+
+Source: **Avatar [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=245-18786) · [guidelines](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=2925-7783) · [examples](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=2930-5185)
+
+| Figma | Code |
+| --- | --- |
+| Persona | `name` and `color`. The 12 people are samples and are not in the package |
+| Image, Solid BG, Memoji, Illustration | `src`: a photo, or a transparent picture on `color` |
+| Text / Icon | No `src` / `fallback="icon"` |
+| Size | `size` |
+| [Top Status](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=245-18697): Type | `topStatus` |
+| [Bottom Status](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=245-18721): Type, Pick Company | `bottomStatus`, or `company` with a name and a logo |
+| [Avatar Group](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=581-6198): Show More, Edit Number | `AvatarGroup`: counted from `max` and `total` |
+| [Compact Avatar Group](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=2906-14962): Style = Default / Stroke | `CompactAvatarGroup`: `visualStyle` = `raised` / `stroke` |
+
+Differences from Figma (reasons in `DECISIONS.md`): one gray for photos and initials; "+128" grows wider than the circle; avatars in a group have no status; a high contrast outline was added.

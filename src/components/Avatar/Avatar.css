@@ -1,0 +1,207 @@
+/* Tokens only (var(--ads-*)); text styles come from ads-type-* classes. */
+.ads-avatar {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-block;
+  flex: none;
+  inline-size: var(--ads-avatar-size);
+  block-size: var(--ads-avatar-size);
+  vertical-align: middle;
+}
+
+/* Status: the box that holds it, and how far it sticks out at the side. */
+.ads-avatar--80 { --ads-avatar-size: 80px; --ads-avatar-status: 32px; --ads-avatar-out: var(--ads-spacing-8); }
+.ads-avatar--72 { --ads-avatar-size: 72px; --ads-avatar-status: 32px; --ads-avatar-out: var(--ads-spacing-8); }
+.ads-avatar--64 { --ads-avatar-size: 64px; --ads-avatar-status: 28px; --ads-avatar-out: var(--ads-spacing-8); }
+.ads-avatar--56 { --ads-avatar-size: 56px; --ads-avatar-status: 24px; --ads-avatar-out: var(--ads-spacing-6); }
+.ads-avatar--48 { --ads-avatar-size: 48px; --ads-avatar-status: 20px; --ads-avatar-out: var(--ads-spacing-6); }
+.ads-avatar--40 { --ads-avatar-size: 40px; --ads-avatar-status: 18px; --ads-avatar-out: var(--ads-spacing-6); }
+.ads-avatar--32 { --ads-avatar-size: 32px; --ads-avatar-status: 16px; --ads-avatar-out: var(--ads-spacing-6); }
+.ads-avatar--24 { --ads-avatar-size: 24px; --ads-avatar-status: 12px; --ads-avatar-out: var(--ads-spacing-4); }
+.ads-avatar--20 { --ads-avatar-size: 20px; --ads-avatar-status: 10px; --ads-avatar-out: var(--ads-spacing-4); }
+
+/* The same in light and dark, as in Figma: they stand for a person, not for a surface. */
+.ads-avatar--gray { --ads-avatar-background: var(--ads-color-neutral-gray-200); --ads-avatar-ink: var(--ads-color-static-static-black); }
+.ads-avatar--yellow { --ads-avatar-background: var(--ads-color-yellow-200); --ads-avatar-ink: var(--ads-color-yellow-950); }
+.ads-avatar--blue { --ads-avatar-background: var(--ads-color-blue-200); --ads-avatar-ink: var(--ads-color-blue-950); }
+.ads-avatar--sky { --ads-avatar-background: var(--ads-color-sky-200); --ads-avatar-ink: var(--ads-color-sky-950); }
+.ads-avatar--purple { --ads-avatar-background: var(--ads-color-purple-200); --ads-avatar-ink: var(--ads-color-purple-950); }
+.ads-avatar--red { --ads-avatar-background: var(--ads-color-red-200); --ads-avatar-ink: var(--ads-color-red-950); }
+
+.ads-avatar__picture {
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: hidden;
+  border-radius: var(--ads-radius-full);
+  color: var(--ads-avatar-ink);
+  background-color: var(--ads-avatar-background);
+  user-select: none;
+}
+
+.ads-avatar__image,
+.ads-avatar__person {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: none;
+  block-size: 100%;
+}
+
+.ads-avatar__image { object-fit: cover; }
+.ads-avatar__person { fill: var(--ads-color-static-static-white); }
+.ads-avatar__person-body { fill-opacity: 0.72; }
+
+.ads-avatar__status {
+  position: absolute;
+  inset-inline-end: calc(var(--ads-avatar-out) * -1);
+  box-sizing: border-box;
+  inline-size: var(--ads-avatar-status);
+  block-size: var(--ads-avatar-status);
+  overflow: visible;
+  filter: drop-shadow(0 2px 4px color-mix(in srgb, var(--ads-color-static-static-black) 4%, transparent));
+}
+
+.ads-avatar__status--top { inset-block-start: 0; }
+.ads-avatar__status--bottom { inset-block-end: 0; }
+.ads-avatar__status-ring { fill: var(--ads-color-bg-white-0); }
+.ads-avatar__status-mark { fill: var(--ads-color-icon-white-0); }
+.ads-avatar__status--verified .ads-avatar__status-base { fill: var(--ads-color-state-verified-base); }
+.ads-avatar__status--pin .ads-avatar__status-base { fill: var(--ads-color-state-feature-base); }
+.ads-avatar__status--away .ads-avatar__status-base { fill: var(--ads-color-state-away-base); }
+
+.ads-avatar__status--favorite .ads-avatar__status-base,
+.ads-avatar__status--online .ads-avatar__status-base { fill: var(--ads-color-state-success-base); }
+
+.ads-avatar__status--add .ads-avatar__status-base,
+.ads-avatar__status--offline .ads-avatar__status-base { fill: var(--ads-color-state-faded-base); }
+
+.ads-avatar__status--remove .ads-avatar__status-base,
+.ads-avatar__status--notification .ads-avatar__status-base,
+.ads-avatar__status--busy .ads-avatar__status-base { fill: var(--ads-color-state-error-base); }
+
+/* The logo is 24 of 32, on a white disc of 28. */
+.ads-avatar__company {
+  display: grid;
+  place-items: center;
+}
+
+.ads-avatar__company::before {
+  content: '';
+  position: absolute;
+  inset: 6.25%;
+  border-radius: var(--ads-radius-full);
+  background-color: var(--ads-color-bg-white-0);
+}
+
+.ads-avatar__logo {
+  position: relative;
+  display: block;
+  inline-size: 75%;
+  block-size: 75%;
+  overflow: hidden;
+  border-radius: var(--ads-radius-full);
+}
+
+.ads-avatar__logo > :is(img, svg) {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/* Groups */
+.ads-avatar-group,
+.ads-compact-avatar-group {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  inline-size: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:is(.ads-avatar-group, .ads-compact-avatar-group) > li {
+  display: flex;
+  flex: none;
+  border-radius: var(--ads-radius-full);
+}
+
+.ads-avatar-group > li,
+.ads-compact-avatar-group > li:not(.ads-compact-avatar-group__more) {
+  box-shadow: 0 0 0 2px var(--ads-color-stroke-white-0);
+}
+
+.ads-avatar-group > li + li { margin-inline-start: calc(var(--ads-avatar-overlap) * -1); }
+
+.ads-avatar-group--80,
+.ads-avatar-group--72,
+.ads-avatar-group--64,
+.ads-avatar-group--56 { --ads-avatar-overlap: var(--ads-spacing-16); }
+
+.ads-avatar-group--48,
+.ads-avatar-group--40 { --ads-avatar-overlap: var(--ads-spacing-12); }
+
+.ads-avatar-group--32 { --ads-avatar-overlap: var(--ads-spacing-6); }
+
+.ads-avatar-group--24,
+.ads-avatar-group--20 { --ads-avatar-overlap: var(--ads-spacing-4); }
+
+/* A circle for "+9" that grows into a pill for "+128". */
+.ads-avatar-group > .ads-avatar-group__more {
+  position: relative;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: var(--ads-avatar-size);
+  block-size: var(--ads-avatar-size);
+  padding-inline: var(--ads-spacing-2);
+  color: var(--ads-color-text-sub-600);
+  background-color: var(--ads-color-bg-weak-50);
+}
+
+.ads-avatar-group__hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ads-compact-avatar-group {
+  padding: var(--ads-spacing-2);
+  border-radius: var(--ads-radius-full);
+  background-color: var(--ads-color-bg-white-0);
+  box-shadow: var(--ads-shadow-regular-shadow-x-small);
+}
+
+.ads-compact-avatar-group--stroke {
+  box-shadow: 0 0 0 1px var(--ads-color-stroke-soft-200), var(--ads-shadow-regular-shadow-x-small);
+}
+
+.ads-compact-avatar-group > li + li { margin-inline-start: calc(var(--ads-spacing-2) * -1); }
+
+.ads-compact-avatar-group > li + .ads-compact-avatar-group__more {
+  position: relative;
+  margin-inline: var(--ads-avatar-gap) var(--ads-avatar-end);
+  color: var(--ads-color-text-sub-600);
+}
+
+/* The pill already has 2 px at the end. */
+.ads-compact-avatar-group--40 { --ads-avatar-gap: var(--ads-spacing-10); --ads-avatar-end: var(--ads-spacing-10); }
+.ads-compact-avatar-group--32 { --ads-avatar-gap: var(--ads-spacing-8); --ads-avatar-end: var(--ads-spacing-8); }
+.ads-compact-avatar-group--24 { --ads-avatar-gap: var(--ads-spacing-6); --ads-avatar-end: var(--ads-spacing-6); }
+
+/* Windows high contrast removes backgrounds and shadows, so draw the edges. */
+@media (forced-colors: active) {
+  .ads-avatar__picture,
+  .ads-avatar-group > .ads-avatar-group__more,
+  .ads-compact-avatar-group {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+
+  .ads-avatar__person { fill: CanvasText; }
+}

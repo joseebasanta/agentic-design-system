@@ -214,7 +214,7 @@ export const LongContent: GalleryStory = {
   },
 }
 
-/** The Figma types, at their Figma size. Avatar Group is left out: that component is not built yet. */
+/** The Figma types, at their Figma size. The Avatar Group type is tested in CompactAvatarGroup.stories.tsx. */
 export const TypeMatrix: GalleryStory = {
   name: 'Figma Matrix · types',
   tags: ['test-only', '!manifest'],

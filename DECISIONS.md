@@ -388,11 +388,12 @@ The agent answered the step 3 questions as product designer (25 Dec 2026).
 - **One `title`, not three texts:** Text Left, Center and Right fix the word order, which
   breaks in other languages, and cannot say "Report **#442** sent for review" as in the
   Blocks frames. `<strong>` marks the names.
-- **`avatar` and `icon` are open slots:** Avatar, Avatar Group and Key Icons are separate
-  Figma components that are not in code. Initials and photos work today, and an Avatar
-  component can go in the same place later. The background is `bg-soft-200`; Figma's colors
+- **`avatar` and `icon` are open slots:** Avatar and Key Icons are separate
+  Figma components. `<Avatar size={32}>` goes in the slot, and plain initials still work.
+  Key Icons is not in code. The background is `bg-soft-200`; Figma's colors
   belong to each sample person. Key Icons' nine colors become six meanings (`status`).
-- **The Avatar Group type is not built**, because it needs Avatar and Compact Avatar Group.
+- **The Avatar Group type** is a `CompactAvatarGroup` inside the row
+  (`src/components/Avatar/examples/SharedReport.tsx`).
 - **Time and file size:** Figma uses `text-soft-400`, about 2.5:1 on white. Code uses
   `text-sub-600`. The download icon is a control, so it uses `icon-sub-600` (3:1), and
   `icon-strong-950` on hover. Paperclip, speech bubble and filter icons keep `icon-soft-400`,
@@ -453,3 +454,38 @@ The agent answered the step 3 questions as product designer (25 Dec 2026).
 - **`F8`** reaches the messages, as in Radix UI, which the Figma overview names as the base.
 - **Known limit:** a modal `<dialog>` covers the messages, because browsers put it above the
   page. Use an `Alert` in the dialog.
+
+## Avatar (Figma: Avatar [1.1], Avatar Group [1.1], Compact Avatar Group [1.1])
+
+The agent answered the step 3 questions as product designer (25 Dec 2026).
+
+- **Observed in Figma:** 648 avatars, from 12 sample people, 9 sizes and 6 styles. The product
+  examples use 40 px in lists (8 of 8), and 48 or 64 px on profile cards. Statuses never
+  appear without an avatar.
+- **`name` is required:** it gives the initials, the text for screen readers, and something to
+  show when a picture is missing. The 12 people are samples, so their photos and drawings are
+  not in the package.
+- **Four picture styles become `src`:** Image, Solid BG, Memoji and Illustration differ only in
+  the picture. A transparent one shows `color` behind it. Text and Icon become `fallback`.
+- **The picture falls back by itself:** when it cannot load, the initials show. While it loads,
+  only the color shows, so initials do not flash before a photo.
+- **`color` keeps the Figma names** (gray, yellow, blue, sky, purple, red), although other
+  components use `appearance`: here the color has no meaning.
+- **One gray:** the gray person is `slate-200` behind pictures and `gray-200` behind initials.
+  Code uses `gray-200` for both.
+- **Statuses are props:** Top and Bottom Status are separate Figma sets, but only so that they can
+  be swapped. `company` takes a name and a logo, so the name cannot be forgotten.
+- **`add` and `remove` are pictures:** Figma has no hover, focus or press for them, and they are
+  8 to 24 px wide. The avatar goes inside a button instead.
+- **Color alone:** Online, Busy and Away are the same dot in different colors. The look follows
+  Figma. Screen readers hear the word, and the docs ask for it in the text too.
+- **"+9" is counted:** Edit Number and Show More become `max` and `total`, so the number is never
+  wrong and people are never left out without a sign.
+- **"+128" grows wider:** Figma only draws one digit, and three do not fit the small circles.
+- **No statuses in a group:** the next avatar covers the corner, and no Figma group has one.
+- **`CompactAvatarGroup` is its own component**, like CompactButton: it has other sizes, a
+  `visualStyle` and another place to use it. Default is `raised`, the name CompactButton uses for
+  a surface with a soft shadow. Its default size is 24, as in Activity Feed.
+- **The white icon** is about 1.2:1 on gray. It is a placeholder that says nothing by itself, so
+  it follows Figma, and the name is there for screen readers.
+- **Status shadow:** Figma has a raw 4 % shadow with no variable. Code mixes it from `static-black`.

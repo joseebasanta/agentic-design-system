@@ -24,6 +24,7 @@ import '../index.css'
 import * as AccordionStories from '../components/Accordion/Accordion.stories'
 import * as ActivityFeedStories from '../components/ActivityFeed/ActivityFeed.stories'
 import * as AlertStories from '../components/Alert/Alert.stories'
+import * as AvatarStories from '../components/Avatar/Avatar.stories'
 import * as ButtonStories from '../components/Button/Button.stories'
 import * as CheckboxStories from '../components/Checkbox/Checkbox.stories'
 import * as CompactButtonStories from '../components/CompactButton/CompactButton.stories'
@@ -40,6 +41,7 @@ import * as ToasterStories from '../components/Toaster/Toaster.stories'
 const accordion = composeStories(AccordionStories)
 const activityFeed = composeStories(ActivityFeedStories)
 const alert = composeStories(AlertStories)
+const avatar = composeStories(AvatarStories)
 const button = composeStories(ButtonStories)
 const checkbox = composeStories(CheckboxStories)
 const compactButton = composeStories(CompactButtonStories)
@@ -60,6 +62,10 @@ const cases = {
   'alert-small': alert.MatrixSmall,
   'alert-large': alert.MatrixLarge,
   'alert-themes': alert.ThemeSurfaces,
+  'avatar-sizes': avatar.SizeMatrix,
+  'avatar-statuses': avatar.StatusMatrix,
+  'avatar-groups': avatar.GroupMatrix,
+  'avatar-themes': avatar.ThemeSurfaces,
   'button-medium': button.MatrixMedium,
   'button-sizes': button.Sizes,
   'checkbox-states': checkbox.StateMatrix,

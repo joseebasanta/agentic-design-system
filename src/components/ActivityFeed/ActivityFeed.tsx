@@ -32,8 +32,8 @@ export interface ActivityFeedItemProps extends Omit<ComponentPropsWithRef<'li'>,
   /** The same moment for computers, in ISO 8601: "2026-03-21T03:12Z". */
   dateTime?: string
   /**
-   * The person who did it: one or two initials (`avatar="WC"`) or an `<img alt="">`. Decorative,
-   * because the title names them. Use `icon` when it was not a person.
+   * The person who did it: `<Avatar size={32} name="Wei Chen" />`, or one or two initials
+   * (`avatar="WC"`). Decorative, because the title names them. Use `icon` when it was not a person.
    */
   avatar?: ReactNode
   /** For a system, team or agent: `<Icon name="robot-2-line" />`. Decorative; the row sets its size. */
