@@ -283,15 +283,19 @@ export const PartsMatrix: GalleryStory = {
     </div>
   </div>,
   play: async ({ canvas, userEvent }) => {
-    const size = (id: string, index = 0) => {
-      const { width, height } = canvas.getByTestId(id).children[index].getBoundingClientRect()
-      return [Math.round(width), height]
-    }
-    // Figma: 103×28, 220×28, 360×36 and 171×28. The text engine may differ by a pixel or two.
-    for (const [id, width, height] of [['filters', 103, 28], ['files', 220, 28], ['comments', 360, 36], ['results', 171, 28]] as const) {
-      const [actual, tall] = size(id)
-      await expect(Math.abs(actual - width), `${id} is ${actual} wide`).toBeLessThanOrEqual(3)
-      await expect(tall).toBe(height)
+    // Text width depends on the machine's font rendering, so compare the space around it.
+    // Figma: 103 - 59, 220 - 150, 360 - 269 - 37 and 171 - 129 px, and the full heights.
+    for (const [id, text, space, height] of [
+      ['filters', '.ads-activity-feed-filter__label', 44, 28],
+      ['files', '.ads-activity-feed-file__text', 70, 28],
+      ['comments', '.ads-activity-feed-comment__text, .ads-link-button', 54, 36],
+      ['results', '.ads-activity-feed-status__text', 42, 28],
+    ] as const) {
+      const part = canvas.getByTestId(id).children[0]
+      const rect = part.getBoundingClientRect()
+      const words = [...part.querySelectorAll(text)].reduce((sum, element) => sum + element.getBoundingClientRect().width, 0)
+      await expect(rect.width - words, `${id}: space around the text`).toBeCloseTo(space, 1)
+      await expect(rect.height, `${id}: height`).toBe(height)
     }
     // Pointing at the text does nothing, because the bubble is not a button. Pointing at Reply does.
     const comment = canvas.getByTestId('comments').children[0] as HTMLElement
