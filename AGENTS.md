@@ -59,6 +59,13 @@ intended change and say so in the commit message.
 7. **Do not publish** to npm or write to Figma (Code Connect, variables) unless the
    owner asks.
 
+## Building a component
+
+Follow `.claude/skills/build-component/SKILL.md` (in Claude Code: `/build-component`).
+Define the component and get the owner's answers before writing code, then build, document
+and review it. The token audit runs only when the component needs a token that is missing
+or different in code.
+
 ## Component folder
 
 Start with `npm run new:component -- <Name> --category forms --figma 266:5251`. It
