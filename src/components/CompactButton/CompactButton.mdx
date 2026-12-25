@@ -1,0 +1,109 @@
+import { Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
+import * as CompactButtonStories from './CompactButton.stories'
+
+<Meta of={CompactButtonStories} name="Docs" />
+
+# CompactButton
+
+A very small icon-only button (24 or 20 px) that sits inside another component: close a tip, remove a file, open a section, step a number.
+
+## Import
+
+```tsx
+import { CompactButton, Icon } from '@joseebasanta/agentic-design-system'
+import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
+```
+
+## Use when
+
+- The action belongs to one small piece of content: a list row, card, field, popover or heading.
+- A 28 px `IconButton` does not fit.
+- The icon is familiar: close, more, add, remove, expand, previous, next.
+
+## Don't use when
+
+| Situation | Use instead |
+| --- | --- |
+| There is room for 28 px or more, or it is a main action on a touch screen | `IconButton` |
+| The icon needs explaining, or the action is important | `Button` with a label |
+| Going to another page or URL | `LinkButton href` |
+| Dismissing an `Alert` | `Alert onDismiss`, which adds its own close button |
+| The action takes time and needs a spinner | `IconButton loading` |
+
+## Do / Don't
+
+```tsx
+// Do: name the action and the item
+<CompactButton icon={<Icon name="close-line" />} aria-label="Remove brief.pdf" onClick={remove} />
+
+// Do: let the state attribute turn on the active look
+<CompactButton icon={<Icon name="arrow-down-s-line" />} aria-label="Payment details"
+  visualStyle="stroke" aria-expanded={open} onClick={toggle} />
+
+// Do: white icon on a surface that stays dark or colored
+<CompactButton appearance="inverse" icon={<Icon name="close-line" />} aria-label="Close announcement" />
+
+// Don't: the same name in every row
+<CompactButton icon={<Icon name="close-line" />} aria-label="Remove" />
+
+// Don't: name the picture instead of the action
+<CompactButton icon={<Icon name="more-2-line" />} aria-label="Three dots" />
+
+// Don't: delete something important straight away; open a confirmation first
+```
+
+## Props
+
+<Canvas of={CompactButtonStories.Playground} />
+<Controls of={CompactButtonStories.Playground} />
+
+- The active look has no prop. Set `aria-expanded` when the button opens something, or `aria-pressed` when it turns something on.
+- The button sets the icon size, so `<Icon size>` is not needed.
+- `className`, `style`, `ref` and native events go to the `<button>`.
+- In development the component warns (never throws) about a missing name or icon and about unsupported props.
+
+## Examples
+
+### Choose a style
+
+<Description of={CompactButtonStories.ChooseAStyle} />
+<Canvas of={CompactButtonStories.ChooseAStyle} />
+
+### Remove an item from a list
+
+<Description of={CompactButtonStories.ActOnOneItem} />
+<Canvas of={CompactButtonStories.ActOnOneItem} />
+
+### Open and close a section
+
+<Description of={CompactButtonStories.ExpandASection} />
+<Canvas of={CompactButtonStories.ExpandASection} />
+
+In the sidebar: [Step a number](?path=/story/components-compactbutton--step-a-value) shows how to reach a limit without losing keyboard focus.
+
+## Accessibility
+
+- `aria-label` is required. Keep it the same when the state changes; screen readers announce "expanded" or "pressed" themselves.
+- Both sizes have a click area of at least 24 × 24 px (WCAG 2.2 AA). Leave 4 px or more between medium buttons so the areas do not overlap.
+- `disabled` leaves the tab order. `aria-disabled` keeps focus and blocks the action; use it when pressing the button is what makes it unavailable.
+- When the action removes the button, move focus to the next sensible place.
+- Focus shows a 2 px outline. Icons keep at least 3:1 contrast in light and dark. Windows high contrast mode uses system colors.
+- Reduced motion turns off the color transition.
+
+## Figma
+
+Source: **Compact Button [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=189-3646) · [guidelines](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=2972-34752)
+
+| Figma property | Code |
+| --- | --- |
+| Style = Stroke / Ghost | `visualStyle` = `stroke` / `ghost` |
+| Style = White | `visualStyle="raised"` |
+| Style = Modifiable | `appearance="inverse"` |
+| Size = Large (24) / Medium (20) | `size` = `large` / `medium` |
+| Full Radius = On | `fullRadius` |
+| State = Active | `aria-expanded` or `aria-pressed` set to `true` |
+| State = Disabled | `disabled` or `aria-disabled` |
+| State = Hover | Native `:hover` |
+| Pick Icon | `icon` |
+
+Differences from Figma (reasons in `DECISIONS.md`): the default style is ghost, not Stroke; White and Modifiable have new names; a focus outline was added; medium has a larger click area; disabled inverse icons are dimmer.

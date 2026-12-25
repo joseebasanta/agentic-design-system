@@ -291,3 +291,42 @@ showed as raw `|` text. `.storybook/main.ts` now passes `remark-gfm` to
   `SaveSettingsForm` from the package; `components.full.json` now has their source and
   the right import. Storybook's own `components.json` and the MCP server still list that
   import, so the story text says the file is not a package export.
+
+## CompactButton (Figma: Compact Button [1.1])
+
+The owner asked for best-practice answers to the step 3 questions (25 Dec 2026).
+
+- **Observed in Figma:** 64 variants: four styles, four states, two sizes and Full
+  Radius on or off. The component description is empty; the guidelines say it is for
+  "when space is limited". The file has 348 instances outside other instances: 264
+  Ghost, 40 White, 41 Stroke and 3 Modifiable. The most common icons are close (94),
+  more (82) and arrow right (56).
+- **Separate component:** IconButton stops at 28 px and has an action meaning
+  (`primary`, `error`) and `loading`. CompactButton has none of these, so sharing one
+  component would leave many unsupported combinations.
+- **Default style:** `ghost`, because three out of four instances use it. Figma's
+  default is Stroke.
+- **White → `raised`:** the surface is dark in dark mode, and the conventions avoid
+  color names. It differs from Stroke only by having no border.
+- **Modifiable → `appearance="inverse"`:** two of the three instances are a white icon
+  on a blue card, and LinkButton maps Modifiable the same way. Inverse has one style.
+- **Red delete icon (open):** the third Modifiable instance is a red delete icon in the
+  error state of File Upload Cards. It is not built: one use does not justify an
+  `appearance="error"` yet. Decide when File Upload is built.
+- **Active → `aria-expanded` or `aria-pressed`:** the instances with this state are
+  open sections, and the prototype never reaches it by pressing. There is no `active`
+  prop, so the look cannot appear without the state that screen readers announce.
+- **Click area:** Medium is 20 px, below the 24 px minimum of WCAG 2.2 (2.5.8). An
+  invisible area extends it to 24 px; the look stays 20 px.
+- **Focus:** Figma has no Focus variant. Code uses a solid 2 px outline with a 2 px gap,
+  as Checkbox and FancyButton do.
+- **Disabled inverse:** Figma uses `icon-disabled-300`, which is light gray in light mode
+  and looks almost enabled on a dark surface. Code uses `alpha-white-alpha-24`.
+- **Active inverse border:** Figma binds the `neutral/slate/0` primitive. Code uses
+  `static-white`, the same value with a role.
+- **`aria-disabled`:** blocks the action but keeps focus, for steppers. Figma's Counter
+  Input uses this button at its limits, where `disabled` would drop focus.
+- **Icon size:** the button sets it (20 or 18 px), because `Icon` has no 18 px size.
+- **Not built:** loading and links. Neither exists in Figma.
+- **Hover on gray:** Hover uses `bg-weak-50`, as in Figma, so on a `weak-50` surface only
+  the icon color changes.

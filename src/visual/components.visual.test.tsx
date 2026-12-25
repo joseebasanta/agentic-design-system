@@ -24,6 +24,7 @@ import '../index.css'
 import * as AlertStories from '../components/Alert/Alert.stories'
 import * as ButtonStories from '../components/Button/Button.stories'
 import * as CheckboxStories from '../components/Checkbox/Checkbox.stories'
+import * as CompactButtonStories from '../components/CompactButton/CompactButton.stories'
 import * as DividerStories from '../components/Divider/Divider.stories'
 import * as FancyButtonStories from '../components/FancyButton/FancyButton.stories'
 import * as LinkButtonStories from '../components/LinkButton/LinkButton.stories'
@@ -36,6 +37,7 @@ import * as TextInputStories from '../components/TextInput/TextInput.stories'
 const alert = composeStories(AlertStories)
 const button = composeStories(ButtonStories)
 const checkbox = composeStories(CheckboxStories)
+const compactButton = composeStories(CompactButtonStories)
 const divider = composeStories(DividerStories)
 const fancyButton = composeStories(FancyButtonStories)
 const linkButton = composeStories(LinkButtonStories)
@@ -51,6 +53,8 @@ const cases = {
   'button-sizes': button.Sizes,
   'checkbox-states': checkbox.StateMatrix,
   'checkbox-themes': checkbox.ThemeSurfaces,
+  'compact-button-states': compactButton.StateMatrix,
+  'compact-button-themes': compactButton.ThemeSurfaces,
   'divider-variants': divider.Variants,
   'fancy-button-states': fancyButton.StateMatrix,
   'fancy-button-themes': fancyButton.ThemeSurfaces,

@@ -12,6 +12,7 @@ Pick the component from what the control does, not how it should look. The eleme
 | Do that main thing with the raised gradient look, when the design shows it | `FancyButton` | same behavior as `Button`; `appearance`, no `visualStyle` |
 | Do a supporting action next to the main one ("Cancel", "Back") | `Button` | `appearance="neutral"`, `visualStyle="stroke"` |
 | Do an action shown only as an icon ("Copy link", "Close") | `IconButton` | required `aria-label`, `icon` |
+| Do that icon-only action inside a row, card or field where 28 px does not fit | `CompactButton` | required `aria-label`, `icon`; `aria-expanded` when it opens something |
 | Go somewhere ("Compare plans", "Forgot password?") | `LinkButton` | `href` (rendered through `AdsProvider linkComponent` for client routing) |
 | Do a small inline action inside content ("Resend link", "Show details") | `LinkButton` | `onClick`, no `href` |
 | Sign in or sign up with Google, Apple, GitHub… | `ProviderAuthButton` | `provider`, `children`, `onClick` or `href` |

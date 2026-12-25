@@ -1,0 +1,132 @@
+.ads-compact-button {
+  --ads-compact-button-size: 24px;
+  --ads-compact-button-icon-size: 20px;
+  --ads-compact-button-bg: transparent;
+  --ads-compact-button-ink: var(--ads-color-icon-sub-600);
+  --ads-compact-button-hover-bg: var(--ads-color-bg-weak-50);
+  --ads-compact-button-hover-ink: var(--ads-color-icon-strong-950);
+  --ads-compact-button-active-bg: var(--ads-color-bg-surface-800);
+  --ads-compact-button-active-ink: var(--ads-color-icon-white-0);
+  --ads-compact-button-disabled-ink: var(--ads-color-icon-disabled-300);
+  --ads-compact-button-outline: var(--ads-color-stroke-strong-950);
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  inline-size: var(--ads-compact-button-size);
+  block-size: var(--ads-compact-button-size);
+  padding: 0;
+  /* Always present, so the size never changes and forced colors shows an edge. */
+  border: 1px solid var(--ads-compact-button-border, transparent);
+  border-radius: var(--ads-radius-6);
+  background-color: var(--ads-compact-button-bg);
+  color: var(--ads-compact-button-ink);
+  box-shadow: var(--ads-compact-button-shadow, none);
+  cursor: pointer;
+  transition-property: background-color, border-color, color, box-shadow;
+  transition-duration: var(--ads-motion-duration-fast);
+  transition-timing-function: var(--ads-motion-easing-ease-out);
+}
+
+.ads-compact-button--stroke {
+  --ads-compact-button-bg: var(--ads-color-bg-white-0);
+  --ads-compact-button-border: var(--ads-color-stroke-soft-200);
+  --ads-compact-button-shadow: var(--ads-shadow-regular-shadow-x-small);
+}
+
+.ads-compact-button--raised {
+  --ads-compact-button-bg: var(--ads-color-bg-white-0);
+  --ads-compact-button-shadow: var(--ads-shadow-regular-shadow-x-small);
+}
+
+/* Static white and white alphas: the surface below does not follow the color mode. */
+.ads-compact-button--inverse {
+  --ads-compact-button-ink: var(--ads-color-static-static-white);
+  --ads-compact-button-hover-bg: var(--ads-color-alpha-white-alpha-16);
+  --ads-compact-button-hover-ink: var(--ads-color-static-static-white);
+  --ads-compact-button-active-bg: var(--ads-color-alpha-white-alpha-16);
+  --ads-compact-button-active-ink: var(--ads-color-static-static-white);
+  --ads-compact-button-active-border: var(--ads-color-static-static-white);
+  --ads-compact-button-disabled-ink: var(--ads-color-alpha-white-alpha-24);
+  --ads-compact-button-outline: var(--ads-color-static-static-white);
+}
+
+.ads-compact-button--medium {
+  --ads-compact-button-size: 20px;
+  --ads-compact-button-icon-size: 18px;
+}
+
+/* 20 px is below the 24 px WCAG 2.2 target minimum: extend the click area, not the look.
+ * 2 px on each side, plus the 1 px border that the padding box excludes. */
+.ads-compact-button--medium::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+}
+
+.ads-compact-button--full-radius { border-radius: var(--ads-radius-full); }
+
+.ads-compact-button__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--ads-compact-button-icon-size);
+  block-size: var(--ads-compact-button-icon-size);
+  pointer-events: none;
+}
+
+/* Icon writes its size inline. Overriding it means the caller never has to match 20 or 18. */
+.ads-compact-button__icon > * {
+  inline-size: 100% !important;
+  block-size: 100% !important;
+}
+
+.ads-compact-button:hover {
+  border-color: transparent;
+  background-color: var(--ads-compact-button-hover-bg);
+  color: var(--ads-compact-button-hover-ink);
+  box-shadow: none;
+}
+
+.ads-compact-button[aria-expanded='true'],
+.ads-compact-button[aria-pressed='true'] {
+  border-color: var(--ads-compact-button-active-border, transparent);
+  background-color: var(--ads-compact-button-active-bg);
+  color: var(--ads-compact-button-active-ink);
+  box-shadow: none;
+}
+
+/* Figma has no Focus variant. */
+.ads-compact-button:focus-visible {
+  outline: 2px solid var(--ads-compact-button-outline);
+  outline-offset: 2px;
+}
+
+.ads-compact-button.ads-compact-button:disabled,
+.ads-compact-button.ads-compact-button[aria-disabled='true'] {
+  border-color: transparent;
+  background-color: transparent;
+  color: var(--ads-compact-button-disabled-ink);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ads-compact-button { transition: none; }
+}
+
+/* Icons are masks painted with background-color, which forced colors would hide. */
+@media (forced-colors: active) {
+  .ads-compact-button .ads-icon { background-color: ButtonText; }
+  .ads-compact-button[aria-expanded='true'],
+  .ads-compact-button[aria-pressed='true'] { background-color: Highlight; }
+  .ads-compact-button[aria-expanded='true'] .ads-icon,
+  .ads-compact-button[aria-pressed='true'] .ads-icon { background-color: HighlightText; }
+  .ads-compact-button.ads-compact-button:disabled,
+  .ads-compact-button.ads-compact-button[aria-disabled='true'] { background-color: ButtonFace; }
+  .ads-compact-button:disabled .ads-icon,
+  .ads-compact-button.ads-compact-button[aria-disabled='true'] .ads-icon { background-color: GrayText; }
+  .ads-compact-button:focus-visible { outline-color: Highlight; }
+}
