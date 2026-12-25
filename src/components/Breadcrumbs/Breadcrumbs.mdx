@@ -1,0 +1,100 @@
+import { Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
+import * as BreadcrumbsStories from './Breadcrumbs.stories'
+
+<Meta of={BreadcrumbsStories} name="Docs" />
+
+# Breadcrumbs
+
+The path from the top of the product to the current page, with a link to every level above it. It shows people where they are and lets them go up.
+
+## Import
+
+```tsx
+import { BreadcrumbItem, Breadcrumbs } from '@joseebasanta/agentic-design-system'
+import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
+```
+
+## Use when
+
+- Pages are two or more levels deep: a setting inside a section, an article inside a blog, a file inside folders.
+- People often arrive in the middle, from a search or a shared link.
+
+## Don't use when
+
+| Situation | Use instead |
+| --- | --- |
+| The page is at the top level | The page title alone |
+| The steps of a form or checkout | A heading such as "Step 2 of 4" |
+| The pages someone visited before | The browser's back button |
+| One link back to a list | `LinkButton` with `href` |
+
+## Do / Don't
+
+```tsx
+// Do: link every level except the current page
+<Breadcrumbs>
+  <BreadcrumbItem href="/settings">Settings</BreadcrumbItem>
+  <BreadcrumbItem>Notifications</BreadcrumbItem>
+</Breadcrumbs>
+
+// Do: keep the name when only the icon shows
+<BreadcrumbItem href="/" leadingIcon={<Icon name="home-smile-2-line" size={20} />} iconOnly>Home</BreadcrumbItem>
+
+// Don't: replace a name with dots. It hides where people are, and long paths already wrap.
+<BreadcrumbItem>…</BreadcrumbItem>
+
+// Don't: link the current page to itself
+<BreadcrumbItem href="/settings/notifications">Notifications</BreadcrumbItem>
+```
+
+## Props
+
+<Canvas of={BreadcrumbsStories.Playground} />
+<Controls of={BreadcrumbsStories.Playground} />
+
+- `BreadcrumbItem` has its own page with its props.
+- A level with `href` is a link. The last level without `href` is the current page.
+- A level in the middle without `href` is plain text. Use it for a group that has no page.
+- Set `linkComponent` on `AdsProvider` to use your app's router.
+- `className`, `style` and native attributes go to the root `<nav>`.
+
+## Examples
+
+### Show where an article is
+
+<Description of={BreadcrumbsStories.AboveTitle} />
+<Canvas of={BreadcrumbsStories.AboveTitle} />
+
+### Match the icons of the menu
+
+<Description of={BreadcrumbsStories.WithIcons} />
+<Canvas of={BreadcrumbsStories.WithIcons} />
+
+### Show the path to a folder
+
+<Description of={BreadcrumbsStories.FromData} />
+<Canvas of={BreadcrumbsStories.FromData} />
+
+## Accessibility
+
+- It is a navigation landmark named "Breadcrumbs" with an ordered list. Translate the name with `aria-label`, and give each one its own name when a page has two.
+- The current page has `aria-current="page"` and is not in the tab order.
+- Dividers and icons are hidden from screen readers.
+- Every link is at least 24 px high and wide, and has a focus outline.
+- Long paths wrap, so nothing is cut off on a small screen or with larger text.
+
+## Figma
+
+Source: **Breadcrumbs Group [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=447-8832), **Breadcrumb Items [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=447-8767)
+
+| Figma property | Code |
+| --- | --- |
+| Divider = Arrow / Slash / Dot | `divider` = `arrow` / `slash` / `dot` |
+| Quantity = 03 / 04 / 05 | The number of `BreadcrumbItem`s, with no limit |
+| Item: Edit Text | `children` |
+| Item: Icon, Pick Icon | `leadingIcon` |
+| Item: Text = Off | `iconOnly` |
+| Item: State = Active | The last item without `href` |
+| Item: State = Hover | Built in |
+
+Differences from Figma (reasons in `DECISIONS.md`): a keyboard focus outline was added, long paths wrap, and the arrows point the other way in right-to-left languages.

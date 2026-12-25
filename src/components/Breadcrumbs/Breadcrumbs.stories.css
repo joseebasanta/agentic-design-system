@@ -1,0 +1,4 @@
+.breadcrumbs-story-stack { display: grid; gap: 24px; justify-items: start; }
+.breadcrumbs-story-items { display: grid; grid-template-columns: repeat(3, max-content); gap: 24px 40px; align-items: center; }
+.breadcrumbs-story-themes { display: grid; grid-template-columns: repeat(2, 460px); }
+.breadcrumbs-story-theme { display: grid; gap: 20px; padding: 24px; background: var(--ads-color-bg-white-0); }

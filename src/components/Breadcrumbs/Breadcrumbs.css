@@ -1,0 +1,98 @@
+/* Tokens only (var(--ads-*)); text styles come from ads-type-* classes. */
+.ads-breadcrumbs { min-inline-size: 0; }
+
+.ads-breadcrumbs__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ads-spacing-4) var(--ads-spacing-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ads-breadcrumbs__level {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ads-spacing-6);
+  min-inline-size: 0;
+  margin: 0;
+}
+
+/* Decorative, so the Figma color can stay light. */
+.ads-breadcrumbs__divider {
+  flex: none;
+  inline-size: 20px;
+  block-size: 20px;
+  color: var(--ads-color-icon-disabled-300);
+  text-align: center;
+  user-select: none;
+}
+
+/* Not :dir(rtl): the build turns it into a list of languages, which misses a plain dir attribute. */
+[dir='rtl'] .ads-breadcrumbs__divider .ads-icon { transform: scaleX(-1); }
+
+/* The padding makes a 24 px target; the margin takes it back, so the row stays 20 px as in Figma.
+ * Text has none at the sides, so a long name never sticks out of a narrow screen. */
+.ads-breadcrumb-item {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--ads-spacing-6);
+  min-inline-size: 24px;
+  margin-block: calc(-1 * var(--ads-spacing-2));
+  padding-block: var(--ads-spacing-2);
+  border-radius: var(--ads-radius-4);
+  color: var(--ads-color-text-sub-600);
+  text-decoration: none;
+  transition: color var(--ads-motion-duration-fast) var(--ads-motion-easing-ease-out);
+}
+
+.ads-breadcrumb-item[aria-current],
+.ads-breadcrumb-item[href]:hover,
+.ads-breadcrumb-item[href]:focus-visible { color: var(--ads-color-text-strong-950); }
+
+.ads-breadcrumb-item[href]:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+.ads-breadcrumb-item__icon {
+  display: inline-flex;
+  flex: none;
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+.ads-breadcrumb-item__label {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.ads-breadcrumb-item[href]:hover .ads-breadcrumb-item__label { text-decoration-line: underline; }
+
+.ads-breadcrumb-item--icon-only {
+  position: relative;
+  margin-inline: calc(-1 * var(--ads-spacing-2));
+  padding-inline: var(--ads-spacing-2);
+}
+
+.ads-breadcrumb-item__visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ads-breadcrumb-item { transition: none; }
+}
+
+@media (forced-colors: active) {
+  .ads-breadcrumbs__divider .ads-icon { background-color: CanvasText; }
+  .ads-breadcrumb-item .ads-icon { background-color: CanvasText; }
+  .ads-breadcrumb-item[href] .ads-icon { background-color: LinkText; }
+  .ads-breadcrumb-item[href]:focus-visible { outline-color: Highlight; }
+}

@@ -180,6 +180,7 @@ const companions = {
   ActivityFeed: ['item', 'file', 'comment', 'status', 'filter'].map((part) => `components-activityfeed${part}`),
   Avatar: ['components-avatargroup', 'components-compactavatargroup'],
   Badge: ['components-statusbadge'],
+  Breadcrumbs: ['components-breadcrumbitem'],
 }
 
 const componentPages = [
@@ -198,6 +199,7 @@ const componentPages = [
   ['Avatar', 'src/components/Avatar/Avatar.mdx', 'components-avatar'],
   ['Badge', 'src/components/Badge/Badge.mdx', 'components-badge'],
   ['Banner', 'src/components/Banner/Banner.mdx', 'components-banner'],
+  ['Breadcrumbs', 'src/components/Breadcrumbs/Breadcrumbs.mdx', 'components-breadcrumbs'],
 ]
 
 function firstParagraph(mdx) {

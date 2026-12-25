@@ -552,3 +552,25 @@ The agent answered the step 3 questions as product designer (25 Dec 2026).
 - **Narrow screens:** Figma only draws 868 and 1440 px. The side space goes from 48 to 16 px, the
   text wraps, the action moves below it and the close button stays on the first line.
 - **Not sticky, one at a time:** where a banner sits belongs to the page layout.
+
+## Breadcrumbs (Figma: Breadcrumbs Group [1.1], Breadcrumb Items [1.1])
+
+The agent answered the step 3 questions as product designer (25 Dec 2026).
+
+- **Observed in Figma:** 9 groups (3 dividers, 3 to 5 levels) and 9 items (3 states; text, icon or
+  both). All 9 real uses are Arrow with 3 levels, and the example ones sit above a page title.
+- **Two components,** like Accordion: `Breadcrumbs` adds the list and dividers, `BreadcrumbItem` is
+  one level. Items can come from data or be wrapped by a product component.
+- **No `active` prop:** `href` decides, as everywhere in this system. The last item without `href`
+  is the current page. A last item with `href` is a link to the parent, not the current page.
+- **No `quantity` prop:** it is the number of items. Figma stops at 5; code has no limit.
+- **`iconOnly` keeps the text as the name,** as in ProviderAuthButton. Figma allows a path of only
+  icons; the docs suggest it for home, because the other icons are hard to guess.
+- **Long paths wrap.** One Figma example ends in "…", which hides the page people are on. There is
+  no collapsed middle either: Figma does not draw one, and this system has no menu yet.
+- **24 px targets:** the row stays 20 px as in Figma and the padding overlaps the space around it.
+- **Focus outline added:** Figma has no focus state. Same outline as LinkButton.
+- **Hover** fades in 200 ms ease-out, as in the Figma prototype.
+- **Dividers** keep the light Figma color (1.5:1). They are decorative and hidden from screen readers.
+- **The Blocks frames** show other looks (12 px text, pills, a gray bar, a dropdown). They are not
+  made with these components, so they are not part of this one.
