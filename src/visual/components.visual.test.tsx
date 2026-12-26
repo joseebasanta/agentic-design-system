@@ -32,6 +32,7 @@ import * as BreadcrumbsStories from '../components/Breadcrumbs/Breadcrumbs.stori
 import * as ButtonGroupItemStories from '../components/ButtonGroup/ButtonGroupItem.stories'
 import * as ButtonGroupStories from '../components/ButtonGroup/ButtonGroup.stories'
 import * as ButtonStories from '../components/Button/Button.stories'
+import * as CheckboxCardStories from '../components/Checkbox/CheckboxCard.stories'
 import * as CheckboxStories from '../components/Checkbox/Checkbox.stories'
 import * as CompactButtonStories from '../components/CompactButton/CompactButton.stories'
 import * as DividerStories from '../components/Divider/Divider.stories'
@@ -54,6 +55,7 @@ const breadcrumbs = composeStories(BreadcrumbsStories)
 const buttonGroup = composeStories(ButtonGroupStories)
 const buttonGroupItem = composeStories(ButtonGroupItemStories)
 const button = composeStories(ButtonStories)
+const checkboxCard = composeStories(CheckboxCardStories)
 const checkbox = composeStories(CheckboxStories)
 const compactButton = composeStories(CompactButtonStories)
 const divider = composeStories(DividerStories)
@@ -95,6 +97,9 @@ const cases = {
   'button-group-themes': buttonGroup.ThemeSurfaces,
   'button-medium': button.MatrixMedium,
   'button-sizes': button.Sizes,
+  'checkbox-card-states': checkboxCard.StateMatrix,
+  'checkbox-card-themes': checkboxCard.ThemeSurfaces,
+  'checkbox-labels': checkbox.LabelMatrix,
   'checkbox-states': checkbox.StateMatrix,
   'checkbox-themes': checkbox.ThemeSurfaces,
   'compact-button-states': compactButton.StateMatrix,

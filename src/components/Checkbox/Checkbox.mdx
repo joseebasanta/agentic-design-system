@@ -10,7 +10,7 @@ A native checkbox with a visible label, for an independent yes/no choice or one 
 ## Import
 
 ```tsx
-import { Checkbox } from '@joseebasanta/agentic-design-system'
+import { Checkbox, CheckboxCard } from '@joseebasanta/agentic-design-system'
 import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
 ```
 
@@ -18,6 +18,7 @@ import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
 
 - A setting or consent that is on or off: "Remember me", "Email me about updates".
 - Choosing any number of options from a list; group them in a `<fieldset>` with a `<legend>`.
+- Options that need a picture or a sentence each: `CheckboxCard`, below.
 - A parent "select all" over a list (`indeterminate` while some are selected).
 
 ## Don't use when
@@ -38,11 +39,17 @@ import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
 // Do: uncontrolled in a form
 <Checkbox label="Remember me" name="remember" defaultChecked />
 
+// Do: the box on the right, in a list where every row has it there
+<Checkbox label="Weekly summary" controlPosition="end" />
+
 // Don't: checked without onChange (it cannot change)
 <Checkbox label="Remember me" checked />
 
 // Don't: a checkbox that acts like a button
 <Checkbox label="Delete" onChange={deleteItem} />
+
+// Don't: a link inside a card, because the whole card is the checkbox
+<CheckboxCard label="Backups" description={<a href="/backups">Learn more</a>} />
 ```
 
 ## Props
@@ -52,8 +59,11 @@ import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
 
 - `label` is required and becomes the accessible name; the whole row is the `<label>`, so clicking the text toggles the box.
 - `description` is linked with `aria-describedby` and makes the label medium weight, as in Figma.
+- `badge` takes a `Badge`. It is read with the label, and turns gray when the checkbox is disabled.
+- `actions` is for one `LinkButton size="small"` under the text. It sits outside the `<label>`, so clicking it does not toggle the box.
+- `controlPosition="end"` puts the box at the far side of the container. Use the same side for the whole list.
 - `indeterminate` sets the DOM property (announced as "mixed"). A click still toggles `checked`; update both in `onChange`.
-- Native input attributes, events and `ref` go to the `<input type="checkbox">`. `className` and `style` go to the root `<label>`.
+- Native input attributes, events and `ref` go to the `<input type="checkbox">`. `className` and `style` go to the root element: the `<label>`, or a `<div>` around it when there are `actions`.
 
 ## Examples
 
@@ -67,16 +77,42 @@ import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
 <Description of={CheckboxStories.SelectAll} />
 <Canvas of={CheckboxStories.SelectAll} />
 
+### Settings with a badge and links
+
+<Description of={CheckboxStories.Settings} />
+<Canvas of={CheckboxStories.Settings} />
+
+## CheckboxCard
+
+A checkbox as a card, with its own page of examples and props. Use it for up to about six options
+that people compare: add-ons, people, accounts. For a long list, or a single consent, use `Checkbox`.
+
+```tsx
+<fieldset>
+  <legend>Add-ons</legend>
+  <CheckboxCard name="add-ons" value="backups" label="Daily backups" sublabel="$5 / month"
+    description="Restore any day of the last month."
+    badge={<Badge size="small" color="blue">Popular</Badge>} leadingIcon={<Icon name="shield-check-line" />} />
+  <CheckboxCard name="add-ons" value="support" label="Priority support" sublabel="$12 / month"
+    description="Get an answer within two hours." leadingIcon={<Icon name="headphone-line" />} />
+</fieldset>
+```
+
+- `leadingIcon` draws an icon in a circle. `media` takes a picture instead, such as `<Avatar size={40} />` or a logo up to 40 px. Both are hidden from screen readers, so the label must say everything.
+- It fills its container, and the whole card toggles it. It has no `actions`, `indeterminate` or `controlPosition`.
+
 ## Accessibility
 
 - It is a native checkbox: Space toggles it, forms submit it, and screen readers announce checked, not checked or mixed.
 - The 20 px control and the label together form the click target.
 - Keyboard focus shows a 2 px outline with 2 px offset (added; Figma's focus state only changes the ring color).
+- On a card the outline goes around the whole card.
+- In high-contrast mode the card, its icon and the box keep a visible outline.
 - Disabled checkboxes leave the tab order; explain why nearby.
 
 ## Figma
 
-Source: **Checkbox [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=227-2002) · **Checkbox Label [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=231-4897)
+Source: **Checkbox [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=227-2002) · **Checkbox Label [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=231-4897) · **Checkbox Card [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=261-3896)
 
 | Figma property | Code |
 | --- | --- |
@@ -85,5 +121,11 @@ Source: **Checkbox [1.1]** · [component](https://www.figma.com/design/jc3iyvFl4
 | State = Hover / Focus | Native `:hover` / `:focus-visible` |
 | State = Disabled | `disabled` |
 | Label / Sublabel / Description | `label` / `sublabel` / `description` |
+| Badge | `badge` |
+| Link Button | `actions` |
+| Flip = On | `controlPosition="end"` |
+| Card: Type = Left Icon | `leadingIcon` |
+| Card: Type = Avatar, Card Provider, Brand or Company | `media` |
+| Card: State = Active | `checked` |
 
-Differences from Figma (reasons in `DECISIONS.md`): the box is drawn with tokens so it follows color mode and brand; check and minus glyphs are the exact Figma paths; a focus outline was added; Badge, Link Button and Flip from Checkbox Label are not built (compose them next to the checkbox).
+Differences from Figma (reasons in `DECISIONS.md`): the box is drawn with tokens so it follows color mode and brand; check and minus glyphs are the exact Figma paths; a focus outline was added, also around the card, which has no focus state in Figma; a disabled card can be unchecked, while Figma only shows it checked; a checked card keeps its look on hover.

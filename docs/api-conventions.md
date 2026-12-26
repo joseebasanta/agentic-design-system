@@ -8,7 +8,7 @@ coding agent that knows one component can predict the others.
 | Concept | Prop | Never |
 | --- | --- | --- |
 | Visible label | `children` (a string for buttons and links) | `label`, `text`, `title` (exceptions below) |
-| Form control label | `label` on `TextInput` and `Checkbox`, because an input has no content | `children`, `placeholder` as the only label |
+| Form control label | `label` on `TextInput`, `Checkbox` and `CheckboxCard`, because an input has no content | `children`, `placeholder` as the only label |
 | Message | `children` on `Alert` and `Banner`, with an optional `title` | `message`, `text` |
 | Floating message | `toast(message, options)` and `notify(title, options)`, with `Toaster` once at the app root. Options use the `Alert` names, plus `description`, `duration` and `id` | `showToast`, `toast.success`, `<Toast>` |
 | Section that opens | `title` and `children` on `AccordionItem` | `heading`, `summary`, `content` |
@@ -24,7 +24,7 @@ coding agent that knows one component can predict the others.
 | Controls placed inside a message or row | `actions` | `action`, `buttons`, `menu` |
 | Open state of a section | `defaultOpen`, or `open` + `onOpenChange` | `isOpen`, `expanded`, `onToggle` |
 | Field error | `error` (a string that says how to fix the value; sets `aria-invalid`) | `invalid`, `errorMessage`, `status` |
-| Helper text | `hint` (fields), `description` (Checkbox), `sublabel` (short muted text after a label) | `helperText`, `caption` |
+| Helper text | `hint` (fields), `description` (Checkbox, CheckboxCard), `sublabel` (short muted text after a label) | `helperText`, `caption` |
 | Dismiss | `onDismiss` + `dismissLabel` | `onClose`, `closable` |
 | Action | `onClick` | `onAction`, `onPress`, `onSelect` |
 | Navigation | `href` | `to`, `url`, `behavior="navigation"` |
@@ -48,7 +48,7 @@ A component that can navigate or act infers its element:
 - `href` present → `<a>` (or the `linkComponent` from `AdsProvider`, e.g. a router link).
 - `href` absent → `<button type="button">` that requires `onClick`.
 
-Form controls (`TextInput`, `Checkbox`) always render their native input.
+Form controls (`TextInput`, `Checkbox`, `CheckboxCard`) always render their native input.
 Native attributes, events and `ref` go to that input; `className` and `style`
 go to the root wrapper, which holds the label and messages.
 

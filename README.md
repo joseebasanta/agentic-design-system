@@ -61,6 +61,7 @@ React 19 is a peer dependency. Icons load as one lazy chunk the first time an `I
 | `ProviderAuthButton` | “Continue with Google/Apple/GitHub…” sign-in and sign-up entry | **Components → ProviderAuthButton** |
 | `TextInput` | A labeled single-line field with hint and validation error | **Components → TextInput** |
 | `Checkbox` | An independent on/off choice, or a “select all” parent (`indeterminate`) | **Components → Checkbox** |
+| `CheckboxCard` | A few options to compare, each with a picture or a sentence | **Components → CheckboxCard** |
 | `Divider` | A rule, “or” between alternatives, or a short section label | **Components → Divider** |
 | `Alert` | An inline error, warning, success, information or feature message | **Components → Alert** |
 | `Accordion` / `AccordionItem` | Titled sections that open and close: FAQs, product details, long settings | **Components → Accordion** |

@@ -2,3 +2,13 @@
 .checkbox-story-matrix { display: grid; grid-template-columns: repeat(4, auto); justify-items: start; gap: 16px 32px; padding: 4px; }
 .checkbox-story-theme { display: grid; gap: 12px; padding: 16px; background: var(--ads-color-bg-white-0); color: var(--ads-color-text-strong-950); }
 .checkbox-story-row { display: flex; flex-wrap: wrap; gap: 16px; }
+.checkbox-story-card { inline-size: min(100%, 22.5rem); }
+.checkbox-story-cards { display: grid; grid-template-columns: repeat(3, 360px); align-items: start; gap: 16px 24px; padding: 4px; }
+.checkbox-story-narrow { inline-size: 240px; }
+.checkbox-story-theme--card { inline-size: 300px; box-sizing: border-box; }
+.checkbox-story-fieldset { display: grid; gap: 12px; max-inline-size: 24rem; margin: 0; padding: 0; border: 0; }
+.checkbox-story-fieldset legend { margin-block-end: 12px; }
+.checkbox-story-labels { display: grid; grid-template-columns: repeat(2, 300px); gap: 24px 56px; padding: 4px; }
+/* Only for screenshots: the test browser's own pointer must not hover a card. */
+.checkbox-story-cards,
+.checkbox-story-theme--card { pointer-events: none; }

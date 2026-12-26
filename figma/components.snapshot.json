@@ -354,6 +354,56 @@
         }
       }
     },
+    "CheckboxCard": {
+      "node": "261:3896",
+      "name": "Checkbox Card [1.1]",
+      "properties": {
+        "✏️ Edit Description": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Label": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Sublabel": {
+          "type": "TEXT"
+        },
+        "🎖️ Badge": {
+          "type": "BOOLEAN"
+        },
+        "🎗️ Pick Brand": {
+          "type": "INSTANCE_SWAP"
+        },
+        "🏢 Pick Company": {
+          "type": "INSTANCE_SWAP"
+        },
+        "💬 Sublabel": {
+          "type": "BOOLEAN"
+        },
+        "💳 Pick Provider": {
+          "type": "INSTANCE_SWAP"
+        },
+        "📌 State": {
+          "type": "VARIANT",
+          "options": [
+            "Active",
+            "Default",
+            "Disabled",
+            "Hover"
+          ]
+        },
+        "🧩 Type": {
+          "type": "VARIANT",
+          "options": [
+            "⬅️ Left Icon",
+            "🎗️ Brand",
+            "🏢 Company",
+            "👨🏻 Avatar",
+            "💳 Card Provider",
+            "📂 Basic"
+          ]
+        }
+      }
+    },
     "Divider": {
       "node": "414:4401",
       "name": "Content Divider [1.1]",
