@@ -1038,6 +1038,86 @@
           ]
         }
       }
+    },
+    "ButtonGroup": {
+      "node": "493:8644",
+      "name": "Button Group [1.1]",
+      "properties": {
+        "✌️ Quantity": {
+          "type": "VARIANT",
+          "options": [
+            "02",
+            "03",
+            "04",
+            "05",
+            "06"
+          ]
+        },
+        "📏 Size": {
+          "type": "VARIANT",
+          "options": [
+            "2X-Small (24)",
+            "Small (36)",
+            "X-Small (32)"
+          ]
+        }
+      }
+    },
+    "ButtonGroupItem": {
+      "node": "226:4669",
+      "name": "Button Group Items [1.1]",
+      "properties": {
+        "✏️ Edit Text": {
+          "type": "TEXT"
+        },
+        "⬅️ Left Icon": {
+          "type": "VARIANT",
+          "options": [
+            "Off",
+            "On"
+          ]
+        },
+        "⬅️ Pick Left": {
+          "type": "INSTANCE_SWAP"
+        },
+        "➡️ Pick Right": {
+          "type": "INSTANCE_SWAP"
+        },
+        "➡️ Right Icon": {
+          "type": "VARIANT",
+          "options": [
+            "Off",
+            "On"
+          ]
+        },
+        "💠 Pick Icon": {
+          "type": "INSTANCE_SWAP"
+        },
+        "📌 State": {
+          "type": "VARIANT",
+          "options": [
+            "Active",
+            "Default",
+            "Disabled",
+            "Hover"
+          ]
+        },
+        "📏 Size": {
+          "type": "VARIANT",
+          "options": [
+            "2X-Small (24)",
+            "Small (36)",
+            "X-Small (32)"
+          ]
+        },
+        "🔳 Only Icon": {
+          "type": "VARIANT",
+          "options": [
+            "Off",
+            "On"
+          ]
+        }
+      }
     }
   }
 }

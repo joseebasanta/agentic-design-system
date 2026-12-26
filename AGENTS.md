@@ -138,6 +138,7 @@ Read with the Figma MCP tools (`get_design_context`, `get_variable_defs`,
 | Badge / StatusBadge | 118:2324 / 171:5100 |
 | Banner | 224:2249 |
 | Breadcrumbs / BreadcrumbItem | 447:8832 / 447:8767 |
+| ButtonGroup / ButtonGroupItem | 493:8644 / 226:4669 |
 
 `.github/workflows/figma-drift.yml` runs the drift check weekly. When Figma adds,
 removes or renames a property or variant option, update the component, its MDX

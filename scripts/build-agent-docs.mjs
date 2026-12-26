@@ -181,6 +181,7 @@ const companions = {
   Avatar: ['components-avatargroup', 'components-compactavatargroup'],
   Badge: ['components-statusbadge'],
   Breadcrumbs: ['components-breadcrumbitem'],
+  ButtonGroup: ['components-buttongroupitem'],
 }
 
 const componentPages = [
@@ -200,6 +201,7 @@ const componentPages = [
   ['Badge', 'src/components/Badge/Badge.mdx', 'components-badge'],
   ['Banner', 'src/components/Banner/Banner.mdx', 'components-banner'],
   ['Breadcrumbs', 'src/components/Breadcrumbs/Breadcrumbs.mdx', 'components-breadcrumbs'],
+  ['ButtonGroup', 'src/components/ButtonGroup/ButtonGroup.mdx', 'components-buttongroup'],
 ]
 
 function firstParagraph(mdx) {

@@ -196,7 +196,7 @@ in development and never thrown, so a mistake cannot take a product page down.
 
 - **Built:** Line, Line Spacing, Text & Line, Text and Solid Text. Icon Button and
   Text Button types are `variant="text-line"` with an `IconButton` or `Button`
-  child. Button Group types wait for a ButtonGroup component.
+  child. Button Group types are the same with a `ButtonGroup` child (25 Dec 2026).
 - **Text color:** Figma uses `text-soft-400` (≈2.5:1 on white). Code uses
   `text-sub-600` so 11–12 px uppercase labels reach 4.5:1.
 - **Semantics:** line variants are `role="separator"`; text variants are read as
@@ -574,3 +574,30 @@ The agent answered the step 3 questions as product designer (25 Dec 2026).
 - **Dividers** keep the light Figma color (1.5:1). They are decorative and hidden from screen readers.
 - **The Blocks frames** show other looks (12 px text, pills, a gray bar, a dropdown). They are not
   made with these components, so they are not part of this one.
+
+## ButtonGroup (Figma: Button Group [1.1], Button Group Items [1.1])
+
+The agent answered the step 3 questions as product designer (25 Dec 2026).
+
+- **Observed in Figma:** 15 groups (3 sizes, 2 to 6 buttons) and 60 items (4 states, 3 sizes, 5 icon
+  layouts). Real uses are time ranges in 24 px, view switchers, post actions, text style, date
+  filters and previous / next arrows.
+- **Two components,** like Breadcrumbs: `ButtonGroup` sets the size and draws the border,
+  `ButtonGroupItem` is one button. Quantity is the number of items.
+- **`size` only on the group,** as the Figma guidelines advise, so buttons never mix sizes.
+- **`2x-small` is 24 px,** and 28 px in `Button`. The Figma names say so in both. Kept, and noted in
+  the docs.
+- **No `active` prop:** the look follows `aria-pressed` or `aria-expanded`, as in CompactButton.
+- **Toggle buttons, not radio buttons:** one component covers one choice, several and plain actions,
+  as with the feed filters. The state lives in the product. Segmented Control has its own page in
+  Figma and can bring radio behavior and arrow keys.
+- **Always a button:** no `href`. Figma uses the items for page numbers too, but Pagination has its
+  own component there and will need links.
+- **`iconOnly` keeps the text as the name,** as in BreadcrumbItem.
+- **`fullWidth`** gives every item the same width: all 24 px time ranges in Figma are stretched so.
+- **Active is a quiet look:** the same gray as hover, with darker text. Kept as in Figma. In dark
+  mode that gray is also the color of the lines.
+- **Lines stay next to a disabled button.** Figma removes its stroke, but the neighbor still draws half.
+- **Focus outline added:** Figma has no focus state. It is inside the button, so neighbors never cover it.
+- **Labels wrap, the row does not.** A second row would break the shared border. The side padding
+  shrinks to 4 px first, so like / comment / share fits a 320 px phone.
