@@ -10,10 +10,17 @@
 }
 
 .ads-divider--line-spacing {
+  display: flex;
+  align-items: center;
   block-size: 4px;
-  border-block: 1.5px solid transparent;
+}
+
+/* An element, not transparent borders: browsers round 1.5 px borders, and high contrast paints them. */
+.ads-divider--line-spacing::before {
+  flex: 1 1 0;
+  block-size: 1px;
   background: var(--ads-color-stroke-soft-200);
-  background-clip: content-box;
+  content: '';
 }
 
 .ads-divider--text-line {
@@ -50,6 +57,7 @@
 }
 
 @media (forced-colors: active) {
-  .ads-divider--line, .ads-divider__rule { background: CanvasText; }
-  .ads-divider--line-spacing { background: CanvasText; }
+  .ads-divider--line,
+  .ads-divider--line-spacing::before,
+  .ads-divider__rule { background: CanvasText; }
 }

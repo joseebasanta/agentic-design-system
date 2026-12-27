@@ -137,6 +137,10 @@ export const TypeMatrix: Story = {
     const box = (element: Element) => element.getBoundingClientRect()
     // Heights from Figma. Its plain line has no height there; in code it is the 1 px of the line.
     await expect(dividers.map(divider => Math.round(box(divider).height))).toEqual([1, 4, 12, 24, 28, 32, 32, 32, 32])
+    // The spaced line is 1 px in the middle of 4 px, and nothing else is painted.
+    const line = getComputedStyle(dividers[1], '::before')
+    await expect([line.height, line.width]).toEqual(['1px', `${box(dividers[1]).width}px`])
+    await expect(getComputedStyle(dividers[1]).borderTopWidth).toBe('0px')
     // Text starts 8 px and 20 px from the edge.
     for (const [index, start] of [[3, 8], [4, 20]]) {
       await expect(Math.round(box(dividers[index].firstElementChild!).left - box(dividers[index]).left)).toBe(start)

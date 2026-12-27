@@ -224,9 +224,9 @@ Added 26 Dec 2026, decided by the agent as product designer:
   new props. `TypeMatrix` measures each one.
 - **Naming a section:** the text variants stay plain text, not headings, because only the
   product knows the heading level. `examples/TransferReview.tsx` uses `aria-labelledby`.
-- **Open, for the owner:** `line-spacing` draws a 2 px line, and 4 px in high-contrast mode;
-  Figma has 1 px. Browsers round its 1.5 px transparent borders down to 1 px, and high contrast
-  paints them. Fixing it changes how an existing variant looks.
+- **`line-spacing` is 1 px again (27 Dec 2026, owner decision):** it was drawn 2 px thick, and
+  4 px in high-contrast mode, because browsers round 1.5 px transparent borders and high contrast
+  paints them. The line is now its own 1 px element, centered in the 4 px of Figma.
 
 ## Alert (Figma: Alert & Notification & Toast [1.1])
 
