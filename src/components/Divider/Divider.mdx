@@ -19,8 +19,8 @@ import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
 - Two groups of content need a visual break: `<Divider />`.
 - Menu groups need a break with breathing room: `variant="line-spacing"`.
 - Two alternatives sit one above the other, such as email sign-in and provider sign-in: `<Divider variant="text-line">or</Divider>`.
-- A short label introduces a group: `variant="text"` or `variant="solid-text"`.
-- An add button sits on the rule: `<Divider variant="text-line"><IconButton … /></Divider>`.
+- A short label introduces a group: `variant="text"` in a menu or list, `variant="solid-text"` for the sections of a panel, from edge to edge.
+- An add button, or a small `ButtonGroup`, sits on the rule: `<Divider variant="text-line"><IconButton … /></Divider>`.
 
 ## Don't use when
 
@@ -64,9 +64,15 @@ import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
 <Description of={DividerStories.InAMenu} />
 <Canvas of={DividerStories.InAMenu} />
 
+### Name the sections of a panel
+
+<Description of={DividerStories.NamedSections} />
+<Canvas of={DividerStories.NamedSections} />
+
 ## Accessibility
 
 - Separators are announced as separators; text variants are read as text.
+- A text variant is not a heading. To connect it to its section, give it an `id` and put `aria-labelledby` on the section.
 - Divider text uses `text-sub-600` so 11–12 px labels reach 4.5:1.
 
 ## Figma
@@ -77,6 +83,7 @@ Source: **Content Divider [1.1]** · [component](https://www.figma.com/design/jc
 | --- | --- |
 | Type = Line / Line Spacing | `variant` = `line` / `line-spacing` |
 | Type = Text & Line Divider | `variant="text-line"` with text children |
+| Edit Text | `children` |
 | Type = Text Divider / Solid Text Divider | `variant` = `text` / `solid-text` |
 | Type = Icon Button / Text Button | `variant="text-line"` with an `IconButton` or `Button` child |
 | Type = Icon / Text Button Group | `variant="text-line"` with a `ButtonGroup` child |
