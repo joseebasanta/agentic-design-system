@@ -42,6 +42,7 @@ import * as DividerStories from '../components/Divider/Divider.stories'
 import * as DrawerStories from '../components/Drawer/Drawer.stories'
 import * as DropdownStories from '../components/Dropdown/Dropdown.stories'
 import * as FancyButtonStories from '../components/FancyButton/FancyButton.stories'
+import * as FileUploadStories from '../components/FileUpload/FileUpload.stories'
 import * as LinkButtonStories from '../components/LinkButton/LinkButton.stories'
 import * as ProviderAuthButtonStories from '../components/ProviderAuthButton/ProviderAuthButton.stories'
 import * as TextInputStories from '../components/TextInput/TextInput.stories'
@@ -70,6 +71,7 @@ const divider = composeStories(DividerStories)
 const drawer = composeStories(DrawerStories)
 const dropdown = composeStories(DropdownStories)
 const fancyButton = composeStories(FancyButtonStories)
+const fileUpload = composeStories(FileUploadStories as never) as unknown as Record<string, ComponentType>
 const linkButton = composeStories(LinkButtonStories)
 // Union props defeat composeStories' typing; the stories are plain components here.
 const badge = composeStories(BadgeStories) as unknown as Record<string, ComponentType>
@@ -133,6 +135,8 @@ const cases = {
   'dropdown-themes': dropdown.Themes,
   'fancy-button-states': fancyButton.StateMatrix,
   'fancy-button-themes': fancyButton.ThemeSurfaces,
+  'file-upload-matrix': fileUpload.Matrix,
+  'file-upload-themes': fileUpload.Themes,
   'link-button-states': linkButton.StateMatrix,
   'link-button-themes': linkButton.ThemeSurfaces,
   'provider-auth-button-profiles': providerAuthButton.ProviderProfiles,
