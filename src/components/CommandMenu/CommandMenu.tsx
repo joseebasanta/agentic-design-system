@@ -284,7 +284,8 @@ export function CommandMenu(props: CommandMenuProps) {
         onOpenChange?.(false)
       }}
       // Browsers may close a dialog by themselves. Tell the product, so `open` stays true to the screen.
-      onClose={(event) => { if (open && event.target === event.currentTarget) onOpenChange?.(false) }}
+      // The event arrives late: after a quick reopen the dialog is open again, and that is not a close.
+      onClose={(event) => { if (open && event.target === event.currentTarget && !event.currentTarget.open) onOpenChange?.(false) }}
       // Only the overlay is the dialog itself. Selecting text and letting go outside does not count.
       onMouseDown={(event) => {
         onMouseDown?.(event)
