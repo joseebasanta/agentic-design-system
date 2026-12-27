@@ -138,6 +138,20 @@ export const SearchAnywhere: Story = {
       await userEvent.click(screen.getByRole('button', { name: 'Close' }))
       await expect(screen.queryByRole('dialog')).toBeNull()
     })
+    await step('Opening it again right after closing keeps it open', async () => {
+      const dialog = document.querySelector('dialog')!
+      button.click()
+      await waitFor(() => expect(dialog.open).toBe(true))
+      // The browser sends the close event later, when the dialog can be open again.
+      const closed = new Promise((resolve) => dialog.addEventListener('close', resolve, { once: true }))
+      dialog.dispatchEvent(new Event('cancel', { cancelable: true }))
+      await Promise.resolve()
+      await expect(dialog.open).toBe(false)
+      button.click()
+      await closed
+      await new Promise((resolve) => setTimeout(resolve, 50))
+      await expect(dialog.open).toBe(true)
+    })
   },
 }
 

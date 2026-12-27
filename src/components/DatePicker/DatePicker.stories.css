@@ -1,0 +1,5 @@
+.date-picker-story-page { box-sizing: border-box; inline-size: 1200px; block-size: 840px; padding: 24px; }
+.date-picker-story-row { display: flex; gap: 24px; align-items: flex-start; }
+.date-picker-story-themes { display: grid; grid-template-columns: repeat(4, 330px); }
+.date-picker-story-theme { padding: 16px; background: var(--ads-color-bg-weak-50); }
+.date-picker-story-narrow { inline-size: 288px; }
