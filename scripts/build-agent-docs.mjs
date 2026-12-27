@@ -183,6 +183,7 @@ const companions = {
   Breadcrumbs: ['components-breadcrumbitem'],
   ButtonGroup: ['components-buttongroupitem'],
   Checkbox: ['components-checkboxcard'],
+  Drawer: ['header', 'body', 'section', 'footer'].map((part) => `components-drawer${part}`),
   DatePicker: ['components-daterangepicker', 'components-daterangepreset'],
   CommandMenu: ['input', 'list', 'group', 'item', 'footer'].map((part) => `components-commandmenu${part}`),
 }
@@ -207,6 +208,7 @@ const componentPages = [
   ['ButtonGroup', 'src/components/ButtonGroup/ButtonGroup.mdx', 'components-buttongroup'],
   ['CommandMenu', 'src/components/CommandMenu/CommandMenu.mdx', 'components-commandmenu'],
   ['DatePicker', 'src/components/DatePicker/DatePicker.mdx', 'components-datepicker'],
+  ['Drawer', 'src/components/Drawer/Drawer.mdx', 'components-drawer'],
 ]
 
 function firstParagraph(mdx) {

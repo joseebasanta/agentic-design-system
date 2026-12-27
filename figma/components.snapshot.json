@@ -1381,6 +1381,67 @@
           ]
         }
       }
+    },
+    "DrawerHeader": {
+      "node": "3187:2897",
+      "name": "Drawer Header [1.1]",
+      "properties": {
+        "⏺️ Number": {
+          "type": "BOOLEAN"
+        },
+        "✏️ Edit Description": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Title": {
+          "type": "TEXT"
+        },
+        "✖️ Dismiss Icon": {
+          "type": "BOOLEAN"
+        },
+        "➖ Divider": {
+          "type": "BOOLEAN"
+        },
+        "💠 Pick Icon": {
+          "type": "INSTANCE_SWAP"
+        },
+        "📏 Size": {
+          "type": "VARIANT",
+          "options": [
+            "Large",
+            "Small"
+          ]
+        },
+        "🕹️ Button": {
+          "type": "BOOLEAN"
+        },
+        "🧩 Type": {
+          "type": "VARIANT",
+          "options": [
+            "⬅️ Left Icon",
+            "📂 Basic"
+          ]
+        }
+      }
+    },
+    "DrawerFooter": {
+      "node": "4096:21416",
+      "name": "Drawer Footer [1.1]",
+      "properties": {
+        "👀 Double Button": {
+          "type": "BOOLEAN"
+        },
+        "🧩 Type": {
+          "type": "VARIANT",
+          "options": [
+            "↔️ Stretch",
+            "✅ Checkbox",
+            "👟 Stepper",
+            "📂 Basic",
+            "🔀 Toggle",
+            "🔗 Link Button"
+          ]
+        }
+      }
     }
   }
 }

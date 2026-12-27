@@ -711,3 +711,40 @@ The agent answered the step 3 questions as product designer (27 Dec 2026).
 - **Less room:** below 968 px the periods move above the months, and below 768 px one month shows.
 - **Not included:** time fields, the list of near dates ("Tomorrow", "Next week") and round days, which
   only appear in blocks, and choosing a month or a year from a list. Shift + Page Up or Page Down moves a year.
+
+## Drawer (Figma: Drawer Header and Drawer Footer [1.1])
+
+The agent answered the step 3 questions as product designer (27 Dec 2026).
+
+- **Observed in Figma:** a header (2 types, 2 sizes) and a footer (6 types). Real uses: 12 drawers,
+  all on the right and 400 px wide. Every footer instance is Stretch, and most drawers split their
+  content with title bands.
+- **Five parts:** the panel, the scrolling body and the sections are not Figma components, but every
+  drawer has them, and closing, focus and scrolling only work when one component connects them.
+- **Floating:** 8 px from the edges with a radius of 20, as in all 8 blocks. The 2 examples and the
+  prototype touch the edge with square corners.
+- **A 1 px line around the panel,** as in CommandMenu. The shadow alone loses the edge in dark mode.
+- **A native modal `<dialog>`** with the gray overlay of the blocks. The prototype has no overlay.
+- **`onOpenChange` only asks.** The drawer stays while `open` is `true`, so a product can ask about
+  unsaved changes first (`examples/EditProfile.tsx`), even when the browser closes the dialog itself.
+- **Focus starts on the panel,** not on the close button, so screen readers begin with the title.
+  `autoFocus` on a field still works, because the content is added after the dialog opens.
+- **The close button is always there.** Figma has a Dismiss Icon property and one block without it.
+  Escape and a click outside do not exist for everybody.
+- **No `divider` prop.** The header has a line, except when a title band comes right after it. All
+  Figma drawers follow this rule. The line comes back when the content scrolls under the header.
+- **No `type` or `size` props:** `leadingIcon` and `description` decide, as the guidelines say.
+- **`badge` and `actions`** are Number and Button. Figma has Button only in the small size; code allows
+  both.
+- **Text is never cut.** Figma cuts a long title or description; code continues on the next line.
+- **`leadingContent`** on the footer covers Checkbox, Toggle, Stepper and Link Button. Switch and
+  Stepper Dot are not built yet, and any element works.
+- **Section titles are `h3`,** below the `h2` of the header, and name their group. They use the look
+  and the darker text of Divider `solid-text`.
+- **Motion:** it slides in 300 ms and out 200 ms. The prototype takes 830 ms, too slow for something
+  people open often. With reduced motion it does not slide. Browsers that cannot animate a closing
+  dialog close it at once.
+- **Low windows (400 px or less),** such as a phone on its side: everything scrolls together, because
+  the header and the footer would leave no room for the content.
+- **Not included:** a left side, other widths, and a drawer that leaves the page usable. Figma shows
+  none of them. Tabs and text areas in the blocks are components of their own.
