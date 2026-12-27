@@ -1,0 +1,366 @@
+@import './Dropdown.tokens.css';
+
+/* The panel. Figma draws the line inside the frame, so it takes 1 px of the padding. */
+.ads-dropdown {
+  --ads-dropdown-line: var(--ads-color-stroke-soft-200);
+  box-sizing: border-box;
+  inline-size: min(300px, 100% - 2 * var(--ads-spacing-8));
+  max-block-size: calc(100% - 2 * var(--ads-spacing-8));
+  padding: calc(var(--ads-spacing-8) - 1px);
+  border: 1px solid var(--ads-color-stroke-soft-200);
+  border-radius: var(--ads-radius-16);
+  background-color: var(--ads-color-bg-white-0);
+  color: var(--ads-color-text-strong-950);
+  box-shadow: var(--ads-shadow-regular-shadow-medium);
+  text-align: start;
+  overflow: hidden;
+}
+
+.ads-dropdown:popover-open {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ads-spacing-4);
+  animation: ads-dropdown-enter var(--ads-motion-duration-extra-fast) var(--ads-motion-easing-ease-out);
+}
+
+/* The place next to the button comes from placeNextTo. */
+.ads-dropdown--anchored {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+}
+
+.ads-dropdown__menu,
+.ads-dropdown-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ads-spacing-4);
+}
+
+.ads-dropdown__menu {
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  outline: none;
+  /* A line above or below says that there is more. The first two move with the items and cover it at the end. */
+  background-image:
+    linear-gradient(var(--ads-color-bg-white-0) 0 0),
+    linear-gradient(var(--ads-color-bg-white-0) 0 0),
+    linear-gradient(var(--ads-dropdown-line) 0 0),
+    linear-gradient(var(--ads-dropdown-line) 0 0);
+  background-position: top, bottom, top, bottom;
+  /* The cover is higher, so no line shows through when the page is zoomed. */
+  background-size: 100% 2px, 100% 2px, 100% 1px, 100% 1px;
+  background-repeat: no-repeat;
+  background-attachment: local, local, scroll, scroll;
+}
+
+.ads-dropdown__menu:not(:has(.ads-dropdown-item)) { display: none; }
+
+/* Empty, it takes no place, but screen readers still know it. */
+.ads-dropdown__status:empty { margin-block-end: calc(-1 * var(--ads-spacing-4)); }
+
+.ads-dropdown__message {
+  margin: 0;
+  padding-block: var(--ads-spacing-16);
+  padding-inline: var(--ads-spacing-8);
+  color: var(--ads-color-text-sub-600);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.ads-dropdown__footer {
+  flex: none;
+  padding: var(--ads-spacing-8);
+  /* Figma has text-soft-400, about 2.5:1. */
+  color: var(--ads-color-text-sub-600);
+  overflow-wrap: anywhere;
+}
+
+/* Search */
+
+.ads-dropdown-search {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--ads-spacing-8);
+  box-sizing: border-box;
+  min-block-size: 36px;
+  padding-inline: var(--ads-spacing-8);
+  border-radius: var(--ads-radius-8);
+  transition: background-color var(--ads-motion-duration-fast) var(--ads-motion-easing-ease-out);
+}
+
+.ads-dropdown-search:hover { background-color: var(--ads-color-bg-weak-50); }
+
+.ads-dropdown-search__icon { flex: none; color: var(--ads-color-icon-soft-400); }
+.ads-dropdown-search:hover .ads-dropdown-search__icon,
+.ads-dropdown-search:has(:focus, :not(:placeholder-shown)) .ads-dropdown-search__icon { color: var(--ads-color-icon-sub-600); }
+
+/* The caret shows the focus, as in CommandMenuInput. The whole height of the row takes the click. */
+.ads-dropdown-search__field {
+  flex: 1;
+  appearance: none;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  block-size: 36px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--ads-color-text-strong-950);
+  caret-color: var(--ads-color-primary-base);
+}
+
+.ads-dropdown-search__field::-webkit-search-cancel-button { display: none; }
+.ads-dropdown-search__field::placeholder { color: var(--ads-color-text-soft-400); opacity: 1; }
+.ads-dropdown-search:hover .ads-dropdown-search__field::placeholder { color: var(--ads-color-text-sub-600); }
+
+/* Groups: a title or a line, never both. */
+
+.ads-dropdown-group:not(:has(> .ads-dropdown-item)) { display: none; }
+
+.ads-dropdown-group__title {
+  padding-block: var(--ads-spacing-4);
+  padding-inline: var(--ads-spacing-8);
+  color: var(--ads-color-text-sub-600);
+  overflow-wrap: anywhere;
+}
+
+.ads-dropdown-search + .ads-dropdown__menu::before,
+.ads-dropdown-item ~ .ads-dropdown-group:not(.ads-dropdown-group--titled)::before,
+.ads-dropdown-group:has(> .ads-dropdown-item) ~ .ads-dropdown-group:not(.ads-dropdown-group--titled)::before {
+  content: '';
+  flex: none;
+  /* 4 px high in Figma, with the line in the middle. */
+  block-size: 4px;
+  background-image: linear-gradient(var(--ads-dropdown-line) 0 0);
+  background-position: center;
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+}
+
+/* Items */
+
+.ads-dropdown-item {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--ads-spacing-8);
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: 36px;
+  margin: 0;
+  padding: var(--ads-spacing-8);
+  border: 0;
+  border-radius: var(--ads-radius-8);
+  background-color: transparent;
+  color: var(--ads-color-text-strong-950);
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--ads-motion-duration-extra-fast) var(--ads-motion-easing-ease-out);
+}
+
+.ads-dropdown-item--described {
+  gap: var(--ads-spacing-12);
+  min-block-size: 56px;
+  border-radius: var(--ads-radius-10);
+}
+
+.ads-dropdown-item:hover,
+.ads-dropdown-item:focus-visible { background-color: var(--ads-color-bg-weak-50); }
+
+.ads-dropdown-item:focus-visible {
+  outline: 2px solid var(--ads-color-primary-base);
+  outline-offset: -2px;
+}
+
+.ads-dropdown-item__icon,
+.ads-dropdown-item__media {
+  display: grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  min-inline-size: 20px;
+  block-size: 20px;
+  color: var(--ads-color-icon-sub-600);
+}
+
+/* The row sets the size, so the caller never has to match it. An Avatar has its own sizes. */
+.ads-dropdown-item__icon > * { inline-size: 20px !important; block-size: 20px !important; }
+/* A card logo is wider than high. */
+.ads-dropdown-item__media > :not(.ads-avatar) { inline-size: auto !important; block-size: 20px !important; }
+
+.ads-dropdown-item--described .ads-dropdown-item__icon:not(.ads-dropdown-item__trailing),
+.ads-dropdown-item--described .ads-dropdown-item__media { inline-size: 40px; block-size: 40px; }
+
+.ads-dropdown-item--described .ads-dropdown-item__icon:not(.ads-dropdown-item__trailing),
+.ads-dropdown-item--described .ads-dropdown-item__media:not(:has(> .ads-avatar)) {
+  border: 1px solid var(--ads-color-stroke-soft-200);
+  border-radius: var(--ads-radius-full);
+}
+
+.ads-dropdown-item--described .ads-dropdown-item__media > :not(.ads-avatar) { block-size: 24px !important; }
+
+.ads-dropdown-item__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--ads-spacing-4);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.ads-dropdown-item__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--ads-spacing-4);
+}
+
+.ads-dropdown-item__muted { color: var(--ads-color-text-sub-600); }
+.ads-dropdown-item > .ads-badge { flex: none; }
+
+.ads-dropdown-item__shortcut {
+  flex: none;
+  padding-block: calc(var(--ads-spacing-2) - 1px);
+  padding-inline: calc(var(--ads-spacing-6) - 1px);
+  border: 1px solid var(--ads-color-stroke-soft-200);
+  border-radius: var(--ads-radius-4);
+  background-color: var(--ads-color-bg-white-0);
+  color: var(--ads-color-text-sub-600);
+  /* Keys keep their order in right-to-left pages. */
+  direction: ltr;
+  white-space: nowrap;
+}
+
+/* The text style is all capitals, and keys are not: "Ctrl K". */
+.ads-dropdown .ads-dropdown-item__shortcut { text-transform: none; }
+
+/* Looks like a link in a low row and like a button in a high one. */
+.ads-dropdown-item__action { flex: none; color: var(--ads-dropdown-action); }
+
+.ads-dropdown-item--described .ads-dropdown-item__action {
+  padding-block: var(--ads-spacing-6);
+  padding-inline: var(--ads-spacing-10);
+  border-radius: var(--ads-radius-8);
+  background-color: var(--ads-color-primary-alpha-10);
+}
+
+[dir='rtl'] .ads-dropdown-item__trailing > .ads-icon { transform: scaleX(-1); }
+
+/* Checkbox and switch. Only a picture: the row is the control. */
+
+.ads-dropdown-item__checkbox,
+.ads-dropdown-item__switch {
+  --ads-dropdown-mark: var(--ads-color-bg-soft-200);
+  position: relative;
+  flex: none;
+  background-color: var(--ads-dropdown-mark);
+  transition: background-color var(--ads-motion-duration-fast) var(--ads-motion-easing-ease-out);
+}
+
+.ads-dropdown-item:hover :is(.ads-dropdown-item__checkbox, .ads-dropdown-item__switch) { --ads-dropdown-mark: var(--ads-color-bg-sub-300); }
+.ads-dropdown-item[aria-checked='true'] :is(.ads-dropdown-item__checkbox, .ads-dropdown-item__switch) { --ads-dropdown-mark: var(--ads-color-primary-base); }
+.ads-dropdown-item[aria-checked='true']:hover :is(.ads-dropdown-item__checkbox, .ads-dropdown-item__switch) { --ads-dropdown-mark: var(--ads-color-primary-darker); }
+
+.ads-dropdown-item__checkbox {
+  inline-size: 16px;
+  block-size: 16px;
+  margin: var(--ads-spacing-2);
+  border-radius: var(--ads-radius-4);
+}
+
+.ads-dropdown-item__checkbox::before {
+  content: '';
+  position: absolute;
+  inset: 1.5px;
+  border-radius: var(--ads-radius-2);
+  background-color: var(--ads-color-bg-white-0);
+  box-shadow: 0 2px 2px var(--ads-color-alpha-black-alpha-10);
+}
+
+/* The Figma check, as in Checkbox. */
+.ads-dropdown-item[aria-checked='true'] .ads-dropdown-item__checkbox::before {
+  inset: -2px;
+  border-radius: 0;
+  background-color: var(--ads-color-static-static-white);
+  box-shadow: none;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='black' d='M14.5303 8.03039L9 13.5607L5.46967 10.0304L6.53033 8.96973L9 11.4394L13.4697 6.96973L14.5303 8.03039Z'/%3E%3C/svg%3E") center / 20px 20px no-repeat;
+}
+
+.ads-dropdown-item__switch {
+  inline-size: 28px;
+  block-size: 16px;
+  margin: var(--ads-spacing-2);
+  border-radius: var(--ads-radius-full);
+}
+
+/* The knob, with its dot in the color of the track. */
+.ads-dropdown-item__switch::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 2px;
+  inset-inline-start: 2px;
+  inline-size: 12px;
+  block-size: 12px;
+  border-radius: var(--ads-radius-full);
+  background: radial-gradient(circle, var(--ads-dropdown-mark) 2px, var(--ads-color-static-static-white) 2.5px);
+  box-shadow: var(--ads-shadow-components-toggle-switch);
+  transition: inset-inline-start var(--ads-motion-duration-fast) var(--ads-motion-easing-ease-out);
+}
+
+.ads-dropdown-item[aria-checked='true'] .ads-dropdown-item__switch::before { inset-inline-start: 14px; }
+
+/* Disabled */
+
+.ads-dropdown-item[aria-disabled='true'] {
+  background-color: transparent;
+  color: var(--ads-color-text-disabled-300);
+  cursor: not-allowed;
+}
+
+.ads-dropdown-item[aria-disabled='true'] :is(.ads-dropdown-item__muted, .ads-dropdown-item__shortcut, .ads-dropdown-item__action, .ads-dropdown-item__icon) { color: inherit; }
+.ads-dropdown-item[aria-disabled='true'] .ads-dropdown-item__action { background-color: transparent; }
+.ads-dropdown-item[aria-disabled='true'] :is(.ads-dropdown-item__media, .ads-badge) { opacity: 0.48; }
+.ads-dropdown-item[aria-disabled='true'] :is(.ads-dropdown-item__checkbox, .ads-dropdown-item__switch) { --ads-dropdown-mark: var(--ads-color-bg-soft-200); }
+
+/* No keyboard, no key hints. */
+@media (hover: none) and (pointer: coarse) {
+  .ads-dropdown-item__shortcut { display: none; }
+}
+
+@keyframes ads-dropdown-enter {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ads-dropdown:popover-open { animation: none; }
+  .ads-dropdown-item,
+  .ads-dropdown-search,
+  .ads-dropdown-item__checkbox,
+  .ads-dropdown-item__switch,
+  .ads-dropdown-item__switch::before { transition: none; }
+}
+
+/* Background colors disappear here, and icons and marks are painted with one. */
+@media (forced-colors: active) {
+  .ads-dropdown-search__icon,
+  .ads-dropdown-item .ads-icon { background-color: CanvasText; }
+  .ads-dropdown-item:hover,
+  .ads-dropdown-item:focus-visible { outline: 2px solid Highlight; outline-offset: -2px; }
+  .ads-dropdown-item[aria-disabled='true'] { color: GrayText; }
+  .ads-dropdown-item[aria-disabled='true'] .ads-icon { background-color: GrayText; }
+  .ads-dropdown-item__checkbox,
+  .ads-dropdown-item__switch { outline: 1px solid CanvasText; }
+  .ads-dropdown-item[aria-checked='true'] .ads-dropdown-item__checkbox::before,
+  .ads-dropdown-item__switch::before { background: CanvasText; }
+  .ads-dropdown-search + .ads-dropdown__menu::before,
+  .ads-dropdown-item ~ .ads-dropdown-group:not(.ads-dropdown-group--titled)::before,
+  .ads-dropdown-group:has(> .ads-dropdown-item) ~ .ads-dropdown-group:not(.ads-dropdown-group--titled)::before {
+    block-size: 1px;
+    background-color: CanvasText;
+  }
+}
