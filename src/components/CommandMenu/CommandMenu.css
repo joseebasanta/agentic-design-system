@@ -1,0 +1,336 @@
+/* The panel. The dialog itself covers nothing but the panel, so a click on it is a click on the overlay. */
+.ads-command-menu {
+  /* Fixed at the top, so the search field stays in place while results come and go. */
+  --ads-command-menu-top: min(18.5vh, 168px);
+  position: fixed;
+  inset-block: var(--ads-command-menu-top) auto;
+  inset-inline: 0;
+  box-sizing: border-box;
+  inline-size: min(600px, 100% - 2 * var(--ads-spacing-16));
+  max-inline-size: none;
+  max-block-size: none;
+  margin-block: 0;
+  margin-inline: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ads-radius-16);
+  background-color: var(--ads-color-bg-white-0);
+  color: var(--ads-color-text-strong-950);
+  box-shadow: 0 0 0 1px var(--ads-color-stroke-soft-200), var(--ads-shadow-regular-shadow-medium);
+}
+
+.ads-command-menu[open] { animation: ads-command-menu-enter var(--ads-motion-duration-fast) var(--ads-motion-easing-ease-out); }
+
+.ads-command-menu::backdrop {
+  background-color: var(--ads-color-overlay-overlay-gray);
+  animation: ads-command-menu-overlay var(--ads-motion-duration-fast) var(--ads-motion-easing-ease-out);
+}
+
+.ads-command-menu__panel,
+.ads-command-menu--inline {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--ads-radius-16);
+}
+
+.ads-command-menu__panel { max-block-size: min(604px, 100dvh - var(--ads-command-menu-top) - var(--ads-spacing-16)); }
+
+.ads-command-menu--inline {
+  position: static;
+  inline-size: 100%;
+  max-inline-size: 600px;
+  max-block-size: 604px;
+  margin-inline: 0;
+}
+
+/* Phones, and any window that is low because the keyboard is open. */
+@media (max-width: 640px), (max-height: 480px) {
+  .ads-command-menu { --ads-command-menu-top: var(--ads-spacing-16); }
+}
+
+.ads-command-menu__shortcut {
+  flex: none;
+  padding-block: calc(var(--ads-spacing-2) - 1px);
+  padding-inline: calc(var(--ads-spacing-6) - 1px);
+  border: 1px solid var(--ads-color-stroke-soft-200);
+  border-radius: var(--ads-radius-4);
+  background-color: var(--ads-color-bg-white-0);
+  /* Figma has text-soft-400, about 2.5:1. */
+  color: var(--ads-color-text-sub-600);
+  /* Keys keep their order in right-to-left pages. */
+  direction: ltr;
+  white-space: nowrap;
+}
+
+/* The text style is all capitals, and keys are not: "Ctrl K". */
+.ads-command-menu .ads-command-menu__shortcut { text-transform: none; }
+
+/* Search field */
+
+/* 20 px in Figma, which has no token of its own. */
+.ads-command-menu-input,
+.ads-command-menu-list__message,
+.ads-command-menu-footer { --ads-command-menu-edge: calc(var(--ads-spacing-16) + var(--ads-spacing-4)); }
+
+.ads-command-menu-input {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--ads-spacing-8);
+  box-sizing: border-box;
+  min-block-size: 48px;
+  padding-inline: var(--ads-command-menu-edge);
+  border-block-end: 1px solid var(--ads-color-stroke-soft-200);
+}
+
+.ads-command-menu-input__icon {
+  flex: none;
+  color: var(--ads-color-icon-soft-400);
+  transition: color var(--ads-motion-duration-fast) var(--ads-motion-easing-ease-out);
+}
+
+.ads-command-menu-input:has(.ads-command-menu-input__field:focus) .ads-command-menu-input__icon { color: var(--ads-color-primary-base); }
+
+/* The whole height of the row takes the click. The caret and the blue icon show the focus, as in Figma. */
+.ads-command-menu-input__field {
+  flex: 1;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  block-size: 47px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--ads-color-text-strong-950);
+  caret-color: var(--ads-color-primary-base);
+  text-overflow: ellipsis;
+}
+
+.ads-command-menu-input__field::placeholder {
+  color: var(--ads-color-text-soft-400);
+  opacity: 1;
+}
+
+.ads-command-menu-input__field:hover::placeholder { color: var(--ads-color-text-sub-600); }
+
+/* Results */
+
+.ads-command-menu-list {
+  flex: 0 1 auto;
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.ads-command-menu-list__message {
+  margin: 0;
+  padding-block: var(--ads-spacing-32);
+  padding-inline: var(--ads-command-menu-edge);
+  color: var(--ads-color-text-sub-600);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.ads-command-menu-group {
+  padding-block: var(--ads-spacing-16) var(--ads-spacing-12);
+  padding-inline: var(--ads-spacing-8);
+}
+
+.ads-command-menu-group[hidden] { display: none; }
+
+.ads-command-menu-group:not([hidden]) ~ .ads-command-menu-group { border-block-start: 1px solid var(--ads-color-stroke-soft-200); }
+
+.ads-command-menu-group__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ads-spacing-8);
+  min-block-size: 16px;
+  padding-inline: var(--ads-spacing-12);
+  margin-block-end: var(--ads-spacing-8);
+}
+
+.ads-command-menu-group__title {
+  min-inline-size: 0;
+  color: var(--ads-color-text-sub-600);
+  overflow-wrap: anywhere;
+}
+
+/* The title wraps, not the control next to it. */
+.ads-command-menu-group__header > :not(.ads-command-menu-group__title) { flex: none; }
+
+/* A link is 24 px high for touch. The text around it is 16, so the rows keep their Figma height. */
+.ads-command-menu-group__header > .ads-link-button,
+.ads-command-menu-footer__help > .ads-link-button { margin-block: calc(-1 * var(--ads-spacing-4)); }
+
+/* Items */
+
+.ads-command-menu-item {
+  display: flex;
+  align-items: center;
+  gap: var(--ads-spacing-12);
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: 40px;
+  margin: 0;
+  padding-block: var(--ads-spacing-10);
+  padding-inline: var(--ads-spacing-12);
+  border: 0;
+  border-radius: var(--ads-radius-10);
+  background-color: transparent;
+  color: var(--ads-color-text-strong-950);
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  /* The arrow keys never leave an item stuck to the edge. */
+  scroll-margin-block: var(--ads-spacing-12);
+}
+
+/* Brings the title of the group into view with its first item. */
+.ads-command-menu-item:first-child { scroll-margin-block-start: 40px; }
+
+.ads-command-menu-item--described {
+  min-block-size: 64px;
+  padding-block: var(--ads-spacing-12);
+}
+
+.ads-command-menu-item[aria-selected='true'] { background-color: var(--ads-color-bg-weak-50); }
+
+.ads-command-menu-item__icon,
+.ads-command-menu-item__media {
+  display: grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: 20px;
+  block-size: 20px;
+  color: var(--ads-color-icon-sub-600);
+}
+
+/* The row sets the size, so the caller never has to match it. An Avatar has its own sizes. */
+.ads-command-menu-item__icon > *,
+.ads-command-menu-item__media > :not(.ads-avatar) {
+  inline-size: 20px !important;
+  block-size: 20px !important;
+}
+
+.ads-command-menu-item--described .ads-command-menu-item__icon,
+.ads-command-menu-item--described .ads-command-menu-item__media { inline-size: 40px; block-size: 40px; }
+
+.ads-command-menu-item--described .ads-command-menu-item__icon,
+.ads-command-menu-item--described .ads-command-menu-item__media:not(:has(> .ads-avatar)) {
+  border: 1px solid var(--ads-color-stroke-soft-200);
+  border-radius: var(--ads-radius-full);
+  background-color: var(--ads-color-bg-white-0);
+}
+
+.ads-command-menu-item--described .ads-command-menu-item__media > :not(.ads-avatar) {
+  inline-size: 24px !important;
+  block-size: 24px !important;
+}
+
+.ads-command-menu-item__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--ads-spacing-4);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.ads-command-menu-item__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--ads-spacing-4);
+}
+
+.ads-command-menu-item__muted { color: var(--ads-color-text-sub-600); }
+
+/* Keeps its space while hidden, so a badge never moves. */
+.ads-command-menu-item__arrow {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 20px;
+  block-size: 20px;
+  border-radius: var(--ads-radius-6);
+  background-color: var(--ads-color-bg-white-0);
+  box-shadow: var(--ads-shadow-regular-shadow-x-small);
+  color: var(--ads-color-icon-sub-600);
+  visibility: hidden;
+}
+
+.ads-command-menu-item__arrow > .ads-icon { inline-size: 18px !important; block-size: 18px !important; }
+.ads-command-menu-item[aria-selected='true'] .ads-command-menu-item__arrow { visibility: visible; }
+[dir='rtl'] .ads-command-menu-item__arrow > .ads-icon { transform: scaleX(-1); }
+
+/* Footer */
+
+.ads-command-menu-footer {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ads-spacing-8) var(--ads-spacing-12);
+  box-sizing: border-box;
+  min-block-size: 48px;
+  padding-block: calc(var(--ads-spacing-14) - 1px) var(--ads-spacing-14);
+  padding-inline: var(--ads-command-menu-edge);
+  border-block-start: 1px solid var(--ads-color-stroke-soft-200);
+  color: var(--ads-color-text-sub-600);
+}
+
+.ads-command-menu-footer__keys {
+  display: flex;
+  align-items: center;
+  gap: var(--ads-spacing-8);
+}
+
+.ads-command-menu-footer__key {
+  display: grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: 20px;
+  block-size: 20px;
+  border: 1px solid var(--ads-color-stroke-soft-200);
+  border-radius: var(--ads-radius-4);
+  background-color: var(--ads-color-bg-weak-50);
+  color: var(--ads-color-icon-sub-600);
+}
+
+.ads-command-menu-footer__key--next { margin-inline-start: var(--ads-spacing-4); }
+
+/* No keyboard, no key hints. */
+@media (hover: none) and (pointer: coarse) {
+  .ads-command-menu__shortcut,
+  .ads-command-menu-footer__keys { display: none; }
+  .ads-command-menu-footer:not(:has(.ads-command-menu-footer__help)) { display: none; }
+}
+
+@keyframes ads-command-menu-enter {
+  from { opacity: 0; transform: translateY(calc(-1 * var(--ads-spacing-8))); }
+}
+
+@keyframes ads-command-menu-overlay {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ads-command-menu[open],
+  .ads-command-menu::backdrop { animation: none; }
+  .ads-command-menu-input__icon { transition: none; }
+}
+
+/* Shadows and background colors disappear here, and icons are painted with a background color. */
+@media (forced-colors: active) {
+  .ads-command-menu { outline: 1px solid CanvasText; }
+  .ads-command-menu-input__icon,
+  .ads-command-menu-item .ads-icon,
+  .ads-command-menu-footer .ads-command-menu-footer__key .ads-icon { background-color: CanvasText; }
+  .ads-command-menu-item[aria-selected='true'] { outline: 2px solid Highlight; outline-offset: -2px; }
+}

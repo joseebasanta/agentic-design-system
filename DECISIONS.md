@@ -627,3 +627,47 @@ The agent answered the step 3 questions as product designer (25 Dec 2026).
 - **Focus outline added:** Figma has no focus state. It is inside the button, so neighbors never cover it.
 - **Labels wrap, the row does not.** A second row would break the shared border. The side padding
   shrinks to 4 px first, so like / comment / share fits a 320 px phone.
+
+## CommandMenu (Figma: Command Menu Search Input, Items and Footer [1.1])
+
+The agent answered the step 3 questions as product designer (27 Dec 2026).
+
+- **Observed in Figma:** a search input (3 states), items (6 types, 2 sizes, 2 states) and a footer.
+  Real uses: 6 menus with 6 inputs, 39 items and 6 footers, all in a panel over the page with titled
+  groups. All inputs are Active, and no item shows its arrow at rest.
+- **Six parts:** the panel, the list and the groups are not Figma components, but every example has
+  them, and the keyboard only works when one component connects them.
+- **Names:** `CommandMenuInput`, not "SearchInput", so every part starts the same way.
+- **A native `<dialog>`:** the browser keeps the rest of the page out of reach, closes on Escape and
+  gives the focus back. No dependency needed.
+- **Focus stays in the search field** (`aria-activedescendant`), so people can type and move at once.
+  The first result is always highlighted, and there is only one highlight for the mouse and the keys.
+- **Each group is a `listbox` of its own,** named by its title. A list box may not contain the
+  "See all" link, and one list with groups would. The field points to all of them with `aria-controls`.
+- **Items are real links or buttons** with `role="option"`. Enter sends a real click, so routers and
+  Ctrl or ⌘ + Enter (new tab) work.
+- **The product filters and sorts,** because results often come from a server. `CommandMenuList` shows
+  `emptyMessage` or `loadingMessage`, and a group without items hides itself.
+- **The product listens for ⌘K.** Editors use the same keys for links, and a hidden listener in a
+  library is hard to turn off. `examples/WorkspaceCommandMenu.tsx` has it for Mac and Windows.
+- **Choosing an item closes the menu,** except with `keepOpen` or when a link opens in a new tab.
+- **No `size` prop:** the guidelines say the sizes differ by the description, so `description` decides.
+  Small is called 48 in Figma and drawn 40 px high. Code follows the drawing.
+- **`leadingIcon` and `media`,** as in CheckboxCard, cover the five types with a picture.
+- **The arrow is decoration.** Figma draws it as a Compact Button, but a button inside an option can
+  not be reached with the keyboard. It shows on the highlighted item, as in the examples, and not
+  next to a shortcut.
+- **No info icon.** Figma shows a gray "i" while the field is not active. It has no action or text.
+- **The close button closes the menu,** as in the prototype. It does not clear the text.
+- **Shortcut color:** `text-sub-600`, not `text-soft-400` (about 2.5:1). The placeholder keeps the
+  Figma color, as in TextInput. Capitals are off, so "Ctrl K" reads as on the keys.
+- **Fixed distance from the top** (168 px, or 18.5 % of the window), not centered. Centered, the
+  search field would move each time the number of results changes.
+- **Border and soft shadow** from the documentation examples, 600 px wide. The blocks use 540 px and
+  no border, which would lose the edge in dark mode.
+- **Faster highlight:** no fade. Figma fades 250 ms, which trails behind a held arrow key.
+- **Phones:** the menu moves to the top, and key hints and shortcuts hide.
+- **No disabled items:** the menu lists what people can do. If untyped code passes `disabled`, the
+  item is left out, so it can never run by accident.
+- **Not included:** filter tags ("Searching for"), which have their own Tag component in Figma, and the
+  two-column, sidebar and quick action layouts, which the blocks draw without these components.

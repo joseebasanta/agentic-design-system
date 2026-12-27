@@ -183,6 +183,7 @@ const companions = {
   Breadcrumbs: ['components-breadcrumbitem'],
   ButtonGroup: ['components-buttongroupitem'],
   Checkbox: ['components-checkboxcard'],
+  CommandMenu: ['input', 'list', 'group', 'item', 'footer'].map((part) => `components-commandmenu${part}`),
 }
 
 const componentPages = [
@@ -203,6 +204,7 @@ const componentPages = [
   ['Banner', 'src/components/Banner/Banner.mdx', 'components-banner'],
   ['Breadcrumbs', 'src/components/Breadcrumbs/Breadcrumbs.mdx', 'components-breadcrumbs'],
   ['ButtonGroup', 'src/components/ButtonGroup/ButtonGroup.mdx', 'components-buttongroup'],
+  ['CommandMenu', 'src/components/CommandMenu/CommandMenu.mdx', 'components-commandmenu'],
 ]
 
 function firstParagraph(mdx) {

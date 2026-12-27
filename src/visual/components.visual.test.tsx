@@ -34,6 +34,8 @@ import * as ButtonGroupStories from '../components/ButtonGroup/ButtonGroup.stori
 import * as ButtonStories from '../components/Button/Button.stories'
 import * as CheckboxCardStories from '../components/Checkbox/CheckboxCard.stories'
 import * as CheckboxStories from '../components/Checkbox/Checkbox.stories'
+import * as CommandMenuItemStories from '../components/CommandMenu/CommandMenuItem.stories'
+import * as CommandMenuStories from '../components/CommandMenu/CommandMenu.stories'
 import * as CompactButtonStories from '../components/CompactButton/CompactButton.stories'
 import * as DividerStories from '../components/Divider/Divider.stories'
 import * as FancyButtonStories from '../components/FancyButton/FancyButton.stories'
@@ -57,6 +59,8 @@ const buttonGroupItem = composeStories(ButtonGroupItemStories)
 const button = composeStories(ButtonStories)
 const checkboxCard = composeStories(CheckboxCardStories)
 const checkbox = composeStories(CheckboxStories)
+const commandMenuItem = composeStories(CommandMenuItemStories)
+const commandMenu = composeStories(CommandMenuStories)
 const compactButton = composeStories(CompactButtonStories)
 const divider = composeStories(DividerStories)
 const fancyButton = composeStories(FancyButtonStories)
@@ -102,6 +106,10 @@ const cases = {
   'checkbox-labels': checkbox.LabelMatrix,
   'checkbox-states': checkbox.StateMatrix,
   'checkbox-themes': checkbox.ThemeSurfaces,
+  'command-menu-dialog': commandMenu.Dialog,
+  'command-menu-item-types': commandMenuItem.TypeMatrix,
+  'command-menu-narrow': commandMenu.Narrow,
+  'command-menu-themes': commandMenu.ThemeSurfaces,
   'compact-button-states': compactButton.StateMatrix,
   'compact-button-themes': compactButton.ThemeSurfaces,
   'divider-themes': divider.ThemeSurfaces,

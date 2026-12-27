@@ -1168,6 +1168,95 @@
           ]
         }
       }
+    },
+    "CommandMenuFooter": {
+      "node": "4172:16590",
+      "name": "Command Menu Footer [1.1]",
+      "properties": {}
+    },
+    "CommandMenuInput": {
+      "node": "4187:559",
+      "name": "Command Menu  Search Input [1.1]",
+      "properties": {
+        "⌘ Shortcut": {
+          "type": "BOOLEAN"
+        },
+        "📌 State": {
+          "type": "VARIANT",
+          "options": [
+            "Active",
+            "Default",
+            "Hover"
+          ]
+        },
+        "🕹️ Button": {
+          "type": "BOOLEAN"
+        }
+      }
+    },
+    "CommandMenuItem": {
+      "node": "4171:15653",
+      "name": "Command Menu Items [1.1]",
+      "properties": {
+        "⌘ Shortcut": {
+          "type": "BOOLEAN"
+        },
+        "✏️ Edit Description": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Sublabel": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Title": {
+          "type": "TEXT"
+        },
+        "🌍 Pick Country": {
+          "type": "INSTANCE_SWAP"
+        },
+        "🎖️ Badge": {
+          "type": "BOOLEAN"
+        },
+        "🎗️ Pick Brand": {
+          "type": "INSTANCE_SWAP"
+        },
+        "🏢 Pick Company": {
+          "type": "INSTANCE_SWAP"
+        },
+        "💠 Pick Icon": {
+          "type": "INSTANCE_SWAP"
+        },
+        "💬 Sublabel": {
+          "type": "BOOLEAN"
+        },
+        "📌 State": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Hover"
+          ]
+        },
+        "📏 Size": {
+          "type": "VARIANT",
+          "options": [
+            "Medium (64)",
+            "Small (48)"
+          ]
+        },
+        "🕹️ Button": {
+          "type": "BOOLEAN"
+        },
+        "🧩 Type": {
+          "type": "VARIANT",
+          "options": [
+            "⬅️ Left Icon",
+            "🌍 Country",
+            "🎗️ Brand",
+            "🏢 Company",
+            "👨🏻 Avatar",
+            "📂 Basic"
+          ]
+        }
+      }
     }
   }
 }
