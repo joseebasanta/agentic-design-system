@@ -1,0 +1,112 @@
+import { Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
+import * as FileUploadStories from './FileUpload.stories'
+
+<Meta of={FileUploadStories} name="Docs" />
+
+# FileUpload
+
+An area where people choose files or drop them, with a card for each file that shows how the upload is going. For one profile photo or logo there is ImageUpload.
+
+## Import
+
+```tsx
+import { FileFormatIcon, FileUpload, FileUploadCard, ImageUpload } from '@joseebasanta/agentic-design-system'
+import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
+```
+
+## Use when
+
+- People add documents, photos or videos to something: `FileUpload`.
+- People import one file, such as a list of contacts: `FileUpload`.
+- People set their photo or a company logo: `ImageUpload`.
+
+## Don't use when
+
+| Situation | Use instead |
+| --- | --- |
+| A small "Attach" action, such as in a comment | An `IconButton` that opens your own file field |
+| Files that other people shared | `ActivityFeedFile` in an `ActivityFeed` |
+| A link to a file | `TextInput` with `type="url"` |
+| Files from Dropbox or Google Drive | `Button`s below the area |
+
+## Do / Don't
+
+```tsx
+// Do: write the limits that you set, and explain why a file was not added
+<FileUpload label="Choose a file or drag & drop it here." description="PDF, up to 50 MB." accept=".pdf" maxSize={50 * 1024 * 1024}
+  error={error} onFilesReject={([{ file }]) => setError(`${file.name} is not a PDF under 50 MB.`)} … />
+
+// Do: say what went wrong, and offer to try again
+<FileUploadCard status="error" statusLabel="No connection" onRetry={retry} onRemove={remove}>my-cv.pdf</FileUploadCard>
+
+// Do: after you remove a card, move focus. Its button is gone
+field.current?.focus()
+
+// Don't: trust accept and maxSize alone. Check the file on your server too
+
+// Don't: send the field with a form. It keeps no files, so keep them in state
+
+// Don't: invent the progress. Leave it out when you do not know it, and the bar does not show
+```
+
+## Props
+
+<Canvas of={FileUploadStories.Playground} />
+<Controls of={FileUploadStories.Playground} />
+
+| Part | What it is | Props of its own |
+| --- | --- | --- |
+| [FileUploadCard](?path=/docs/components-fileuploadcard--docs) | One file and how its upload is going | `children`, `status`, `progress`, `description`, `statusLabel`, `onRemove`, `removeLabel`, `onRetry`, `retryLabel`, `media` |
+| [FileFormatIcon](?path=/docs/components-fileformaticon--docs) | A page with the format on it. The card adds it for you | `format`, `color`, `size` |
+| [ImageUpload](?path=/docs/components-imageupload--docs) | One round image with its buttons | `label`, `description`, `src`, `fallback`, `compact`, `onFileAdd`, `onFileReject`, `onRemove`, `accept`, `maxSize`, `error`, `loading`, `disabled`, `uploadLabel`, `changeLabel`, `removeLabel` |
+
+- These components do not upload. They give the file to your code, and show what you tell them.
+- `onFilesReject` says why: `type` (also for a folder), `size`, or `count` when only one file is allowed.
+- The area and the card are as wide as the place they are in. 400 px looks best.
+
+## Examples
+
+### Upload several files
+
+<Description of={FileUploadStories.SeveralFiles} />
+<Canvas of={FileUploadStories.SeveralFiles} />
+
+### Import one file
+
+<Description of={FileUploadStories.OneFile} />
+<Canvas of={FileUploadStories.OneFile} />
+
+### Change a profile photo
+
+<Description of={FileUploadStories.Photo} />
+<Canvas of={FileUploadStories.Photo} />
+
+## Accessibility
+
+- The area is one native file field. Tab goes to it, and Enter or Space opens the window to choose a file. Nobody needs to drag.
+- Its name is the label with "Browse file". The limits and the error are its description.
+- An error is announced when it appears. So is each new status, with the name of the file: "my-cv.pdf: Completed".
+- The bar has the name of the file and says the percentage, but does not announce every step.
+- The buttons of a card name their file: "Remove my-cv.pdf". After "Try again", focus goes to that button.
+- After an image is removed, focus goes to "Upload".
+- Icons and pictures are decoration. The file name must say the format.
+
+## Figma
+
+Source: **File Upload [1.1]** · [area](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=450-9413), [cards](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=451-409), [format icons](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=450-17234), [image upload](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=452-653)
+
+| Figma property | Code |
+| --- | --- |
+| Area: Edit Title, Edit Description, Pick Icon | `label`, `description`, `icon` |
+| Area: State = Default / Hover | `:hover` |
+| Card: Edit Label, Edit Description | `children`, `description` |
+| Card: State = In Progress / Success / Error | `status` = `uploading` / `success` / `error` |
+| Card: Status off | Without `status` |
+| Format icon: Edit Format, Color, Size | `format`, `color`, `size` = `40` / `32` |
+| Format icon: Color = Teal | `color="sky"` |
+| Image: Edit Title, Edit Description | `label`, `description` |
+| Image: Type = Avatar / Company | `fallback` = `person` / `company` |
+| Image: State = Empty / Uploaded | Without / with `src` |
+| Image: Alignment = Horizontal | `compact` |
+
+Differences from Figma (reasons in `DECISIONS.md`): there is a look for dragging, an error and disabled; the format colors and the red "Remove" text are darker; the bin icon stays gray when an upload fails; and long names continue on the next line.

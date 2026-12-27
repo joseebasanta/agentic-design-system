@@ -339,9 +339,9 @@ The owner asked for best-practice answers to the step 3 questions (25 Dec 2026).
   color names. It differs from Stroke only by having no border.
 - **Modifiable → `appearance="inverse"`:** two of the three instances are a white icon
   on a blue card, and LinkButton maps Modifiable the same way. Inverse has one style.
-- **Red delete icon (open):** the third Modifiable instance is a red delete icon in the
-  error state of File Upload Cards. It is not built: one use does not justify an
-  `appearance="error"` yet. Decide when File Upload is built.
+- **Red delete icon (not built):** the third Modifiable instance is a red delete icon in the
+  error state of File Upload Cards. FileUploadCard uses the neutral one (see FileUpload), so
+  there is still no `appearance="error"`.
 - **Active → `aria-expanded` or `aria-pressed`:** the instances with this state are
   open sections, and the prototype never reaches it by pressing. There is no `active`
   prop, so the look cannot appear without the state that screen readers announce.
@@ -787,3 +787,37 @@ The agent answered the step 3 questions as product designer (27 Dec 2026).
   fit, and Switch is not built yet.
 - **Not included:** a second menu that opens from an item. Figma has the arrow, which is `trailingIcon`,
   but does not draw the open menu. Also not the nested checkboxes of the last block.
+
+## FileUpload (Figma: File Upload Area, Cards, File Format Icons and Image Upload [1.1])
+
+The agent answered the step 3 questions as product designer (27 Dec 2026).
+
+- **Observed in Figma:** four component sets without descriptions, 5 blocks and 1 prototype. The
+  guidelines ask for a status on the cards, and say that Image Upload is for profile photos and logos.
+- **Four parts in one folder:** `FileUpload`, `FileUploadCard`, `FileFormatIcon` and `ImageUpload`. A
+  list of cards is a normal list, so it needs no part of its own.
+- **The components do not upload.** Every product has its own server. They check the limits, give the
+  files to the product and show the status that it sets.
+- **One native file field covers the area,** so a click anywhere, the keyboard and screen readers work
+  without extra code. "Browse file" is only a look: a real button would be a second stop for the same.
+- **Checked in code too:** a dropped file skips `accept`, and people can switch it off in the browser's
+  window. `onFilesReject` says `type`, `size` or `count`. A warning says when nobody listens to it.
+- **The field keeps no files.** It is empty again after each choice, so the same file can be chosen
+  after a failure. That is why `name` and `required` do nothing and give a warning.
+- **Dragging, error and disabled** are not in Figma. Dragging uses the primary color, error the red line
+  and text of TextInput, and disabled the gray of the other fields. The description stays readable.
+- **Without `progress` there is no bar.** A bar that guesses is worse than the spinner.
+- **The bin icon stays neutral after a failure.** In Figma it is red. The red border, icon and "Try
+  again" already say it, and removing a failed file loses nothing.
+- **Status text names the file** for screen readers, because several uploads run at the same time.
+- **Format colors are darker,** the same shades as Badge: white text on the Figma colors is between 1.8:1
+  and 4.2:1 for seven of the nine. Blue and purple keep the Figma color.
+- **Figma "Teal" is `sky`,** as in Badge: it uses the verified color, which is sky in the tokens.
+- **The color follows from the format:** PDF red, documents blue and spreadsheets green, as the
+  guidelines suggest. The agent chose the rest.
+- **`compact` for Alignment = Horizontal:** it is the same thing with less text and a 56 px image.
+- **"Remove" is darker red:** the Button red is 3.65:1 on white. Only ImageUpload changes it.
+- **"Try again" is 24 px high,** 20 in Figma, for the smallest target of WCAG 2.2. The card keeps its 100 px.
+- **Long names continue on the next line.** Figma does not show one.
+- **Not included:** the buttons for Dropbox and Google Drive (use `Button`s), the round 200 px drop area of
+  one block, and a check on the size of a picture in pixels.

@@ -1553,6 +1553,117 @@
           ]
         }
       }
+    },
+    "FileUpload": {
+      "node": "450:9413",
+      "name": "File Upload Area [1.1]",
+      "properties": {
+        "✏️ Edit Description": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Title": {
+          "type": "TEXT"
+        },
+        "💠 Pick Icon": {
+          "type": "INSTANCE_SWAP"
+        },
+        "📌 State": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Hover"
+          ]
+        }
+      }
+    },
+    "FileUploadCard": {
+      "node": "451:409",
+      "name": "File Upload Cards [1.1]",
+      "properties": {
+        "✏️ Edit Description": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Label": {
+          "type": "TEXT"
+        },
+        "✨ Status": {
+          "type": "BOOLEAN"
+        },
+        "📌 State": {
+          "type": "VARIANT",
+          "options": [
+            "🆘 Error",
+            "📶 In Progress",
+            "🟢 Success"
+          ]
+        }
+      }
+    },
+    "FileFormatIcon": {
+      "node": "450:17234",
+      "name": "File Format Icons [1.1]",
+      "properties": {
+        "✏️ Edit Format": {
+          "type": "TEXT"
+        },
+        "🎨 Color": {
+          "type": "VARIANT",
+          "options": [
+            "🔴 Red",
+            "🔵 Blue",
+            "🟠 Orange",
+            "🟡 Yellow",
+            "🟢 Green",
+            "🟣 Purple",
+            "🩵 Teal",
+            "🩶 Gray",
+            "🩷 Pink"
+          ]
+        },
+        "📏 Size": {
+          "type": "VARIANT",
+          "options": [
+            "Medium (40)",
+            "X-Small (32)"
+          ]
+        }
+      }
+    },
+    "ImageUpload": {
+      "node": "452:653",
+      "name": "Image Upload [1.1]",
+      "properties": {
+        "✏️ Edit Description": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Title": {
+          "type": "TEXT"
+        },
+        "🎯 Alignment": {
+          "type": "VARIANT",
+          "options": [
+            "Horizontal",
+            "Vertical"
+          ]
+        },
+        "🏢 Pick Company": {
+          "type": "INSTANCE_SWAP"
+        },
+        "📌 State": {
+          "type": "VARIANT",
+          "options": [
+            "Empty",
+            "Uploaded"
+          ]
+        },
+        "🧩 Type": {
+          "type": "VARIANT",
+          "options": [
+            "Avatar",
+            "Company"
+          ]
+        }
+      }
     }
   }
 }

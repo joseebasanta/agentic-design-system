@@ -1,0 +1,8 @@
+/* Error text, as in TextInput: state-error-base is below 4.5:1 at 12 px. */
+:root, [data-color-scope] {
+  --ads-file-upload-error-text: var(--ads-color-red-700);
+}
+
+:root[data-color-mode='dark'], [data-color-scope][data-color-mode='dark'] {
+  --ads-file-upload-error-text: var(--ads-color-red-300);
+}

@@ -76,6 +76,7 @@ React 19 is a peer dependency. Icons load as one lazy chunk the first time an `I
 | `DatePicker` | Choose a day, or a first and a last day with quick periods (`DateRangePicker`) | **Components → DatePicker** |
 | `Drawer` | A panel at the side for details or a short task, with a header, sections and a footer | **Components → Drawer** |
 | `Dropdown` | A menu next to a button, with actions, links, checkboxes, switches and an optional search | **Components → Dropdown** |
+| `FileUpload` | An area to choose or drop files, with cards for their progress, and an upload for one photo or logo | **Components → FileUpload** |
 
 Not sure which one to use? **Patterns → Choosing an action** maps intents to components, and **Patterns → Sign in** shows them together in one form (`src/patterns/SignIn/SignInForm.tsx`).
 

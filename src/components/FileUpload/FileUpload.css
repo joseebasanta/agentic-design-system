@@ -1,0 +1,318 @@
+@import './FileUpload.tokens.css';
+
+.ads-file-upload {
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+}
+
+/* The area. Figma draws the line inside the frame, so it takes 1 px of the padding. */
+.ads-file-upload__area {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--ads-spacing-16) + var(--ads-spacing-4));
+  box-sizing: border-box;
+  padding: calc(var(--ads-spacing-32) - 1px);
+  border: 1px dashed var(--ads-color-stroke-sub-300);
+  border-radius: var(--ads-radius-12);
+  background-color: var(--ads-color-bg-white-0);
+  text-align: center;
+  transition:
+    background-color var(--ads-motion-duration-fast) var(--ads-motion-easing-ease-out),
+    border-color var(--ads-motion-duration-fast) var(--ads-motion-easing-ease-out);
+}
+
+.ads-file-upload__area:hover { background-color: var(--ads-color-bg-weak-50); }
+
+.ads-file-upload__area:has(:focus-visible) {
+  outline: 2px solid var(--ads-color-primary-base);
+  outline-offset: 2px;
+}
+
+.ads-file-upload__area--invalid { border-color: var(--ads-color-state-error-base); }
+
+/* Figma has no look for this. */
+.ads-file-upload__area--dragging,
+.ads-file-upload__area--dragging:hover {
+  border-color: var(--ads-color-primary-base);
+  background-color: var(--ads-color-primary-alpha-10);
+}
+
+.ads-file-upload__icon {
+  display: grid;
+  color: var(--ads-color-icon-sub-600);
+}
+
+.ads-file-upload__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ads-spacing-6);
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+
+.ads-file-upload__label { color: var(--ads-color-text-strong-950); }
+.ads-file-upload__description { color: var(--ads-color-text-sub-600); }
+
+.ads-file-upload__browse {
+  box-sizing: border-box;
+  padding-block: calc(var(--ads-spacing-6) - 1px);
+  padding-inline: calc(var(--ads-spacing-12) - 1px);
+  border: 1px solid var(--ads-color-stroke-soft-200);
+  border-radius: var(--ads-radius-8);
+  background-color: var(--ads-color-bg-white-0);
+  color: var(--ads-color-text-sub-600);
+  box-shadow: var(--ads-shadow-regular-shadow-x-small);
+}
+
+/* The real field, over everything, so a click and a drop work anywhere. */
+.ads-file-upload__input {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.ads-file-upload__input::file-selector-button { cursor: pointer; }
+
+.ads-file-upload__area--disabled,
+.ads-file-upload__area--disabled:hover { border-color: var(--ads-color-stroke-soft-200); background-color: var(--ads-color-bg-weak-50); }
+.ads-file-upload__area--disabled :is(.ads-file-upload__icon, .ads-file-upload__label, .ads-file-upload__browse) { color: var(--ads-color-text-disabled-300); }
+.ads-file-upload__area--disabled .ads-file-upload__browse { border-color: transparent; background-color: transparent; box-shadow: none; }
+.ads-file-upload__area--disabled .ads-file-upload__input { pointer-events: none; }
+
+.ads-file-upload__error {
+  display: flex;
+  gap: var(--ads-spacing-4);
+  margin: 0;
+  padding-block-start: var(--ads-spacing-8);
+  color: var(--ads-file-upload-error-text);
+  overflow-wrap: anywhere;
+}
+
+.ads-file-upload__error-icon { flex: none; color: var(--ads-color-state-error-base); }
+
+.ads-file-upload__visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* One file */
+
+.ads-file-upload-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ads-spacing-16);
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding-block: calc(var(--ads-spacing-16) - 1px);
+  padding-inline: calc(var(--ads-spacing-14) - 1px) calc(var(--ads-spacing-16) - 1px);
+  border: 1px solid var(--ads-color-stroke-soft-200);
+  border-radius: var(--ads-radius-12);
+  background-color: var(--ads-color-bg-white-0);
+}
+
+.ads-file-upload-card--error { border-color: var(--ads-color-state-error-base); }
+
+.ads-file-upload-card__row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ads-spacing-12);
+}
+
+.ads-file-upload-card__media {
+  display: grid;
+  flex: none;
+  place-items: center;
+  min-inline-size: 40px;
+  block-size: 40px;
+}
+
+.ads-file-upload-card__media > img {
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: var(--ads-radius-8);
+  object-fit: cover;
+}
+
+.ads-file-upload-card__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ads-spacing-4);
+  min-inline-size: 0;
+}
+
+.ads-file-upload-card__name { color: var(--ads-color-text-strong-950); overflow-wrap: anywhere; }
+
+.ads-file-upload-card__details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--ads-spacing-4);
+  color: var(--ads-color-text-sub-600);
+}
+
+.ads-file-upload-card__status {
+  display: flex;
+  gap: var(--ads-spacing-4);
+  color: var(--ads-color-text-strong-950);
+}
+
+.ads-file-upload-card__status-icon { flex: none; }
+.ads-file-upload-card__status-icon--uploading { color: var(--ads-color-state-information-base); animation: ads-file-upload-spin 1s linear infinite; }
+.ads-file-upload-card__status-icon--success { color: var(--ads-color-state-success-base); }
+.ads-file-upload-card__status-icon--error { color: var(--ads-color-state-error-base); }
+/* The link is 24 px high for the finger, 20 in Figma. */
+.ads-file-upload-card__retry { margin-block: var(--ads-spacing-2) calc(-1 * var(--ads-spacing-2)); }
+
+.ads-file-upload-card__progress {
+  block-size: 6px;
+  border-radius: var(--ads-radius-full);
+  background-color: var(--ads-color-bg-soft-200);
+  overflow: hidden;
+}
+
+.ads-file-upload-card__bar {
+  block-size: 100%;
+  border-radius: var(--ads-radius-full);
+  background-color: var(--ads-color-state-information-base);
+  transition: inline-size var(--ads-motion-duration-fast) var(--ads-motion-easing-ease-out);
+}
+
+@keyframes ads-file-upload-spin { to { transform: rotate(360deg); } }
+
+/* Format icon. White text needs 4.5:1, so most colors are darker than in Figma, as in Badge. */
+
+.ads-file-format-icon {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+  /* One picture: the label stays on the left of the page, also in right-to-left text. */
+  direction: ltr;
+}
+
+.ads-file-format-icon--40 { inline-size: 40px; block-size: 40px; }
+.ads-file-format-icon--32 { inline-size: 32px; block-size: 32px; }
+
+.ads-file-format-icon__page {
+  display: block;
+  fill: var(--ads-color-bg-white-0);
+  stroke: var(--ads-color-stroke-sub-300);
+}
+
+.ads-file-format-icon__fold { fill: none; }
+
+.ads-file-format-icon__format {
+  position: absolute;
+  inset-block-end: var(--ads-spacing-6);
+  inset-inline-start: 0;
+  padding-block: var(--ads-spacing-2);
+  padding-inline: calc(var(--ads-spacing-4) - 1px);
+  border-radius: var(--ads-radius-4);
+  background-color: var(--ads-file-format-icon-color);
+  color: var(--ads-color-static-static-white);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ads-file-format-icon--32 .ads-file-format-icon__format {
+  inset-block-end: var(--ads-spacing-4);
+  border-radius: calc(var(--ads-radius-4) - 1px);
+  font-size: 8.8px;
+  line-height: 9.6px;
+}
+
+.ads-file-format-icon--red { --ads-file-format-icon-color: var(--ads-color-red-700); }
+.ads-file-format-icon--orange { --ads-file-format-icon-color: var(--ads-color-orange-800); }
+.ads-file-format-icon--yellow { --ads-file-format-icon-color: var(--ads-color-yellow-900); }
+.ads-file-format-icon--green { --ads-file-format-icon-color: var(--ads-color-green-800); }
+.ads-file-format-icon--sky { --ads-file-format-icon-color: var(--ads-color-sky-800); }
+.ads-file-format-icon--blue { --ads-file-format-icon-color: var(--ads-color-state-information-base); }
+.ads-file-format-icon--purple { --ads-file-format-icon-color: var(--ads-color-state-feature-base); }
+.ads-file-format-icon--pink { --ads-file-format-icon-color: var(--ads-color-pink-700); }
+.ads-file-format-icon--gray { --ads-file-format-icon-color: var(--ads-color-neutral-gray-600); }
+
+/* One image */
+
+.ads-image-upload {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--ads-spacing-16) + var(--ads-spacing-4));
+}
+
+.ads-image-upload--compact { align-items: center; }
+
+/* The same in light and dark, like Avatar. */
+.ads-image-upload__empty {
+  flex: none;
+  inline-size: 64px;
+  block-size: 64px;
+  border-radius: var(--ads-radius-full);
+  background-color: var(--ads-color-neutral-gray-200);
+  overflow: hidden;
+}
+
+.ads-image-upload--compact .ads-image-upload__empty { inline-size: 56px; block-size: 56px; }
+
+.ads-image-upload__company { display: block; fill: var(--ads-color-static-static-white); }
+.ads-image-upload__window { fill: var(--ads-color-neutral-gray-200); }
+
+.ads-image-upload__content { min-inline-size: 0; }
+
+.ads-image-upload__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ads-spacing-4);
+  margin-block-end: var(--ads-spacing-12);
+  overflow-wrap: anywhere;
+}
+
+.ads-image-upload__label { color: var(--ads-color-text-strong-950); }
+.ads-image-upload__description { color: var(--ads-color-text-sub-600); }
+
+.ads-image-upload__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ads-spacing-12);
+}
+
+/* Button's red is 3.65:1 on white. The darker one of the error text is readable. */
+.ads-image-upload .ads-image-upload__remove { --ads-button-tone: var(--ads-file-upload-error-text); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ads-file-upload__area,
+  .ads-file-upload-card__bar { transition: none; }
+  .ads-file-upload-card__status-icon--uploading { animation: none; }
+}
+
+/* Background colors disappear here, and icons and the bar are painted with one. */
+@media (forced-colors: active) {
+  .ads-file-upload__icon .ads-icon,
+  .ads-file-upload__error-icon,
+  .ads-file-upload-card__status-icon { background-color: CanvasText; }
+  .ads-file-upload__area--dragging { border-style: solid; border-color: Highlight; }
+  .ads-file-upload__area--disabled { border-color: GrayText; }
+  .ads-file-upload__area--disabled :is(.ads-file-upload__label, .ads-file-upload__description, .ads-file-upload__browse) { color: GrayText; }
+  .ads-file-upload__area--disabled .ads-icon { background-color: GrayText; }
+  .ads-image-upload__empty { outline: 1px solid CanvasText; outline-offset: -1px; }
+  .ads-image-upload__company { fill: CanvasText; }
+  .ads-image-upload__window { fill: Canvas; }
+  .ads-file-upload-card__progress { outline: 1px solid CanvasText; }
+  .ads-file-upload-card__bar { background-color: Highlight; }
+  .ads-file-format-icon__page { fill: Canvas; stroke: CanvasText; }
+  .ads-file-format-icon__format { outline: 1px solid CanvasText; }
+}
