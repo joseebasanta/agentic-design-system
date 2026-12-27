@@ -40,6 +40,7 @@ import * as CompactButtonStories from '../components/CompactButton/CompactButton
 import * as DatePickerStories from '../components/DatePicker/DatePicker.stories'
 import * as DividerStories from '../components/Divider/Divider.stories'
 import * as DrawerStories from '../components/Drawer/Drawer.stories'
+import * as DropdownStories from '../components/Dropdown/Dropdown.stories'
 import * as FancyButtonStories from '../components/FancyButton/FancyButton.stories'
 import * as LinkButtonStories from '../components/LinkButton/LinkButton.stories'
 import * as ProviderAuthButtonStories from '../components/ProviderAuthButton/ProviderAuthButton.stories'
@@ -67,6 +68,7 @@ const compactButton = composeStories(CompactButtonStories)
 const datePicker = composeStories(DatePickerStories)
 const divider = composeStories(DividerStories)
 const drawer = composeStories(DrawerStories)
+const dropdown = composeStories(DropdownStories)
 const fancyButton = composeStories(FancyButtonStories)
 const linkButton = composeStories(LinkButtonStories)
 // Union props defeat composeStories' typing; the stories are plain components here.
@@ -127,6 +129,8 @@ const cases = {
   'drawer-panel': drawer.PanelInPlace,
   'drawer-parts': drawer.PartsMatrix,
   'drawer-themes': drawer.ThemeSurfaces,
+  'dropdown-matrix': dropdown.Matrix,
+  'dropdown-themes': dropdown.Themes,
   'fancy-button-states': fancyButton.StateMatrix,
   'fancy-button-themes': fancyButton.ThemeSurfaces,
   'link-button-states': linkButton.StateMatrix,

@@ -8,7 +8,7 @@ coding agent that knows one component can predict the others.
 | Concept | Prop | Never |
 | --- | --- | --- |
 | Visible label | `children` (a string for buttons and links) | `label`, `text`, `title` (exceptions below) |
-| Form control label | `label` on `TextInput`, `Checkbox`, `CheckboxCard` and `CommandMenuInput`, because an input has no content | `children`, `placeholder` as the only label |
+| Form control label | `label` on `TextInput`, `Checkbox`, `CheckboxCard`, `CommandMenuInput` and `DropdownSearch`, because an input has no content | `children`, `placeholder` as the only label |
 | Message | `children` on `Alert` and `Banner`, with an optional `title` | `message`, `text` |
 | Floating message | `toast(message, options)` and `notify(title, options)`, with `Toaster` once at the app root. Options use the `Alert` names, plus `description`, `duration` and `id` | `showToast`, `toast.success`, `<Toast>` |
 | Section that opens | `title` and `children` on `AccordionItem` | `heading`, `summary`, `content` |
@@ -23,13 +23,15 @@ coding agent that knows one component can predict the others.
 | State of something | `status` and `children` on `StatusBadge` | `state`, `color`, `completed`, `failed` |
 | Several people | `Avatar` children, with `max` and `total`, on `AvatarGroup` and `CompactAvatarGroup` | `count`, `surplus`, `users` |
 | Result in a search menu | `children` with `href` or `onClick` on `CommandMenuItem`; `description` makes the row taller | `value`, `onSelect`, `size` |
-| Picture at the start of a row | `media` on `CheckboxCard` and `CommandMenuItem` (an `Avatar`, logo or flag); an icon is `leadingIcon` | `avatar`, `logo`, `image` |
-| Keys that do the same | `shortcut` on `CommandMenuInput` and `CommandMenuItem`: the text people see, "⌘K" | `kbd`, `hotkey`, `keys` |
+| Row in a menu | `children` with `href`, `onClick`, or `checked` and `onCheckedChange` on `DropdownItem`; `control` says if it looks like a `checkbox` or a `switch` | `selected`, `onSelect`, `type` |
+| Looks like a button at the end of a row | `actionLabel` on `DropdownItem`: the whole row does it | a `Button` in the row |
+| Picture at the start of a row | `media` on `CheckboxCard`, `CommandMenuItem` and `DropdownItem` (an `Avatar`, logo or flag); an icon is `leadingIcon` | `avatar`, `logo`, `image` |
+| Keys that do the same | `shortcut` on `CommandMenuInput`, `CommandMenuItem` and `DropdownItem`: the text people see, "⌘K" | `kbd`, `hotkey`, `keys` |
 | A date | Text, `YYYY-MM-DD`: `value`, `min`, `max`, `today`. A range is `{ start, end }`, both included. Show it with `formatDate` or `formatDateRange` | a `Date`, a timestamp, `from`, `to` |
 | Value of a control that is not a native input | `value` + `onValueChange(value)` on `DatePicker` and `DateRangePicker` | `onChange`, `onSelect`, `selected` |
 | Period in a list | `children` with `start` and `end` on `DateRangePreset` | `presets`, `label`, `range` |
 | Controls placed inside a message or row | `actions` | `action`, `buttons`, `menu` |
-| Open state | `open` + `onOpenChange`, or `defaultOpen` on a section. `CommandMenu`, `DatePicker`, `DateRangePicker` and `Drawer` always take both `open` and `onOpenChange` | `isOpen`, `expanded`, `onToggle` |
+| Open state | `open` + `onOpenChange`, or `defaultOpen` on a section. `CommandMenu`, `DatePicker`, `DateRangePicker`, `Drawer` and `Dropdown` always take both `open` and `onOpenChange` | `isOpen`, `expanded`, `onToggle` |
 | Field error | `error` (a string that says how to fix the value; sets `aria-invalid`) | `invalid`, `errorMessage`, `status` |
 | Helper text | `hint` (fields), `description` (Checkbox, CheckboxCard), `sublabel` (short muted text after a label) | `helperText`, `caption` |
 | Dismiss | `onDismiss` + `dismissLabel` | `onClose`, `closable` |
@@ -46,6 +48,7 @@ coding agent that knows one component can predict the others.
 | On or open, for a button | `aria-pressed` or `aria-expanded`; the active look follows | `active`, `selected`, `isOpen` |
 | Round corners | `fullRadius` | `rounded`, `pill`, `circle` |
 | Space around a full-width strip | `inset` on `Banner`: rounds the corners | `rounded`, `floating`, `contained` |
+| Side it lines up with | `align`: `start`, `end` on `Dropdown` | `placement`, `side` |
 | Where content sits in a strip | `align`: `center`, `start` on `Banner` | `left`, `justify`, `position` |
 | Unavailable | `disabled` (+ `aria-describedby` pointing to a reason) | `inactive` |
 | Icons | `leadingIcon`, `trailingIcon`, or `icon` on icon-only controls, as `<Icon name size />` | raw `<svg>`, image URLs |

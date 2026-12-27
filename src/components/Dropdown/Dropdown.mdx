@@ -1,0 +1,112 @@
+import { Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
+import * as DropdownStories from './Dropdown.stories'
+
+<Meta of={DropdownStories} name="Docs" />
+
+# Dropdown
+
+A menu that opens next to a button, with actions, links, and choices to switch on or off. It keeps things out of the way that people do not need all the time.
+
+## Import
+
+```tsx
+import { Dropdown, DropdownGroup, DropdownItem, DropdownSearch } from '@joseebasanta/agentic-design-system'
+import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
+```
+
+## Use when
+
+- Several actions belong together: everything about the account, or about one row in a table.
+- People pick several things to filter a page.
+- People switch between workspaces, projects or accounts.
+
+## Don't use when
+
+| Situation | Use instead |
+| --- | --- |
+| One or two actions | `Button`s that people always see |
+| Choosing a value in a form | A native `<select>`, until this system has a Select |
+| Text, fields or a form | `Drawer` |
+| Search the whole product | `CommandMenu` |
+| Choosing a day | `DatePicker` |
+| The main navigation | Links that people always see |
+
+## Do / Don't
+
+```tsx
+// Do: render the button yourself, and say that it opens a menu
+<Button ref={button} aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(!open)}>Create</Button>
+<Dropdown anchor={button} open={open} onOpenChange={setOpen}>…</Dropdown>
+
+// Do: give an icon button a name. The menu gets the same one
+<IconButton ref={button} aria-label="Actions for invoice 24" aria-haspopup="menu" aria-expanded={open} … />
+
+// Do: make the whole row the action
+<DropdownItem href="/plans" description="12,000 views" actionLabel="Upgrade">Free plan</DropdownItem>
+
+// Don't: put a button inside a row. The keyboard cannot reach it
+<DropdownItem badge={<Button>Upgrade</Button>}>Free plan</DropdownItem>
+
+// Don't: use a row only to show text. Every row does something
+
+// Don't: put an action only in the menu when people need it all the time
+```
+
+## Props
+
+<Canvas of={DropdownStories.Playground} />
+<Controls of={DropdownStories.Playground} />
+
+| Part | What it is | Props of its own |
+| --- | --- | --- |
+| [DropdownItem](?path=/docs/components-dropdownitem--docs) | One row: a link with `href`, an action with `onClick`, or a choice with `checked` | `children`, `description`, `sublabel`, `leadingIcon`, `media`, `badge`, `shortcut`, `actionLabel`, `trailingIcon`, `control`, `disabled` |
+| [DropdownGroup](?path=/docs/components-dropdowngroup--docs) | Items of the same kind, below a title or a line | `title`, `children` |
+| [DropdownSearch](?path=/docs/components-dropdownsearch--docs) | A search field, for the `search` prop | `label`, `value`, `onChange`, `clearLabel` |
+
+- The menu is 300 px wide. Change it with `style={{ inlineSize: 240 }}`.
+- Use `align="end"` for a button at the end of a row or page.
+- An action closes the menu. A choice keeps it open.
+
+## Examples
+
+### Open the account menu
+
+<Description of={DropdownStories.Account} />
+<Canvas of={DropdownStories.Account} />
+
+### Search a long list
+
+<Description of={DropdownStories.SearchAList} />
+<Canvas of={DropdownStories.SearchAList} />
+
+### Pick several things
+
+<Description of={DropdownStories.PickSeveral} />
+<Canvas of={DropdownStories.PickSeveral} />
+
+## Accessibility
+
+- It follows the ARIA menu button pattern. The menu has the name of its button, or your `aria-label`.
+- Enter or Space opens it on the first item. The arrow keys, Home and End move, and a letter goes to the item that starts with it.
+- Escape closes it, and focus goes back to the button. Tab closes it too, or goes on to the footer.
+- With a search field, focus starts there. The arrow down key goes to the items, and a message says when none are left.
+- A disabled item can be focused but not used. Say why nearby.
+- Icons and pictures are decoration. The label must say everything.
+
+## Figma
+
+Source: **Dropdown Items [1.1]** and **Dropdown Misc Items [1.1]** · [items](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=379-6629), [misc items](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=414-8031)
+
+| Figma property | Code |
+| --- | --- |
+| Item: Type = Basic, Left Icon | `leadingIcon` |
+| Item: Type = Country, Avatar, Provider, Brand, Company | `media` |
+| Item: Size = Small / Large | Without / with `description` |
+| Item: Sublabel, Badge, Shortcut, Right Icon | `sublabel`, `badge`, `shortcut`, `trailingIcon` |
+| Item: Checkbox, Toggle | `checked` with `control="checkbox"` or `"switch"` |
+| Item: Button | `actionLabel` |
+| Item: State | `:hover`, `checked`, `disabled` |
+| Misc: Search | `search` with a `DropdownSearch` |
+| Misc: Button, Caption | `footer` with a `Button` or a text |
+
+Differences from Figma (reasons in `DECISIONS.md`): the button in a row is only a look, gray text is darker, long text continues on the next line, and there is no second menu that opens from an item.

@@ -1,0 +1,4 @@
+.dropdown-story-page { position: relative; box-sizing: border-box; inline-size: 1368px; block-size: 868px; }
+.dropdown-story-spot { position: absolute; }
+.dropdown-story-themes { display: grid; grid-template-columns: repeat(4, 1fr); inline-size: 1368px; block-size: 520px; }
+.dropdown-story-theme { padding: 16px; background: var(--ads-color-bg-weak-50); }

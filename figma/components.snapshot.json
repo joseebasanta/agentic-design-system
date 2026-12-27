@@ -1442,6 +1442,117 @@
           ]
         }
       }
+    },
+    "DropdownItem": {
+      "node": "379:6629",
+      "name": "Dropdown Items [1.1]",
+      "properties": {
+        "⌘ Shortcut": {
+          "type": "BOOLEAN"
+        },
+        "✅ Checkbox": {
+          "type": "BOOLEAN"
+        },
+        "✏️  Edit Label": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Description": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Shortcut": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Sublabel": {
+          "type": "TEXT"
+        },
+        "➡️ Pick Right": {
+          "type": "INSTANCE_SWAP"
+        },
+        "➡️ Right Icon": {
+          "type": "BOOLEAN"
+        },
+        "⬅️ Left Icon": {
+          "type": "BOOLEAN"
+        },
+        "⬅️ Pick Left": {
+          "type": "INSTANCE_SWAP"
+        },
+        "🌍 Pick Country": {
+          "type": "INSTANCE_SWAP"
+        },
+        "🎖️ Badge": {
+          "type": "BOOLEAN"
+        },
+        "🎗️ Pick Brand": {
+          "type": "INSTANCE_SWAP"
+        },
+        "🏢 Pick Company": {
+          "type": "INSTANCE_SWAP"
+        },
+        "💬 Sublabel": {
+          "type": "BOOLEAN"
+        },
+        "💳 Pick Provider": {
+          "type": "INSTANCE_SWAP"
+        },
+        "📌 State": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Disabled",
+            "Hover",
+            "Selected",
+            "Selected Hover"
+          ]
+        },
+        "📏 Size": {
+          "type": "VARIANT",
+          "options": [
+            "Large (56)",
+            "Small (36)"
+          ]
+        },
+        "🔀 Toggle": {
+          "type": "BOOLEAN"
+        },
+        "🕹️ Button": {
+          "type": "BOOLEAN"
+        },
+        "🧩 Type": {
+          "type": "VARIANT",
+          "options": [
+            "🌍 Country",
+            "🎗️ Brand",
+            "🏢 Company",
+            "👨🏻 Avatar",
+            "💳 Provider",
+            "📂 Basic"
+          ]
+        }
+      }
+    },
+    "DropdownSearch": {
+      "node": "414:8031",
+      "name": "Dropdown Misc Items [1.1]",
+      "properties": {
+        "📌 State": {
+          "type": "VARIANT",
+          "options": [
+            "Active",
+            "Active Hover",
+            "Default",
+            "Hover"
+          ]
+        },
+        "🧩 Type": {
+          "type": "VARIANT",
+          "options": [
+            "📑 Caption",
+            "🔍 Search",
+            "🔘 Button"
+          ]
+        }
+      }
     }
   }
 }

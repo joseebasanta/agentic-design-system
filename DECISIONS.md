@@ -748,3 +748,42 @@ The agent answered the step 3 questions as product designer (27 Dec 2026).
   the header and the footer would leave no room for the content.
 - **Not included:** a left side, other widths, and a drawer that leaves the page usable. Figma shows
   none of them. Tabs and text areas in the blocks are components of their own.
+
+## Dropdown (Figma: Dropdown Items and Dropdown Misc Items [1.1])
+
+The agent answered the step 3 questions as product designer (27 Dec 2026).
+
+- **Observed in Figma:** items (6 types, 5 states, 2 sizes) and misc items (search, button, caption).
+  Real uses on the page: 7 menus with 40 items, all 300 px wide. Most items have an icon and a label.
+- **Four parts:** `Dropdown` and `DropdownGroup` are not Figma components, but every menu has a panel,
+  and the keyboard only works when one component connects the items.
+- **For actions, not for form values.** The guidelines also show the items under a select field.
+  Select is a Figma component of its own.
+- **`anchor`, `open` and `onOpenChange`,** as in DatePicker. The product renders the button, so any
+  button works. A warning says when `aria-haspopup` or `aria-expanded` is missing on it.
+- **A native popover** in the top layer, so nothing cuts it off, also inside a Drawer. The page stays
+  usable, unlike under the modal DatePicker: a menu is a short stop, not a task.
+- **ARIA menu:** real links and buttons with `role="menuitem"` or `menuitemcheckbox`. Only the items
+  are in the menu. The search field and the footer are next to it, because a menu may only hold items.
+- **Focus:** opened with a key, it starts on the first item. Opened with the mouse, it starts on the
+  menu, so no item lights up. With a search field, it starts there. Tab goes on to the footer, or
+  closes the menu when there is nothing more.
+- **`checked`** covers Checkbox, Toggle and the Selected state, which looks like Default in Figma
+  without one of them. These items keep the menu open. Other items close it.
+- **`actionLabel`, not a button in the row.** The keyboard cannot reach a button inside a menu item.
+  It looks like the Figma Link Button in low rows and like the Button in high rows.
+- **`search` and `footer` are props,** because the guidelines give them a fixed place: search on top,
+  button or caption at the bottom.
+- **Groups:** a title or a line, never both, as in the Blocks. A group without items hides itself.
+- **No `type` or `size` props:** `leadingIcon`, `media` and `description` decide, as in CommandMenu.
+- **10 px from the button,** from the guidelines (DatePicker has 8). It opens above when there is more
+  room there, and scrolls when it does not fit. A line then shows that there is more.
+- **Disabled items can be focused,** so people find out that they exist. They do nothing.
+- **Readable text:** sublabels, group titles, shortcuts and the caption use `text-sub-600`, not
+  `text-soft-400` (about 2.5:1). `Dropdown.tokens.css` has the `actionLabel` shades: `primary-base`
+  is 4.49:1 on its own tint.
+- **Long text continues on the next line.** Figma cuts it.
+- **The checkbox and switch are drawn here.** They are pictures, not controls, so Checkbox does not
+  fit, and Switch is not built yet.
+- **Not included:** a second menu that opens from an item. Figma has the arrow, which is `trailingIcon`,
+  but does not draw the open menu. Also not the nested checkboxes of the last block.
