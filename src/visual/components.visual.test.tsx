@@ -37,6 +37,7 @@ import * as CheckboxStories from '../components/Checkbox/Checkbox.stories'
 import * as CommandMenuItemStories from '../components/CommandMenu/CommandMenuItem.stories'
 import * as CommandMenuStories from '../components/CommandMenu/CommandMenu.stories'
 import * as CompactButtonStories from '../components/CompactButton/CompactButton.stories'
+import * as DatePickerStories from '../components/DatePicker/DatePicker.stories'
 import * as DividerStories from '../components/Divider/Divider.stories'
 import * as FancyButtonStories from '../components/FancyButton/FancyButton.stories'
 import * as LinkButtonStories from '../components/LinkButton/LinkButton.stories'
@@ -62,6 +63,7 @@ const checkbox = composeStories(CheckboxStories)
 const commandMenuItem = composeStories(CommandMenuItemStories)
 const commandMenu = composeStories(CommandMenuStories)
 const compactButton = composeStories(CompactButtonStories)
+const datePicker = composeStories(DatePickerStories)
 const divider = composeStories(DividerStories)
 const fancyButton = composeStories(FancyButtonStories)
 const linkButton = composeStories(LinkButtonStories)
@@ -112,6 +114,10 @@ const cases = {
   'command-menu-themes': commandMenu.ThemeSurfaces,
   'compact-button-states': compactButton.StateMatrix,
   'compact-button-themes': compactButton.ThemeSurfaces,
+  'date-picker-date': datePicker.DateDialog,
+  'date-picker-languages': datePicker.LanguagesAndNarrow,
+  'date-picker-range': datePicker.RangeDialog,
+  'date-picker-themes': datePicker.ThemeSurfaces,
   'divider-themes': divider.ThemeSurfaces,
   'divider-types': divider.TypeMatrix,
   'divider-variants': divider.Variants,

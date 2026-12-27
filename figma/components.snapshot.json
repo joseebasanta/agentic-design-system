@@ -1257,6 +1257,130 @@
           ]
         }
       }
+    },
+    "DatePicker": {
+      "node": "446:7414",
+      "name": "Date & Range Picker [1.1]",
+      "properties": {
+        "⏳ Time Filter": {
+          "type": "BOOLEAN"
+        },
+        "👞 Footer": {
+          "type": "BOOLEAN"
+        },
+        "🧩 Type": {
+          "type": "VARIANT",
+          "options": [
+            "Date Picker",
+            "Range Picker"
+          ]
+        }
+      }
+    },
+    "DatePickerDay": {
+      "node": "437:175",
+      "name": "Day Cells [1.1]",
+      "properties": {
+        "⚪️ Empty": {
+          "type": "VARIANT",
+          "options": [
+            "Off"
+          ]
+        },
+        "✏️ Edit Text": {
+          "type": "TEXT"
+        },
+        "🚁 Hover": {
+          "type": "VARIANT",
+          "options": [
+            "Off",
+            "On"
+          ]
+        },
+        "🚩 Marked": {
+          "type": "VARIANT",
+          "options": [
+            "Off",
+            "On"
+          ]
+        },
+        "🚫 Disabled": {
+          "type": "VARIANT",
+          "options": [
+            "Off",
+            "On"
+          ]
+        },
+        "🟢 Active": {
+          "type": "VARIANT",
+          "options": [
+            "Off",
+            "On"
+          ]
+        },
+        "🧩 Type": {
+          "type": "VARIANT",
+          "options": [
+            "Basic",
+            "Range"
+          ]
+        }
+      }
+    },
+    "DatePickerHeader": {
+      "node": "442:192",
+      "name": "Date Selector [1.1]",
+      "properties": {
+        "✏️ Edit Date": {
+          "type": "TEXT"
+        },
+        "➡️ Right Icon": {
+          "type": "VARIANT",
+          "options": [
+            "Off",
+            "On"
+          ]
+        },
+        "⬅️ Left Icon": {
+          "type": "VARIANT",
+          "options": [
+            "Off",
+            "On"
+          ]
+        }
+      }
+    },
+    "DatePickerWeekday": {
+      "node": "3118:24556",
+      "name": "Day Labels [1.1]",
+      "properties": {
+        "✏️ Edit Text": {
+          "type": "TEXT"
+        },
+        "📌 State": {
+          "type": "VARIANT",
+          "options": [
+            "Default"
+          ]
+        }
+      }
+    },
+    "DateRangePreset": {
+      "node": "443:336",
+      "name": "Period Range [1.1]",
+      "properties": {
+        "✏️ Edit Text": {
+          "type": "TEXT"
+        },
+        "📌 State": {
+          "type": "VARIANT",
+          "options": [
+            "Active",
+            "Default",
+            "Hover"
+          ]
+        }
+      }
     }
   }
 }

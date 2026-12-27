@@ -671,3 +671,43 @@ The agent answered the step 3 questions as product designer (27 Dec 2026).
   item is left out, so it can never run by accident.
 - **Not included:** filter tags ("Searching for"), which have their own Tag component in Figma, and the
   two-column, sidebar and quick action layouts, which the blocks draw without these components.
+
+## DatePicker (Figma: Date & Range Picker, Day Cells, Day Labels, Date Selector and Period Range [1.1])
+
+The agent answered the step 3 questions as product designer (27 Dec 2026).
+
+- **Observed in Figma:** a picker for one date (368 px) and one for a range (936 px: two months and a
+  list of periods), both with an optional footer. Blocks also use one month for a range, a date
+  picker with a list of near dates, and round days.
+- **Two components, `DatePicker` and `DateRangePicker`,** because their values are different. Figma has
+  one with a Type property. `DateRangePreset` is Period Range.
+- **Labels, days and the month bar are not exported.** The keyboard, the roles and the names only work
+  when one component owns them all.
+- **Dates are text, `YYYY-MM-DD`.** A JavaScript `Date` is a moment, so the same value can be the day
+  before in another time zone. The package has `toDateValue`, `formatDate`, `formatDateRange`,
+  `addDays` and `addMonths`, so products do not need `new Date(value)`. No dependency.
+- **Opening is not in Figma.** The picker is a native modal `<dialog>`, as in CommandMenu, next to the
+  `anchor`: 8 px below, or above when there is no room. Without an anchor, and on phones, it is in the
+  middle with the gray overlay of the blocks. `examples/DueDate.tsx` has the button.
+- **Cancel and Apply over the page; neither with `inline`.** A form has a button of its own. `instant`
+  is Figma's Footer off.
+- **Arrows:** Figma shows four in the range picker. The months always follow each other, so both pairs
+  would do the same. The left month has Previous and the right one Next, which Date Selector allows.
+- **Weeks start on Monday and texts are in English,** as in Figma. `weekStart` and `locale` change them.
+  The picker does not read the browser's language, because its labels would stay in English.
+- **Days of other months** only fill the week. Figma gives them the unavailable look, so they are not
+  buttons. A month shows five weeks, as in Figma, and six when it needs them.
+- **Unavailable days stay reachable with the arrow keys,** so people learn that they exist. A range can
+  include them, but not start or end on one.
+- **The dot needs words** (`markedDates`), because color and a 3 px dot say nothing to a screen reader.
+- **Today** has no look in Figma. It gets `aria-current` and a 1 px ring (`stroke-sub-300`).
+- **Text contrast:** day labels use `text-sub-600`, not `text-soft-400` (2.5:1). Days inside a range use
+  the shades of ActivityFeed, because `primary-base` on its tint is 4.5:1 in light and 3.2:1 in dark.
+- **Chosen day in orange and sky:** a white number on `primary-base` is 2.8:1 and 2.5:1, so it takes the
+  darker fill that the owner chose for FancyButton (22 Dec 2026). Blue and purple follow Figma.
+- **Range text:** `Intl` writes the range ("Jan 13 – 19, 2024"), so it is right in every language. Figma
+  writes "Jan 07, 2024" with a zero.
+- **The range line always shows,** with "–" when nothing is chosen, so the days do not move between two taps.
+- **Less room:** below 968 px the periods move above the months, and below 768 px one month shows.
+- **Not included:** time fields, the list of near dates ("Tomorrow", "Next week") and round days, which
+  only appear in blocks, and choosing a month or a year from a list. Shift + Page Up or Page Down moves a year.

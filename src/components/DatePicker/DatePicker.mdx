@@ -1,0 +1,127 @@
+import { Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
+import * as DatePickerStories from './DatePicker.stories'
+
+<Meta of={DatePickerStories} name="Docs" />
+
+# DatePicker
+
+A calendar to choose one day, or a first and a last day with `DateRangePicker`. It opens next to a button, or shows in the page.
+
+## Import
+
+```tsx
+import {
+  addDays, DatePicker, DateRangePicker, DateRangePreset, formatDate, formatDateRange, toDateValue,
+} from '@joseebasanta/agentic-design-system'
+import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
+```
+
+## Use when
+
+- The day of the week or the days around it matter: a due date, an appointment, time off.
+- People choose a period: a report, a stay. Use `DateRangePicker`.
+
+## Don't use when
+
+| Situation | Use instead |
+| --- | --- |
+| A date far away that people know, such as a birthday | `TextInput`. Typing is faster than going through months |
+| Three or four fixed periods, such as "1 week" and "1 month" | `ButtonGroup` |
+| When something happened | Text: `formatDate(date)` |
+| A time of day | A field of your own |
+
+## Do / Don't
+
+```tsx
+// Do: keep dates as text, YYYY-MM-DD
+const [date, setDate] = useState<string | null>(null)
+const today = toDateValue(new Date())
+
+// Don't: west of London, both of these are a different day
+new Date('2024-01-11').toLocaleDateString()   // use formatDate('2024-01-11')
+new Date().toISOString().slice(0, 10)         // use toDateValue(new Date())
+
+// Do: say what the date is for, and what people can choose
+<DatePicker aria-label="Due date" min={today} anchor={button} open={open} onOpenChange={setOpen}
+  value={date} onValueChange={setDate} />
+
+// Do: say in words what a dot means
+<DatePicker markedDates={{ '2024-01-16': '2 events' }} … />
+
+// Don't: block days without saying why next to the field
+<DatePicker isDateDisabled={isHoliday} … />
+```
+
+## Props
+
+<Canvas of={DatePickerStories.Playground} />
+<Controls of={DatePickerStories.Playground} />
+
+| Part | What it is | Props of its own |
+| --- | --- | --- |
+| [DateRangePicker](?path=/docs/components-daterangepicker--docs) | The calendar for a first and a last day. Its `value` is `{ start, end }` or `null`, and it takes the props above | `months`, `children`, `rangeLabel`, `startLabel`, `endLabel`, `presetsLabel` |
+| [DateRangePreset](?path=/docs/components-daterangepreset--docs) | A quick period in the list | `children`, `start`, `end` |
+
+| Helper | What it gives |
+| --- | --- |
+| `toDateValue(new Date())` | Today as text, on the person's own calendar |
+| `formatDate('2024-01-11')` | "Jan 11, 2024". Takes `locale` and the options of `Intl.DateTimeFormat` |
+| `formatDateRange({ start, end })` | "Dec 18, 2023 – Jan 7, 2024" |
+| `addDays(date, -6)`, `addMonths(date, 1)` | Another day, as text |
+
+- Over the page, the choice counts after Apply. With `instant` or `inline` it counts at once.
+- Both days of a range are included, so the last 7 days start 6 days ago.
+- A range can include unavailable days, but not start or end on one. Check it in your code if that matters.
+- For another language, set `locale` and translate the labels.
+
+## Examples
+
+### Choose a due date
+
+<Description of={DatePickerStories.ChooseADay} />
+<Canvas of={DatePickerStories.ChooseADay} />
+
+### Choose the period of a report
+
+<Description of={DatePickerStories.ChooseAPeriod} />
+<Canvas of={DatePickerStories.ChooseAPeriod} />
+
+### Choose dates in a form
+
+<Description of={DatePickerStories.InAForm} />
+<Canvas of={DatePickerStories.InAForm} />
+
+## Accessibility
+
+- It is a native modal dialog. Focus starts on the chosen day or on today, and goes back to the button. With `inline` it is a group.
+- Every month is a `grid`. Screen readers read the full date, "first day" or "last day", today, and the words of a dot.
+- Give the button `aria-haspopup="dialog"` and `aria-expanded`, as in the examples.
+
+| Key | What it does |
+| --- | --- |
+| ← → ↑ ↓ | Go to the day or week before or after |
+| Home, End | Go to the first or last day of the week |
+| Page Up, Page Down | Go to the month before or after. With Shift, the year |
+| Enter, Space | Choose the day |
+| Tab | Go to the periods, the month buttons, the days, Cancel and Apply |
+| Escape | Close, and change nothing |
+
+## Figma
+
+Source: **Date & Range Picker [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=446-7414), [Day Cells](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=437-175), [Day Labels](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=3118-24556), [Date Selector](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=442-192), [Period Range](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=443-336)
+
+| Figma property | Code |
+| --- | --- |
+| Type = Date Picker / Range Picker | `DatePicker` / `DateRangePicker` |
+| Footer | On over the page. Off with `instant` or `inline` |
+| Time Filter | `DateRangePreset`s as `children` |
+| Period Range: Edit Text | `children` on `DateRangePreset` |
+| Period Range: State | Built in: the period that matches the chosen days is active |
+| Day Cells: Active, Range | `value` |
+| Day Cells: Disabled | `min`, `max`, `isDateDisabled` |
+| Day Cells: Marked | `markedDates` |
+| Day Cells: Hover, Empty | Built in |
+| Day Labels: Edit Text, Date Selector: Edit Date | Built in, from `locale` and `weekStart` |
+| Date Selector: Left Icon, Right Icon | Built in: one arrow on each side |
+
+Differences from Figma (reasons in `DECISIONS.md`): day labels and days in a range are darker, today has a thin ring, the range picker has two arrows instead of four, and the chosen day is darker in the orange and sky themes.
