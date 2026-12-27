@@ -1,0 +1,5 @@
+.drawer-story-page { box-sizing: border-box; inline-size: 1368px; block-size: 868px; }
+.drawer-story-stack { display: grid; grid-template-columns: repeat(2, 400px); gap: 24px; align-items: start; padding: 24px; background: var(--ads-color-bg-soft-200); }
+.drawer-story-column { display: grid; gap: 24px; }
+.drawer-story-themes { display: grid; grid-template-columns: repeat(4, 330px); }
+.drawer-story-theme { display: grid; gap: 0; padding: 16px; background: var(--ads-color-bg-weak-50); }

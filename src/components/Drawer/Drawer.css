@@ -1,0 +1,221 @@
+/* 20 px in Figma, which has no token of its own. */
+.ads-drawer-header,
+.ads-drawer-section,
+.ads-drawer-footer { --ads-drawer-edge: calc(var(--ads-spacing-16) + var(--ads-spacing-4)); }
+
+/* The panel floats 8 px from the edges, as in every Figma block. */
+.ads-drawer {
+  --ads-drawer-away: calc(100% + var(--ads-spacing-8));
+  position: fixed;
+  inset-block: var(--ads-spacing-8);
+  inset-inline: auto var(--ads-spacing-8);
+  box-sizing: border-box;
+  inline-size: min(400px, 100% - 2 * var(--ads-spacing-8));
+  block-size: auto;
+  max-inline-size: none;
+  max-block-size: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ads-radius-20);
+  background-color: var(--ads-color-bg-white-0);
+  color: var(--ads-color-text-strong-950);
+  /* Figma has no line around the panel. Without one, its edge is lost in dark mode. */
+  box-shadow: 0 0 0 1px var(--ads-color-stroke-soft-200), var(--ads-shadow-custom-shadows-medium);
+  text-align: start;
+  overflow: hidden;
+  /* Closed, or sliding away. The dialog and its overlay stay visible until the slide ends. */
+  transform: translateX(var(--ads-drawer-away));
+  pointer-events: none;
+  transition:
+    transform var(--ads-motion-duration-fast) var(--ads-motion-easing-ease-out),
+    display var(--ads-motion-duration-fast) allow-discrete,
+    overlay var(--ads-motion-duration-fast) allow-discrete;
+}
+
+[dir='rtl'] .ads-drawer { --ads-drawer-away: calc(-100% - var(--ads-spacing-8)); }
+
+.ads-drawer[open] {
+  transform: none;
+  pointer-events: auto;
+  transition-duration: var(--ads-motion-duration-normal);
+}
+
+.ads-drawer::backdrop {
+  background-color: var(--ads-color-overlay-overlay-gray);
+  opacity: 0;
+  transition:
+    opacity var(--ads-motion-duration-fast) var(--ads-motion-easing-ease-out),
+    display var(--ads-motion-duration-fast) allow-discrete,
+    overlay var(--ads-motion-duration-fast) allow-discrete;
+}
+
+.ads-drawer[open]::backdrop { opacity: 1; }
+
+@starting-style {
+  .ads-drawer[open] { transform: translateX(var(--ads-drawer-away)); }
+  .ads-drawer[open]::backdrop { opacity: 0; }
+}
+
+/* Focus starts here only to say the title. There is nothing to press. */
+.ads-drawer:focus { outline: none; }
+
+.ads-drawer__panel {
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+}
+
+/* A form may hold the body and the footer without changing the layout. */
+.ads-drawer__panel > form { display: contents; }
+
+/* Header */
+
+.ads-drawer-header {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--ads-spacing-16);
+  padding: var(--ads-drawer-edge);
+  padding-block-end: calc(var(--ads-drawer-edge) - 1px);
+  border-block-end: 1px solid var(--ads-color-stroke-soft-200);
+  background-color: var(--ads-color-bg-white-0);
+}
+
+/* A title band right below already separates the header, until the content scrolls under it. */
+.ads-drawer__panel:has(.ads-drawer-body:not(.ads-drawer-body--scrolled) > .ads-drawer-body__content > .ads-drawer-section--titled:first-child) .ads-drawer-header,
+.ads-drawer__panel:has(.ads-drawer-body:not(.ads-drawer-body--scrolled) > .ads-drawer-body__content > form:first-child > .ads-drawer-section--titled:first-child) .ads-drawer-header { border-color: transparent; }
+
+.ads-drawer-header__row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ads-spacing-12);
+}
+
+.ads-drawer-header--large .ads-drawer-header__row { gap: var(--ads-spacing-16); }
+
+.ads-drawer-header__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: 24px;
+  block-size: 24px;
+  color: var(--ads-color-icon-sub-600);
+}
+
+.ads-drawer-header--large .ads-drawer-header__icon {
+  inline-size: 48px;
+  block-size: 48px;
+  border: 1px solid var(--ads-color-stroke-soft-200);
+  border-radius: var(--ads-radius-full);
+  background-color: var(--ads-color-bg-white-0);
+  box-shadow: var(--ads-shadow-regular-shadow-x-small);
+}
+
+.ads-drawer-header__text {
+  display: grid;
+  flex: 1;
+  gap: var(--ads-spacing-4);
+  min-inline-size: 0;
+}
+
+.ads-drawer-header__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--ads-spacing-8);
+}
+
+.ads-drawer-header__title > h2 {
+  min-inline-size: 0;
+  margin: 0;
+  color: var(--ads-color-text-strong-950);
+  overflow-wrap: anywhere;
+}
+
+.ads-drawer-header__description {
+  margin: 0;
+  color: var(--ads-color-text-sub-600);
+  overflow-wrap: anywhere;
+}
+
+.ads-drawer-header__actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--ads-spacing-12);
+  min-block-size: 24px;
+}
+
+/* Body */
+
+.ads-drawer-body {
+  flex: 1 1 0;
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.ads-drawer-body:focus-visible {
+  outline: 2px solid var(--ads-color-primary-base);
+  outline-offset: -2px;
+}
+
+.ads-drawer-section__title {
+  margin: 0;
+  padding-block: var(--ads-spacing-6);
+  padding-inline: var(--ads-drawer-edge);
+  background-color: var(--ads-color-bg-weak-50);
+  /* As in Divider: Figma has text-soft-400, about 2.5:1. */
+  color: var(--ads-color-text-sub-600);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.ads-drawer-section { background-color: var(--ads-color-bg-white-0); color: var(--ads-color-text-strong-950); }
+.ads-drawer-section__content { padding: var(--ads-drawer-edge); }
+
+/* Footer */
+
+.ads-drawer-footer {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ads-spacing-16);
+  padding: var(--ads-drawer-edge);
+  padding-block-start: calc(var(--ads-drawer-edge) - 1px);
+  border-block-start: 1px solid var(--ads-color-stroke-soft-200);
+  background-color: var(--ads-color-bg-white-0);
+}
+
+.ads-drawer-footer__buttons {
+  display: flex;
+  flex: 1 0 auto;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--ads-spacing-16);
+  max-inline-size: 100%;
+}
+
+.ads-drawer-footer--full-width .ads-drawer-footer__buttons { flex: 1 1 100%; }
+.ads-drawer-footer--full-width .ads-drawer-footer__buttons > * { flex: 1 1 0; min-inline-size: 0; }
+
+/* A phone on its side, or a page at 400 %: everything scrolls, so the content keeps its room. */
+@media (max-height: 400px) {
+  .ads-drawer__panel { overflow-y: auto; }
+  .ads-drawer-body { flex: 1 0 auto; overflow-y: visible; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ads-drawer,
+  .ads-drawer::backdrop { transition: none; }
+}
+
+/* Shadows and background colors disappear here. */
+@media (forced-colors: active) {
+  .ads-drawer { border: 1px solid CanvasText; }
+  .ads-drawer-header__icon .ads-icon { background-color: CanvasText; }
+  .ads-drawer-section__title { border-block: 1px solid CanvasText; }
+}

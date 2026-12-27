@@ -13,6 +13,7 @@ coding agent that knows one component can predict the others.
 | Floating message | `toast(message, options)` and `notify(title, options)`, with `Toaster` once at the app root. Options use the `Alert` names, plus `description`, `duration` and `id` | `showToast`, `toast.success`, `<Toast>` |
 | Section that opens | `title` and `children` on `AccordionItem` | `heading`, `summary`, `content` |
 | Level in a path | `children` and `href` on `BreadcrumbItem`; the last one without `href` is the current page | `active`, `current`, `items` |
+| Panel at the side | `title`, `description` and `badge` on `DrawerHeader`; `title` and `children` on `DrawerSection`; the buttons are `children` of `DrawerFooter`, with `leadingContent` next to them | `heading`, `subtitle`, `count`, `primaryAction` |
 | Buttons joined together | `ButtonGroupItem`s in a `ButtonGroup`, which has the `size` and the name | `buttons`, `options`, `value` |
 | Only the icon shows | `iconOnly`, with the label still in `children` | `hideLabel`, `text={false}` |
 | Mark between levels | `divider` on `Breadcrumbs`: `arrow`, `slash`, `dot` | `separator` |
@@ -28,7 +29,7 @@ coding agent that knows one component can predict the others.
 | Value of a control that is not a native input | `value` + `onValueChange(value)` on `DatePicker` and `DateRangePicker` | `onChange`, `onSelect`, `selected` |
 | Period in a list | `children` with `start` and `end` on `DateRangePreset` | `presets`, `label`, `range` |
 | Controls placed inside a message or row | `actions` | `action`, `buttons`, `menu` |
-| Open state | `open` + `onOpenChange`, or `defaultOpen` on a section. `CommandMenu`, `DatePicker` and `DateRangePicker` always take both `open` and `onOpenChange` | `isOpen`, `expanded`, `onToggle` |
+| Open state | `open` + `onOpenChange`, or `defaultOpen` on a section. `CommandMenu`, `DatePicker`, `DateRangePicker` and `Drawer` always take both `open` and `onOpenChange` | `isOpen`, `expanded`, `onToggle` |
 | Field error | `error` (a string that says how to fix the value; sets `aria-invalid`) | `invalid`, `errorMessage`, `status` |
 | Helper text | `hint` (fields), `description` (Checkbox, CheckboxCard), `sublabel` (short muted text after a label) | `helperText`, `caption` |
 | Dismiss | `onDismiss` + `dismissLabel` | `onClose`, `closable` |
@@ -40,7 +41,7 @@ coding agent that knows one component can predict the others.
 | Size | `size`: `medium`, `small`, `x-small`, `2x-small` (Alert adds `large` for its stacked layout). ButtonGroup starts at `small`, and its `2x-small` is 24 px. CompactButton is its own scale: `large` 24 px, `medium` 20 px. `Avatar` and `Icon` take pixels: `size={40}` | `sm`, `md`, `lg` |
 | Shown in the page, not over it | `inline` on `CommandMenu`, `DatePicker` and `DateRangePicker` | `modal={false}`, `embedded` |
 | What it opens next to | `anchor`, a ref to the button or field | `trigger`, `target`, `position` |
-| Fill the container | `fullWidth` | `block`, `stretch` |
+| Fill the container | `fullWidth` (on `DrawerFooter`, its buttons share the width) | `block`, `stretch` |
 | Pending work | `loading` + `loadingMessage` | `busy`, `pending` |
 | On or open, for a button | `aria-pressed` or `aria-expanded`; the active look follows | `active`, `selected`, `isOpen` |
 | Round corners | `fullRadius` | `rounded`, `pill`, `circle` |

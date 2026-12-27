@@ -1,0 +1,116 @@
+import { Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
+import * as DrawerStories from './Drawer.stories'
+
+<Meta of={DrawerStories} name="Docs" />
+
+# Drawer
+
+A panel that slides in from the side, for details or a short task. The page stays behind it, so people keep their place.
+
+## Import
+
+```tsx
+import { Drawer, DrawerBody, DrawerFooter, DrawerHeader, DrawerSection } from '@joseebasanta/agentic-design-system'
+import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
+```
+
+## Use when
+
+- People look at one item of a list and go on with the next: a transaction, a contact.
+- People change a few things and come back: edit a profile, filter a list, settings.
+
+## Don't use when
+
+| Situation | Use instead |
+| --- | --- |
+| One question, such as "Delete this?" | A small dialog in the middle, as in the Button example `DeleteWorkspaceDialog.tsx` |
+| A long form, or several steps | A page. It has an address, and people can go back |
+| Details that people compare with the page | Show them in the page. The page cannot be used while a drawer is open |
+| A message | `Alert`, `Banner` or a toast |
+| Search or jump somewhere | `CommandMenu` |
+
+## Do / Don't
+
+```tsx
+// Do: keep it in the page and change `open`, so it can slide away and give the focus back
+<Drawer open={open} onOpenChange={setOpen}>…</Drawer>
+
+// Don't
+{open && <Drawer open onOpenChange={setOpen}>…</Drawer>}
+
+// Do: put a form around the body and the footer, so Enter and the button both save
+<DrawerHeader title="Edit profile" />
+<form onSubmit={save}>
+  <DrawerBody>…</DrawerBody>
+  <DrawerFooter>…</DrawerFooter>
+</form>
+
+// Do: ask before people lose their changes. The drawer stays while `open` is true
+<Drawer open={open} onOpenChange={() => (changed ? setAsking(true) : setOpen(false))}>…</Drawer>
+
+// Don't: show a toast while the drawer is open, because it is under the drawer. Use an Alert inside
+
+// Don't: open a drawer from a drawer. Use a page
+```
+
+## Props
+
+<Canvas of={DrawerStories.Playground} />
+<Controls of={DrawerStories.Playground} />
+
+| Part | What it is | Props of its own |
+| --- | --- | --- |
+| [DrawerHeader](?path=/docs/components-drawerheader--docs) | The title, which is also the name of the drawer, and the close button | `title`, `description`, `leadingIcon`, `badge`, `actions`, `children`, `dismissLabel` |
+| [DrawerBody](?path=/docs/components-drawerbody--docs) | The part that scrolls | `children` |
+| [DrawerSection](?path=/docs/components-drawersection--docs) | A group of content with space around it, and a title band | `title`, `children` |
+| [DrawerFooter](?path=/docs/components-drawerfooter--docs) | One or two buttons that stay in view. Leave it out when there is nothing to do | `children`, `leadingContent`, `fullWidth` |
+
+- Put all content in a `DrawerSection`. The body has no space of its own.
+- The drawer is 400 px wide, and takes the whole width on a phone.
+- The header has a line below it, except when a titled section comes first.
+
+## Examples
+
+### Show the details of an item
+
+<Description of={DrawerStories.ShowDetails} />
+<Canvas of={DrawerStories.ShowDetails} />
+
+### Edit something
+
+<Description of={DrawerStories.EditSomething} />
+<Canvas of={DrawerStories.EditSomething} />
+
+### Filter a list
+
+<Description of={DrawerStories.FilterAList} />
+<Canvas of={DrawerStories.FilterAList} />
+
+## Accessibility
+
+- It is a native modal dialog, named by the title and described by the description.
+- Focus starts on the drawer, so screen readers begin with the title. Add `autoFocus` to a field when people come to type.
+- Escape, the close button and a click outside close it. Focus goes back to where it was.
+- The title is an `h2`, and section titles are `h3`. Each titled section is a `group` with that name.
+- Long content can be scrolled with the keyboard.
+- Without a `DrawerHeader`, add an `aria-label` and a button that closes it.
+- With reduced motion it does not slide.
+
+## Figma
+
+Source: **Drawer Header [1.1]** and **Drawer Footer [1.1]** · [header](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=3187-2897), [footer](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=4096-21416), [blocks](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=167124-24738)
+
+| Figma property | Code |
+| --- | --- |
+| Header: Edit Title, Edit Description | `title`, `description` |
+| Header: Type = Left Icon, Pick Icon | `leadingIcon` |
+| Header: Size = Small / Large | Without / with `description` |
+| Header: Number | `badge` |
+| Header: Button | `actions` with a `LinkButton` |
+| Header: Dismiss Icon | Always there |
+| Header: Divider | Built in |
+| Footer: Type = Stretch / Basic | Default / `fullWidth={false}` |
+| Footer: Type = Checkbox, Toggle, Stepper, Link Button | `leadingContent` |
+| Footer: Double Button | One or two `Button`s as `children` |
+
+Differences from Figma (reasons in `DECISIONS.md`): the close button is always there, the line below the header is automatic, long text wraps, section titles are darker, the panel has a thin line around it, and it slides faster.
