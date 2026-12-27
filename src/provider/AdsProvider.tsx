@@ -18,8 +18,8 @@ const AdsContext = createContext<AdsContextValue>({})
 
 export interface AdsProviderProps {
   /**
-   * Component used to render enabled navigation in LinkButton, BreadcrumbItem and
-   * ProviderAuthButton, for client-side routing. It receives `href`, `ref`,
+   * Component used to render enabled navigation in LinkButton, BreadcrumbItem,
+   * CommandMenuItem and ProviderAuthButton, for client-side routing. It receives `href`, `ref`,
    * `className` and native anchor attributes, and must render an `<a>`.
    * Omit it to render a native anchor.
    */

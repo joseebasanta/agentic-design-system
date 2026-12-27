@@ -1,0 +1,5 @@
+.command-menu-story-matrix { display: grid; grid-template-columns: repeat(2, 480px); gap: 24px; align-items: start; }
+.command-menu-story-themes { display: grid; grid-template-columns: repeat(2, 600px); }
+.command-menu-story-theme { padding: 24px; background: var(--ads-color-bg-weak-50); }
+.command-menu-story-page { box-sizing: border-box; inline-size: 1200px; block-size: 640px; padding: 24px; }
+.command-menu-story-narrow { inline-size: 320px; }

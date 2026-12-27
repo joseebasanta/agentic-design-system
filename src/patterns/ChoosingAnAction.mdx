@@ -14,6 +14,7 @@ Pick the component from what the control does, not how it should look. The eleme
 | Do an action shown only as an icon ("Copy link", "Close") | `IconButton` | required `aria-label`, `icon` |
 | Do that icon-only action inside a row, card or field where 28 px does not fit | `CompactButton` | required `aria-label`, `icon`; `aria-expanded` when it opens something |
 | Switch a view or time range, or use small actions that belong together | `ButtonGroup` | `aria-label`; `ButtonGroupItem` with `aria-pressed` when it turns on |
+| Find any page, person or action from anywhere (⌘K) | `CommandMenu` | `open`, `onOpenChange`; `CommandMenuItem` with `href` or `onClick` |
 | Go somewhere ("Compare plans", "Forgot password?") | `LinkButton` | `href` (rendered through `AdsProvider linkComponent` for client routing) |
 | See where they are and go up a level | `Breadcrumbs` | `BreadcrumbItem` with `href`; none on the current page |
 | Do a small inline action inside content ("Resend link", "Show details") | `LinkButton` | `onClick`, no `href` |

@@ -1,0 +1,126 @@
+import { Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
+import * as CommandMenuStories from './CommandMenu.stories'
+
+<Meta of={CommandMenuStories} name="Docs" />
+
+# CommandMenu
+
+A search panel that opens over the page with ⌘K or a button. Use it to go to a page, find a person or run an action without leaving the keyboard.
+
+## Import
+
+```tsx
+import {
+  CommandMenu, CommandMenuFooter, CommandMenuGroup, CommandMenuInput, CommandMenuItem, CommandMenuList,
+} from '@joseebasanta/agentic-design-system'
+import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
+```
+
+## Use when
+
+- The product has many pages, people or files, and people know what they are looking for.
+- People repeat the same actions and want them faster.
+- A page is made for searching (`inline`).
+
+## Don't use when
+
+| Situation | Use instead |
+| --- | --- |
+| Filter what is already on the page | `TextInput` with `type="search"` |
+| The main navigation | Links on the page. The menu is a shortcut to them, never the only way |
+| The main action of a page | `Button` |
+| Confirm something or fill in a form | A dialog of your own |
+
+## Do / Don't
+
+```tsx
+// Do: offer a button too. Nobody sees a shortcut, and phones have no ⌘.
+<Button leadingIcon={<Icon name="search-2-line" size={20} />} onClick={() => setOpen(true)}>Search</Button>
+<CommandMenu open={open} onOpenChange={setOpen}>…</CommandMenu>
+
+// Do: say what to try when nothing matches
+<CommandMenuList emptyMessage={`Nothing matches “${query}”. Try a shorter word.`}>…</CommandMenuList>
+
+// Do: start with a verb when it does something
+<CommandMenuItem onClick={createInvoice}>Create invoice</CommandMenuItem>
+
+// Don't: delete something at once. Enter is easy to press by mistake, so ask first.
+<CommandMenuItem onClick={deleteWorkspace}>Delete workspace</CommandMenuItem>
+
+// Don't: put a button inside an item. The keyboard cannot reach it.
+<CommandMenuItem badge={<Button onClick={pin}>Pin</Button>} href="/cards">Your cards</CommandMenuItem>
+```
+
+## Props
+
+<Canvas of={CommandMenuStories.Playground} />
+<Controls of={CommandMenuStories.Playground} />
+
+| Part | What it is | Props |
+| --- | --- | --- |
+| [CommandMenuInput](?path=/docs/components-commandmenuinput--docs) | The search field | `label`, `value`, `onChange`, `shortcut`, `placeholder`, `dismissLabel` |
+| [CommandMenuList](?path=/docs/components-commandmenulist--docs) | The results, which scroll | `emptyMessage`, `loading`, `loadingMessage` |
+| [CommandMenuGroup](?path=/docs/components-commandmenugroup--docs) | Results of one kind | `title`, `actions` |
+| [CommandMenuItem](?path=/docs/components-commandmenuitem--docs) | One result | `children`, `href` or `onClick`, `leadingIcon` or `media`, `sublabel`, `description`, `badge`, `shortcut`, `keepOpen` |
+| [CommandMenuFooter](?path=/docs/components-commandmenufooter--docs) | Keys to press, and help | `children`, `navigateLabel`, `selectLabel` |
+
+- Your code decides which items to render. The menu does not filter.
+- Your code listens for ⌘K and other shortcuts. `shortcut` only shows them.
+- Choosing an item closes the menu. Add `keepOpen` when it leads to another step.
+- A group without items hides itself.
+- Up to about 10 items at a time is easy to read. Show the best ones, and link to the rest in `actions`.
+
+## Examples
+
+### Search or jump anywhere
+
+<Description of={CommandMenuStories.SearchAnywhere} />
+<Canvas of={CommandMenuStories.SearchAnywhere} />
+
+### Find a person
+
+<Description of={CommandMenuStories.FindAPerson} />
+<Canvas of={CommandMenuStories.FindAPerson} />
+
+### Choose from a list in the page
+
+<Description of={CommandMenuStories.InThePage} />
+<Canvas of={CommandMenuStories.InThePage} />
+
+## Accessibility
+
+- It is a native modal dialog with the name "Command menu". Change it with `aria-label`. With `inline` it is a search region.
+- The field is a `combobox` and every group is a `listbox`, named by its title. Screen readers read each item as the arrow keys reach it.
+
+| Key | What it does |
+| --- | --- |
+| ↑ ↓ | Move through the items, and start again at the other end |
+| Enter | Choose the item. With ⌘ or Ctrl, a link opens in a new tab |
+| Tab | Go to the close button and to links such as "See all" |
+| Escape | Close, and go back to where people were |
+
+- The first item is always ready, so typing and Enter is enough.
+- Keys used to write Japanese, Chinese or Korean do not move or choose.
+- Pictures and icons are hidden from screen readers, so the label must be enough.
+- Messages such as "No results found." are announced.
+
+## Figma
+
+Source: **Command Menu Search Input [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=4187-559), **Command Menu Items [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=4171-15653), **Command Menu Footer [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=4172-16590), [examples](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=4222-43173)
+
+| Figma property | Code |
+| --- | --- |
+| Input: Shortcut | `shortcut` |
+| Input: Button | Built in: the close button shows in a dialog |
+| Input: State = Hover / Active | Built in |
+| Item: Type = Basic | No `leadingIcon` or `media` |
+| Item: Type = Left Icon, Pick Icon | `leadingIcon` |
+| Item: Type = Avatar / Brand / Company / Country | `media` |
+| Item: Size = Small (48) / Medium (64) | Without / with `description` |
+| Item: Edit Title / Edit Sublabel / Edit Description | `children` / `sublabel` / `description` |
+| Item: Badge | `badge` |
+| Item: Shortcut | `shortcut` |
+| Item: Button, State = Hover | Built in: the highlighted item is gray and shows the arrow |
+| Footer: Help Text | `children` |
+
+Differences from Figma (reasons in `DECISIONS.md`): the shortcut text is darker, the info icon is left out, the arrow is decoration, and the panel keeps a fixed distance from the top.
