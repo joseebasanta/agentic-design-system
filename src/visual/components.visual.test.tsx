@@ -104,6 +104,8 @@ const cases = {
   'checkbox-themes': checkbox.ThemeSurfaces,
   'compact-button-states': compactButton.StateMatrix,
   'compact-button-themes': compactButton.ThemeSurfaces,
+  'divider-themes': divider.ThemeSurfaces,
+  'divider-types': divider.TypeMatrix,
   'divider-variants': divider.Variants,
   'fancy-button-states': fancyButton.StateMatrix,
   'fancy-button-themes': fancyButton.ThemeSurfaces,

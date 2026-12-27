@@ -220,6 +220,13 @@ Added 26 Dec 2026, decided by the agent as product designer:
   `text-sub-600` so 11–12 px uppercase labels reach 4.5:1.
 - **Semantics:** line variants are `role="separator"`; text variants are read as
   text and hide their rules.
+- **Checked against Figma again (27 Dec 2026):** all nine types are covered, so there are no
+  new props. `TypeMatrix` measures each one.
+- **Naming a section:** the text variants stay plain text, not headings, because only the
+  product knows the heading level. `examples/TransferReview.tsx` uses `aria-labelledby`.
+- **`line-spacing` is 1 px again (27 Dec 2026, owner decision):** it was drawn 2 px thick, and
+  4 px in high-contrast mode, because browsers round 1.5 px transparent borders and high contrast
+  paints them. The line is now its own 1 px element, centered in the 4 px of Figma.
 
 ## Alert (Figma: Alert & Notification & Toast [1.1])
 
