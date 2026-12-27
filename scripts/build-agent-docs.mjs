@@ -185,6 +185,8 @@ const companions = {
   Checkbox: ['components-checkboxcard'],
   Dropdown: ['item', 'group', 'search'].map((part) => `components-dropdown${part}`),
   FileUpload: ['components-fileuploadcard', 'components-fileformaticon', 'components-imageupload'],
+  FilterBar: ['components-filtersearch'],
+  FilterPanel: ['item', 'section', 'group'].map((part) => `components-filter${part}`),
   Drawer: ['header', 'body', 'section', 'footer'].map((part) => `components-drawer${part}`),
   DatePicker: ['components-daterangepicker', 'components-daterangepreset'],
   CommandMenu: ['input', 'list', 'group', 'item', 'footer'].map((part) => `components-commandmenu${part}`),
@@ -213,6 +215,8 @@ const componentPages = [
   ['Drawer', 'src/components/Drawer/Drawer.mdx', 'components-drawer'],
   ['Dropdown', 'src/components/Dropdown/Dropdown.mdx', 'components-dropdown'],
   ['FileUpload', 'src/components/FileUpload/FileUpload.mdx', 'components-fileupload'],
+  ['FilterBar', 'src/components/FilterBar/FilterBar.mdx', 'components-filterbar'],
+  ['FilterPanel', 'src/components/FilterPanel/FilterPanel.mdx', 'components-filterpanel'],
 ]
 
 function firstParagraph(mdx) {

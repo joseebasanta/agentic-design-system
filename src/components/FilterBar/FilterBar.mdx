@@ -1,0 +1,95 @@
+import { Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
+import * as FilterBarStories from './FilterBar.stories'
+
+<Meta of={FilterBarStories} name="Docs" />
+
+# FilterBar
+
+One row above a table, list or calendar to change what it shows: dates or views, a search field, and a button for more filters.
+
+## Import
+
+```tsx
+import { FilterBar, FilterSearch } from '@joseebasanta/agentic-design-system'
+import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
+```
+
+## Use when
+
+- People look at a long table or list and want to see less of it.
+- People change the dates of a calendar, a report or a chart.
+- A search field and a few common choices should always be in view.
+
+## Don't use when
+
+| Situation | Use instead |
+| --- | --- |
+| Many filters, or filters with many choices | `FilterPanel`, opened from a button in the bar |
+| Buttons that do something with the items, such as "Export" | `Button`s near the title of the page |
+| Search the whole product | `CommandMenu` |
+| Only one group of views and nothing else | `ButtonGroup` |
+
+## Do / Don't
+
+```tsx
+// Do: say what it filters. A page can have more than one
+<FilterBar aria-label="Filter transactions" …>
+
+// Do: keep it to one search field and two or three buttons at the end
+<FilterBar search={<FilterSearch … />} actions={<Button size="small" …>Filter (3)</Button>} />
+
+// Do: say how much is left, so everybody notices the change
+<p role="status">12 of 48 transactions</p>
+
+// Don't: mix sizes. Everything in the row is 36 px high (`size="small"`)
+<Button size="medium">Today</Button>
+
+// Don't: put a filled button in the row. The main action of the page is somewhere else
+```
+
+## Props
+
+<Canvas of={FilterBarStories.Playground} />
+<Controls of={FilterBarStories.Playground} />
+
+| Part | What it is | Props of its own |
+| --- | --- | --- |
+| [FilterSearch](?path=/docs/components-filtersearch--docs) | The search field, for the `search` prop here and in `FilterSection` | `label`, `value`, `onChange`, `shortcut`, `clearLabel` |
+| [FilterPanel](?path=/docs/components-filterpanel--docs) | More filters, behind a button in `actions` | See its own page |
+
+- `FilterBar` only places things. Your code keeps the values and filters the list.
+- Below 860 px of its own width, the row becomes two lines. Then the search field takes the room that is left.
+
+## Examples
+
+### Filter a table
+
+<Description of={FilterBarStories.Table} />
+<Canvas of={FilterBarStories.Table} />
+
+### Choose the dates of a calendar
+
+<Description of={FilterBarStories.Calendar} />
+<Canvas of={FilterBarStories.Calendar} />
+
+## Accessibility
+
+- The row is a `search` landmark with the name from `aria-label`, so screen readers can jump to it.
+- The search field needs a `label`. It is also the placeholder, and it stays the name when people type.
+- `shortcut` only shows the keys. Your code listens for them. The keys are hidden on phones.
+- Set `aria-pressed` on views, and `aria-expanded` on buttons that open something.
+- Put the number of results in an element with `role="status"`, so screen readers say it after each change.
+
+## Figma
+
+Source: **Horizontal Filter [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=4370-6018)
+
+| Figma property | Code |
+| --- | --- |
+| 🧩 Type = 📅 Calendar | Date buttons as `children` |
+| 🧩 Type = 📊 Table | A `ButtonGroup` with views as `children` |
+| 🔍 Search | `search={<FilterSearch />}` |
+| 🕹️ Button, 👀 2nd Button | Buttons in `actions` |
+| 🏷️ Short by | A `Button` with a `Dropdown` in `actions` |
+
+Differences from Figma (reasons in `DECISIONS.md`): `ButtonGroup` and `Dropdown` stand in for Segmented Control and Select, which are not built yet; a clear button in the search field; darker keys; two lines when there is little room.

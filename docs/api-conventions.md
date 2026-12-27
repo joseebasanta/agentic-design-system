@@ -8,7 +8,7 @@ coding agent that knows one component can predict the others.
 | Concept | Prop | Never |
 | --- | --- | --- |
 | Visible label | `children` (a string for buttons and links) | `label`, `text`, `title` (exceptions below) |
-| Form control label | `label` on `TextInput`, `Checkbox`, `CheckboxCard`, `CommandMenuInput`, `DropdownSearch`, `FileUpload` and `ImageUpload`, because an input has no content | `children`, `placeholder` as the only label |
+| Form control label | `label` on `TextInput`, `Checkbox`, `CheckboxCard`, `CommandMenuInput`, `DropdownSearch`, `FilterSearch`, `FileUpload` and `ImageUpload`, because an input has no content | `children`, `placeholder` as the only label |
 | Message | `children` on `Alert` and `Banner`, with an optional `title` | `message`, `text` |
 | Floating message | `toast(message, options)` and `notify(title, options)`, with `Toaster` once at the app root. Options use the `Alert` names, plus `description`, `duration` and `id` | `showToast`, `toast.success`, `<Toast>` |
 | Section that opens | `title` and `children` on `AccordionItem` | `heading`, `summary`, `content` |
@@ -25,15 +25,17 @@ coding agent that knows one component can predict the others.
 | Result in a search menu | `children` with `href` or `onClick` on `CommandMenuItem`; `description` makes the row taller | `value`, `onSelect`, `size` |
 | Row in a menu | `children` with `href`, `onClick`, or `checked` and `onCheckedChange` on `DropdownItem`; `control` says if it looks like a `checkbox` or a `switch` | `selected`, `onSelect`, `type` |
 | Looks like a button at the end of a row | `actionLabel` on `DropdownItem`: the whole row does it | a `Button` in the row |
+| Row of filters | `children` at the start, `search` and `actions` at the end of `FilterBar` | `filters`, `type`, `left`, `right` |
+| One of several filters | `section` + `onSectionChange` on `FilterPanel`, and the same `value` on a `FilterItem` and its `FilterSection`. `onApply` uses the choices | `activeTab`, `selected`, `onSubmit` |
 | Picture at the start of a row | `media` on `CheckboxCard`, `CommandMenuItem` and `DropdownItem` (an `Avatar`, logo or flag); an icon is `leadingIcon` | `avatar`, `logo`, `image` |
 | A file | The name as `children` of `FileUploadCard`, with `status` (`uploading`, `success`, `error`), `progress` (0 to 100), `onRemove` and `onRetry`. `media` replaces the picture | `fileName`, `state`, `percent`, `onCancel` |
 | Files that people add | `onFilesAdd(files)` and `onFilesReject(rejections)` on `FileUpload`; `onFileAdd` and `onFileReject` on `ImageUpload`. Limits are `accept` and `maxSize` in bytes | `onChange`, `onDrop`, `onUpload`, `maxFileSize` |
-| Keys that do the same | `shortcut` on `CommandMenuInput`, `CommandMenuItem` and `DropdownItem`: the text people see, "⌘K" | `kbd`, `hotkey`, `keys` |
+| Keys that do the same | `shortcut` on `CommandMenuInput`, `CommandMenuItem`, `DropdownItem` and `FilterSearch`: the text people see, "⌘K" | `kbd`, `hotkey`, `keys` |
 | A date | Text, `YYYY-MM-DD`: `value`, `min`, `max`, `today`. A range is `{ start, end }`, both included. Show it with `formatDate` or `formatDateRange` | a `Date`, a timestamp, `from`, `to` |
 | Value of a control that is not a native input | `value` + `onValueChange(value)` on `DatePicker` and `DateRangePicker` | `onChange`, `onSelect`, `selected` |
 | Period in a list | `children` with `start` and `end` on `DateRangePreset` | `presets`, `label`, `range` |
 | Controls placed inside a message or row | `actions` | `action`, `buttons`, `menu` |
-| Open state | `open` + `onOpenChange`, or `defaultOpen` on a section. `CommandMenu`, `DatePicker`, `DateRangePicker`, `Drawer` and `Dropdown` always take both `open` and `onOpenChange` | `isOpen`, `expanded`, `onToggle` |
+| Open state | `open` + `onOpenChange`, or `defaultOpen` on a section. `CommandMenu`, `DatePicker`, `DateRangePicker`, `Drawer`, `Dropdown` and `FilterPanel` always take both `open` and `onOpenChange` | `isOpen`, `expanded`, `onToggle` |
 | Field error | `error` (a string that says how to fix the value; sets `aria-invalid`) | `invalid`, `errorMessage`, `status` |
 | Helper text | `hint` (fields), `description` (Checkbox, CheckboxCard, FileUpload, ImageUpload), `sublabel` (short muted text after a label) | `helperText`, `caption` |
 | Dismiss | `onDismiss` + `dismissLabel` | `onClose`, `closable` |
@@ -43,14 +45,14 @@ coding agent that knows one component can predict the others.
 | Shape of a non-interactive element | `variant` (only Divider: `line`, `line-spacing`, `text-line`, `text`, `solid-text`) | `type` |
 | Emphasis | `visualStyle`: `filled`, `stroke`, `lighter`, `ghost` (Alert, Badge and Banner add `light`; CompactButton adds `raised` for a surface with a soft shadow) | `kind`, `fill` |
 | Size | `size`: `medium`, `small`, `x-small`, `2x-small` (Alert adds `large` for its stacked layout). ButtonGroup starts at `small`, and its `2x-small` is 24 px. CompactButton is its own scale: `large` 24 px, `medium` 20 px. `Avatar` and `Icon` take pixels: `size={40}` | `sm`, `md`, `lg` |
-| Shown in the page, not over it | `inline` on `CommandMenu`, `DatePicker` and `DateRangePicker` | `modal={false}`, `embedded` |
+| Shown in the page, not over it | `inline` on `CommandMenu`, `DatePicker`, `DateRangePicker` and `FilterPanel` | `modal={false}`, `embedded` |
 | What it opens next to | `anchor`, a ref to the button or field | `trigger`, `target`, `position` |
 | Fill the container | `fullWidth` (on `DrawerFooter`, its buttons share the width) | `block`, `stretch` |
 | Pending work | `loading` + `loadingMessage` | `busy`, `pending` |
 | On or open, for a button | `aria-pressed` or `aria-expanded`; the active look follows | `active`, `selected`, `isOpen` |
 | Round corners | `fullRadius` | `rounded`, `pill`, `circle` |
 | Space around a full-width strip | `inset` on `Banner`: rounds the corners | `rounded`, `floating`, `contained` |
-| Side it lines up with | `align`: `start`, `end` on `Dropdown` | `placement`, `side` |
+| Side it lines up with | `align`: `start`, `end` on `Dropdown` and `FilterPanel` | `placement`, `side` |
 | Where content sits in a strip | `align`: `center`, `start` on `Banner` | `left`, `justify`, `position` |
 | Unavailable | `disabled` (+ `aria-describedby` pointing to a reason) | `inactive` |
 | Icons | `leadingIcon`, `trailingIcon`, or `icon` on icon-only controls, as `<Icon name size />` | raw `<svg>`, image URLs |

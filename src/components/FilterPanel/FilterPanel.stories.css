@@ -1,0 +1,8 @@
+.filter-panel-story-figma { display: grid; grid-template-columns: 696px 640px; gap: 24px; align-items: start; }
+.filter-panel-story-column { display: grid; gap: 24px; }
+.filter-panel-story-phone { inline-size: 343px; }
+.filter-panel-story-themes { display: grid; grid-template-columns: repeat(4, 345px); }
+.filter-panel-story-theme { padding: 16px; background: var(--ads-color-bg-weak-50); }
+.filter-panel-story-page { position: relative; box-sizing: border-box; inline-size: 1368px; block-size: 868px; }
+.filter-panel-story-spot { position: absolute; }
+.filter-panel-story-flow { padding-inline: 24px; }

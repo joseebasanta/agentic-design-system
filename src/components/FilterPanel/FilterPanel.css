@@ -1,0 +1,283 @@
+/* The dialog covers nothing but the panel, so a click on it is a click on the overlay. */
+.ads-filter-panel {
+  /* 20 px in Figma, which has no token of its own. */
+  --ads-filter-panel-edge: calc(var(--ads-spacing-16) + var(--ads-spacing-4));
+  /* The highest block in Figma. */
+  --ads-filter-panel-height: 536px;
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  inline-size: min(696px, 100% - 2 * var(--ads-spacing-16));
+  max-inline-size: none;
+  block-size: fit-content;
+  max-block-size: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background-color: transparent;
+  color: var(--ads-color-text-strong-950);
+  text-align: start;
+}
+
+.ads-filter-panel[open] { animation: ads-filter-panel-enter var(--ads-motion-duration-fast) var(--ads-motion-easing-ease-out); }
+
+.ads-filter-panel::backdrop {
+  background-color: var(--ads-color-overlay-overlay-gray);
+  animation: ads-filter-panel-overlay var(--ads-motion-duration-fast) var(--ads-motion-easing-ease-out);
+}
+
+/* Next to a button, the page stays visible. */
+.ads-filter-panel--anchored {
+  inset: var(--ads-filter-panel-top) auto auto var(--ads-filter-panel-left);
+  margin: 0;
+}
+
+.ads-filter-panel--anchored::backdrop { background-color: transparent; }
+
+.ads-filter-panel--inline {
+  position: static;
+  inline-size: 100%;
+  max-inline-size: 696px;
+  margin: 0;
+}
+
+.ads-filter-panel__surface {
+  display: flex;
+  box-sizing: border-box;
+  max-block-size: min(var(--ads-filter-panel-height), 100dvh - 2 * var(--ads-spacing-16));
+  margin: 0;
+  border-radius: var(--ads-radius-20);
+  overflow: hidden;
+  background-color: var(--ads-color-bg-white-0);
+  box-shadow: 0 0 0 1px var(--ads-color-stroke-soft-200), var(--ads-shadow-custom-shadows-medium);
+}
+
+/* The list */
+
+.ads-filter-panel__items {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--ads-spacing-8);
+  box-sizing: border-box;
+  inline-size: 224px;
+  padding: var(--ads-spacing-12);
+  padding-inline-end: calc(var(--ads-spacing-12) - 1px);
+  border-inline-end: 1px solid var(--ads-color-stroke-soft-200);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.ads-filter-item {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--ads-spacing-8);
+  box-sizing: border-box;
+  min-block-size: 36px;
+  margin: 0;
+  padding: var(--ads-spacing-8);
+  border: 0;
+  border-radius: var(--ads-radius-8);
+  background-color: var(--ads-color-bg-white-0);
+  color: var(--ads-color-text-sub-600);
+  text-align: start;
+  cursor: pointer;
+  transition: background-color var(--ads-motion-duration-fast) var(--ads-motion-easing-ease-out), color var(--ads-motion-duration-fast) var(--ads-motion-easing-ease-out);
+}
+
+.ads-filter-item:hover,
+.ads-filter-item[aria-selected='true'] { background-color: var(--ads-color-bg-weak-50); }
+.ads-filter-item[aria-selected='true'] { color: var(--ads-color-text-strong-950); }
+
+.ads-filter-item:focus-visible {
+  outline: 2px solid var(--ads-color-primary-base);
+  outline-offset: -2px;
+}
+
+.ads-filter-item__icon,
+.ads-filter-section__icon {
+  display: inline-flex;
+  flex: none;
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+/* Icon sets its size in a style attribute. */
+.ads-filter-item__icon > *,
+.ads-filter-section__icon > * { inline-size: 20px !important; block-size: 20px !important; }
+
+.ads-filter-item__icon { color: var(--ads-color-icon-soft-400); }
+.ads-filter-item:hover .ads-filter-item__icon { color: var(--ads-color-icon-sub-600); }
+.ads-filter-item[aria-selected='true'] .ads-filter-item__icon { color: var(--ads-color-primary-base); }
+.ads-filter-item__label { flex: 1; min-inline-size: 0; overflow-wrap: anywhere; }
+.ads-filter-item__arrow { flex: none; color: var(--ads-color-icon-soft-400); }
+.ads-filter-item:not([aria-selected='true']) .ads-filter-item__arrow { display: none; }
+[dir='rtl'] .ads-filter-item__arrow { transform: scaleX(-1); }
+
+/* The choices. All sections share one place, so the panel is as high as the highest. */
+
+.ads-filter-panel__main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.ads-filter-panel__sections {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  min-block-size: 0;
+}
+
+.ads-filter-section {
+  display: flex;
+  grid-area: 1 / 1;
+  flex-direction: column;
+  min-block-size: 0;
+}
+
+.ads-filter-section--away { visibility: hidden; }
+
+/* Figma draws the lines inside the frame, so they take 1 px of the padding. */
+.ads-filter-section__header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--ads-spacing-8);
+  box-sizing: border-box;
+  min-block-size: 52px;
+  padding-block: var(--ads-spacing-12) calc(var(--ads-spacing-12) - 1px);
+  padding-inline: var(--ads-filter-panel-edge);
+  border-block-end: 1px solid var(--ads-color-stroke-soft-200);
+}
+
+.ads-filter-section__icon { color: var(--ads-color-icon-sub-600); }
+.ads-filter-section__title { flex: 1; min-inline-size: 0; margin: 0; overflow-wrap: anywhere; }
+
+/* In a section, the search field is a row without a border of its own. The caret shows the focus. */
+.ads-filter-section__search {
+  flex: none;
+  border-block-end: 1px solid var(--ads-color-stroke-soft-200);
+}
+
+.ads-filter-section__search .ads-filter-search,
+.ads-filter-section__search .ads-filter-search:hover,
+.ads-filter-section__search .ads-filter-search:has(.ads-filter-search__field:focus) {
+  inline-size: 100%;
+  block-size: 43px;
+  padding-inline: var(--ads-filter-panel-edge);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.ads-filter-section__search .ads-filter-search__field { caret-color: var(--ads-color-primary-base); }
+
+.ads-filter-section__body {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* A calendar fills the section, without a card in the card. */
+.ads-filter-section__body > .ads-date-picker--inline > .ads-date-picker__panel {
+  inline-size: 100%;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Groups */
+
+.ads-filter-group + .ads-filter-group:not(.ads-filter-group--titled) { border-block-start: 1px solid var(--ads-color-stroke-soft-200); }
+
+.ads-filter-group__title {
+  margin: 0;
+  padding-block: var(--ads-spacing-6);
+  padding-inline: var(--ads-filter-panel-edge);
+  background-color: var(--ads-color-bg-weak-50);
+  /* As in Divider and Drawer: Figma has text-soft-400, about 2.5:1. */
+  color: var(--ads-color-text-sub-600);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.ads-filter-group__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ads-spacing-16);
+  padding: var(--ads-filter-panel-edge);
+}
+
+.ads-filter-group__content:has(> .ads-text-input) { gap: var(--ads-spacing-12); }
+
+/* Footer */
+
+.ads-filter-panel__footer {
+  display: flex;
+  flex: none;
+  gap: var(--ads-spacing-16);
+  padding-block: calc(var(--ads-spacing-16) - 1px) var(--ads-spacing-16);
+  padding-inline: var(--ads-filter-panel-edge);
+  border-block-start: 1px solid var(--ads-color-stroke-soft-200);
+}
+
+.ads-filter-panel__footer > * { flex: 1 1 0; min-inline-size: 0; }
+
+/* Without room for two columns, the list becomes a row above the choices. */
+
+.ads-filter-panel--narrow .ads-filter-panel__surface { flex-direction: column; }
+.ads-filter-panel--narrow .ads-filter-panel__main { min-block-size: 0; }
+
+.ads-filter-panel--narrow .ads-filter-panel__items {
+  flex-direction: row;
+  inline-size: auto;
+  padding-inline-end: var(--ads-spacing-12);
+  padding-block-end: calc(var(--ads-spacing-12) - 1px);
+  border-inline-end: 0;
+  border-block-end: 1px solid var(--ads-color-stroke-soft-200);
+  overflow: auto hidden;
+  scrollbar-width: none;
+}
+
+.ads-filter-panel--narrow .ads-filter-item__label { white-space: nowrap; }
+.ads-filter-panel--narrow .ads-filter-item__arrow { display: none; }
+
+@keyframes ads-filter-panel-enter {
+  from { opacity: 0; transform: translateY(calc(-1 * var(--ads-spacing-8))); }
+}
+
+@keyframes ads-filter-panel-overlay {
+  from { opacity: 0; }
+}
+
+/* A phone on its side, or a page at 400 %: everything scrolls, so the choices keep their room. */
+@media (max-height: 400px) {
+  .ads-filter-panel__surface { overflow-y: auto; }
+  .ads-filter-panel__items { overflow-y: visible; }
+  .ads-filter-panel__main,
+  .ads-filter-panel--narrow .ads-filter-panel__main { flex: 1 0 auto; block-size: fit-content; }
+  .ads-filter-panel:not(.ads-filter-panel--narrow) .ads-filter-panel__main { flex: 1 1 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ads-filter-panel[open],
+  .ads-filter-panel::backdrop { animation: none; }
+  .ads-filter-item { transition: none; }
+}
+
+/* Shadows and background colors disappear here. */
+@media (forced-colors: active) {
+  .ads-filter-panel__surface { outline: 1px solid CanvasText; }
+  .ads-filter-item .ads-icon,
+  .ads-filter-section__icon .ads-icon { background-color: CanvasText; }
+  .ads-filter-item:hover,
+  .ads-filter-item:focus-visible { outline: 2px solid Highlight; outline-offset: -2px; }
+  .ads-filter-item[aria-selected='true'] { background-color: Highlight; color: HighlightText; forced-color-adjust: none; }
+  .ads-filter-item[aria-selected='true'] .ads-icon { background-color: HighlightText; }
+  .ads-filter-item[aria-selected='true']:focus-visible { outline-color: HighlightText; outline-offset: -4px; }
+  .ads-filter-group__title { border-block: 1px solid CanvasText; }
+}

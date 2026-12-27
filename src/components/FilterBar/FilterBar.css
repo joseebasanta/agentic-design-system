@@ -1,0 +1,117 @@
+/* The row looks at its own width, because it also sits next to a side menu. */
+.ads-filter-bar {
+  container: ads-filter-bar / inline-size;
+  inline-size: 100%;
+  color: var(--ads-color-text-strong-950);
+}
+
+.ads-filter-bar__row,
+.ads-filter-bar__start,
+.ads-filter-bar__end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ads-spacing-12);
+  min-inline-size: 0;
+}
+
+.ads-filter-bar__start { flex: 1 1 auto; }
+.ads-filter-bar__end { flex: 0 1 auto; justify-content: flex-end; margin-inline-start: auto; }
+.ads-filter-bar__end > .ads-filter-search { flex: 0 1 300px; }
+
+/* Two lines: the search field takes the room that is left. */
+@container ads-filter-bar (max-width: 860px) {
+  .ads-filter-bar__start,
+  .ads-filter-bar__end { flex: 1 1 100%; }
+  .ads-filter-bar__end { justify-content: flex-start; }
+  .ads-filter-bar__end > .ads-filter-search { flex: 1 1 160px; }
+}
+
+/* The search field: the small TextInput without a visible label. */
+
+.ads-filter-search {
+  display: flex;
+  align-items: center;
+  gap: var(--ads-spacing-8);
+  box-sizing: border-box;
+  inline-size: 300px;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  block-size: 36px;
+  padding-inline: calc(var(--ads-spacing-10) - 1px) calc(var(--ads-spacing-8) - 1px);
+  border: 1px solid var(--ads-color-stroke-soft-200);
+  border-radius: var(--ads-radius-8);
+  background-color: var(--ads-color-bg-white-0);
+  box-shadow: var(--ads-shadow-regular-shadow-x-small);
+  color: var(--ads-color-text-strong-950);
+  transition:
+    background-color var(--ads-motion-duration-fast) var(--ads-motion-easing-ease-out),
+    border-color var(--ads-motion-duration-fast) var(--ads-motion-easing-ease-out),
+    box-shadow var(--ads-motion-duration-fast) var(--ads-motion-easing-ease-out);
+}
+
+.ads-filter-search:hover {
+  border-color: transparent;
+  background-color: var(--ads-color-bg-weak-50);
+  box-shadow: none;
+}
+
+.ads-filter-search:has(.ads-filter-search__field:focus) {
+  border-color: var(--ads-color-stroke-strong-950);
+  background-color: var(--ads-color-bg-white-0);
+  box-shadow: var(--ads-shadow-components-buttons-important-focus);
+}
+
+.ads-filter-search__icon { flex: none; color: var(--ads-color-icon-soft-400); }
+.ads-filter-search:hover .ads-filter-search__icon,
+.ads-filter-search:has(.ads-filter-search__field:is(:focus, :not(:placeholder-shown))) .ads-filter-search__icon { color: var(--ads-color-icon-sub-600); }
+
+/* The whole height takes the click. */
+.ads-filter-search__field {
+  flex: 1;
+  appearance: none;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  block-size: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  color: inherit;
+  text-overflow: ellipsis;
+}
+
+.ads-filter-search__field::-webkit-search-cancel-button { display: none; }
+.ads-filter-search__field::placeholder { color: var(--ads-color-text-soft-400); opacity: 1; }
+.ads-filter-search:hover .ads-filter-search__field::placeholder { color: var(--ads-color-text-sub-600); }
+
+.ads-filter-search__shortcut {
+  flex: none;
+  padding-block: calc(var(--ads-spacing-2) - 1px);
+  padding-inline: calc(var(--ads-spacing-6) - 1px);
+  border: 1px solid var(--ads-color-stroke-soft-200);
+  border-radius: var(--ads-radius-4);
+  background-color: var(--ads-color-bg-white-0);
+  /* Figma has text-soft-400, about 2.5:1. */
+  color: var(--ads-color-text-sub-600);
+  /* Keys keep their order in right-to-left pages, and are not all capitals: "Ctrl K". */
+  direction: ltr;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+/* A phone or tablet has no such keys. */
+@media (hover: none) {
+  .ads-filter-search__shortcut { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ads-filter-search { transition: none; }
+}
+
+@media (forced-colors: active) {
+  .ads-filter-search:hover { border-color: CanvasText; }
+  .ads-filter-search:has(.ads-filter-search__field:focus) { outline: 2px solid Highlight; }
+  .ads-filter-search__icon { background-color: CanvasText; }
+}

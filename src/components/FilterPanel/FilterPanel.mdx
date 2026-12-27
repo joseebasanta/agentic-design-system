@@ -1,0 +1,100 @@
+import { Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
+import * as FilterPanelStories from './FilterPanel.stories'
+
+<Meta of={FilterPanelStories} name="Docs" />
+
+# FilterPanel
+
+A panel with several filters: a list of what people can filter by, and the choices for one of them. It usually opens from a "Filter" button.
+
+## Import
+
+```tsx
+import { FilterGroup, FilterItem, FilterPanel, FilterSearch, FilterSection } from '@joseebasanta/agentic-design-system'
+import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
+```
+
+## Use when
+
+- People can filter a table or list by three or more things, such as date, customer and amount.
+- Some filters have many choices, or fields to type in.
+- Loading the result takes time, so people choose everything first and press Apply once.
+
+## Don't use when
+
+| Situation | Use instead |
+| --- | --- |
+| One or two filters | Buttons with a `Dropdown` or `DateRangePicker` in a `FilterBar` |
+| A few views, such as "All / Income / Expenses" | `ButtonGroup` in a `FilterBar` |
+| Settings that people save | A page or a `Drawer` with a form |
+
+## Do / Don't
+
+```tsx
+// Do: give each item a section with the same value
+<FilterItem value="date">Date</FilterItem>
+<FilterSection value="date" title="Date">…</FilterSection>
+
+// Do: keep choices in a draft. Copy the applied filters into it when the panel opens
+<FilterPanel onApply={() => setFilters(draft)} …>
+
+// Do: make Apply the submit button, so Enter works too
+<Button size="small" type="submit">Apply</Button>
+
+// Do: show on the button how many filters are on, also when the panel is closed
+<Button …>Filter (3)</Button>
+
+// Don't: change the page while the footer has Apply. Do one or the other
+
+// Don't: let one button clear two things. The link in a section clears that section, the footer clears all
+```
+
+## Props
+
+<Canvas of={FilterPanelStories.Playground} />
+<Controls of={FilterPanelStories.Playground} />
+
+| Part | What it is | Props of its own |
+| --- | --- | --- |
+| [FilterItem](?path=/docs/components-filteritem--docs) | One filter in the list, for `items` | `value`, `children`, `leadingIcon`, `badge` |
+| [FilterSection](?path=/docs/components-filtersection--docs) | The choices of one filter, with a header | `value`, `title`, `leadingIcon`, `actions`, `search`, `children` |
+| [FilterGroup](?path=/docs/components-filtergroup--docs) | Checkboxes or fields that belong together | `title`, `children` |
+| [FilterSearch](?path=/docs/components-filtersearch--docs) | A search field, for `search` | `label`, `value`, `onChange`, `shortcut` |
+
+- After `onApply` the panel closes by itself. With `inline` it stays.
+- Escape and a click outside close it without `onApply`.
+- The panel is as high as its highest section, up to 536 px, so the buttons do not move. Long lists scroll.
+- Without a `footer`, change the page with each choice.
+
+## Examples
+
+### Filter transactions
+
+<Description of={FilterPanelStories.Transactions} />
+<Canvas of={FilterPanelStories.Transactions} />
+
+## Accessibility
+
+- It is a modal dialog with the name from `aria-label`. Focus starts on the filter that is on, and goes back to the button at the end.
+- The list is a set of tabs. The arrow keys, Home and End move between the filters and show them at once. Tab goes on to the choices.
+- Enter in a field applies. Enter in the search field does not, because people only want to find something.
+- Give the button `aria-haspopup="dialog"` and `aria-expanded`.
+- Give a `FilterGroup` without a title an `aria-label`, so screen readers say what the choices are for.
+- When a search finds nothing, say so in an element with `role="status"`.
+
+## Figma
+
+Sources: **Vertical Filter Items [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=4379-1183), **Vertical Filter Header [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=4379-2209), **Vertical Filter Footer [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=4415-863)
+
+| Figma property | Code |
+| --- | --- |
+| Items: ✏️ Edit Text | `children` on `FilterItem` |
+| Items: ⬅️ Left Icon, Pick Left | `leadingIcon` on `FilterItem` |
+| Items: 📌 State = Active | `section` on `FilterPanel` is the `value` of the item |
+| Items: 📌 State = Hover | Automatic |
+| Header: ✏️ Edit Text | `title` on `FilterSection` |
+| Header: ⬅️ Left Icon, Pick Left | `leadingIcon` on `FilterSection` |
+| Header: 🔗 Link Button | `actions={<LinkButton appearance="neutral" />}` on `FilterSection` |
+| Footer: 🧩 Type = Buttons | `footer` on `FilterPanel` with two small `Button`s |
+
+Differences from Figma (reasons in `DECISIONS.md`): one height for all sections; a `badge` on items; a focus outline; a darker gray for small titles; a row of filters on phones; `Checkbox` and `DateRangePicker` stand in for Radio and the month picker.

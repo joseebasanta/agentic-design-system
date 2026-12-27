@@ -821,3 +821,56 @@ The agent answered the step 3 questions as product designer (27 Dec 2026).
 - **Long names continue on the next line.** Figma does not show one.
 - **Not included:** the buttons for Dropbox and Google Drive (use `Button`s), the round 200 px drop area of
   one block, and a check on the size of a picture in pixels.
+
+## FilterBar (Figma: Horizontal Filter [1.1])
+
+The agent answered the step 3 questions as product designer (27 Dec 2026).
+
+- **Observed in Figma:** 2 types and 4 switches to hide parts. All 4 real uses are the Calendar type,
+  between the title and the tabs of a page.
+- **Two components for "Filter",** `FilterBar` and `FilterPanel`. Each works without the other, and
+  each has its own page.
+- **No `type` prop:** the types only differ in the buttons at the start, which are `children`.
+- **`search` and `actions` are props,** because they have a fixed place at the end.
+- **`FilterSearch` is new.** The Figma field has no visible label, and `TextInput` always shows one.
+  It has the look of the small `TextInput`, and becomes a plain row inside a `FilterSection`.
+- **A clear button** takes the place of the keys while there is text. Figma does not show one.
+- **The keys use `text-sub-600`,** as in CommandMenu: `text-soft-400` is about 2.5:1. They are hidden
+  on touch screens.
+- **A `search` landmark,** not a toolbar. A toolbar has one tab stop and arrow keys, which breaks
+  typing in the search field.
+- **Two lines below 860 px** of its own width. Figma shows only 1104 px.
+- **Stand-ins:** `ButtonGroup` for Segmented Control and `Dropdown` for the "Sort by" Select. Both are
+  components of their own in Figma, not built yet.
+
+## FilterPanel (Figma: Vertical Filter Items, Header and Footer [1.1])
+
+The agent answered the step 3 questions as product designer (27 Dec 2026).
+
+- **Observed in Figma:** items (3 states), one header, one footer. Real uses: 7 panels with 35 items,
+  7 headers and 7 footers. The second prototype opens the panel from the Filter button of the bar.
+- **`FilterPanel` holds the parts.** The panel is not a Figma component, but every block has it, and
+  the keyboard and the names only work when one component connects the parts.
+- **Vertical tabs:** an item shows one section, so screen readers get tabs with their panel. Arrow
+  keys show a section at once, because nothing has to load.
+- **`section`, not `value`,** says which one shows. In a filter, "value" sounds like the choices.
+- **The header is part of `FilterSection`,** and the footer is a prop with two normal `Button`s. They
+  always come together in Figma.
+- **`FilterGroup`** gives the space and the gray titles that the blocks draw with loose frames.
+- **A form with `onApply`,** so Enter works in a field, and then it closes, like DatePicker. Enter in
+  the search field does nothing. The draft lives in the product, which knows its filters.
+- **Two ways to clear:** the link in the header is for one section, the footer is for all. Figma names
+  both "Clear". The examples say "Clear all" in the footer.
+- **One height for all sections:** the highest one, up to 536 px, the highest block. In Figma each
+  block has its own height, so Clear and Apply would jump. Hidden sections keep what people typed.
+- **`badge` on items:** Figma has no sign of a filter that is on while another one shows.
+- **A modal dialog,** as in DatePicker: people finish or leave a draft. It lines up with the end of the
+  button, 16 px below, as in the prototype. It opens above when only that fits.
+- **Below 600 px** the list is a row that scrolls, above the choices. Figma has no phone version.
+- **`inline`** shows the panel in the page or a Drawer, as the blocks do.
+- **A thin line around the panel** next to the shadow, as in the prototype. Without it the edge is hard
+  to see in dark mode.
+- **Group titles use `text-sub-600`,** as in Divider and Drawer. Item icons keep `icon-soft-400`,
+  because the text next to them says the same.
+- **Stand-ins:** `Checkbox` for Radio, and `DateRangePicker` for the month picker. Neither is built yet.
+  A calendar in a section loses its own card.

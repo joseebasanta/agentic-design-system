@@ -144,6 +144,8 @@ Read with the Figma MCP tools (`get_design_context`, `get_variable_defs`,
 | DatePicker / DateRangePicker / DateRangePreset | 446:7414 / 446:7414 / 443:336 (Day Cells 437:175, Date Selector 442:192, Day Labels 3118:24556) |
 | CommandMenuInput / CommandMenuItem / CommandMenuFooter | 4187:559 / 4171:15653 / 4172:16590 (CommandMenu and CommandMenuGroup: Examples 4222:43173) |
 | FileUpload / FileUploadCard / FileFormatIcon / ImageUpload | 450:9413 / 451:409 / 450:17234 / 452:653 (Blocks 167138:24943, 167138:24953, 167138:25001) |
+| FilterBar | 4370:6018 (Prototype 4415:26821, Examples 4415:24367; FilterSearch is the Text Input inside it) |
+| FilterItem / FilterSection / FilterPanel `footer` | 4379:1183 / 4379:2209 / 4415:863 (FilterPanel and FilterGroup: Blocks 166999:140296, 140380, 140418, 140444, 140469) |
 
 `.github/workflows/figma-drift.yml` runs the drift check weekly. When Figma adds,
 removes or renames a property or variant option, update the component, its MDX
