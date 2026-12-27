@@ -189,8 +189,27 @@ in development and never thrown, so a mistake cannot take a product page down.
 - **Native input:** a transparent native `<input type="checkbox">` covers the
   20 px control, so keyboard, forms and screen readers behave natively.
   `indeterminate` is set as a DOM property on every render.
-- **Not built:** the Badge, Link Button and Flip options of Checkbox Label, and
-  Checkbox Card. Compose them next to the checkbox.
+
+Added 26 Dec 2026, decided by the agent as product designer:
+
+- **`badge`, `actions`, `controlPosition`:** Badge, Link Button and Flip of Checkbox
+  Label. All three are optional, so existing checkboxes do not change. The link is outside
+  the `<label>`; inside, it would be part of the name and of the click target.
+  Figma only has the link with a description; code allows it without one.
+- **Badge when disabled:** turns gray by itself, as on Figma's disabled card.
+- **`CheckboxCard` is its own component** (261:3896), because the card is one click
+  target: no `actions`, `indeterminate` or `controlPosition`.
+- **One `media` slot** for Figma's Avatar, Card Provider, Brand and Company types. They
+  only differ in the picture. `leadingIcon` stays separate because the card draws its circle
+  (Figma's Key Icons, gray stroke, 40 px).
+- **Card states missing in Figma:** keyboard focus draws an outline around the card.
+  A checked card looks the same on hover. Disabled does not imply checked.
+- **Card border:** Figma's hover has no border. Code makes it transparent, so nothing moves.
+- **Disabled card text:** `text-sub-600` and `text-soft-400`, as in Figma. The second is below
+  4.5:1, which WCAG allows for disabled controls.
+- **Description and name:** on the card, the description is not part of the accessible name.
+  On `Checkbox` it still is, as before, so screen readers can read it twice. Changing that is
+  the owner's call, because it changes an existing component.
 
 ## Divider (Figma: Content Divider [1.1])
 

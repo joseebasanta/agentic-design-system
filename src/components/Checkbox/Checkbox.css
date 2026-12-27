@@ -101,6 +101,14 @@
   overflow-wrap: anywhere;
 }
 
+/* As tall as the first line of the label, so any badge size is centered on it. */
+.ads-checkbox__badge {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  block-size: 20px;
+}
+
 .ads-checkbox__sublabel,
 .ads-checkbox__description { color: var(--ads-color-text-sub-600); }
 
@@ -110,8 +118,105 @@
 .ads-checkbox--disabled .ads-checkbox__box::before { opacity: 0; }
 .ads-checkbox--disabled .ads-checkbox__title { color: var(--ads-color-text-disabled-300); }
 
+/* The box at the far side of the container. The input stays first in the HTML. */
+.ads-checkbox--control-end { display: flex; }
+.ads-checkbox--control-end .ads-checkbox__control { order: 1; }
+.ads-checkbox--control-end .ads-checkbox__text { flex: 1 1 0; overflow-wrap: anywhere; }
+
+.ads-checkbox-field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ads-spacing-10);
+  min-inline-size: 0;
+}
+
+.ads-checkbox-field .ads-checkbox--control-end { align-self: stretch; }
+
+/* Lines up with the text: the 20 px box and the 8 px gap. */
+.ads-checkbox-field__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ads-spacing-12);
+  /* LinkButton is 24 px high for touch, 4 px more than its text on each side. */
+  margin-block: calc(-1 * var(--ads-spacing-4));
+  padding-inline-start: calc(20px + var(--ads-spacing-8));
+}
+
+.ads-checkbox-field--control-end .ads-checkbox-field__actions { padding-inline-start: 0; }
+
+.ads-checkbox-card {
+  display: flex;
+  gap: var(--ads-spacing-14);
+  box-sizing: border-box;
+  /* The Figma border is inside the frame. */
+  padding: calc(var(--ads-spacing-16) - 1px);
+  border: 1px solid var(--ads-color-stroke-soft-200);
+  border-radius: var(--ads-radius-12);
+  background-color: var(--ads-color-bg-white-0);
+  box-shadow: var(--ads-shadow-regular-shadow-x-small);
+  transition-property: background-color, border-color, box-shadow;
+  transition-duration: var(--ads-motion-duration-fast);
+  transition-timing-function: var(--ads-motion-easing-ease-out);
+}
+
+.ads-checkbox-card .ads-checkbox__text { flex: 1 1 0; overflow-wrap: anywhere; }
+
+.ads-checkbox-card__media { display: flex; flex: none; }
+
+.ads-checkbox-card__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: 40px;
+  block-size: 40px;
+  border: 1px solid var(--ads-color-stroke-soft-200);
+  border-radius: var(--ads-radius-full);
+  background-color: var(--ads-color-bg-white-0);
+  box-shadow: var(--ads-shadow-regular-shadow-x-small);
+  color: var(--ads-color-icon-sub-600);
+}
+
+/* Icon writes its size inline. Overriding it means the caller never has to match 20. */
+.ads-checkbox-card__icon > * {
+  inline-size: 20px !important;
+  block-size: 20px !important;
+}
+
+.ads-checkbox-card:hover {
+  border-color: transparent;
+  background-color: var(--ads-color-bg-weak-50);
+  box-shadow: none;
+}
+
+.ads-checkbox-card:not(.ads-checkbox-card--disabled):has(.ads-checkbox__input:checked) {
+  border-color: var(--ads-color-primary-base);
+  background-color: var(--ads-color-bg-white-0);
+  box-shadow: none;
+}
+
+/* The outline goes around the card, because the card is the click target. */
+.ads-checkbox-card:has(.ads-checkbox__input:focus-visible) {
+  outline: 2px solid var(--ads-color-primary-base);
+  outline-offset: 2px;
+}
+
+.ads-checkbox-card .ads-checkbox__input:focus-visible + .ads-checkbox__box { outline: none; }
+
+.ads-checkbox-card.ads-checkbox-card--disabled {
+  border-color: var(--ads-color-stroke-soft-200);
+  background-color: var(--ads-color-bg-white-0);
+  box-shadow: none;
+}
+
+.ads-checkbox-card--disabled .ads-checkbox__title { color: var(--ads-color-text-sub-600); }
+.ads-checkbox-card--disabled .ads-checkbox__sublabel,
+.ads-checkbox-card--disabled .ads-checkbox__description { color: var(--ads-color-text-soft-400); }
+
 @media (prefers-reduced-motion: reduce) {
-  .ads-checkbox__box { transition: none; }
+  .ads-checkbox__box,
+  .ads-checkbox-card { transition: none; }
 }
 
 @media (forced-colors: active) {
@@ -121,4 +226,12 @@
   .ads-checkbox__box::after { background: HighlightText; }
   .ads-checkbox__input:focus-visible + .ads-checkbox__box { outline-color: Highlight; }
   .ads-checkbox--disabled .ads-checkbox__box { border-color: GrayText; }
+  .ads-checkbox-card__icon .ads-icon { background-color: CanvasText; }
+  .ads-checkbox-card:hover { border-color: CanvasText; }
+  .ads-checkbox-card:not(.ads-checkbox-card--disabled):has(.ads-checkbox__input:checked) { border-color: Highlight; }
+  .ads-checkbox-card:has(.ads-checkbox__input:focus-visible) { outline-color: Highlight; }
+  .ads-checkbox-card.ads-checkbox-card--disabled { border-color: GrayText; }
+  .ads-checkbox-card--disabled .ads-checkbox__title,
+  .ads-checkbox-card--disabled .ads-checkbox__sublabel,
+  .ads-checkbox-card--disabled .ads-checkbox__description { color: GrayText; }
 }

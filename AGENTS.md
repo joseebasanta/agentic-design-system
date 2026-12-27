@@ -129,7 +129,7 @@ Read with the Figma MCP tools (`get_design_context`, `get_variable_defs`,
 | LinkButton | 168:4889 |
 | ProviderAuthButton | Social Buttons [1.1] |
 | TextInput | 266:5251 |
-| Checkbox | 227:2002 (Checkbox Label 231:4897) |
+| Checkbox / CheckboxCard | 227:2002 (Checkbox Label 231:4897) / 261:3896 |
 | Divider | 414:4401 |
 | Alert / Toaster | 169:2399 (Notification prototype 3245:12657, Toast prototype 3245:12765) |
 | Accordion | 210:4022 |

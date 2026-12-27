@@ -182,6 +182,7 @@ const companions = {
   Badge: ['components-statusbadge'],
   Breadcrumbs: ['components-breadcrumbitem'],
   ButtonGroup: ['components-buttongroupitem'],
+  Checkbox: ['components-checkboxcard'],
 }
 
 const componentPages = [
