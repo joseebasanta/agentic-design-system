@@ -230,6 +230,7 @@ const componentPages = [
   ['ChartLegend', 'src/components/ChartLegend/ChartLegend.mdx', 'components-chartlegend'],
   ['Modal', 'src/components/Modal/Modal.mdx', 'components-modal'],
   ['NotificationFeed', 'src/components/NotificationFeed/NotificationFeed.mdx', 'components-notificationfeed'],
+  ['Pagination', 'src/components/Pagination/Pagination.mdx', 'components-pagination'],
 ]
 
 function firstParagraph(mdx) {

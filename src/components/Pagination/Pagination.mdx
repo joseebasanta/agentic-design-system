@@ -1,0 +1,106 @@
+import { Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
+import * as PaginationStories from './Pagination.stories'
+
+<Meta of={PaginationStories} name="Docs" />
+
+# Pagination
+
+Goes through a long list page by page, under a table or a list of results.
+
+## Import
+
+```tsx
+import { Pagination } from '@joseebasanta/agentic-design-system'
+import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
+```
+
+## Use when
+
+- A list is too long to load or read at once.
+- People go back to a page, share it, or want to know how much there is.
+
+## Don't use when
+
+| Situation | Use instead |
+| --- | --- |
+| Everything fits on one page | Nothing. Keep it only if people can choose how many rows show |
+| Steps in an order, such as a checkout | A stepper, or `Button`s for back and next |
+| Go to the previous or next day or item | `ButtonGroup` with two arrows |
+| Show where a page is in the product | `Breadcrumbs` |
+
+## Do / Don't
+
+```tsx
+// Do: links when a page has its own address, so Back works and people can share it
+<Pagination page={page} pageCount={16} getHref={(page) => `/members?page=${page}`} />
+
+// Do: buttons when the list changes without a new address
+<Pagination page={page} pageCount={16} onPageChange={setPage} />
+
+// Don't: buttons that change the address in onPageChange. People lose "open in new tab"
+
+// Do: round up, and never go below 1
+pageCount={Math.max(1, Math.ceil(total / pageSize))}
+
+// Do: go back to page 1 when a search or filter changes the list
+setQuery(query); setPage(1)
+
+// Do: give each one a name when a page has two
+<Pagination aria-label="Pages of invoices" … />
+```
+
+## Props
+
+<Canvas of={PaginationStories.Playground} />
+<Controls of={PaginationStories.Playground} />
+
+- Up to seven pages show all. With more there are always seven cells, so Next stays in the same place.
+- It fills its container, and the numbers stay in the middle.
+- Below 760 px the text and `trailingContent` go under the numbers. Below 480 px "Page 2 of 16" takes the place of the numbers.
+
+## Examples
+
+### Under a list
+
+<Description of={PaginationStories.UnderAList} />
+<Canvas of={PaginationStories.UnderAList} />
+
+### Pages with their own address
+
+<Description of={PaginationStories.PagesWithAnAddress} />
+<Canvas of={PaginationStories.PagesWithAnAddress} />
+
+### Looks
+
+<Description of={PaginationStories.Looks} />
+<Canvas of={PaginationStories.Looks} />
+
+## Accessibility
+
+- It is a navigation with a name. Set `aria-label` when a page has two.
+- A number is read as "Page 3", and the current one as the current page.
+- When the page changes, screen readers hear "Page 3 of 16". If the page has a new title, they hear that too.
+- On the first and last page the arrows stay but do nothing. The focus is never lost.
+- The "…" is hidden from screen readers and does nothing.
+- To translate it, set `pageLabel`, `itemLabel` and the names of the arrows.
+- Every cell is at least 32 × 32 px.
+- After a new page, move the scroll to the top of the list yourself if it is long.
+
+## Figma
+
+Source: **Pagination Group [1.1]** and **Pagination Cells [1.1]** · [group](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=513-3892), [cells](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=513-3681), [examples](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=3347-21640)
+
+| Figma property | Code |
+| --- | --- |
+| Group: Type = Basic | The default |
+| Group: Type = Full Radius | `fullRadius` |
+| Group: Type = Group | `joined` |
+| Group: First / Last | `showFirstLast` |
+| Group: Next / Previous | `showPreviousNext` |
+| Group: Advanced | `showPageLabel` at the start, `trailingContent` at the end |
+| Cells: State = Hover | Automatic |
+| Cells: State = Selected | The cell of `page` |
+| Cells: State = Disabled | Automatic, on the arrows of the first and last page |
+| Cells: Full Radius | `fullRadius` |
+
+Differences from Figma (reasons in `DECISIONS.md`): the current page is gray with dark text, the "…" has no border, the arrows are round too with `fullRadius`, and the page size is not built in.

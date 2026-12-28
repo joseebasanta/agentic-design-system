@@ -1041,3 +1041,33 @@ The agent answered the step 3 questions as product designer (28 Dec 2026).
 - **Shared behavior:** `src/internal/placeNextTo.ts` places the panel. `FilterPanel` and `Dropdown` can move to it
   later; that was not changed here.
 - **Not in the component:** loading more rows, groups by day, and announcing new rows. `notify()` announces.
+
+## Pagination (Figma: Pagination Group and Pagination Cells [1.1])
+
+The agent answered the step 3 questions as product designer (28 Dec 2026).
+
+- **Observed in Figma:** a group (3 types, 3 on/off options) and a cell (4 states, 2 shapes). The only real
+  use is under a table of members, with everything on.
+- **One component.** The cells follow from `page` and `pageCount`. As a component of their own, people could
+  forget the current page, or leave a gap in the numbers.
+- **Links or buttons.** `getHref` makes links, which work with Back, sharing and a new tab. `onPageChange`
+  makes buttons, for a list without its own address.
+- **The current page is gray with dark text.** The cells have a Selected state (white, with dark text), but
+  every group in Figma uses Hover (gray) for the current page. White with a border looks almost like the other
+  cells. The mix is the same as in `ButtonGroup`.
+- **The "…" has no border** in the separate looks. In Figma it looks like a button, but it does nothing.
+- **Always seven cells from eight pages on,** as in Figma ("1 2 3 4 5 … 16"). Next stays under the pointer.
+- **`fullRadius` and `joined`, not a `type`:** `fullRadius` has the same name on `CompactButton`. Joined cells
+  share one border, so `fullRadius` does nothing there, and a warning says so.
+- **The arrows are round too with `fullRadius`.** In Figma their corners are 8 px, so on hover a square would
+  show next to circles.
+- **Advanced is two props.** "Page 2 of 16" is built in. The page size is `trailingContent`, because it is a
+  Compact Select, which is not built yet. The example uses `Button` with `Dropdown`.
+- **The Disabled state is for the arrows** on the first and last page. A number is never disabled: all pages exist.
+- **They stay in the row, and buttons keep the focus.** A link on the last page stops being one, so the focus goes
+  to the number of that page.
+- **Phones:** 11 cells need 432 px. Below 480 px "Page 2 of 16" takes the place of the numbers, and the arrows to
+  the previous and next page always show. From 1000 pages on this happens below 680 px.
+- **The new page is announced,** because the focus stays on the arrow and nothing else would say it.
+- **Focus outline added:** Figma has no focus state. It is the one of `ButtonGroup`.
+- **Not in the component:** a field to type a page, and scrolling to the top of the list.

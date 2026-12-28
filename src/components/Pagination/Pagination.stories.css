@@ -1,0 +1,5 @@
+.pagination-story-stack { display: grid; gap: 24px; }
+.pagination-story-figma { display: grid; gap: 24px; inline-size: 1104px; }
+.pagination-story-widths { display: grid; gap: 24px; }
+.pagination-story-themes { display: grid; grid-template-columns: repeat(2, 580px); }
+.pagination-story-theme { display: grid; gap: 24px; padding: 24px; background: var(--ads-color-bg-white-0); }
