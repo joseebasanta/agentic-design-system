@@ -52,6 +52,8 @@ import * as ModalStories from '../components/Modal/Modal.stories'
 import * as StatusModalStories from '../components/Modal/StatusModal.stories'
 import * as NotificationFeedStories from '../components/NotificationFeed/NotificationFeed.stories'
 import * as PaginationStories from '../components/Pagination/Pagination.stories'
+import * as CircularProgressBarStories from '../components/ProgressBar/CircularProgressBar.stories'
+import * as ProgressBarStories from '../components/ProgressBar/ProgressBar.stories'
 import * as KeyIconStories from '../components/KeyIcon/KeyIcon.stories'
 import * as LabelStories from '../components/Label/Label.stories'
 import * as LinkButtonStories from '../components/LinkButton/LinkButton.stories'
@@ -93,6 +95,8 @@ const modal = composeStories(ModalStories)
 const statusModal = composeStories(StatusModalStories)
 const notificationFeed = composeStories(NotificationFeedStories)
 const pagination = composeStories(PaginationStories)
+const circularProgressBar = composeStories(CircularProgressBarStories)
+const progressBar = composeStories(ProgressBarStories)
 const keyIcon = composeStories(KeyIconStories)
 const label = composeStories(LabelStories)
 const passwordStrength = composeStories(PasswordStrengthStories)
@@ -182,6 +186,9 @@ const cases = {
   'pagination': pagination.Matrix,
   'pagination-narrow': pagination.Widths,
   'pagination-themes': pagination.ThemeSurfaces,
+  'progress-bar': progressBar.Matrix,
+  'progress-bar-long-text': progressBar.LongText,
+  'circular-progress-bar': circularProgressBar.CircularMatrix,
   'status-modal-start': statusModal.StartPanel,
   'status-modal-center-dark': statusModal.CenterPanel,
   'label-parts': label.Matrix,

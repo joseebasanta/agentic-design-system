@@ -29,6 +29,7 @@ coding agent that knows one component can predict the others.
 | Icon in a circle | `icon` on `KeyIcon`, and `category` on `PaymentIcon`. `color` is allowed there because it has no meaning | `name`, `type`, `status` |
 | Series of a chart | `color` and `children` on `ChartLegendItem`; the color is the information | `name`, `fill`, `appearance` |
 | Rules of a password | `requirements`: `{ label, test }` for each rule on `PasswordStrength` | `rules`, `validators`, `score` |
+| How far something is | `value` and `max` on `ProgressBar` and `CircularProgressBar`, with `valueLabel` for other words and `role="meter"` for an amount. The label is `children` | `percent`, `progress`, `total`, `color` |
 | Several people | `Avatar` children, with `max` and `total`, on `AvatarGroup` and `CompactAvatarGroup` | `count`, `surplus`, `users` |
 | Result in a search menu | `children` with `href` or `onClick` on `CommandMenuItem`; `description` makes the row taller | `value`, `onSelect`, `size` |
 | Row in a menu | `children` with `href`, `onClick`, or `checked` and `onCheckedChange` on `DropdownItem`; `control` says if it looks like a `checkbox` or a `switch` | `selected`, `onSelect`, `type` |

@@ -1,0 +1,110 @@
+/* Tokens only (var(--ads-*)); text styles come from ads-type-* classes. */
+.ads-progress-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  box-sizing: border-box;
+  gap: var(--ads-spacing-6);
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+/* Without a label: the bar, and the value at the end. */
+.ads-progress-bar--inline {
+  display: flex;
+  align-items: center;
+  gap: var(--ads-spacing-8);
+}
+
+.ads-progress-bar__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0 var(--ads-spacing-6);
+}
+
+/* The label wraps first. The value goes below only when the longest word does not fit next to it. */
+.ads-progress-bar__label {
+  flex: 1 1 0;
+  max-inline-size: 100%;
+  color: var(--ads-color-text-strong-950);
+  overflow-wrap: break-word;
+}
+
+.ads-progress-bar__value {
+  flex: none;
+  max-inline-size: 100%;
+  margin-inline-start: auto;
+  color: var(--ads-color-text-sub-600);
+  font-variant-numeric: tabular-nums;
+}
+
+.ads-progress-bar__track {
+  position: relative;
+  flex: 1;
+  min-inline-size: 0;
+  block-size: 6px;
+  overflow: hidden;
+  border-radius: var(--ads-radius-full);
+  background-color: var(--ads-color-bg-soft-200);
+}
+
+/* Never smaller than a dot, so a start is visible. */
+.ads-progress-bar__line {
+  min-inline-size: 6px;
+  block-size: 100%;
+  border-radius: var(--ads-radius-full);
+  background-color: var(--ads-color-state-information-base);
+  transition: inline-size var(--ads-motion-duration-normal) var(--ads-motion-easing-ease-out);
+}
+
+.ads-progress-bar__line--success { background-color: var(--ads-color-state-success-base); }
+.ads-progress-bar__line--warning { background-color: var(--ads-color-state-warning-base); }
+.ads-progress-bar__line--error { background-color: var(--ads-color-state-error-base); }
+
+.ads-progress-bar__description {
+  color: var(--ads-color-text-sub-600);
+  overflow-wrap: anywhere;
+}
+
+/* The link is 24 px high for the finger, 16 in Figma. */
+.ads-progress-bar__description .ads-link-button { margin-block: calc(-1 * var(--ads-spacing-4)); }
+
+.ads-circular-progress-bar {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+}
+
+.ads-circular-progress-bar > * { grid-area: 1 / 1; }
+
+/* Starts at the top. */
+.ads-circular-progress-bar__circle { display: block; transform: rotate(-90deg); }
+.ads-circular-progress-bar__track { stroke: var(--ads-color-bg-soft-200); }
+
+.ads-circular-progress-bar__line {
+  stroke: var(--ads-color-state-information-base);
+  transition: stroke-dasharray var(--ads-motion-duration-normal) var(--ads-motion-easing-ease-out);
+}
+
+.ads-circular-progress-bar__line--success { stroke: var(--ads-color-state-success-base); }
+.ads-circular-progress-bar__line--warning { stroke: var(--ads-color-state-warning-base); }
+.ads-circular-progress-bar__line--error { stroke: var(--ads-color-state-error-base); }
+
+.ads-circular-progress-bar__value {
+  color: var(--ads-color-text-strong-950);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ads-progress-bar__line,
+  .ads-circular-progress-bar__line { transition: none; }
+}
+
+@media (forced-colors: active) {
+  .ads-progress-bar__track { box-sizing: border-box; border: 1px solid CanvasText; }
+  .ads-progress-bar__line { background-color: CanvasText; }
+  .ads-circular-progress-bar__track { stroke: GrayText; stroke-width: 1px; }
+  .ads-circular-progress-bar__line { stroke: CanvasText; }
+}

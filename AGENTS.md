@@ -148,6 +148,7 @@ Read with the Figma MCP tools (`get_design_context`, `get_variable_defs`,
 | Breadcrumbs / BreadcrumbItem | 447:8832 / 447:8767 |
 | ButtonGroup / ButtonGroupItem | 493:8644 / 226:4669 |
 | Pagination | 513:3892 (Pagination Cells 513:3681, Examples 3347:21640) |
+| ProgressBar / CircularProgressBar | 450:17821 / 466:4652 (Progress Bar Label 515:3758, Progress Bar Line 450:17810, Examples 3381:2908) |
 | DrawerHeader / DrawerFooter | 3187:2897 / 4096:21416 (Drawer, DrawerBody and DrawerSection: Blocks 167124:24738, Prototype 4108:53206) |
 | DropdownItem / DropdownSearch | 379:6629 / 414:8031 (Dropdown and DropdownGroup: Blocks 166999:147248, Examples 166999:149192) |
 | DatePicker / DateRangePicker / DateRangePreset | 446:7414 / 446:7414 / 443:336 (Day Cells 437:175, Date Selector 442:192, Day Labels 3118:24556) |

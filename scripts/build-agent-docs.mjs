@@ -194,6 +194,7 @@ const companions = {
   KeyIcon: ['components-paymenticon'],
   ContentLabel: ['components-contentcard'],
   ChartLegend: ['components-chartlegenditem', 'components-chartlegenddot'],
+  ProgressBar: ['components-circularprogressbar'],
   CommandMenu: ['input', 'list', 'group', 'item', 'footer'].map((part) => `components-commandmenu${part}`),
 }
 
@@ -231,6 +232,7 @@ const componentPages = [
   ['Modal', 'src/components/Modal/Modal.mdx', 'components-modal'],
   ['NotificationFeed', 'src/components/NotificationFeed/NotificationFeed.mdx', 'components-notificationfeed'],
   ['Pagination', 'src/components/Pagination/Pagination.mdx', 'components-pagination'],
+  ['ProgressBar', 'src/components/ProgressBar/ProgressBar.mdx', 'components-progressbar'],
 ]
 
 function firstParagraph(mdx) {

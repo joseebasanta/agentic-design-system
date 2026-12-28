@@ -1,0 +1,107 @@
+import { Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
+import * as CircularProgressBarStories from './CircularProgressBar.stories'
+import * as ProgressBarStories from './ProgressBar.stories'
+
+<Meta of={ProgressBarStories} name="Docs" />
+
+# ProgressBar
+
+Shows how far something is, or how much of something is used. `CircularProgressBar` does the same as a circle.
+
+## Import
+
+```tsx
+import { CircularProgressBar, ProgressBar } from '@joseebasanta/agentic-design-system'
+import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
+```
+
+## Use when
+
+- People wait for something, and you know how far it is.
+- A plan has a limit, and people need to know how close they are.
+- One number matters on a page, such as how much of a setup is done: `CircularProgressBar`.
+
+## Don't use when
+
+| Situation | Use instead |
+| --- | --- |
+| You do not know how far it is | `loading` on the `Button` that started it |
+| A file goes up | `FileUploadCard` with `progress`. It has its own bar |
+| How strong a password is | `PasswordStrength` |
+| Only the state matters, such as "Pending" | `StatusBadge` |
+| Say that something is done | `toast()` or `Alert` |
+
+## Do / Don't
+
+```tsx
+// Do: give the real numbers, and let the bar do the math
+<ProgressBar value={9} max={10} valueLabel="9 of 10">Images</ProgressBar>
+
+// Do: an amount that goes up and down is a meter, not progress
+<ProgressBar role="meter" value={6} max={10}>Storage</ProgressBar>
+
+// Do: say in words what the color says
+<ProgressBar value={40} status="error" description="The import stopped. Try again.">Importing contacts</ProgressBar>
+
+// Don't: a color alone. Not everybody sees it
+<ProgressBar value={40} status="error">Importing contacts</ProgressBar>
+
+// Don't: a timer that guesses. Use loading when you do not know
+
+// Do: name a circle with the text next to it
+<CircularProgressBar value={3} max={5} aria-labelledby="setup-title" />
+```
+
+## Props
+
+<Canvas of={ProgressBarStories.Playground} />
+<Controls of={ProgressBarStories.Playground} />
+
+- It fills its container.
+- The percentage is rounded down, so 100% only shows when it is really done.
+- `CircularProgressBar` has `size` (80, 72, 64, 56 or 48) and no `children` or `description`. 48 has no number.
+
+## Examples
+
+### How much is used
+
+<Description of={ProgressBarStories.Usage} />
+<Canvas of={ProgressBarStories.Usage} />
+
+### Something that takes a while
+
+<Description of={ProgressBarStories.Waiting} />
+<Canvas of={ProgressBarStories.Waiting} />
+
+### Steps of a setup
+
+<Description of={CircularProgressBarStories.Setup} />
+<Canvas of={CircularProgressBarStories.Setup} />
+
+## Accessibility
+
+- It needs a name: `children`, `aria-label`, or `aria-labelledby` with the text next to it.
+- Screen readers hear the name, the value as people see it ("9 of 10") and the description.
+- `role="meter"` tells them that it is an amount, not something that will end.
+- Say it when it ends, with a status text or `toast()`. Screen readers do not always say that a bar is full.
+- The color never carries the meaning alone, so `warning` and `error` need words.
+- The bar moves without animation for people who ask for less motion.
+
+## Figma
+
+Source: **Progress Bar**, **Progress Bar Label**, **Progress Bar Line** and **Circular Progress Bar [1.1]** · [bar](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=450-17821), [label](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=515-3758), [line](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=450-17810), [circle](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=466-4652), [examples](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=3381-2908)
+
+| Figma property | Code |
+| --- | --- |
+| Bar and Circle: Percentage | `value`, with `max` |
+| Line: Color = Blue, Green, Orange, Red | `status`: `information`, `success`, `warning`, `error` |
+| Line: Color = Empty | `value={0}` |
+| Label: Type = On Top, Edit Title | `children` |
+| Label: Type = On Right | No `children`, with `aria-label` |
+| Label: Show Percentage | `showValue` |
+| Label: Edit Percentage | `valueLabel` |
+| Label: Show Bottom, Edit Description, Link Button | `description` |
+| Circle: Size | `size` |
+| Circle: Number | `showValue` |
+
+Differences from Figma (reasons in `DECISIONS.md`): the circle uses the same blue as the bar, not the brand color, and it has `status` too.
