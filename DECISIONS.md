@@ -962,3 +962,45 @@ The agent answered the step 3 questions as product designer (28 Dec 2026).
   the docs ask for names or numbers next to the chart.
 - **Dot shadow:** `regular-shadow-x-small` replaces Figma's raw `0 2px 4px` shadow, which has no token.
 - **High contrast mode keeps the dot colors**, because the chart is also drawn with them.
+
+## Modal (Figma: Modal Header, Modal Footer, Status Modals and Modal Overlay [1.1])
+
+The agent answered the step 3 questions as product designer (28 Dec 2026).
+
+- **Observed in Figma:** a header (6 types, 2 sizes), a footer (7 types), a status modal (4 types, 2
+  alignments) and an overlay. Real uses: 7 blocks, 4 examples and a prototype. Of 11 footers there, 8
+  are Stretch. Of 8 headers, 7 have an icon and a description.
+- **Five parts:** `Modal` and `ModalBody` are not Figma components, but every block has them, and
+  closing, focus and scrolling only work when one component connects the parts. The names and props
+  are those of Drawer.
+- **The overlay is built in,** as the backdrop of a native modal `<dialog>`. As a component, people could
+  forget it, and the page behind it would stay usable. Its blur of 10 in Figma is `blur(5px)` in CSS.
+  It is off when people ask for less transparency. Drawer has the same color without a blur.
+- **`StatusModal` is a component of its own,** not a type of `Modal`. It has another layout, no close
+  button and another role. For a status with more content, such as a list of errors, `ModalHeader` has
+  `status`.
+- **`alertdialog` for `error` and `warning`,** the same split as `Alert`. A click outside does not close
+  these: a stray click is not an answer. Escape does, because it is a clear choice.
+- **`status` is required.** It decides the role, so there is no safe default.
+- **No `feature` status.** The overview text mentions it, but the component does not have it.
+- **No `type` or `size` props on the header and footer:** `description`, `leadingIcon`, `status` and
+  `leadingContent` decide, as in Drawer. Figma calls the header sizes 80 and 56, but they measure 72, and
+  52 or 56. Code follows the measurements.
+- **The footer stretches its buttons by default,** unlike Figma's Basic, because real uses do.
+- **One width, 440 px,** as in the Figma components. The blocks are 400, 440 or 480 px, too close to be a
+  choice. A product can set another width with `style`.
+- **One look for the panel:** a 1 px line, as in Status Modals. The blocks have none, and lose their edge
+  in dark mode. The shadows differ as in Figma.
+- **Focus starts on the modal,** as in Drawer. The examples put it on the field, or on Cancel before
+  something that cannot be undone.
+- **Smallest header (52 px):** the close button is centered on the title. In Figma it is 2 px lower.
+- **Text wraps and buttons go below each other** when they do not fit. Figma cuts long text.
+- **The icons are hidden from screen readers.** "Error: Delete Atlas?" would be wrong: nothing went
+  wrong yet. The title must say it.
+- **"Close", not "Cancel", after a payment.** The Figma example has "Cancel", with nothing to cancel.
+- **Motion:** a fade of 200 ms, as in the prototype. None with reduced motion.
+- **Known limits:** a toast is under an open modal, so say it inside. The red filled `Button` is below
+  4.5:1 (see "Button contrast"). Switch, Stepper Dot, Tag and Segmented Control in the blocks are not
+  built yet.
+- **Shared behavior:** opening, closing and focus are in `src/internal/ModalDialog.tsx`, a copy of what
+  Drawer does. Drawer can move to it later; that was not changed here.

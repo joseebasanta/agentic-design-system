@@ -188,6 +188,7 @@ const companions = {
   FilterBar: ['components-filtersearch'],
   FilterPanel: ['item', 'section', 'group'].map((part) => `components-filter${part}`),
   Drawer: ['header', 'body', 'section', 'footer'].map((part) => `components-drawer${part}`),
+  Modal: ['components-modalheader', 'components-modalbody', 'components-modalfooter', 'components-statusmodal'],
   DatePicker: ['components-daterangepicker', 'components-daterangepreset'],
   KeyIcon: ['components-paymenticon'],
   ContentLabel: ['components-contentcard'],
@@ -226,6 +227,7 @@ const componentPages = [
   ['KeyIcon', 'src/components/KeyIcon/KeyIcon.mdx', 'components-keyicon'],
   ['ContentLabel', 'src/components/ContentLabel/ContentLabel.mdx', 'components-contentlabel'],
   ['ChartLegend', 'src/components/ChartLegend/ChartLegend.mdx', 'components-chartlegend'],
+  ['Modal', 'src/components/Modal/Modal.mdx', 'components-modal'],
 ]
 
 function firstParagraph(mdx) {

@@ -48,6 +48,8 @@ import * as FileUploadStories from '../components/FileUpload/FileUpload.stories'
 import * as FilterBarStories from '../components/FilterBar/FilterBar.stories'
 import * as FilterPanelStories from '../components/FilterPanel/FilterPanel.stories'
 import * as HintTextStories from '../components/HintText/HintText.stories'
+import * as ModalStories from '../components/Modal/Modal.stories'
+import * as StatusModalStories from '../components/Modal/StatusModal.stories'
 import * as KeyIconStories from '../components/KeyIcon/KeyIcon.stories'
 import * as LabelStories from '../components/Label/Label.stories'
 import * as LinkButtonStories from '../components/LinkButton/LinkButton.stories'
@@ -85,6 +87,8 @@ const filterBar = composeStories(FilterBarStories)
 const filterPanel = composeStories(FilterPanelStories)
 const contentLabel = composeStories(ContentLabelStories)
 const hintText = composeStories(HintTextStories)
+const modal = composeStories(ModalStories)
+const statusModal = composeStories(StatusModalStories)
 const keyIcon = composeStories(KeyIconStories)
 const label = composeStories(LabelStories)
 const passwordStrength = composeStories(PasswordStrengthStories)
@@ -164,6 +168,12 @@ const cases = {
   'hint-text-states': hintText.Matrix,
   'key-icon-matrix': keyIcon.Matrix,
   'key-icon-themes': keyIcon.Themes,
+  'modal-long': modal.LongContent,
+  'modal-panel': modal.PanelInPlace,
+  'modal-parts': modal.PartsMatrix,
+  'modal-themes': modal.ThemeSurfaces,
+  'status-modal-start': statusModal.StartPanel,
+  'status-modal-center-dark': statusModal.CenterPanel,
   'label-parts': label.Matrix,
   'link-button-states': linkButton.StateMatrix,
   'link-button-themes': linkButton.ThemeSurfaces,

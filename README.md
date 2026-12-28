@@ -85,6 +85,7 @@ React 19 is a peer dependency. Icons load as one lazy chunk the first time an `I
 | `KeyIcon` / `PaymentIcon` | An icon in a circle next to a title. `PaymentIcon` has one for each kind of bill | **Components → KeyIcon** |
 | `ContentLabel` / `ContentCard` | A title with a sentence and an icon or picture: titles of cards, people, settings. `ContentCard` can be closed | **Components → ContentLabel** |
 | `ChartLegend` | The colors of a chart with their names | **Components → ChartLegend** |
+| `Modal` / `StatusModal` | A window over the page for one short task. `StatusModal` asks before something that cannot be undone, or shows an important result | **Components → Modal** |
 
 Not sure which one to use? **Patterns → Choosing an action** maps intents to components, and **Patterns → Sign in** shows them together in one form (`src/patterns/SignIn/SignInForm.tsx`).
 

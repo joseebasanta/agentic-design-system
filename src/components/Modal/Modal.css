@@ -1,0 +1,265 @@
+/* 20 px in Figma, which has no token of its own. */
+.ads-modal,
+.ads-modal-header,
+.ads-modal-body,
+.ads-modal-footer { --ads-modal-edge: calc(var(--ads-spacing-16) + var(--ads-spacing-4)); }
+
+.ads-modal {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  /* A product can set another width. It never touches the edges of a phone. */
+  inline-size: 440px;
+  max-inline-size: calc(100% - 2 * var(--ads-spacing-16));
+  block-size: fit-content;
+  max-block-size: calc(100dvh - 2 * var(--ads-spacing-16));
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ads-radius-20);
+  background-color: var(--ads-color-bg-white-0);
+  color: var(--ads-color-text-strong-950);
+  /* Only the status modal has a line in Figma. Without one, the edge is lost in dark mode. */
+  box-shadow: 0 0 0 1px var(--ads-color-stroke-soft-200), var(--ads-shadow-custom-shadows-medium);
+  text-align: start;
+  overflow: hidden;
+  /* Closed, or fading away. The dialog and its overlay stay visible until the fade ends. */
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity var(--ads-motion-duration-fast) var(--ads-motion-easing-ease-out),
+    display var(--ads-motion-duration-fast) allow-discrete,
+    overlay var(--ads-motion-duration-fast) allow-discrete;
+}
+
+.ads-modal[open] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.ads-status-modal { box-shadow: 0 0 0 1px var(--ads-color-stroke-soft-200), var(--ads-shadow-regular-shadow-medium); }
+
+/* Modal Overlay in Figma. Its blur of 10 is 5px in CSS. */
+.ads-modal::backdrop {
+  background-color: var(--ads-color-overlay-overlay-gray);
+  backdrop-filter: blur(5px);
+  opacity: 0;
+  transition:
+    opacity var(--ads-motion-duration-fast) var(--ads-motion-easing-ease-out),
+    display var(--ads-motion-duration-fast) allow-discrete,
+    overlay var(--ads-motion-duration-fast) allow-discrete;
+}
+
+.ads-modal[open]::backdrop { opacity: 1; }
+
+@starting-style {
+  .ads-modal[open],
+  .ads-modal[open]::backdrop { opacity: 0; }
+}
+
+/* Focus starts here only to say the title. There is nothing to press. */
+.ads-modal:focus { outline: none; }
+
+/* A long status message, or a very low window: all of it scrolls. */
+.ads-modal__panel {
+  display: flex;
+  flex-direction: column;
+  max-block-size: inherit;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* A form may hold the body and the footer without changing the layout. */
+.ads-modal__panel > form { display: contents; }
+
+.ads-modal--error { --ads-modal-status: var(--ads-color-state-error-base); --ads-modal-status-soft: var(--ads-color-state-error-lighter); }
+.ads-modal--warning { --ads-modal-status: var(--ads-color-state-warning-base); --ads-modal-status-soft: var(--ads-color-state-warning-lighter); }
+.ads-modal--success { --ads-modal-status: var(--ads-color-state-success-base); --ads-modal-status-soft: var(--ads-color-state-success-lighter); }
+.ads-modal--information { --ads-modal-status: var(--ads-color-state-information-base); --ads-modal-status-soft: var(--ads-color-state-information-lighter); }
+
+/* Header */
+
+.ads-modal-header {
+  display: flex;
+  flex: none;
+  align-items: flex-start;
+  gap: var(--ads-spacing-12);
+  padding-block: var(--ads-spacing-16) calc(var(--ads-spacing-16) - 1px);
+  padding-inline: var(--ads-modal-edge) var(--ads-spacing-16);
+  border-block-end: 1px solid var(--ads-color-stroke-soft-200);
+  background-color: var(--ads-color-bg-white-0);
+}
+
+.ads-modal-header--large { gap: var(--ads-spacing-14); }
+
+.ads-modal-header__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: 24px;
+  block-size: 24px;
+  color: var(--ads-modal-status, var(--ads-color-icon-sub-600));
+}
+
+/* The header decides the size, also over the one that Icon writes on itself. */
+.ads-modal-header__icon > .ads-icon { inline-size: 24px !important; block-size: 24px !important; }
+
+.ads-modal-header--large .ads-modal-header__icon {
+  inline-size: 40px;
+  block-size: 40px;
+  border: 1px solid var(--ads-color-stroke-soft-200);
+  border-radius: var(--ads-radius-full);
+  background-color: var(--ads-modal-status-soft, var(--ads-color-bg-white-0));
+}
+
+/* A color needs no line. High contrast still draws one here. */
+.ads-modal-header[class*="ads-modal--"] > .ads-modal-header__icon { border-color: transparent; }
+.ads-modal-header--large .ads-modal-header__icon > .ads-icon { inline-size: 20px !important; block-size: 20px !important; }
+
+.ads-modal-header__text {
+  display: grid;
+  flex: 1;
+  gap: var(--ads-spacing-4);
+  min-inline-size: 0;
+}
+
+.ads-modal-header__text > * { margin: 0; overflow-wrap: anywhere; }
+.ads-modal-header__text > h2 { color: var(--ads-color-text-strong-950); }
+.ads-modal-header__text > p { color: var(--ads-color-text-sub-600); }
+
+/* One line of title next to a 24 px icon. */
+.ads-modal-header:not(.ads-modal-header--large) .ads-modal-header__icon + .ads-modal-header__text { padding-block: var(--ads-spacing-2); }
+
+/* 24 px next to a title of 20 px: it must not make the header taller. */
+.ads-modal-header__close { margin-block-end: calc(-1 * var(--ads-spacing-4)); }
+.ads-modal-header:not(.ads-modal-header--large) > .ads-modal-header__text:first-child + .ads-modal-header__close { margin-block: calc(-1 * var(--ads-spacing-2)); }
+
+/* Body */
+
+.ads-modal-body {
+  flex: 0 1 auto;
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.ads-modal-body:focus-visible {
+  outline: 2px solid var(--ads-color-primary-base);
+  outline-offset: -2px;
+}
+
+/* Without a footer, the outline follows the round corners. */
+.ads-modal-body:focus-visible:last-child {
+  border-end-start-radius: var(--ads-radius-20);
+  border-end-end-radius: var(--ads-radius-20);
+}
+
+.ads-modal-body__content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ads-modal-edge);
+  padding: var(--ads-modal-edge);
+}
+
+.ads-modal-body__content > p { margin: 0; }
+
+/* Footer */
+
+.ads-modal-footer {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ads-spacing-12);
+  padding-block: calc(var(--ads-spacing-16) - 1px) var(--ads-spacing-16);
+  padding-inline: var(--ads-modal-edge);
+  border-block-start: 1px solid var(--ads-color-stroke-soft-200);
+  background-color: var(--ads-color-bg-white-0);
+}
+
+.ads-modal-footer__leading {
+  display: flex;
+  align-items: center;
+  gap: var(--ads-spacing-6);
+  min-inline-size: 0;
+  color: var(--ads-color-text-strong-950);
+}
+
+.ads-modal-footer__leading > .ads-icon { color: var(--ads-color-icon-disabled-300); }
+
+.ads-modal-footer__buttons {
+  display: flex;
+  flex: 1 0 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--ads-spacing-12);
+  max-inline-size: 100%;
+}
+
+/* Equal widths. Buttons whose text does not fit next to each other go below each other. */
+.ads-modal-footer--full-width .ads-modal-footer__buttons { flex: 1 1 100%; }
+.ads-modal-footer--full-width .ads-modal-footer__buttons > * { flex: 1 1 0; min-inline-size: min-content; }
+
+/* Status modal */
+
+.ads-status-modal__message {
+  display: flex;
+  flex: none;
+  gap: var(--ads-spacing-16);
+  padding: var(--ads-modal-edge);
+}
+
+.ads-status-modal__message--center {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.ads-status-modal__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: var(--ads-radius-10);
+  background-color: var(--ads-modal-status-soft);
+  color: var(--ads-modal-status);
+}
+
+.ads-status-modal__text {
+  display: grid;
+  flex: 1;
+  gap: var(--ads-spacing-4);
+  min-inline-size: 0;
+}
+
+.ads-status-modal__message--center > .ads-status-modal__text { inline-size: 100%; }
+.ads-status-modal__text > * { margin: 0; overflow-wrap: anywhere; }
+.ads-status-modal__description { color: var(--ads-color-text-sub-600); }
+
+/* A phone on its side, or a page at 400 %: everything scrolls, so the content keeps its room. */
+@media (max-height: 400px) {
+  .ads-modal-body { flex: none; overflow-y: visible; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ads-modal,
+  .ads-modal::backdrop { transition: none; }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .ads-modal::backdrop { backdrop-filter: none; }
+}
+
+/* Shadows and background colors disappear here. */
+@media (forced-colors: active) {
+  .ads-modal { border: 1px solid CanvasText; }
+
+  .ads-modal-header__icon .ads-icon,
+  .ads-modal-footer__leading > .ads-icon,
+  .ads-status-modal__icon .ads-icon { background-color: CanvasText; }
+
+  .ads-status-modal__icon { border: 1px solid CanvasText; }
+}
