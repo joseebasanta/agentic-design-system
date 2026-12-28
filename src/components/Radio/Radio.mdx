@@ -1,0 +1,127 @@
+import { Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
+import * as RadioStories from './Radio.stories'
+import * as RadioCardStories from './RadioCard.stories'
+
+<Meta of={RadioStories} name="Docs" />
+
+# Radio
+
+A question where people choose exactly one answer: `RadioGroup` asks it, and each `Radio` or `RadioCard` is an option.
+
+## Import
+
+```tsx
+import { Radio, RadioCard, RadioGroup } from '@joseebasanta/agentic-design-system'
+import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
+```
+
+## Use when
+
+- There are two to about seven answers, only one is possible, and people should see them all.
+- Answers need a sentence, a price or a picture to compare them: `RadioCard`.
+
+## Don't use when
+
+| Situation | Use instead |
+| --- | --- |
+| Several answers are possible | `Checkbox`, or `CheckboxCard` |
+| One thing to turn on or off, such as "Remember me" | `Checkbox` |
+| Changing the view of what is on the page: day, week, month | `ButtonGroup` |
+| A long list, such as countries | A native `<select>` (no design-system component yet) |
+
+## Do / Don't
+
+```tsx
+// Do: the group has the question and keeps the answer
+<RadioGroup label="Event type" value={type} onValueChange={setType}>
+  <Radio value="in-person" label="In person" />
+  <Radio value="online" label="Online" />
+</RadioGroup>
+
+// Do: a title already asks the question, so repeat its words for screen readers only
+<RadioGroup aria-label="Why are you canceling?" value={reason} onValueChange={setReason}>…</RadioGroup>
+
+// Do: a way out, because nobody can take back an answer
+<Radio value="none" label="I'd rather not say" />
+
+// Don't: one radio alone. People cannot turn it off again. Use Checkbox
+<Radio name="terms" value="yes" label="I agree" />
+
+// Don't: choose for people when the answer matters. Leave value empty and set required
+<RadioGroup label="Why are you reporting this?" defaultValue="spam">…</RadioGroup>
+
+// Don't: a link inside a card, because the whole card is the option
+<RadioCard value="team" label="Team" description={<a href="/plans">Compare</a>} />
+```
+
+## Props
+
+<Canvas of={RadioStories.Playground} />
+<Controls of={RadioStories.Playground} />
+
+- `value` and `label` are required on every option. The whole row is the `<label>`, so clicking the text chooses it.
+- `description` makes the label medium weight, as in Figma. Give one to every option or to none.
+- `actions` is for one `LinkButton size="small"` under the text. Clicking it does not choose the option.
+- `controlPosition="end"` puts the circle at the far side. Use the same side for the whole group.
+- Native input attributes, events and `ref` go to the `<input type="radio">`; `className` and `style` go to the root element.
+
+## RadioGroup
+
+It has [its own page](?path=/docs/components-radiogroup--docs) with all props.
+
+- `label` is the question, `description` helps to answer it, and `error` says what to do. If a title already asks the question, use `aria-labelledby` or `aria-label`.
+- `value` with `onValueChange` keeps the answer in your state. An empty string means no answer yet.
+- `name` with `defaultValue` lets a plain form read the answer.
+- `required` and `disabled` count for all options. `disabled` on one option is only for that one.
+- The options are below each other. For columns of cards, put them in your own grid inside the group.
+
+## Examples
+
+### Ask for a reason
+
+<Description of={RadioStories.AskForAReason} />
+<Canvas of={RadioStories.AskForAReason} />
+
+### In a form, with a badge and a link
+
+<Description of={RadioStories.InAForm} />
+<Canvas of={RadioStories.InAForm} />
+
+### RadioCard: choose a plan
+
+<Description of={RadioCardStories.Plans} />
+<Canvas of={RadioCardStories.Plans} />
+
+`RadioCard` has [its own page](?path=/docs/components-radiocard--docs) with all props.
+
+- `leadingIcon` draws an icon in a circle. `media` takes a picture instead, such as `<Avatar size={40} />` or a logo up to 40 px. Both are hidden from screen readers, so the label must say everything.
+- It fills the group, and the whole card chooses it. It has no `actions` or `controlPosition`.
+
+## Accessibility
+
+- These are native radio buttons in a `radiogroup`. Tab goes to the chosen option, or to the first one; the arrow keys move and choose; Space chooses.
+- Do not send the form or open a page when people choose, because the arrow keys choose every option they pass.
+- Screen readers read the question, its description and the error when people enter the group.
+- After an error, move focus to the first option, as `examples/ReportMessage.tsx` does.
+- Keyboard focus shows a 2 px outline with 2 px offset (added; Figma only changes the ring color). On a card it goes around the card.
+- In high-contrast mode the circle, the card and its icon keep a visible outline.
+- An option that is not available leaves the arrow keys; say why in its description.
+
+## Figma
+
+Source: **Radio [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=515-4242) · **Radio Label [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=515-4282) · **Radio Card [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=515-4347)
+
+| Figma property | Code |
+| --- | --- |
+| Active = On / Off | `value` or `defaultValue` on `RadioGroup` |
+| State = Hover / Focused | Native `:hover` / `:focus-visible` |
+| State = Disabled | `disabled` |
+| Label / Sublabel / Description | `label` / `sublabel` / `description` |
+| Badge | `badge` |
+| Link Button | `actions` |
+| Flip = On | `controlPosition="end"` |
+| Card: Type = Left Icon | `leadingIcon` |
+| Card: Type = Avatar, Card Provider, Brand or Company | `media` |
+| Card: State = Active | The `value` of the group |
+
+Differences from Figma (reasons in `DECISIONS.md`): `RadioGroup` is only in code, with the question, the spacing and the error; the circle is drawn with tokens; a focus outline was added, also around the card; a disabled card can also be not chosen; a chosen card keeps its look on hover.

@@ -55,6 +55,9 @@ import * as PaginationStories from '../components/Pagination/Pagination.stories'
 import * as PopoverStories from '../components/Popover/Popover.stories'
 import * as CircularProgressBarStories from '../components/ProgressBar/CircularProgressBar.stories'
 import * as ProgressBarStories from '../components/ProgressBar/ProgressBar.stories'
+import * as RadioCardStories from '../components/Radio/RadioCard.stories'
+import * as RadioGroupStories from '../components/Radio/RadioGroup.stories'
+import * as RadioStories from '../components/Radio/Radio.stories'
 import * as KeyIconStories from '../components/KeyIcon/KeyIcon.stories'
 import * as LabelStories from '../components/Label/Label.stories'
 import * as LinkButtonStories from '../components/LinkButton/LinkButton.stories'
@@ -99,6 +102,9 @@ const pagination = composeStories(PaginationStories)
 const popover = composeStories(PopoverStories)
 const circularProgressBar = composeStories(CircularProgressBarStories)
 const progressBar = composeStories(ProgressBarStories)
+const radioCard = composeStories(RadioCardStories)
+const radioGroup = composeStories(RadioGroupStories)
+const radio = composeStories(RadioStories)
 const keyIcon = composeStories(KeyIconStories)
 const label = composeStories(LabelStories)
 const passwordStrength = composeStories(PasswordStrengthStories)
@@ -194,6 +200,11 @@ const cases = {
   'popover-tail': popover.Placements,
   'popover-themes': popover.ThemeSurfaces,
   'circular-progress-bar': circularProgressBar.CircularMatrix,
+  'radio-card-states': radioCard.StateMatrix,
+  'radio-groups': radioGroup.Groups,
+  'radio-labels': radio.LabelMatrix,
+  'radio-states': radio.StateMatrix,
+  'radio-themes': radio.ThemeSurfaces,
   'status-modal-start': statusModal.StartPanel,
   'status-modal-center-dark': statusModal.CenterPanel,
   'label-parts': label.Matrix,

@@ -1,0 +1,12 @@
+.radio-story-stack { inline-size: min(100%, 24rem); }
+.radio-story-card { inline-size: min(100%, 22.5rem); }
+.radio-story-matrix { display: grid; grid-template-columns: repeat(2, 120px); gap: 16px 32px; padding: 4px; }
+.radio-story-labels { display: grid; grid-template-columns: repeat(2, 300px); gap: 24px 56px; padding: 4px; }
+.radio-story-cards { display: grid; grid-template-columns: repeat(3, 360px); align-items: start; gap: 16px 24px; padding: 4px; }
+.radio-story-groups { display: grid; grid-template-columns: repeat(3, 280px); align-items: start; gap: 32px 40px; padding: 4px; }
+.radio-story-row { display: flex; flex-wrap: wrap; gap: 16px; }
+.radio-story-theme { display: grid; gap: 12px; inline-size: 300px; box-sizing: border-box; padding: 16px; background: var(--ads-color-bg-white-0); color: var(--ads-color-text-strong-950); }
+.radio-story-narrow { inline-size: 240px; }
+/* Only for screenshots: the test browser's own pointer must not hover a card. */
+.radio-story-cards,
+.radio-story-theme { pointer-events: none; }
