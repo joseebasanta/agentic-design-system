@@ -196,6 +196,7 @@ const companions = {
   ChartLegend: ['components-chartlegenditem', 'components-chartlegenddot'],
   Popover: ['components-popoverfooter'],
   Radio: ['components-radiogroup', 'components-radiocard'],
+  Rating: ['components-ratinginput', 'components-ratingbar'],
   ProgressBar: ['components-circularprogressbar'],
   CommandMenu: ['input', 'list', 'group', 'item', 'footer'].map((part) => `components-commandmenu${part}`),
 }
@@ -237,6 +238,7 @@ const componentPages = [
   ['Popover', 'src/components/Popover/Popover.mdx', 'components-popover'],
   ['ProgressBar', 'src/components/ProgressBar/ProgressBar.mdx', 'components-progressbar'],
   ['Radio', 'src/components/Radio/Radio.mdx', 'components-radio'],
+  ['Rating', 'src/components/Rating/Rating.mdx', 'components-rating'],
 ]
 
 function firstParagraph(mdx) {

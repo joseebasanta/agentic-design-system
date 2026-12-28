@@ -1164,3 +1164,34 @@ The agent answered the step 3 questions as product designer (28 Dec 2026).
 - **Focus and disabled cards:** an outline around the card, and disabled does not imply chosen, as in
   `CheckboxCard`. Figma's disabled Company card has an active circle, which we read as a mistake.
 - **Not built:** the small tiles in a row and the gray rows of two blocks. They are not components in Figma.
+
+## Rating (Figma: Rating & Review [1.0], Rating Items [1.0], Rating Cell [1.1], Rating Bar Area [1.1], Rating Bar [1.1], Rating Bar Items [1.1])
+
+The agent answered the step 3 questions as product designer (28 Dec 2026).
+
+- **Six Figma components become three:** `Rating` shows a rating, `RatingInput` and `RatingBar` ask for one. Rating
+  Items and Rating Bar Items are parts, and Rating Bar Area is `RatingBar` with `comment`.
+- **`symbol`, not `type` or `icon`:** `type` is the HTML attribute of buttons and inputs, and `icon` is an `<Icon />`.
+- **Always five,** as in every Figma example. A `max` would need other layouts, and 0 to 10 is another question.
+- **Native radio buttons** in a `radiogroup`, so the keyboard, forms and resets work. `null` means no answer yet.
+- **Halves only in `Rating`.** An average has decimals; an answer is a whole number. 4.3 is drawn as 4.5, and
+  screen readers hear 4.3.
+- **Empty stars are the outline** (Rating Items: Empty Line), because the half star has the same outline. The
+  cells use the filled gray one, as in Figma.
+- **Half shapes are the filled icon, cut in the middle,** over the outline. The icon set has no half heart. In
+  right-to-left languages the other half is filled.
+- **Colors are `yellow-500` and `red-500`,** as in Figma, also in dark mode. The gray of empty symbols
+  (`stroke-sub-300`) is about 1.5:1 on white, and yellow about 1.8:1. The number next to a `Rating` says the same.
+- **The pointer shows what a click chooses:** symbols fill up to it, and the ones after it look empty. Figma only
+  draws the hover of one cell. In the bar the preview is gray, as in Figma. Touch screens have no preview.
+- **A chosen emoji:** Figma only adds `bg-weak-50`, which is about 1.07:1. The other emojis also fade to 40%.
+- **Emojis are characters, not pictures.** Figma has Apple's pictures, which a product may not ship. They look
+  different on each device. Pick Emoji is not built: the order from worst to best has the meaning.
+- **Names of the options** are "1 out of 5", or "Very bad" to "Very good" for emojis. `optionLabels` replaces them.
+- **Numbers need a `description`** that says which end is good. Without it there is a warning in development.
+- **Round corners:** Rating Bar alone has none in Figma, because it sits in Rating Bar Area. In code both have 12 px.
+- **Added:** `label`, `description` and `error`, as in `RadioGroup`; a focus outline; and a disabled look, with
+  the grays of the other fields. Spacing below the question is 10 px, as in the Blocks.
+- **Sizes:** the cells share the width up to 360 px, as in the Blocks; a single Figma cell is 56 px. The bar fills its container.
+- **Not built:** the bars per star, the stars with words, and the numbers in circles from the Blocks. They are not
+  components in Figma. `ProgressBar` has no yellow.

@@ -1,0 +1,122 @@
+import { Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
+import * as RatingStories from './Rating.stories'
+import * as RatingBarStories from './RatingBar.stories'
+import * as RatingInputStories from './RatingInput.stories'
+
+<Meta of={RatingStories} name="Docs" />
+
+# Rating
+
+Stars, hearts, emojis or numbers from 1 to 5: `Rating` shows a rating, `RatingInput` and `RatingBar` ask for one.
+
+## Import
+
+```tsx
+import { Rating, RatingBar, RatingInput } from '@joseebasanta/agentic-design-system'
+import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
+```
+
+## Use when
+
+- Something already has a rating, such as a product, a course or one review: `Rating`.
+- The rating is the main question, as in "Rate this product": `RatingInput`.
+- You want quick feedback, several questions with one scale, or a rating with a comment: `RatingBar`.
+
+## Don't use when
+
+| Situation | Use instead |
+| --- | --- |
+| The answers are not from worse to better | `RadioGroup` |
+| There are only two answers, such as "Was this helpful?" | Two `Button`s, or `RadioGroup` |
+| How much of something is done or used | `ProgressBar` |
+| A scale from 0 to 10 | A native `<select>` (no design-system component yet) |
+
+## Do / Don't
+
+```tsx
+// Do: write the number, and how many people rated
+<Rating value={4.5}>4.5 · 5.2K ratings</Rating>
+
+// Do: with numbers, say which end is good
+<RatingBar symbol="number" label="Communication" description="1 is poor and 5 is excellent." name="communication" />
+
+// Do: null means no answer yet
+<RatingInput label="Your rating" value={rating ?? null} onValueChange={setRating} />
+
+// Don't: zero stars when nobody has rated. It looks very bad. Say "No ratings yet"
+<Rating value={0} />
+
+// Don't: choose for people. The answer is not theirs then
+<RatingInput label="Your rating" defaultValue={5} />
+
+// Don't: a disabled input to show a rating. Use Rating
+<RatingInput label="Rating" defaultValue={4} disabled />
+```
+
+## Props
+
+<Canvas of={RatingStories.Playground} />
+<Controls of={RatingStories.Playground} />
+
+- `value` is drawn to the nearest half. Screen readers hear the real number, with one decimal.
+- `children` is the text, and `actions` is for one `LinkButton appearance="neutral"`. They go to the next line when there is no space.
+- `aria-label` replaces "4.5 out of 5". Set it when your product is in another language.
+
+## RatingInput and RatingBar
+
+[RatingInput](?path=/docs/components-ratinginput--docs) and [RatingBar](?path=/docs/components-ratingbar--docs) have their own pages with all props. Both work the same way:
+
+- `label` is the question, `description` helps to answer it, and `error` says what to do.
+- `value` with `onValueChange` keeps the answer in your state: a number from 1 to 5, or `null`.
+- `name` with `defaultValue` lets a plain form read the answer.
+- `optionLabels` names the five options for screen readers, such as "Poor" to "Excellent". Set them in the language of your product.
+- Native attributes and `ref` go to the root element.
+
+`symbol` is `star` or `heart`. `RatingBar` also has `emoji` (the default) and `number`, and `comment`, a text area in the same frame that takes the attributes of `<textarea>`.
+
+## Examples
+
+### Average of a product
+
+<Description of={RatingStories.OfAProduct} />
+<Canvas of={RatingStories.OfAProduct} />
+
+### RatingInput: write a review
+
+<Description of={RatingInputStories.InAReview} />
+<Canvas of={RatingInputStories.InAReview} />
+
+### RatingBar: mood check-in
+
+<Description of={RatingBarStories.Mood} />
+<Canvas of={RatingBarStories.Mood} />
+
+## Accessibility
+
+- `Rating` is one image with a name, "4.5 out of 5". The five symbols are not read one by one.
+- `RatingInput` and `RatingBar` are native radio buttons in a `radiogroup`. Tab goes in once; the arrow keys move and choose; Space chooses.
+- Do not send the form when people choose, because the arrow keys choose every option they pass.
+- Nobody can take back an answer with the keyboard. If the question is optional, add a "Clear" button that sets `value` to `null`, or let people skip the question.
+- Color is not the only sign: the options are in order, and stars and hearts fill up to the answer. Next to a `Rating`, write the number.
+- After an error, move focus to the first option, as `examples/WriteReview.tsx` does.
+- Keyboard focus shows a 2 px outline (added; Figma has no focus state).
+- In high-contrast mode an outline means empty and a filled shape means full.
+
+## Figma
+
+Source: **Rating & Review [1.0]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=532-4340) · **Rating Items [1.0]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=532-4137) · **Rating Cell [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=532-4160) · **Rating Bar Area [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=535-4994) · **Rating Bar [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=535-4658) · **Rating Bar Items [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=535-4535)
+
+| Figma property | Code |
+| --- | --- |
+| Type = Star / Heart / Emoji / Number | `symbol` |
+| Alignment = Vertical / Horizontal | `orientation` |
+| Alignment = Only Ratings | `Rating` without `children` and `actions` |
+| Edit Text / Link Button | `children` / `actions` |
+| Rating Items: State = Empty Line, Half, Full | Follows from `value` |
+| Rating Cell | An option of `RatingInput` |
+| State = Hover | Native `:hover` |
+| State = Selected, Selected = On | `value` or `defaultValue` |
+| Rating Bar Area | `RatingBar` with `comment` |
+| Pick Emoji | Not built: the five emojis are fixed |
+
+Differences from Figma (reasons in `DECISIONS.md`): the question, the error, the focus outline and the disabled look are added; the bar without a comment also has round corners; emojis are the ones of the device; the emojis that are not chosen fade; stars and hearts fill up to the pointer.

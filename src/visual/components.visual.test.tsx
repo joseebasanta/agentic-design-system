@@ -58,6 +58,9 @@ import * as ProgressBarStories from '../components/ProgressBar/ProgressBar.stori
 import * as RadioCardStories from '../components/Radio/RadioCard.stories'
 import * as RadioGroupStories from '../components/Radio/RadioGroup.stories'
 import * as RadioStories from '../components/Radio/Radio.stories'
+import * as RatingBarStories from '../components/Rating/RatingBar.stories'
+import * as RatingInputStories from '../components/Rating/RatingInput.stories'
+import * as RatingStories from '../components/Rating/Rating.stories'
 import * as KeyIconStories from '../components/KeyIcon/KeyIcon.stories'
 import * as LabelStories from '../components/Label/Label.stories'
 import * as LinkButtonStories from '../components/LinkButton/LinkButton.stories'
@@ -105,6 +108,9 @@ const progressBar = composeStories(ProgressBarStories)
 const radioCard = composeStories(RadioCardStories)
 const radioGroup = composeStories(RadioGroupStories)
 const radio = composeStories(RadioStories)
+const ratingBar = composeStories(RatingBarStories)
+const ratingInput = composeStories(RatingInputStories)
+const rating = composeStories(RatingStories)
 const keyIcon = composeStories(KeyIconStories)
 const label = composeStories(LabelStories)
 const passwordStrength = composeStories(PasswordStrengthStories)
@@ -205,6 +211,10 @@ const cases = {
   'radio-labels': radio.LabelMatrix,
   'radio-states': radio.StateMatrix,
   'radio-themes': radio.ThemeSurfaces,
+  'rating-bar': ratingBar.Matrix,
+  'rating-input': ratingInput.Matrix,
+  'rating-symbols': rating.Matrix,
+  'rating-themes': rating.ThemeSurfaces,
   'status-modal-start': statusModal.StartPanel,
   'status-modal-center-dark': statusModal.CenterPanel,
   'label-parts': label.Matrix,

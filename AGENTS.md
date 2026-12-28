@@ -139,6 +139,7 @@ Read with the Figma MCP tools (`get_design_context`, `get_variable_defs`,
 | TextInput | 266:5251 |
 | Checkbox / CheckboxCard | 227:2002 (Checkbox Label 231:4897) / 261:3896 |
 | Radio / RadioCard | 515:4242 (Radio Label 515:4282) / 515:4347 (RadioGroup is only in code; Blocks 166999:140064, 140099, 140101) |
+| Rating / RatingInput / RatingBar | 532:4340 (Rating Items 532:4137) / 532:4160 / 535:4658 (Rating Bar Items 535:4535, Rating Bar Area 535:4994; Examples 3421:22835, Prototype 3496:3444, Blocks 166999:139176, 139446, 139448) |
 | Divider | 414:4401 |
 | Alert / Toaster | 169:2399 (Notification prototype 3245:12657, Toast prototype 3245:12765) |
 | Accordion | 210:4022 |

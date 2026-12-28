@@ -1,0 +1,10 @@
+.rating-story-stack { display: grid; justify-items: start; gap: 24px; }
+.rating-story-matrix { display: grid; grid-template-columns: repeat(2, 320px); align-items: start; gap: 24px 40px; padding: 4px; }
+.rating-story-fields { display: grid; grid-template-columns: repeat(3, 280px); align-items: start; gap: 32px 40px; padding: 4px; }
+.rating-story-row { display: flex; flex-wrap: wrap; gap: 16px; }
+.rating-story-theme { display: grid; gap: 16px; inline-size: 320px; box-sizing: border-box; padding: 16px; background: var(--ads-color-bg-white-0); color: var(--ads-color-text-strong-950); }
+.rating-story-narrow { inline-size: 240px; }
+/* Only for screenshots: the test browser's own pointer must not hover an option. */
+.rating-story-matrix,
+.rating-story-fields,
+.rating-story-theme { pointer-events: none; }

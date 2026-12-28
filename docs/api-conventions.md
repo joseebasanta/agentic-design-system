@@ -8,7 +8,7 @@ coding agent that knows one component can predict the others.
 | Concept | Prop | Never |
 | --- | --- | --- |
 | Visible label | `children` (a string for buttons and links) | `label`, `text`, `title` (exceptions below) |
-| Form control label | `label` on `TextInput`, `Checkbox`, `CheckboxCard`, `Radio`, `RadioCard`, `RadioGroup`, `CommandMenuInput`, `DropdownSearch`, `FilterSearch`, `FileUpload` and `ImageUpload`, because an input has no content | `children`, `placeholder` as the only label |
+| Form control label | `label` on `TextInput`, `Checkbox`, `CheckboxCard`, `Radio`, `RadioCard`, `RadioGroup`, `RatingInput`, `RatingBar`, `CommandMenuInput`, `DropdownSearch`, `FilterSearch`, `FileUpload` and `ImageUpload`, because an input has no content | `children`, `placeholder` as the only label |
 | Message | `children` on `Alert` and `Banner`, with an optional `title` | `message`, `text` |
 | Floating message | `toast(message, options)` and `notify(title, options)`, with `Toaster` once at the app root. Options use the `Alert` names, plus `description`, `duration` and `id` | `showToast`, `toast.success`, `<Toast>` |
 | Section that opens | `title` and `children` on `AccordionItem` | `heading`, `summary`, `content` |
@@ -43,11 +43,12 @@ coding agent that knows one component can predict the others.
 | A date | Text, `YYYY-MM-DD`: `value`, `min`, `max`, `today`. A range is `{ start, end }`, both included. Show it with `formatDate` or `formatDateRange` | a `Date`, a timestamp, `from`, `to` |
 | Value of a control that is not a native input | `value` + `onValueChange(value)` on `DatePicker`, `DateRangePicker` and `NotificationFeedTabs` | `onChange`, `onSelect`, `selected` |
 | One of several options | `value` on each `Radio` or `RadioCard`; the answer is `value` + `onValueChange(value)`, or `name` + `defaultValue`, on `RadioGroup` | `checked` on a radio, `options`, `selected` |
+| A rating from 1 to 5 | `value` on `Rating` (halves too); `value` + `onValueChange(value)`, or `name` + `defaultValue`, on `RatingInput` and `RatingBar`, with `null` for no answer yet. `symbol` is `star`, `heart`, `emoji` or `number` | `rating`, `score`, `icon`, `type`, `count`, `readOnly` |
 | Period in a list | `children` with `start` and `end` on `DateRangePreset` | `presets`, `label`, `range` |
 | Controls placed inside a message or row | `actions` | `action`, `buttons`, `menu` |
 | Open state | `open` + `onOpenChange`, or `defaultOpen` on a section. `CommandMenu`, `DatePicker`, `DateRangePicker`, `Drawer`, `Dropdown`, `FilterPanel`, `Modal`, `NotificationFeed`, `Popover` and `StatusModal` always take both `open` and `onOpenChange` | `isOpen`, `expanded`, `onToggle` |
 | Field error | `error` (a string that says how to fix the value; sets `aria-invalid`) | `invalid`, `errorMessage`, `status` |
-| Helper text | `hint` (fields), `HintText` under a native field, `description` (Checkbox, CheckboxCard, Radio, RadioCard, RadioGroup, ContentLabel, FileUpload, ImageUpload), `sublabel` (short muted text after a label) | `helperText`, `caption` |
+| Helper text | `hint` (fields), `HintText` under a native field, `description` (Checkbox, CheckboxCard, Radio, RadioCard, RadioGroup, RatingInput, RatingBar, ContentLabel, FileUpload, ImageUpload), `sublabel` (short muted text after a label) | `helperText`, `caption` |
 | Dismiss | `onDismiss` + `dismissLabel`. `Popover` can leave the close button out with `dismissButton={false}` | `onClose`, `closable` |
 | Whether a click outside closes it | `dismissOnOutsideClick` on `Popover` | `modal`, `persistent`, `closeOnBlur` |
 | Action | `onClick` | `onAction`, `onPress`, `onSelect` |

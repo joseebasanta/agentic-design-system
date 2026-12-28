@@ -2495,6 +2495,142 @@
           ]
         }
       }
+    },
+    "Rating": {
+      "node": "532:4340",
+      "name": "Rating & Review [1.0]",
+      "properties": {
+        "✏️ Edit Text": {
+          "type": "TEXT"
+        },
+        "🎯 Alignment": {
+          "type": "VARIANT",
+          "options": [
+            "Horizontal",
+            "Only Ratings",
+            "Vertical"
+          ]
+        },
+        "📝 Description": {
+          "type": "BOOLEAN"
+        },
+        "🔗 Link Button": {
+          "type": "BOOLEAN"
+        },
+        "🧩 Type": {
+          "type": "VARIANT",
+          "options": [
+            "⭐️ Star",
+            "💜 Heart"
+          ]
+        }
+      }
+    },
+    "RatingItems": {
+      "node": "532:4137",
+      "name": "Rating Items [1.0]",
+      "properties": {
+        "📌 State": {
+          "type": "VARIANT",
+          "options": [
+            "Empty Filled",
+            "Empty Line",
+            "Full",
+            "Half"
+          ]
+        },
+        "🧩 Type": {
+          "type": "VARIANT",
+          "options": [
+            "⭐️ Star",
+            "💜 Heart"
+          ]
+        }
+      }
+    },
+    "RatingInput": {
+      "node": "532:4160",
+      "name": "Rating Cell [1.1]",
+      "properties": {
+        "📌 State": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Hover",
+            "Selected"
+          ]
+        },
+        "🧩 Type": {
+          "type": "VARIANT",
+          "options": [
+            "⭐️ Star",
+            "💜 Heart"
+          ]
+        }
+      }
+    },
+    "RatingBarArea": {
+      "node": "535:4994",
+      "name": "Rating Bar Area [1.1]",
+      "properties": {
+        "🧩 Type": {
+          "type": "VARIANT",
+          "options": [
+            "⏺️ Number",
+            "⭐️ Star",
+            "💜 Heart",
+            "🙂 Emoji"
+          ]
+        }
+      }
+    },
+    "RatingBar": {
+      "node": "535:4658",
+      "name": "Rating Bar [1.1]",
+      "properties": {
+        "✅ Selected": {
+          "type": "VARIANT",
+          "options": [
+            "Off",
+            "On"
+          ]
+        },
+        "🧩 Type": {
+          "type": "VARIANT",
+          "options": [
+            "⏺️ Number",
+            "⭐️ Star",
+            "💜 Heart",
+            "🙂 Emoji"
+          ]
+        }
+      }
+    },
+    "RatingBarItems": {
+      "node": "535:4535",
+      "name": "Rating Bar Items [1.1]",
+      "properties": {
+        "📌 State": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Hover",
+            "Selected"
+          ]
+        },
+        "🙂 Pick Emoji": {
+          "type": "INSTANCE_SWAP"
+        },
+        "🧩 Type": {
+          "type": "VARIANT",
+          "options": [
+            "⏺️ Number",
+            "⭐️ Star",
+            "💜 Heart",
+            "🙂 Emoji"
+          ]
+        }
+      }
     }
   }
 }
