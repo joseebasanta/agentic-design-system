@@ -189,6 +189,7 @@ const companions = {
   FilterPanel: ['item', 'section', 'group'].map((part) => `components-filter${part}`),
   Drawer: ['header', 'body', 'section', 'footer'].map((part) => `components-drawer${part}`),
   Modal: ['components-modalheader', 'components-modalbody', 'components-modalfooter', 'components-statusmodal'],
+  NotificationFeed: ['header', 'tabs', 'tab', 'list', 'item', 'file', 'message', 'footer'].map((part) => `components-notificationfeed${part}`),
   DatePicker: ['components-daterangepicker', 'components-daterangepreset'],
   KeyIcon: ['components-paymenticon'],
   ContentLabel: ['components-contentcard'],
@@ -228,6 +229,7 @@ const componentPages = [
   ['ContentLabel', 'src/components/ContentLabel/ContentLabel.mdx', 'components-contentlabel'],
   ['ChartLegend', 'src/components/ChartLegend/ChartLegend.mdx', 'components-chartlegend'],
   ['Modal', 'src/components/Modal/Modal.mdx', 'components-modal'],
+  ['NotificationFeed', 'src/components/NotificationFeed/NotificationFeed.mdx', 'components-notificationfeed'],
 ]
 
 function firstParagraph(mdx) {

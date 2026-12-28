@@ -1,0 +1,531 @@
+/* 20 px in Figma, which has no token of its own. */
+.ads-notification-feed { --ads-notification-feed-edge: calc(var(--ads-spacing-16) + var(--ads-spacing-4)); }
+
+/* The dialog covers nothing but the panel, so a click on it is a click on the overlay. */
+.ads-notification-feed {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  /* A product can set another width. It never touches the edges of a phone. */
+  inline-size: 540px;
+  max-inline-size: calc(100% - 2 * var(--ads-spacing-16));
+  block-size: fit-content;
+  /* The example in Figma, with four notifications. */
+  max-block-size: min(604px, var(--ads-notification-feed-room, 100dvh - 2 * var(--ads-spacing-16)));
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ads-radius-20);
+  background-color: var(--ads-color-bg-white-0);
+  color: var(--ads-color-text-strong-950);
+  /* Figma has no line. Without one, the edge is lost in dark mode. */
+  box-shadow: 0 0 0 1px var(--ads-color-stroke-soft-200), var(--ads-shadow-custom-shadows-medium);
+  text-align: start;
+  overflow: hidden;
+  /* Closed, or fading away. It stays visible until the fade ends. */
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity var(--ads-motion-duration-fast) var(--ads-motion-easing-ease-out),
+    display var(--ads-motion-duration-fast) allow-discrete,
+    overlay var(--ads-motion-duration-fast) allow-discrete;
+}
+
+.ads-notification-feed[open],
+.ads-notification-feed--inline {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* placeNextTo sets left and top. */
+.ads-notification-feed[data-anchored] {
+  inset: auto;
+  margin: 0;
+}
+
+.ads-notification-feed::backdrop {
+  background-color: var(--ads-color-overlay-overlay-gray);
+  opacity: 0;
+  transition:
+    opacity var(--ads-motion-duration-fast) var(--ads-motion-easing-ease-out),
+    display var(--ads-motion-duration-fast) allow-discrete,
+    overlay var(--ads-motion-duration-fast) allow-discrete;
+}
+
+.ads-notification-feed[open]::backdrop { opacity: 1; }
+
+/* Next to a button, the page stays visible. */
+.ads-notification-feed[data-anchored]::backdrop { background-color: transparent; }
+
+@starting-style {
+  .ads-notification-feed[open],
+  .ads-notification-feed[open]::backdrop { opacity: 0; }
+}
+
+/* Focus starts here only to say the title. There is nothing to press. */
+.ads-notification-feed:focus { outline: none; }
+
+.ads-notification-feed--inline {
+  position: static;
+  inline-size: 100%;
+  max-inline-size: 540px;
+  max-block-size: none;
+  margin: 0;
+}
+
+.ads-notification-feed__panel {
+  display: flex;
+  flex-direction: column;
+  max-block-size: inherit;
+}
+
+/* ---------------------------------------------------------------- header */
+
+.ads-notification-feed-header {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ads-spacing-4) var(--ads-spacing-16);
+  box-sizing: border-box;
+  min-block-size: 56px;
+  /* The line is inside the frame in Figma, so it takes 1 px of the padding. */
+  padding: var(--ads-spacing-16) var(--ads-notification-feed-edge) calc(var(--ads-spacing-16) - 1px);
+  border-block-end: 1px solid var(--ads-color-stroke-soft-200);
+}
+
+.ads-notification-feed-header__title {
+  flex: 1;
+  min-inline-size: fit-content;
+  margin: 0;
+  color: var(--ads-color-text-strong-950);
+}
+
+.ads-notification-feed-header__actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--ads-spacing-12);
+}
+
+/* ---------------------------------------------------------------- tabs */
+
+.ads-notification-feed-tabs {
+  display: flex;
+  flex: none;
+  box-sizing: border-box;
+  block-size: 48px;
+  border-block-end: 1px solid var(--ads-color-stroke-soft-200);
+}
+
+/* On phones the tabs scroll and the button at the end stays. */
+.ads-notification-feed-tabs__list {
+  display: flex;
+  flex: 1;
+  min-inline-size: 0;
+  /* Covers the line below, so the blue line sits on it. */
+  margin-block-end: -1px;
+  padding-inline: var(--ads-spacing-10);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.ads-notification-feed-tab {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--ads-spacing-4);
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 var(--ads-spacing-10);
+  border: 0;
+  background-color: transparent;
+  color: var(--ads-color-text-sub-600);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--ads-motion-duration-fast) var(--ads-motion-easing-ease-out);
+}
+
+.ads-notification-feed-tab:hover,
+.ads-notification-feed-tab[aria-selected='true'] { color: var(--ads-color-text-strong-950); }
+
+.ads-notification-feed-tab[aria-selected='true']::after {
+  content: '';
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: var(--ads-spacing-10);
+  block-size: 2px;
+  background-color: var(--ads-color-primary-base);
+}
+
+.ads-notification-feed-tab:focus-visible {
+  border-radius: var(--ads-radius-12);
+  outline: 2px solid var(--ads-color-primary-base);
+  outline-offset: -4px;
+}
+
+.ads-notification-feed-tab--divider { margin-inline-start: calc(var(--ads-spacing-16) + var(--ads-spacing-4)); }
+
+.ads-notification-feed-tab--divider::before {
+  content: '';
+  position: absolute;
+  inset-block: var(--ads-spacing-14);
+  inset-inline-start: calc(-1 * var(--ads-spacing-10));
+  border-inline-start: 1px solid var(--ads-color-stroke-soft-200);
+}
+
+.ads-notification-feed-tabs__actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--ads-spacing-8);
+  padding-inline: var(--ads-spacing-12);
+}
+
+/* ---------------------------------------------------------------- list */
+
+.ads-notification-feed-list {
+  flex: 0 1 auto;
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.ads-notification-feed-list:focus { outline: none; }
+
+.ads-notification-feed-list:focus-visible {
+  outline: 2px solid var(--ads-color-primary-base);
+  outline-offset: -2px;
+}
+
+.ads-notification-feed-list__content { padding: var(--ads-spacing-8); }
+
+.ads-notification-feed-list__items {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ads-spacing-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ads-notification-feed-list__empty {
+  margin: 0;
+  padding: var(--ads-spacing-40) var(--ads-spacing-12);
+  color: var(--ads-color-text-sub-600);
+  text-align: center;
+}
+
+/* ---------------------------------------------------------------- item */
+
+.ads-notification-feed-item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ads-spacing-16);
+  box-sizing: border-box;
+  min-inline-size: 0;
+  padding: var(--ads-spacing-12);
+  border-radius: var(--ads-radius-12);
+  color: var(--ads-color-text-sub-600);
+  scroll-margin-block: var(--ads-spacing-8);
+  transition: background-color var(--ads-motion-duration-fast) var(--ads-motion-easing-ease-out);
+}
+
+/* In the middle of the 12 px between two rows. */
+.ads-notification-feed-item + .ads-notification-feed-item::before {
+  content: '';
+  position: absolute;
+  inset-block-start: calc(-1 * var(--ads-spacing-6));
+  inset-inline: 0;
+  border-block-start: 1px solid var(--ads-color-stroke-soft-200);
+}
+
+.ads-notification-feed-item--interactive:hover,
+.ads-notification-feed-item--interactive:has([aria-expanded='true']) { background-color: var(--ads-color-bg-weak-50); }
+
+.ads-notification-feed-item:focus { outline: none; }
+
+.ads-notification-feed-item:focus-visible,
+.ads-notification-feed-item:has(> .ads-notification-feed-item__content .ads-notification-feed-item__link:focus-visible) {
+  outline: 2px solid var(--ads-color-primary-base);
+  outline-offset: -2px;
+}
+
+.ads-notification-feed-item__media {
+  position: relative;
+  display: flex;
+  flex: none;
+}
+
+/* The same dot as the notification status of Avatar at 40 px, so it also works on an icon. */
+.ads-notification-feed-item__unread {
+  position: absolute;
+  inset-block-start: 4.5px;
+  inset-inline-end: -1.5px;
+  box-sizing: border-box;
+  inline-size: 9px;
+  block-size: 9px;
+  border: 1.125px solid var(--ads-color-bg-white-0);
+  border-radius: var(--ads-radius-full);
+  background-color: var(--ads-color-state-error-base);
+}
+
+.ads-notification-feed-item__content {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.ads-notification-feed-item__title {
+  overflow-wrap: anywhere;
+}
+
+.ads-notification-feed-item__title.ads-type-label-sm,
+.ads-notification-feed-item__title strong { color: var(--ads-color-text-strong-950); }
+.ads-notification-feed-item__title strong { font-weight: 500; }
+
+/* The whole row takes the click. */
+.ads-notification-feed-item__link {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ads-notification-feed-item__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--ads-radius-12);
+}
+
+/* The ring goes around the row. */
+.ads-notification-feed-item__link:focus-visible { outline: none; }
+
+/* What has a click of its own sits above it. Not a file or message without one, and not the hidden
+ * status of a Button. */
+.ads-notification-feed-item__actions,
+.ads-notification-feed-item__details > :not(span, .ads-notification-feed-message) {
+  position: relative;
+  z-index: 1;
+}
+
+.ads-notification-feed-item__meta {
+  margin-block-start: var(--ads-spacing-4);
+  overflow-wrap: anywhere;
+}
+
+.ads-notification-feed-item__time { white-space: nowrap; }
+
+/* Keeps "8 min ago" in order on a page that reads from right to left. */
+.ads-notification-feed-item__time,
+.ads-notification-feed-item__description,
+.ads-notification-feed-message { unicode-bidi: plaintext; }
+
+/* 16 px between the texts, with the space on each side. */
+.ads-notification-feed-item__dot {
+  display: inline-block;
+  inline-size: 2px;
+  block-size: 2px;
+  margin-inline: var(--ads-spacing-4);
+  border-radius: var(--ads-radius-full);
+  background-color: var(--ads-color-text-soft-400);
+  /* Half the height of the small letters. */
+  vertical-align: 0.25em;
+}
+
+/* The logo sits in the padding, so it stays with the first word when the text wraps. */
+.ads-notification-feed-item__description { position: relative; }
+.ads-notification-feed-item__description:has(> .ads-notification-feed-item__logo) { padding-inline-start: calc(var(--ads-spacing-16) + var(--ads-spacing-6)); }
+
+.ads-notification-feed-item__logo {
+  position: absolute;
+  inset-inline-start: 0;
+  inline-size: 16px;
+  block-size: 16px;
+  border-radius: var(--ads-radius-full);
+  overflow: hidden;
+}
+
+.ads-notification-feed-item__logo > * {
+  display: block;
+  inline-size: 100% !important;
+  block-size: 100% !important;
+  object-fit: cover;
+}
+
+.ads-notification-feed-item__details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ads-spacing-10);
+  margin-block-start: var(--ads-spacing-12);
+}
+
+.ads-notification-feed-item__details:has(> .ads-button) { margin-block-start: var(--ads-spacing-16); }
+
+/* Its space is always there, so the text does not move when it shows. */
+.ads-notification-feed-item__actions {
+  display: flex;
+  flex: none;
+  gap: var(--ads-spacing-8);
+  /* Its padding is part of the gap. Phones need the room. */
+  margin-inline-start: calc(-1 * var(--ads-spacing-8));
+  padding: var(--ads-spacing-8);
+}
+
+@media (hover: hover) {
+  .ads-notification-feed-item__actions {
+    opacity: 0;
+    transition: opacity var(--ads-motion-duration-fast) var(--ads-motion-easing-ease-out);
+  }
+
+  .ads-notification-feed-item:hover > .ads-notification-feed-item__actions,
+  .ads-notification-feed-item:focus-visible > .ads-notification-feed-item__actions,
+  .ads-notification-feed-item:has(:focus-visible) > .ads-notification-feed-item__actions,
+  .ads-notification-feed-item__actions:has([aria-expanded='true']) { opacity: 1; }
+}
+
+.ads-notification-feed-item__visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- file and message */
+
+.ads-notification-feed-file,
+.ads-notification-feed-message {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  margin: 0;
+  /* Figma's 8 and 12 px, minus the 1 px border. */
+  padding: calc(var(--ads-spacing-8) - 1px);
+  border: 1px solid var(--ads-color-stroke-soft-200);
+  border-radius: var(--ads-radius-8);
+  background-color: var(--ads-color-bg-white-0);
+  box-shadow: var(--ads-shadow-regular-shadow-x-small);
+  color: var(--ads-color-text-sub-600);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.ads-notification-feed-message {
+  padding-inline: calc(var(--ads-spacing-12) - 1px);
+  /* Points to the person who wrote it. */
+  border-start-start-radius: var(--ads-radius-4);
+}
+
+.ads-notification-feed-file {
+  display: flex;
+  gap: var(--ads-spacing-4);
+  text-decoration: none;
+}
+
+.ads-notification-feed-file__icon {
+  flex: none;
+  color: var(--ads-color-icon-sub-600);
+}
+
+.ads-notification-feed-file__text { min-inline-size: 0; }
+
+:is(a, button).ads-notification-feed-file {
+  cursor: pointer;
+  transition: color var(--ads-motion-duration-fast) var(--ads-motion-easing-ease-out);
+}
+
+:is(a, button).ads-notification-feed-file:hover,
+:is(a, button).ads-notification-feed-file:hover .ads-notification-feed-file__icon { color: var(--ads-color-text-strong-950); }
+
+.ads-notification-feed-file:focus-visible {
+  outline: 2px solid var(--ads-color-stroke-strong-950);
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------- footer */
+
+.ads-notification-feed-footer {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ads-spacing-8) var(--ads-spacing-16);
+  box-sizing: border-box;
+  min-block-size: 49px;
+  padding: calc(var(--ads-spacing-14) - 2px) var(--ads-notification-feed-edge);
+  border-block-start: 1px solid var(--ads-color-stroke-soft-200);
+  color: var(--ads-color-text-sub-600);
+}
+
+.ads-notification-feed-footer__keys {
+  display: flex;
+  align-items: center;
+  gap: var(--ads-spacing-8);
+}
+
+.ads-notification-feed-footer__key {
+  display: grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: 20px;
+  block-size: 20px;
+  border: 1px solid var(--ads-color-stroke-soft-200);
+  border-radius: var(--ads-radius-4);
+  background-color: var(--ads-color-bg-weak-50);
+  color: var(--ads-color-icon-sub-600);
+}
+
+.ads-notification-feed-footer__content {
+  display: flex;
+  flex: none;
+  max-inline-size: 100%;
+  margin-inline-start: auto;
+}
+
+.ads-notification-feed-footer--full-width > .ads-notification-feed-footer__content {
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+}
+
+.ads-notification-feed-footer--full-width > .ads-notification-feed-footer__content > .ads-button { align-self: stretch; }
+
+/* No arrow keys there. */
+@media (hover: none) and (pointer: coarse) {
+  .ads-notification-feed-footer__keys { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ads-notification-feed,
+  .ads-notification-feed::backdrop,
+  .ads-notification-feed-tab,
+  .ads-notification-feed-item,
+  .ads-notification-feed-item__actions,
+  .ads-notification-feed-file { transition: none !important; }
+}
+
+/* Forced colors removes shadows and backgrounds. Icons are masks painted with background-color. */
+@media (forced-colors: active) {
+  .ads-notification-feed { border: 1px solid CanvasText; }
+
+  .ads-notification-feed-item__unread,
+  .ads-notification-feed-tab[aria-selected='true']::after { background-color: Highlight; }
+  .ads-notification-feed-tab[aria-selected='true']::after { block-size: 4px; }
+
+  .ads-notification-feed-item__dot,
+  .ads-notification-feed-file__icon,
+  .ads-notification-feed-footer__key .ads-icon { background-color: CanvasText; }
+}
