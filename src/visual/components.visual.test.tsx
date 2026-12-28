@@ -52,6 +52,7 @@ import * as ModalStories from '../components/Modal/Modal.stories'
 import * as StatusModalStories from '../components/Modal/StatusModal.stories'
 import * as NotificationFeedStories from '../components/NotificationFeed/NotificationFeed.stories'
 import * as PaginationStories from '../components/Pagination/Pagination.stories'
+import * as PopoverStories from '../components/Popover/Popover.stories'
 import * as CircularProgressBarStories from '../components/ProgressBar/CircularProgressBar.stories'
 import * as ProgressBarStories from '../components/ProgressBar/ProgressBar.stories'
 import * as KeyIconStories from '../components/KeyIcon/KeyIcon.stories'
@@ -95,6 +96,7 @@ const modal = composeStories(ModalStories)
 const statusModal = composeStories(StatusModalStories)
 const notificationFeed = composeStories(NotificationFeedStories)
 const pagination = composeStories(PaginationStories)
+const popover = composeStories(PopoverStories)
 const circularProgressBar = composeStories(CircularProgressBarStories)
 const progressBar = composeStories(ProgressBarStories)
 const keyIcon = composeStories(KeyIconStories)
@@ -188,6 +190,9 @@ const cases = {
   'pagination-themes': pagination.ThemeSurfaces,
   'progress-bar': progressBar.Matrix,
   'progress-bar-long-text': progressBar.LongText,
+  popover: popover.Panels,
+  'popover-tail': popover.Placements,
+  'popover-themes': popover.ThemeSurfaces,
   'circular-progress-bar': circularProgressBar.CircularMatrix,
   'status-modal-start': statusModal.StartPanel,
   'status-modal-center-dark': statusModal.CenterPanel,

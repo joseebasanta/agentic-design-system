@@ -1,0 +1,13 @@
+.popover-story-page { position: relative; box-sizing: border-box; inline-size: 1368px; block-size: 868px; background: var(--ads-color-bg-weak-50); }
+.popover-story-spot { position: absolute; }
+.popover-story-app { display: grid; grid-template-columns: 160px 1fr; gap: 16px; block-size: 420px; border: 1px solid var(--ads-color-stroke-soft-200); border-radius: 12px; }
+.popover-story-nav { display: grid; gap: 4px; align-content: start; padding: 12px; border-inline-end: 1px solid var(--ads-color-stroke-soft-200); }
+.popover-story-nav a { padding: 8px; color: var(--ads-color-text-strong-950); text-decoration: none; }
+.popover-story-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: start; padding: 12px; }
+.popover-story-bar > :last-child { display: flex; flex: 0 0 auto; flex-wrap: wrap; gap: 8px; max-inline-size: 100%; margin-inline-start: auto; }
+.popover-story-metric { display: grid; gap: 4px; inline-size: 220px; margin-block-start: 200px; margin-inline: auto; padding: 16px; border: 1px solid var(--ads-color-stroke-soft-200); border-radius: 12px; }
+.popover-story-metric > div { display: flex; gap: 4px; align-items: center; color: var(--ads-color-text-sub-600); }
+.popover-story-metric > p { margin: 0; color: var(--ads-color-text-strong-950); }
+.popover-story-row { display: flex; justify-content: space-between; align-items: center; padding: 12px; border-block-end: 1px solid var(--ads-color-stroke-soft-200); color: var(--ads-color-text-strong-950); }
+.popover-story-themes { display: grid; grid-template-columns: repeat(4, 342px); }
+.popover-story-theme { block-size: 340px; padding: 11px; background: var(--ads-color-bg-weak-50); }

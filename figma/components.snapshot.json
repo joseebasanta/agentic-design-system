@@ -2320,6 +2320,64 @@
           ]
         }
       }
+    },
+    "Popover": {
+      "node": "4431:81573",
+      "name": "Popover [1.1]",
+      "properties": {
+        "✏️ Edit Description": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Text": {
+          "type": "TEXT"
+        },
+        "✖️ Dismiss Icon": {
+          "type": "BOOLEAN"
+        },
+        "🐍 Tail": {
+          "type": "BOOLEAN"
+        },
+        "💠 Icon": {
+          "type": "BOOLEAN"
+        },
+        "🕹️ Buttons": {
+          "type": "BOOLEAN"
+        },
+        "🧩 Type": {
+          "type": "VARIANT",
+          "options": [
+            "↖️ Left Top",
+            "↖️ Top Left",
+            "↗️ Right Top",
+            "↗️ Top Right",
+            "↘️ Bottom Right",
+            "↘️ Right Bottom",
+            "↙️ Bottom Left",
+            "↙️ Left Bottom",
+            "➡️ Right",
+            "⬅️ Left",
+            "🔼 Top Center",
+            "🔽 Bottom Center"
+          ]
+        }
+      }
+    },
+    "PopoverFooter": {
+      "node": "4456:83048",
+      "name": "Popover Footer [1.1]",
+      "properties": {
+        "👀 Double Button": {
+          "type": "BOOLEAN"
+        },
+        "🧩 Type": {
+          "type": "VARIANT",
+          "options": [
+            "↔️ Stretch",
+            "👟 Stepper",
+            "📜 Text Stepper"
+          ]
+        }
+      }
     }
   }
 }
