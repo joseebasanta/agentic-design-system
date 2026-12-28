@@ -1096,3 +1096,41 @@ The agent answered the step 3 questions as product designer (28 Dec 2026).
 - **Color contrast:** green and orange are below 3:1 on the track, so the value shows as text by default, and
   `warning` and `error` without words give a warning.
 - **`FileUploadCard` keeps its own bar** for now. It looks the same, and it was there first.
+
+## Popover (Figma: Popover and Popover Footer [1.1])
+
+The agent answered the step 3 questions as product designer (28 Dec 2026).
+
+- **Observed in Figma:** 12 types, which only differ in where the tail is, and a footer with 3 types. Real
+  uses: two examples, both a step of a product tour ("Step 2 of 4", Back, Next).
+- **`side` and `align` instead of 12 types.** Figma names where the tail is. In code, people know where they
+  want the popover, so "Top Left" is `side="bottom"` and `align="start"`. `align` is the word Dropdown uses.
+  The guidelines count 8 places. Code follows the component.
+- **`start` and `end`, not left and right,** so they turn around in right-to-left languages.
+- **The tail points at the middle of the button.** In Figma it is 40 px from the corner. Next to a narrow
+  button the popover moves a little to keep that. Next to a wide one the edges line up and the tail moves. It
+  disappears when the button is scrolled away.
+- **It finds another side by itself** when there is no room, then scrolls. The rules are in
+  `src/internal/placeOnSide.ts`, so Tooltip can use them. `placeNextTo.ts` has no sides and no tail.
+- **12 px from the button,** so the tail does not touch its focus ring. Without a tail 10 px, as in Dropdown.
+  Figma does not say.
+- **320 px wide on every side.** Figma has 312 px plus the tail for left and right, only because its frame
+  is 320 px.
+- **Not modal:** a native popover in the top layer, with `role="dialog"`. The page stays usable, because people often
+  need what is next to it.
+- **It opens on click, not on hover.** The overview text mentions both. A phone has no hover, and the buttons
+  inside would be hard to reach. Hover is for Tooltip, a component of its own in Figma.
+- **`dismissOnOutsideClick={false}` for tours.** Otherwise a stray click ends the tour. A click outside and
+  moving on with Tab are one prop, because both mean that people went on with the page.
+- **Focus starts on the popover** and goes back to the button. A new `anchor` counts as opening it again, so
+  screen readers say the new title and `autoFocus` works at every step of a tour.
+- **`title`, `description` and `leadingIcon` are props** and not parts, unlike Modal: Figma has them in one
+  component, always in the same place. Other content is `children`.
+- **`dismissButton` can hide the close button,** as in Figma. A warning says when nothing else closes it.
+- **The footer has the names of `ModalFooter`.** Its buttons are at least 80 px wide, as in Figma, so "Back" and
+  "Next" are equal.
+- **The dots of the Stepper footer are not included.** Stepper Dot is a Figma component of its own (479:14398)
+  and not built yet. It will fit in `leadingContent`. Both Figma examples have "Step 2 of 4" as text,
+  which says more.
+- **Without an icon,** the close button is in line with the title. In Figma it would be 4 px higher.
+- **Long text wraps and buttons go below each other** when they do not fit.

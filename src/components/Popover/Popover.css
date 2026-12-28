@@ -1,0 +1,140 @@
+/* 20 px in Figma, which has no token of its own. */
+.ads-popover,
+.ads-popover-footer { --ads-popover-edge: calc(var(--ads-spacing-16) + var(--ads-spacing-4)); }
+
+/* Only the place, so the tail can stick out. placeOnSide writes where, data-side and data-tail. */
+.ads-popover {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  /* A product can set another width. It never touches the edges of a phone. */
+  inline-size: 320px;
+  max-inline-size: calc(100% - 2 * var(--ads-spacing-8));
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ads-color-text-strong-950);
+  text-align: start;
+  white-space: normal;
+  overflow: visible;
+}
+
+.ads-popover:popover-open { animation: ads-popover-enter var(--ads-motion-duration-extra-fast) var(--ads-motion-easing-ease-out); }
+
+@keyframes ads-popover-enter {
+  from { opacity: 0; }
+}
+
+/* Focus starts here only to say the title. There is nothing to press. */
+.ads-popover:focus { outline: none; }
+
+.ads-popover__panel {
+  box-sizing: border-box;
+  max-block-size: var(--ads-panel-room, none);
+  border: 1px solid var(--ads-color-stroke-soft-200);
+  border-radius: var(--ads-radius-16);
+  background-color: var(--ads-color-bg-white-0);
+  box-shadow: var(--ads-shadow-regular-shadow-medium);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* The line around the panel takes 1 px of the padding, because Figma draws it inside. */
+.ads-popover__content {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: var(--ads-spacing-16);
+  padding: calc(var(--ads-popover-edge) - 1px);
+}
+
+.ads-popover__text {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ads-spacing-4);
+  justify-self: stretch;
+}
+
+.ads-popover__text > * { margin: 0; overflow-wrap: break-word; }
+.ads-popover__text > p { color: var(--ads-color-text-sub-600); }
+
+.ads-popover__more {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ads-spacing-16);
+  justify-self: stretch;
+  overflow-wrap: break-word;
+}
+
+.ads-popover__more > p { margin: 0; }
+
+.ads-popover__close {
+  position: absolute;
+  inset-block-start: calc(var(--ads-spacing-16) - 1px);
+  inset-inline-end: calc(var(--ads-spacing-16) - 1px);
+}
+
+/* Without an icon, the first line sits next to the close button. */
+.ads-popover__content:has(> .ads-popover__close) > :first-child:not(.ads-key-icon) { padding-inline-end: calc(var(--ads-spacing-24) + var(--ads-spacing-4)); }
+.ads-popover__content > :first-child:not(.ads-key-icon) ~ .ads-popover__close { inset-block-start: calc(var(--ads-popover-edge) - 1px); }
+
+/* The tail points up, at the top of a square. The square turns when the popover is on another side. */
+.ads-popover__tail {
+  position: absolute;
+  top: -8px;
+  left: calc(var(--ads-panel-tail) - 12px);
+  display: none;
+  /* Ends with the line of the panel, which it covers. */
+  clip-path: inset(0 0 15px);
+  pointer-events: none;
+}
+
+.ads-popover[data-tail] > .ads-popover__tail { display: block; }
+.ads-popover[data-side='top'] > .ads-popover__tail { top: auto; bottom: -8px; rotate: 180deg; }
+.ads-popover[data-side='right'] > .ads-popover__tail { top: calc(var(--ads-panel-tail) - 12px); left: -8px; rotate: -90deg; }
+.ads-popover[data-side='left'] > .ads-popover__tail { top: calc(var(--ads-panel-tail) - 12px); right: -8px; left: auto; rotate: 90deg; }
+
+.ads-popover__tail-line { fill: none; stroke: var(--ads-color-stroke-soft-200); stroke-width: 2px; }
+.ads-popover__tail-fill { fill: var(--ads-color-bg-white-0); }
+
+/* Footer */
+
+.ads-popover-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ads-spacing-12);
+  padding-block: var(--ads-spacing-16) calc(var(--ads-spacing-16) - 1px);
+  padding-inline: calc(var(--ads-popover-edge) - 1px);
+  border-block-start: 1px solid var(--ads-color-stroke-soft-200);
+}
+
+.ads-popover-footer__leading { min-inline-size: 0; color: var(--ads-color-text-sub-600); }
+
+.ads-popover-footer__buttons {
+  display: flex;
+  flex: 1 0 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--ads-spacing-12);
+  max-inline-size: 100%;
+}
+
+/* Short words, such as "Back" and "Next", keep the same width. */
+.ads-popover-footer__buttons > .ads-button { min-inline-size: 80px; }
+
+/* Equal widths. Buttons whose text does not fit next to each other go below each other. */
+.ads-popover-footer--full-width .ads-popover-footer__buttons { flex: 1 1 100%; }
+.ads-popover-footer--full-width .ads-popover-footer__buttons > * { flex: 1 1 0; min-inline-size: min-content; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ads-popover:popover-open { animation: none; }
+}
+
+@media (forced-colors: active) {
+  .ads-popover__tail-line { stroke: CanvasText; }
+  .ads-popover__tail-fill { fill: Canvas; }
+}

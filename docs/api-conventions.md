@@ -44,10 +44,11 @@ coding agent that knows one component can predict the others.
 | Value of a control that is not a native input | `value` + `onValueChange(value)` on `DatePicker`, `DateRangePicker` and `NotificationFeedTabs` | `onChange`, `onSelect`, `selected` |
 | Period in a list | `children` with `start` and `end` on `DateRangePreset` | `presets`, `label`, `range` |
 | Controls placed inside a message or row | `actions` | `action`, `buttons`, `menu` |
-| Open state | `open` + `onOpenChange`, or `defaultOpen` on a section. `CommandMenu`, `DatePicker`, `DateRangePicker`, `Drawer`, `Dropdown`, `FilterPanel`, `Modal`, `NotificationFeed` and `StatusModal` always take both `open` and `onOpenChange` | `isOpen`, `expanded`, `onToggle` |
+| Open state | `open` + `onOpenChange`, or `defaultOpen` on a section. `CommandMenu`, `DatePicker`, `DateRangePicker`, `Drawer`, `Dropdown`, `FilterPanel`, `Modal`, `NotificationFeed`, `Popover` and `StatusModal` always take both `open` and `onOpenChange` | `isOpen`, `expanded`, `onToggle` |
 | Field error | `error` (a string that says how to fix the value; sets `aria-invalid`) | `invalid`, `errorMessage`, `status` |
 | Helper text | `hint` (fields), `HintText` under a native field, `description` (Checkbox, CheckboxCard, ContentLabel, FileUpload, ImageUpload), `sublabel` (short muted text after a label) | `helperText`, `caption` |
-| Dismiss | `onDismiss` + `dismissLabel` | `onClose`, `closable` |
+| Dismiss | `onDismiss` + `dismissLabel`. `Popover` can leave the close button out with `dismissButton={false}` | `onClose`, `closable` |
+| Whether a click outside closes it | `dismissOnOutsideClick` on `Popover` | `modal`, `persistent`, `closeOnBlur` |
 | Action | `onClick` | `onAction`, `onPress`, `onSelect` |
 | Navigation | `href` | `to`, `url`, `behavior="navigation"` |
 | Meaning | `appearance`: `primary`, `neutral`, `error` (+ component-specific `strong`, `inverse`, `basic`); `status` for messages (`error`, `warning`, `success`, `information`, `feature`); `StatusBadge` and `ActivityFeedStatus` add `pending` (waiting or running), `StatusBadge` adds `disabled` (off, canceled, expired) and has no `feature`, and an `ActivityFeedItem` icon adds `neutral` | `variant`, `color`, `gray`, `black` |
@@ -55,13 +56,14 @@ coding agent that knows one component can predict the others.
 | Emphasis | `visualStyle`: `filled`, `stroke`, `lighter`, `ghost` (Alert, Badge and Banner add `light`; CompactButton adds `raised` for a surface with a soft shadow) | `kind`, `fill` |
 | Size | `size`: `medium`, `small`, `x-small`, `2x-small` (Alert and ContentLabel add `large`). ButtonGroup starts at `small`, and its `2x-small` is 24 px. CompactButton is its own scale: `large` 24 px, `medium` 20 px. `Avatar`, `KeyIcon`, `ChartLegendDot` and `Icon` take pixels: `size={40}` | `sm`, `md`, `lg` |
 | Shown in the page, not over it | `inline` on `CommandMenu`, `DatePicker`, `DateRangePicker` and `FilterPanel` | `modal={false}`, `embedded` |
-| What it opens next to | `anchor`, a ref to the button or field | `trigger`, `target`, `position` |
-| Fill the container | `fullWidth` (on `DrawerFooter` and `ModalFooter`, the buttons share the width; on `NotificationFeedFooter`, one button takes it) | `block`, `stretch` |
+| What it opens next to | `anchor`, a ref to the button or field, or on `Popover` to anything it points at | `trigger`, `target`, `position` |
+| Fill the container | `fullWidth` (on `DrawerFooter`, `ModalFooter` and `PopoverFooter`, the buttons share the width; on `NotificationFeedFooter`, one button takes it) | `block`, `stretch` |
 | Pending work | `loading` + `loadingMessage` | `busy`, `pending` |
 | On or open, for a button | `aria-pressed` or `aria-expanded`; the active look follows | `active`, `selected`, `isOpen` |
 | Round corners | `fullRadius` | `rounded`, `pill`, `circle` |
 | Space around a full-width strip | `inset` on `Banner`: rounds the corners | `rounded`, `floating`, `contained` |
-| Side it lines up with | `align`: `start`, `end` on `Dropdown`, `FilterPanel` and `NotificationFeed` | `placement`, `side` |
+| Side it lines up with | `align`: `start`, `end` on `Dropdown`, `FilterPanel` and `NotificationFeed`. `Popover` adds `center` | `placement` |
+| Side it opens on | `side`: `bottom`, `top`, `start`, `end` on `Popover`. The others open below | `placement`, `position`, `left`, `right` |
 | Where content sits in a strip | `align`: `center`, `start` on `Banner` and `StatusModal` | `left`, `justify`, `position` |
 | Unavailable | `disabled` (+ `aria-describedby` pointing to a reason) | `inactive` |
 | Icons | `leadingIcon`, `trailingIcon`, or `icon` on icon-only controls, as `<Icon name size />` | raw `<svg>`, image URLs |

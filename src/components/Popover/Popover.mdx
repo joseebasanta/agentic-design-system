@@ -1,0 +1,116 @@
+import { Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
+import * as PopoverStories from './Popover.stories'
+
+<Meta of={PopoverStories} name="Docs" />
+
+# Popover
+
+A small panel that points at the thing it is about: an explanation, one quick change, or a step of a tour. The page behind it stays usable.
+
+## Import
+
+```tsx
+import { Popover, PopoverFooter } from '@joseebasanta/agentic-design-system'
+import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
+```
+
+## Use when
+
+- People need an explanation right where they read a word or a number.
+- People change one small thing without leaving the list: add a note, copy a link.
+- You show people around a new page, in two to four steps.
+
+## Don't use when
+
+| Situation | Use instead |
+| --- | --- |
+| A list of actions, links or choices | `Dropdown` |
+| People must answer before they go on | `Modal`, or `StatusModal` to confirm something |
+| Several fields, or details of an item | `Drawer` |
+| Everybody needs to read it | Text in the page, or an `Alert` |
+| Something worked, or can be undone | `toast()` |
+| The name of an icon button | `aria-label` on the button |
+
+## Do / Don't
+
+```tsx
+// Do: put it right after its button, and tell the button about it
+<Button ref={button} aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(!open)}>Share</Button>
+<Popover anchor={button} open={open} onOpenChange={setOpen} title="Share this board" />
+
+// Don't: open it when people point at the button. A phone has no pointer, and it covers the page by surprise
+
+// Do: name the action on the button
+<PopoverFooter><Button size="small" onClick={copy}>Copy link</Button></PopoverFooter>
+
+// Don't: "OK" or "Got it" next to a close button that does the same
+
+// Do: keep a tour open when people click next to it, and let them end it at every step
+<Popover open dismissOnOutsideClick={false} dismissLabel="End the tour" onOpenChange={endTour} … />
+
+// Don't: put a long text in it. It scrolls, but nobody reads it. Link to a page
+```
+
+## Props
+
+<Canvas of={PopoverStories.Playground} />
+<Controls of={PopoverStories.Playground} />
+
+| Part | What it is | Props of its own |
+| --- | --- | --- |
+| [PopoverFooter](?path=/docs/components-popoverfooter--docs) | One or two small buttons, with room for "Step 1 of 4". It goes in `footer` | `children`, `leadingContent`, `fullWidth` |
+
+- `side` and `align` say where the popover goes, not where the tail is. The tail always points at the middle of the button.
+- Without room, the popover moves to another side by itself. On a phone, `start` and `end` go below or above.
+- It is 320 px wide, and leaves 8 px on each side of a phone. For another width, use `style={{ inlineSize: 372 }}`.
+- Change `anchor` to move the same popover to the next thing, as in the tour.
+- Buttons in the footer are `size="small"`.
+
+## Examples
+
+### Show people around
+
+<Description of={PopoverStories.Tour} />
+<Canvas of={PopoverStories.Tour} />
+
+### Explain a word
+
+<Description of={PopoverStories.Explain} />
+<Canvas of={PopoverStories.Explain} />
+
+### Change one thing
+
+<Description of={PopoverStories.QuickChange} />
+<Canvas of={PopoverStories.QuickChange} />
+
+## Accessibility
+
+- It is a dialog, named by the title and described by the description. The page behind it can still be used.
+- Focus starts on the popover, so screen readers begin with the title. Add `autoFocus` to the field people come to fill in, or to the main button of a tour.
+- Escape closes it, also when the focus is on the page. Focus goes back to the button.
+- Tab goes through it and then on to the page. That closes it, except with `dismissOnOutsideClick={false}`.
+- Render it right after its button, so Tab reaches it in every browser.
+- The icon and the tail are decoration. The title must say what the popover is about.
+- With reduced motion it does not fade.
+
+## Figma
+
+Source: **Popover and Popover Footer [1.1]** · [popover](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=4431-81573), [footer](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=4456-83048)
+
+| Figma property | Code |
+| --- | --- |
+| Type = Top Left, Top Center, Top Right | `side="bottom"` with `align="start"`, `"center"`, `"end"` |
+| Type = Bottom Left, Bottom Center, Bottom Right | `side="top"` with `align="start"`, `"center"`, `"end"` |
+| Type = Left Top, Left, Left Bottom | `side="end"` with `align="start"`, `"center"`, `"end"` |
+| Type = Right Top, Right, Right Bottom | `side="start"` with `align="start"`, `"center"`, `"end"` |
+| Tail | `tail` |
+| Icon | `leadingIcon` |
+| Edit Text, Edit Description | `title`, `description` |
+| Dismiss Icon | `dismissButton` |
+| Buttons | `footer` |
+| Footer: Type = Stretch | Default |
+| Footer: Type = Text Stepper | `leadingContent="Step 1 of 4"` |
+| Footer: Type = Stepper | `leadingContent`. The dots are Stepper Dot, which is not built yet |
+| Footer: Double Button | One or two `Button`s as `children` |
+
+Differences from Figma (reasons in `DECISIONS.md`): Figma names the place of the tail and code the place of the popover, the popover has the same width on every side, and it opens on click, not on hover.
