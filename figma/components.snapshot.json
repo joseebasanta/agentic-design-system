@@ -2019,6 +2019,160 @@
           ]
         }
       }
+    },
+    "ModalHeader": {
+      "node": "466:4778",
+      "name": "Modal Header [1.1]",
+      "properties": {
+        "✏️ Edit Description": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Title": {
+          "type": "TEXT"
+        },
+        "💠 Pick Icon": {
+          "type": "INSTANCE_SWAP"
+        },
+        "📏 Size": {
+          "type": "VARIANT",
+          "options": [
+            "Medium (80)",
+            "Small (56)"
+          ]
+        },
+        "🧩 Type": {
+          "type": "VARIANT",
+          "options": [
+            "ℹ️ Information",
+            "✴️ Warning",
+            "❇️ Success",
+            "⬅️ Left Icon",
+            "🆘 Error",
+            "📂 Basic"
+          ]
+        }
+      }
+    },
+    "ModalFooter": {
+      "node": "472:566",
+      "name": "Modal Footer [1.1]",
+      "properties": {
+        "👀 Double Button": {
+          "type": "BOOLEAN"
+        },
+        "🧩 Type": {
+          "type": "VARIANT",
+          "options": [
+            "ℹ️ Information",
+            "↔️ Stretch",
+            "✅ Checkbox",
+            "👟 Stepper",
+            "📂 Basic",
+            "🔀 Toggle",
+            "🔗 Link Button"
+          ]
+        }
+      }
+    },
+    "StatusModal": {
+      "node": "480:1372",
+      "name": "Status Modals [1.1]",
+      "properties": {
+        "✏️ Edit Description": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Title": {
+          "type": "TEXT"
+        },
+        "🎯 Alignment": {
+          "type": "VARIANT",
+          "options": [
+            "Horizontal",
+            "Vertical"
+          ]
+        },
+        "🧩 Type": {
+          "type": "VARIANT",
+          "options": [
+            "ℹ️ Information",
+            "✴️ Warning",
+            "❇️ Success",
+            "🆘 Error"
+          ]
+        }
+      }
+    },
+    "NotificationFeedHeader": {
+      "node": "4308:1004",
+      "name": "Notifications Header [1.1]",
+      "properties": {
+        "🔗 Link Button": {
+          "type": "BOOLEAN"
+        },
+        "🕹️ Button": {
+          "type": "BOOLEAN"
+        }
+      }
+    },
+    "NotificationFeedTabs": {
+      "node": "4349:46656",
+      "name": "Notifications Tab Menu [1.1]",
+      "properties": {
+        "✌️ Quantity": {
+          "type": "VARIANT",
+          "options": [
+            "02",
+            "03",
+            "04"
+          ]
+        },
+        "🕹️ Button": {
+          "type": "BOOLEAN"
+        }
+      }
+    },
+    "NotificationFeedItem": {
+      "node": "4308:731",
+      "name": "Notifications Items [1.1]",
+      "properties": {
+        "✏️ Edit Description": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Title": {
+          "type": "TEXT"
+        },
+        "🏢 Company": {
+          "type": "BOOLEAN"
+        },
+        "🏢 Pick Company": {
+          "type": "INSTANCE_SWAP"
+        },
+        "📌 State": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Hover"
+          ]
+        },
+        "🧩 Type": {
+          "type": "VARIANT",
+          "options": [
+            "💬 Message",
+            "📂 Basic",
+            "🕹️ Button",
+            "🗂️ File"
+          ]
+        }
+      }
+    },
+    "NotificationFeedFooter": {
+      "node": "4308:5526",
+      "name": "Notifications Footer [1.1]",
+      "properties": {
+        "🕹️ Button": {
+          "type": "BOOLEAN"
+        }
+      }
     }
   }
 }

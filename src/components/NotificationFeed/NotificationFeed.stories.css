@@ -1,0 +1,7 @@
+.notification-feed-story-corner { display: flex; justify-content: flex-end; }
+.notification-feed-story-matrix { display: grid; grid-template-columns: repeat(2, 540px); gap: 24px; align-items: start; padding: 24px; background: var(--ads-color-bg-soft-200); }
+.notification-feed-story-column { display: grid; gap: 24px; }
+.notification-feed-story-themes { display: grid; grid-template-columns: repeat(2, 588px); }
+.notification-feed-story-theme { padding: 24px; background: var(--ads-color-bg-weak-50); }
+.notification-feed-story-phone { inline-size: 320px; }
+.notification-feed-story-low { block-size: 360px; }

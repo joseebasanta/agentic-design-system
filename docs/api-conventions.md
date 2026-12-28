@@ -14,10 +14,12 @@ coding agent that knows one component can predict the others.
 | Section that opens | `title` and `children` on `AccordionItem` | `heading`, `summary`, `content` |
 | Level in a path | `children` and `href` on `BreadcrumbItem`; the last one without `href` is the current page | `active`, `current`, `items` |
 | Panel at the side | `title`, `description` and `badge` on `DrawerHeader`; `title` and `children` on `DrawerSection`; the buttons are `children` of `DrawerFooter`, with `leadingContent` next to them | `heading`, `subtitle`, `count`, `primaryAction` |
+| Window over the page | `title`, `description`, `leadingIcon` and `status` on `ModalHeader`; the buttons are `children` of `ModalFooter`, with `leadingContent` next to them. `StatusModal` takes `status`, `title` and `description` itself | `heading`, `type`, `onConfirm`, `confirmText` |
 | Buttons joined together | `ButtonGroupItem`s in a `ButtonGroup`, which has the `size` and the name | `buttons`, `options`, `value` |
 | Only the icon shows | `iconOnly`, with the label still in `children` | `hideLabel`, `text={false}` |
 | Mark between levels | `divider` on `Breadcrumbs`: `arrow`, `slash`, `dot` | `separator` |
 | Row in a feed | `title` (a sentence with `<strong>` names), `time` and `dateTime` on `ActivityFeedItem`; details are `children` | `actor`, `verb`, `timestamp`, `description` |
+| Notification | `title` (names in `<strong>`), `time`, `media`, `description` and `unread` on `NotificationFeedItem`; buttons to answer, a file or a message are `children` | `type`, `read`, `company`, `onApprove` |
 | A person | `name`, `src` and `fallback` on `Avatar`. `color` is allowed there because it has no meaning; `topStatus`, `bottomStatus` and `company` are the corners | `alt`, `initials`, `image`, `status` |
 | Label or count next to something | `children` on `Badge`: a word, or a number (round shape). `color` is allowed there because it has no meaning; `aria-label` says a number in words | `count`, `label`, `tag`, `appearance` |
 | State of something | `status` and `children` on `StatusBadge` | `state`, `color`, `completed`, `failed` |
@@ -37,10 +39,10 @@ coding agent that knows one component can predict the others.
 | Files that people add | `onFilesAdd(files)` and `onFilesReject(rejections)` on `FileUpload`; `onFileAdd` and `onFileReject` on `ImageUpload`. Limits are `accept` and `maxSize` in bytes | `onChange`, `onDrop`, `onUpload`, `maxFileSize` |
 | Keys that do the same | `shortcut` on `CommandMenuInput`, `CommandMenuItem`, `DropdownItem` and `FilterSearch`: the text people see, "⌘K" | `kbd`, `hotkey`, `keys` |
 | A date | Text, `YYYY-MM-DD`: `value`, `min`, `max`, `today`. A range is `{ start, end }`, both included. Show it with `formatDate` or `formatDateRange` | a `Date`, a timestamp, `from`, `to` |
-| Value of a control that is not a native input | `value` + `onValueChange(value)` on `DatePicker` and `DateRangePicker` | `onChange`, `onSelect`, `selected` |
+| Value of a control that is not a native input | `value` + `onValueChange(value)` on `DatePicker`, `DateRangePicker` and `NotificationFeedTabs` | `onChange`, `onSelect`, `selected` |
 | Period in a list | `children` with `start` and `end` on `DateRangePreset` | `presets`, `label`, `range` |
 | Controls placed inside a message or row | `actions` | `action`, `buttons`, `menu` |
-| Open state | `open` + `onOpenChange`, or `defaultOpen` on a section. `CommandMenu`, `DatePicker`, `DateRangePicker`, `Drawer`, `Dropdown` and `FilterPanel` always take both `open` and `onOpenChange` | `isOpen`, `expanded`, `onToggle` |
+| Open state | `open` + `onOpenChange`, or `defaultOpen` on a section. `CommandMenu`, `DatePicker`, `DateRangePicker`, `Drawer`, `Dropdown`, `FilterPanel`, `Modal`, `NotificationFeed` and `StatusModal` always take both `open` and `onOpenChange` | `isOpen`, `expanded`, `onToggle` |
 | Field error | `error` (a string that says how to fix the value; sets `aria-invalid`) | `invalid`, `errorMessage`, `status` |
 | Helper text | `hint` (fields), `HintText` under a native field, `description` (Checkbox, CheckboxCard, ContentLabel, FileUpload, ImageUpload), `sublabel` (short muted text after a label) | `helperText`, `caption` |
 | Dismiss | `onDismiss` + `dismissLabel` | `onClose`, `closable` |
@@ -52,13 +54,13 @@ coding agent that knows one component can predict the others.
 | Size | `size`: `medium`, `small`, `x-small`, `2x-small` (Alert and ContentLabel add `large`). ButtonGroup starts at `small`, and its `2x-small` is 24 px. CompactButton is its own scale: `large` 24 px, `medium` 20 px. `Avatar`, `KeyIcon`, `ChartLegendDot` and `Icon` take pixels: `size={40}` | `sm`, `md`, `lg` |
 | Shown in the page, not over it | `inline` on `CommandMenu`, `DatePicker`, `DateRangePicker` and `FilterPanel` | `modal={false}`, `embedded` |
 | What it opens next to | `anchor`, a ref to the button or field | `trigger`, `target`, `position` |
-| Fill the container | `fullWidth` (on `DrawerFooter`, its buttons share the width) | `block`, `stretch` |
+| Fill the container | `fullWidth` (on `DrawerFooter` and `ModalFooter`, the buttons share the width; on `NotificationFeedFooter`, one button takes it) | `block`, `stretch` |
 | Pending work | `loading` + `loadingMessage` | `busy`, `pending` |
 | On or open, for a button | `aria-pressed` or `aria-expanded`; the active look follows | `active`, `selected`, `isOpen` |
 | Round corners | `fullRadius` | `rounded`, `pill`, `circle` |
 | Space around a full-width strip | `inset` on `Banner`: rounds the corners | `rounded`, `floating`, `contained` |
-| Side it lines up with | `align`: `start`, `end` on `Dropdown` and `FilterPanel` | `placement`, `side` |
-| Where content sits in a strip | `align`: `center`, `start` on `Banner` | `left`, `justify`, `position` |
+| Side it lines up with | `align`: `start`, `end` on `Dropdown`, `FilterPanel` and `NotificationFeed` | `placement`, `side` |
+| Where content sits in a strip | `align`: `center`, `start` on `Banner` and `StatusModal` | `left`, `justify`, `position` |
 | Unavailable | `disabled` (+ `aria-describedby` pointing to a reason) | `inactive` |
 | Icons | `leadingIcon`, `trailingIcon`, or `icon` on icon-only controls, as `<Icon name size />` | raw `<svg>`, image URLs |
 

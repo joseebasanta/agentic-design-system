@@ -1,0 +1,126 @@
+import { Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
+import * as ModalStories from './Modal.stories'
+
+<Meta of={ModalStories} name="Docs" />
+
+# Modal
+
+A small window over the page for one short task or question. It stops everything else, so use it only when people must act now.
+
+## Import
+
+```tsx
+import { Modal, ModalBody, ModalFooter, ModalHeader, StatusModal } from '@joseebasanta/agentic-design-system'
+import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
+```
+
+## Use when
+
+- People do one short thing and go on: verify an email, rename a project, change a few settings. Use `Modal`.
+- People confirm something that cannot be undone, or see a result they wait for. Use `StatusModal`.
+
+## Don't use when
+
+| Situation | Use instead |
+| --- | --- |
+| Details of an item, or a longer form next to a list | `Drawer` |
+| A long form, or several steps | A page. It has an address, and people can go back |
+| Something worked, or can be undone | `toast()`, with an "Undo" button |
+| A problem next to what it is about | `Alert`, or the `error` of a field |
+| News for the whole page | `Banner` |
+| A list of actions | `Dropdown` |
+
+## Do / Don't
+
+```tsx
+// Do: ask with the title, say what happens, and name the action on the button
+<StatusModal open={open} onOpenChange={setOpen} status="error"
+  title="Delete Atlas?" description="Its 24 files are deleted too. You can't undo this.">
+  <ModalFooter>
+    <Button size="small" appearance="neutral" visualStyle="stroke" autoFocus onClick={close}>Cancel</Button>
+    <Button size="small" appearance="error" onClick={remove}>Delete project</Button>
+  </ModalFooter>
+</StatusModal>
+
+// Don't: "Are you sure?" with "Yes" and "No", or "Cancel" when there is nothing to cancel. Use "Close"
+
+// Do: keep it in the page and change `open`, so it can fade away and give the focus back
+<Modal open={open} onOpenChange={setOpen}>…</Modal>
+
+// Don't
+{open && <Modal open onOpenChange={setOpen}>…</Modal>}
+
+// Do: put a form around the body and the footer, so Enter and the button both save
+<ModalHeader title="Rename project" />
+<form onSubmit={save}>
+  <ModalBody>…</ModalBody>
+  <ModalFooter>…</ModalFooter>
+</form>
+
+// Don't: show a toast while the modal is open, because it is under the modal. Say it inside
+
+// Don't: open a modal when a page loads. People have not started anything yet
+```
+
+## Props
+
+<Canvas of={ModalStories.Playground} />
+<Controls of={ModalStories.Playground} />
+
+| Part | What it is | Props of its own |
+| --- | --- | --- |
+| [ModalHeader](?path=/docs/components-modalheader--docs) | The title, which is also the name of the modal, and the close button | `title`, `description`, `leadingIcon`, `status`, `dismissLabel` |
+| [ModalBody](?path=/docs/components-modalbody--docs) | The content, with 20 px around it and between its parts. It scrolls when it does not fit | `children` |
+| [ModalFooter](?path=/docs/components-modalfooter--docs) | One or two small buttons that stay in view | `children`, `leadingContent`, `fullWidth` |
+| [StatusModal](?path=/docs/components-statusmodal--docs) | A whole modal for one message, with a `ModalFooter` inside | `open`, `onOpenChange`, `status`, `title`, `description`, `align` |
+
+- The modal is 440 px wide, and leaves 16 px on each side of a phone. For another width, use `style={{ inlineSize: 480 }}`.
+- The overlay is part of the modal. There is nothing to add.
+- Buttons in the footer are `size="small"`.
+
+## Examples
+
+### Ask for one thing
+
+<Description of={ModalStories.AskForOneThing} />
+<Canvas of={ModalStories.AskForOneThing} />
+
+### Change a few settings
+
+<Description of={ModalStories.ChangeSettings} />
+<Canvas of={ModalStories.ChangeSettings} />
+
+### Confirm something that cannot be undone
+
+<Description of={ModalStories.ConfirmDeletion} />
+<Canvas of={ModalStories.ConfirmDeletion} />
+
+## Accessibility
+
+- It is a native modal dialog, named by the title and described by the description. The page behind it cannot be used.
+- `StatusModal` is an `alertdialog` for `error` and `warning`, so screen readers announce it as important.
+- Focus starts on the modal, so screen readers begin with the title. Add `autoFocus` to the field people come to fill in, or to "Cancel" before something that cannot be undone.
+- Escape and the close button close it, and a click outside does too, except for `error` and `warning`. Focus goes back to where it was.
+- The icon is decoration. The title and the description must say if something is wrong.
+- Long content can be scrolled with the keyboard.
+- With reduced motion it does not fade, and with reduced transparency the page behind it is not blurred.
+
+## Figma
+
+Source: **Modal Header, Modal Footer, Status Modals and Modal Overlay [1.1]** · [header](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=466-4778), [footer](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=472-566), [status modals](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=480-1372), [overlay](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=480-2474)
+
+| Figma property | Code |
+| --- | --- |
+| Header: Edit Title, Edit Description | `title`, `description` |
+| Header: Type = Left Icon, Pick Icon | `leadingIcon` |
+| Header: Type = Error, Warning, Success, Information | `status` |
+| Header: Size = Medium / Small | With / without `description` |
+| Footer: Type = Stretch / Basic | Default / `fullWidth={false}` |
+| Footer: Type = Checkbox, Information, Toggle, Stepper, Link Button | `leadingContent` |
+| Footer: Double Button | One or two `Button`s as `children` |
+| Status Modals: Type | `status` |
+| Status Modals: Alignment = Horizontal / Vertical | `align="start"` / `align="center"` |
+| Status Modals: Edit Title, Edit Description | `title`, `description` |
+| Modal Overlay | Built into `Modal` and `StatusModal` |
+
+Differences from Figma (reasons in `DECISIONS.md`): every modal has a thin line around it, long text wraps, the footer stretches its buttons by default, and the close button of the smallest header is centered on the title.

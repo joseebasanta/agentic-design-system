@@ -1,0 +1,121 @@
+import { Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
+import * as NotificationFeedStories from './NotificationFeed.stories'
+
+<Meta of={NotificationFeedStories} name="Docs" />
+
+# NotificationFeed
+
+What happened while people were away: who did what, and what waits for an answer. It opens next to a bell button, or shows in the page.
+
+## Import
+
+```tsx
+import {
+  NotificationFeed, NotificationFeedFooter, NotificationFeedHeader, NotificationFeedItem, NotificationFeedList,
+} from '@joseebasanta/agentic-design-system'
+import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
+```
+
+## Use when
+
+- News for one person comes from many places: comments, invitations, requests, results.
+- People can read it later, and want to find it again.
+
+## Don't use when
+
+| Situation | Use instead |
+| --- | --- |
+| Something happens now, and people should see it at once | `notify()`, and add it to the feed too |
+| The result of what somebody just did | `toast()` |
+| The history of one project or record | `ActivityFeed` |
+| News for everybody, such as maintenance | `Banner` |
+| A list of actions | `Dropdown` |
+
+## Do / Don't
+
+```tsx
+// Do: say who did what, with names in <strong>, and link the row to it
+<NotificationFeedItem unread href="/projects/final" media={<Avatar size={40} name="Wei Chen" />}
+  title={<><strong>Wei Chen</strong> joined <strong>Final presentation</strong></>} time="8 min ago" />
+
+// Don't: "New activity" or "You have a new notification". People must open it to know what it is
+
+// Do: say the count in the name of the bell
+<IconButton icon={<Icon name="notification-3-line" />} aria-label="Notifications, 2 unread" … />
+
+// Don't: only a red dot. Screen readers do not see it
+
+// Do: keep the feed in the page and change `open`, so it can fade away and give the focus back
+<NotificationFeed anchor={bell} open={open} onOpenChange={setOpen}>…</NotificationFeed>
+
+// Don't: a link inside a title that already has `href`. The whole row is one link
+
+// Do: let people answer in the row, and keep the row so they see what they did
+<Button size="x-small" onClick={approve}>Approve</Button>
+```
+
+## Props
+
+<Canvas of={NotificationFeedStories.Playground} />
+<Controls of={NotificationFeedStories.Playground} />
+
+| Part | What it is | Props of its own |
+| --- | --- | --- |
+| [NotificationFeedHeader](?path=/docs/components-notificationfeedheader--docs) | The title, which is also the name of the feed | `title`, `actions` |
+| [NotificationFeedTabs](?path=/docs/components-notificationfeedtabs--docs) | Two to four lists in one feed. Leave them out for a short feed | `value`, `onValueChange`, `actions` |
+| [NotificationFeedTab](?path=/docs/components-notificationfeedtab--docs) | One tab | `value`, `badge`, `dividerBefore` |
+| [NotificationFeedList](?path=/docs/components-notificationfeedlist--docs) | The rows. It scrolls when they do not fit | `emptyMessage` |
+| [NotificationFeedItem](?path=/docs/components-notificationfeeditem--docs) | One notification | `title`, `time`, `media`, `description`, `unread`, `href`, `onClick`, `actions` |
+| [NotificationFeedFile](?path=/docs/components-notificationfeedfile--docs) | A file in a row | `sublabel`, `href`, `onClick` |
+| [NotificationFeedMessage](?path=/docs/components-notificationfeedmessage--docs) | What somebody wrote, in a row | `children` |
+| [NotificationFeedFooter](?path=/docs/components-notificationfeedfooter--docs) | Which keys to press and a link, or one wide button | `navigateLabel`, `fullWidth` |
+
+- Your code keeps the notifications: it filters them for the tab, and changes `unread`.
+- The feed is 540 px wide and leaves 16 px on each side of a phone. For another width, use `style={{ inlineSize: 420 }}`.
+- It is up to 604 px high. In the page it grows with its rows; set `maxBlockSize` to make them scroll.
+
+## Examples
+
+### Behind a bell button
+
+<Description of={NotificationFeedStories.BehindABell} />
+<Canvas of={NotificationFeedStories.BehindABell} />
+
+### In a dashboard
+
+<Description of={NotificationFeedStories.InThePage} />
+<Canvas of={NotificationFeedStories.InThePage} />
+
+## Accessibility
+
+- Next to a button it is a dialog, and in the page a region. The title is its name.
+- Focus starts on the feed, so screen readers begin with the title. Escape and a click outside close it, and focus goes back to the button.
+- The up and down arrows go from notification to notification. Tab goes to every link and button.
+- The left and right arrows, Home and End change the tab.
+- A row is one link, named by its title. Its buttons are separate, so nothing is a link inside a link.
+- An unread row starts with the word "Unread". Set `unreadLabel` to translate it.
+- When a row with focus goes away, focus moves to the row that takes its place.
+- The button at the end of a row shows on hover and with the keyboard. On touch screens it is always there.
+- Pictures are decoration. The title must say who it is.
+- New rows are not announced. Use `notify()` for news people should hear at once.
+
+## Figma
+
+Source: **Notification Feed [1.1]** · [header](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=4308-1004), [tab menu](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=4349-46656), [items](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=4308-731), [footer](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=4308-5526), [example](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=4316-44106)
+
+| Figma property | Code |
+| --- | --- |
+| Header: Link Button, Button | `actions` |
+| Tab Menu: Quantity | The number of `NotificationFeedTab`s |
+| Tab Menu: Button | `actions` on `NotificationFeedTabs` |
+| Items: Edit Title, Edit Description | `title`, `description` |
+| Items: Company, Pick Company | `descriptionMedia` |
+| Items: Type = Basic | No `children` |
+| Items: Type = Button | One or two x-small `Button`s as `children` |
+| Items: Type = File | `NotificationFeedFile` as `children` |
+| Items: Type = Message | `NotificationFeedMessage` as `children` |
+| Items: State = Hover | The gray row, and `actions` |
+| Avatar: Top Status = Notification | `unread` |
+| Footer: Button | `children` |
+
+Differences from Figma (reasons in `DECISIONS.md`): the text starts 1 px further from the picture, the size of a file is darker, the corners of a message are 8 px, there is a thin line around the feed, and the row keeps room for its button.

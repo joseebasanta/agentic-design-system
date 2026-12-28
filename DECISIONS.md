@@ -962,3 +962,82 @@ The agent answered the step 3 questions as product designer (28 Dec 2026).
   the docs ask for names or numbers next to the chart.
 - **Dot shadow:** `regular-shadow-x-small` replaces Figma's raw `0 2px 4px` shadow, which has no token.
 - **High contrast mode keeps the dot colors**, because the chart is also drawn with them.
+
+## Modal (Figma: Modal Header, Modal Footer, Status Modals and Modal Overlay [1.1])
+
+The agent answered the step 3 questions as product designer (28 Dec 2026).
+
+- **Observed in Figma:** a header (6 types, 2 sizes), a footer (7 types), a status modal (4 types, 2
+  alignments) and an overlay. Real uses: 7 blocks, 4 examples and a prototype. Of 11 footers there, 8
+  are Stretch. Of 8 headers, 7 have an icon and a description.
+- **Five parts:** `Modal` and `ModalBody` are not Figma components, but every block has them, and
+  closing, focus and scrolling only work when one component connects the parts. The names and props
+  are those of Drawer.
+- **The overlay is built in,** as the backdrop of a native modal `<dialog>`. As a component, people could
+  forget it, and the page behind it would stay usable. Its blur of 10 in Figma is `blur(5px)` in CSS.
+  It is off when people ask for less transparency. Drawer has the same color without a blur.
+- **`StatusModal` is a component of its own,** not a type of `Modal`. It has another layout, no close
+  button and another role. For a status with more content, such as a list of errors, `ModalHeader` has
+  `status`.
+- **`alertdialog` for `error` and `warning`,** the same split as `Alert`. A click outside does not close
+  these: a stray click is not an answer. Escape does, because it is a clear choice.
+- **`status` is required.** It decides the role, so there is no safe default.
+- **No `feature` status.** The overview text mentions it, but the component does not have it.
+- **No `type` or `size` props on the header and footer:** `description`, `leadingIcon`, `status` and
+  `leadingContent` decide, as in Drawer. Figma calls the header sizes 80 and 56, but they measure 72, and
+  52 or 56. Code follows the measurements.
+- **The footer stretches its buttons by default,** unlike Figma's Basic, because real uses do.
+- **One width, 440 px,** as in the Figma components. The blocks are 400, 440 or 480 px, too close to be a
+  choice. A product can set another width with `style`.
+- **One look for the panel:** a 1 px line, as in Status Modals. The blocks have none, and lose their edge
+  in dark mode. The shadows differ as in Figma.
+- **Focus starts on the modal,** as in Drawer. The examples put it on the field, or on Cancel before
+  something that cannot be undone.
+- **Smallest header (52 px):** the close button is centered on the title. In Figma it is 2 px lower.
+- **Text wraps and buttons go below each other** when they do not fit. Figma cuts long text.
+- **The icons are hidden from screen readers.** "Error: Delete Atlas?" would be wrong: nothing went
+  wrong yet. The title must say it.
+- **"Close", not "Cancel", after a payment.** The Figma example has "Cancel", with nothing to cancel.
+- **Motion:** a fade of 200 ms, as in the prototype. None with reduced motion.
+- **Known limits:** a toast is under an open modal, so say it inside. The red filled `Button` is below
+  4.5:1 (see "Button contrast"). Switch, Stepper Dot, Tag and Segmented Control in the blocks are not
+  built yet.
+- **Shared behavior:** opening, closing and focus are in `src/internal/ModalDialog.tsx`, a copy of what
+  Drawer does. Drawer can move to it later; that was not changed here.
+
+## NotificationFeed (Figma: Notifications Header, Tab Menu, Items and Footer [1.1])
+
+The agent answered the step 3 questions as product designer (28 Dec 2026).
+
+- **Observed in Figma:** a header, a tab menu (2 to 4 tabs), an item (4 types, 2 states) and a footer. Real
+  uses: one example of 540 px and four blocks of 289 to 440 px.
+- **The name is `NotificationFeed`.** `Notification` is already the message of `notify()`, and "feed" says
+  that it stays. The parts are named as in `Drawer` and `Modal`.
+- **Two parts that Figma does not have:** `NotificationFeed`, the panel, and `NotificationFeedList`. Closing,
+  focus, scrolling and the arrow keys only work when one component connects the parts.
+- **Next to a button it is a modal dialog,** like `FilterPanel`. It has tabs, links and buttons, so a menu or a
+  tooltip would be wrong. With `inline` it is a region in the page.
+- **No `type` prop on the item.** The `children` decide: buttons, `NotificationFeedFile` or
+  `NotificationFeedMessage`. A type could disagree with its content.
+- **`unread` with a red dot.** The items have no such property, but the example has a red avatar status on
+  exactly the two new rows. The blocks use a blue dot. The dot has the size and place of the `Avatar` one, and
+  works on any picture. Screen readers hear "Unread".
+- **The row is one link, and its buttons sit above it.** Figma does not say where a row goes. A link around the
+  buttons would be invalid.
+- **The arrow keys work,** because the footer promises it. They do not wrap, so people notice the end. Tab still
+  goes everywhere. The hint is hidden on touch screens.
+- **The space for the row button is always there.** In Figma the button only exists on hover, and the text would
+  wrap again when it appears. On touch screens it always shows, because there is no hover.
+- **A string as title is bold, and other titles are gray with `<strong>` names,** as in the blocks and the items.
+- **The tabs live here** until there is a general Tab Menu component. They can use it later without changing props.
+- **Small differences from Figma:** the gap next to the picture is 16 px, not 15, which has no token. The size of
+  a file is `text-sub-600`, not `text-soft-400`, which is below 4.5:1. The large corners of a message are 8 px,
+  not 10, as on a file. The red of the count is the darker one of `Badge`.
+- **A 1 px line around the panel.** Figma has only a shadow, and the panel loses its edge in dark mode.
+- **At most 604 px high,** the height of the example. Then the rows scroll. Below a button it takes the room that
+  is left; with less than 320 px left it covers the button.
+- **`fullWidth` on the footer** for "See all notifications" and "Archive all" in the blocks.
+- **When a row with focus goes away,** focus moves to the row that takes its place, so people can go on.
+- **Shared behavior:** `src/internal/placeNextTo.ts` places the panel. `FilterPanel` and `Dropdown` can move to it
+  later; that was not changed here.
+- **Not in the component:** loading more rows, groups by day, and announcing new rows. `notify()` announces.

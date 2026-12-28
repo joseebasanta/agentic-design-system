@@ -157,6 +157,8 @@ Read with the Figma MCP tools (`get_design_context`, `get_variable_defs`,
 | Label / HintText / PasswordStrength | 266:2814 / 266:5284 / 327:8202 (Guidelines 3313:9989, Change Password card 167413:49734) |
 | KeyIcon / PaymentIcon | 263:1850 / 2942:9995 |
 | ContentLabel / ContentCard | 2945:5539 / 2942:9503 |
+| ModalHeader / ModalFooter / StatusModal | 466:4778 / 472:566 / 480:1372 (overlay: Modal Overlay 480:2474; Modal and ModalBody: Blocks 167140:29924 to 167141:147250, Prototype 3325:9913) |
+| NotificationFeedHeader / NotificationFeedTabs / NotificationFeedItem / NotificationFeedFooter | 4308:1004 / 4349:46656 / 4308:731 / 4308:5526 (NotificationFeed and NotificationFeedList: Example 4316:44106, Blocks 166926:7049, 7091, 7116, 7140) |
 | ChartLegendItem / ChartLegendDot | 2942:9934 / 2942:9880 (ChartLegend is the row around them) |
 
 `.github/workflows/figma-drift.yml` runs the drift check weekly. When Figma adds,

@@ -1,0 +1,5 @@
+.modal-story-page { box-sizing: border-box; inline-size: 1368px; block-size: 868px; }
+.modal-story-stack { display: grid; grid-template-columns: repeat(3, 440px); gap: 12px; align-items: start; padding: 12px; background: var(--ads-color-bg-soft-200); }
+.modal-story-column { display: grid; gap: 24px; }
+.modal-story-themes { display: grid; grid-template-columns: repeat(4, 340px); }
+.modal-story-theme { display: grid; align-content: start; padding: 16px; background: var(--ads-color-bg-weak-50); }
