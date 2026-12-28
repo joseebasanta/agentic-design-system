@@ -1,0 +1,7 @@
+.progress-story-column { display: grid; gap: 24px; max-inline-size: 320px; }
+.progress-story-card { max-inline-size: 360px; }
+.progress-story-surfaces { display: grid; grid-template-columns: repeat(2, max-content); }
+.progress-story-surface { display: grid; align-content: start; gap: 24px; padding: 24px; background: var(--ads-color-bg-white-0); }
+.progress-story-bars { display: grid; gap: 24px; inline-size: 320px; }
+.progress-story-row { display: flex; align-items: center; gap: 24px; }
+.progress-story-narrow { inline-size: 160px; }

@@ -1071,3 +1071,28 @@ The agent answered the step 3 questions as product designer (28 Dec 2026).
 - **The new page is announced,** because the focus stays on the arrow and nothing else would say it.
 - **Focus outline added:** Figma has no focus state. It is the one of `ButtonGroup`.
 - **Not in the component:** a field to type a page, and scrolling to the top of the list.
+
+## ProgressBar and CircularProgressBar (Figma: Progress Bar, Progress Bar Label, Progress Bar Line, Circular Progress Bar [1.1])
+
+The agent answered the step 3 questions as product designer (28 Dec 2026).
+
+- **Observed in Figma:** a bar (11 percentages), its line (5 colors), a label around it (2 types) and a circle
+  (5 sizes, 5 percentages). The examples are two uploads and two limits of a plan. The circle is not used.
+- **Two components, not four.** The line is never alone, and the label is a bar with text. "On Right" is the
+  bar without `children`, because the title disappears there.
+- **`value` and `max`, not a percentage.** The "9 of 10" example in Figma is drawn at 60%, which is what happens
+  when people set the bar and the text apart. Here the bar follows the numbers.
+- **`status`, not `color`:** the Figma guidelines use the colors for "error, success, and more". The names are
+  the ones of `Alert`. "Empty" is `value={0}`.
+- **One blue.** In Figma the bar uses the information color and the circle the brand color. They look the same
+  only while the brand is blue. With an orange brand the circle would look like a warning. Both use information,
+  as `FileUploadCard` does.
+- **The circle has `status` too.** Figma gives it no colors, but a limit can be almost full there as well.
+- **`role="meter"` for an amount.** Two of the four Figma examples are limits, not progress: nothing gets done.
+  It is a choice, because the numbers cannot tell.
+- **The percentage is rounded down.** 99.6% is 99%, because people read 100% as done.
+- **A dot at the start.** The line is at least 6 px wide above 0, so people see that it started.
+- **No bar without a value.** Figma has none, and `loading` on buttons covers short waits.
+- **Color contrast:** green and orange are below 3:1 on the track, so the value shows as text by default, and
+  `warning` and `error` without words give a warning.
+- **`FileUploadCard` keeps its own bar** for now. It looks the same, and it was there first.

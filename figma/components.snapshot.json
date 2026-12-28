@@ -2218,6 +2218,108 @@
           ]
         }
       }
+    },
+    "ProgressBar": {
+      "node": "450:17821",
+      "name": "Progress Bar [1.1]",
+      "properties": {
+        "💯 Percentage": {
+          "type": "VARIANT",
+          "options": [
+            "0%",
+            "10%",
+            "100%",
+            "20%",
+            "30%",
+            "40%",
+            "50%",
+            "60%",
+            "70%",
+            "80%",
+            "90%"
+          ]
+        }
+      }
+    },
+    "ProgressBarLabel": {
+      "node": "515:3758",
+      "name": "Progress Bar Label [1.1]",
+      "properties": {
+        "✏️ Edit Description": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Percentage": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Title": {
+          "type": "TEXT"
+        },
+        "⬇️ Show Bottom": {
+          "type": "VARIANT",
+          "options": [
+            "Off",
+            "On"
+          ]
+        },
+        "💯 Show Percentage": {
+          "type": "BOOLEAN"
+        },
+        "🔗 Link Button": {
+          "type": "BOOLEAN"
+        },
+        "🧩 Type": {
+          "type": "VARIANT",
+          "options": [
+            "➡️ On Right",
+            "🔼 On Top"
+          ]
+        }
+      }
+    },
+    "ProgressBarLine": {
+      "node": "450:17810",
+      "name": "Progress Bar Line [1.1]",
+      "properties": {
+        "🎨 Color": {
+          "type": "VARIANT",
+          "options": [
+            "⚪️ Empty",
+            "🔴 Red",
+            "🔵 Blue",
+            "🟠 Orange",
+            "🟢 Green"
+          ]
+        }
+      }
+    },
+    "CircularProgressBar": {
+      "node": "466:4652",
+      "name": "Circular Progress Bar [1.1]",
+      "properties": {
+        "⏺️ Number": {
+          "type": "BOOLEAN"
+        },
+        "💯 Percentage": {
+          "type": "VARIANT",
+          "options": [
+            "0%",
+            "100%",
+            "25%",
+            "50%",
+            "75%"
+          ]
+        },
+        "📏 Size": {
+          "type": "VARIANT",
+          "options": [
+            "48",
+            "56",
+            "64",
+            "72",
+            "80"
+          ]
+        }
+      }
     }
   }
 }
