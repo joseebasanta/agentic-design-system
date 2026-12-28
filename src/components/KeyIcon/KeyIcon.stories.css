@@ -1,0 +1,4 @@
+.key-icon-story-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.key-icon-story-matrix { display: grid; gap: 12px; }
+.key-icon-story-surface { padding: 16px; background: var(--ads-color-bg-white-0); }
+.key-icon-story-columns { display: grid; grid-template-columns: repeat(2, max-content); }

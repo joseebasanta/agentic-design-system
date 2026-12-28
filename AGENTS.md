@@ -154,6 +154,10 @@ Read with the Figma MCP tools (`get_design_context`, `get_variable_defs`,
 | FileUpload / FileUploadCard / FileFormatIcon / ImageUpload | 450:9413 / 451:409 / 450:17234 / 452:653 (Blocks 167138:24943, 167138:24953, 167138:25001) |
 | FilterBar | 4370:6018 (Prototype 4415:26821, Examples 4415:24367; FilterSearch is the Text Input inside it) |
 | FilterItem / FilterSection / FilterPanel `footer` | 4379:1183 / 4379:2209 / 4415:863 (FilterPanel and FilterGroup: Blocks 166999:140296, 140380, 140418, 140444, 140469) |
+| Label / HintText / PasswordStrength | 266:2814 / 266:5284 / 327:8202 (Guidelines 3313:9989, Change Password card 167413:49734) |
+| KeyIcon / PaymentIcon | 263:1850 / 2942:9995 |
+| ContentLabel / ContentCard | 2945:5539 / 2942:9503 |
+| ChartLegendItem / ChartLegendDot | 2942:9934 / 2942:9880 (ChartLegend is the row around them) |
 
 `.github/workflows/figma-drift.yml` runs the drift check weekly. When Figma adds,
 removes or renames a property or variant option, update the component, its MDX

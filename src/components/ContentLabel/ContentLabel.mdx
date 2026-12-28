@@ -1,0 +1,116 @@
+import { Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
+import * as ContentLabelStories from './ContentLabel.stories'
+import * as ContentCardStories from './ContentCard.stories'
+
+<Meta of={ContentLabelStories} name="Docs" />
+
+# ContentLabel
+
+A title with a sentence, and an icon or picture before it: the top of a card, a person in a list, a setting with its button. `ContentCard` is the same in a small card that people can close.
+
+## Import
+
+```tsx
+import { ContentCard, ContentLabel } from '@joseebasanta/agentic-design-system'
+import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
+```
+
+## Use when
+
+- A card or section needs a title that says what it is about: `headingLevel`.
+- Rows show people, companies or settings, with a badge or a button at the end.
+- You suggest something that people can ignore: `ContentCard` with `onDismiss`.
+
+## Don't use when
+
+| Situation | Use instead |
+| --- | --- |
+| It names a field | `Label` |
+| People choose it | `Checkbox` or `CheckboxCard` |
+| Something is wrong, or needs an answer | `Alert` |
+| It is a command in a menu | `DropdownItem` or `CommandMenuItem` |
+| It says who did something and when | `ActivityFeedItem` |
+| It is the title of a panel at the side | `DrawerHeader` |
+
+## Do / Don't
+
+```tsx
+// Do: a real heading for the title of a card
+<ContentLabel headingLevel={2} leadingIcon={<Icon name="lock-line" />}
+  description="Use a password you do not use anywhere else.">Change password</ContentLabel>
+
+// Do: say in the name of the button what it changes
+<ContentLabel actions={<Button size="x-small" aria-label="Edit email" onClick={edit}>Edit</Button>}>Email</ContentLabel>
+
+// Don't: onClick on the row or the card. The keyboard cannot reach it
+<ContentCard onClick={open}>Weekly reports</ContentCard>
+
+// Don't: a heading for every person in a list
+<ContentLabel headingLevel={3}>Emma Wright</ContentLabel>
+```
+
+## Props
+
+<Canvas of={ContentLabelStories.Playground} />
+<Controls of={ContentLabelStories.Playground} />
+
+| Part | What it is | Props |
+| --- | --- | --- |
+| [ContentCard](?path=/docs/components-contentcard--docs) | The same text in a card | `children`, `sublabel`, `description`, `leadingIcon` or `media`, `headingLevel`; `badge` after the title; `onDismiss` and `dismissLabel` |
+
+- `leadingIcon` gets a gray circle of 40 px, or 48 with `size="large"`. Pass a `KeyIcon` as `media` for another color.
+- The component does not change the size of `media`: use 40 px, or 48 with `large`.
+- With little room, `badge` and `actions` go to a line below the text.
+- Use one of `leadingIcon` and `media`. `media` wins.
+- In a `ContentLabel`, `badge` is at the end. In a `ContentCard`, it is after the title, so use `size="small"`.
+- `className`, `style`, `ref` and native attributes go to the outer element.
+- In development each part warns (never throws) about props that do not work together.
+
+## Examples
+
+### Settings with a button
+
+<Description of={ContentLabelStories.RowsWithAButton} />
+<Canvas of={ContentLabelStories.RowsWithAButton} />
+
+### Show a person
+
+<Description of={ContentLabelStories.Person} />
+<Canvas of={ContentLabelStories.Person} />
+
+### Suggestions people can close
+
+<Description of={ContentCardStories.CloseOneByOne} />
+<Canvas of={ContentCardStories.CloseOneByOne} />
+
+## Accessibility
+
+- Without `headingLevel` the title is plain text. With it, screen reader users can jump to it, so follow the order of the page.
+- `leadingIcon` and `media` are skipped by screen readers. The title must say who or what it is.
+- Several buttons with the same word need an `aria-label` each: "Connect Calendar".
+- The close button is called "Dismiss" and the title. Set `dismissLabel` to translate it.
+- When a card closes, its button is gone. Move the focus to what comes next, or to the heading above.
+
+## Figma
+
+Source: **Content Label [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=2945-5539) · **Content Card [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=2942-9503) · [guidelines](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=3313-9989) · [examples](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=3313-9346)
+
+| Figma: Content Label | Code |
+| --- | --- |
+| Edit Label | `children` |
+| Sublabel, Edit Sublabel | `sublabel` |
+| Edit Description | `description` |
+| Type = Basic / Left Icon | Nothing / `leadingIcon` |
+| Type = Avatar / Brand / Company, Pick Brand, Pick Company | `media` |
+| Badge | `badge` |
+| Toggle | `actions` |
+| Size = Medium (40) / Large (48) | `size` = `medium` / `large` |
+
+| Figma: Content Card | Code |
+| --- | --- |
+| Type = Card Provider, Pick Provider | `media` |
+| Badge | `badge` |
+| The close icon | `onDismiss` |
+| The rest | As in Content Label |
+
+Differences from Figma (reasons in `DECISIONS.md`): the title can be a heading; `actions` takes any button; the card only closes with `onDismiss`.

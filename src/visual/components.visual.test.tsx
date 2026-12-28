@@ -32,11 +32,13 @@ import * as BreadcrumbsStories from '../components/Breadcrumbs/Breadcrumbs.stori
 import * as ButtonGroupItemStories from '../components/ButtonGroup/ButtonGroupItem.stories'
 import * as ButtonGroupStories from '../components/ButtonGroup/ButtonGroup.stories'
 import * as ButtonStories from '../components/Button/Button.stories'
+import * as ChartLegendStories from '../components/ChartLegend/ChartLegend.stories'
 import * as CheckboxCardStories from '../components/Checkbox/CheckboxCard.stories'
 import * as CheckboxStories from '../components/Checkbox/Checkbox.stories'
 import * as CommandMenuItemStories from '../components/CommandMenu/CommandMenuItem.stories'
 import * as CommandMenuStories from '../components/CommandMenu/CommandMenu.stories'
 import * as CompactButtonStories from '../components/CompactButton/CompactButton.stories'
+import * as ContentLabelStories from '../components/ContentLabel/ContentLabel.stories'
 import * as DatePickerStories from '../components/DatePicker/DatePicker.stories'
 import * as DividerStories from '../components/Divider/Divider.stories'
 import * as DrawerStories from '../components/Drawer/Drawer.stories'
@@ -45,7 +47,11 @@ import * as FancyButtonStories from '../components/FancyButton/FancyButton.stori
 import * as FileUploadStories from '../components/FileUpload/FileUpload.stories'
 import * as FilterBarStories from '../components/FilterBar/FilterBar.stories'
 import * as FilterPanelStories from '../components/FilterPanel/FilterPanel.stories'
+import * as HintTextStories from '../components/HintText/HintText.stories'
+import * as KeyIconStories from '../components/KeyIcon/KeyIcon.stories'
+import * as LabelStories from '../components/Label/Label.stories'
 import * as LinkButtonStories from '../components/LinkButton/LinkButton.stories'
+import * as PasswordStrengthStories from '../components/PasswordStrength/PasswordStrength.stories'
 import * as ProviderAuthButtonStories from '../components/ProviderAuthButton/ProviderAuthButton.stories'
 import * as TextInputStories from '../components/TextInput/TextInput.stories'
 import * as ToasterStories from '../components/Toaster/Toaster.stories'
@@ -64,6 +70,7 @@ const buttonGroup = composeStories(ButtonGroupStories)
 const buttonGroupItem = composeStories(ButtonGroupItemStories)
 const button = composeStories(ButtonStories)
 const checkboxCard = composeStories(CheckboxCardStories)
+const chartLegend = composeStories(ChartLegendStories)
 const checkbox = composeStories(CheckboxStories)
 const commandMenuItem = composeStories(CommandMenuItemStories)
 const commandMenu = composeStories(CommandMenuStories)
@@ -76,6 +83,11 @@ const fancyButton = composeStories(FancyButtonStories)
 const fileUpload = composeStories(FileUploadStories as never) as unknown as Record<string, ComponentType>
 const filterBar = composeStories(FilterBarStories)
 const filterPanel = composeStories(FilterPanelStories)
+const contentLabel = composeStories(ContentLabelStories)
+const hintText = composeStories(HintTextStories)
+const keyIcon = composeStories(KeyIconStories)
+const label = composeStories(LabelStories)
+const passwordStrength = composeStories(PasswordStrengthStories)
 const linkButton = composeStories(LinkButtonStories)
 // Union props defeat composeStories' typing; the stories are plain components here.
 const badge = composeStories(BadgeStories) as unknown as Record<string, ComponentType>
@@ -113,6 +125,7 @@ const cases = {
   'button-group-themes': buttonGroup.ThemeSurfaces,
   'button-medium': button.MatrixMedium,
   'button-sizes': button.Sizes,
+  'chart-legend-colors': chartLegend.Matrix,
   'checkbox-card-states': checkboxCard.StateMatrix,
   'checkbox-card-themes': checkboxCard.ThemeSurfaces,
   'checkbox-labels': checkbox.LabelMatrix,
@@ -124,6 +137,8 @@ const cases = {
   'command-menu-themes': commandMenu.ThemeSurfaces,
   'compact-button-states': compactButton.StateMatrix,
   'compact-button-themes': compactButton.ThemeSurfaces,
+  'content-label-matrix': contentLabel.Matrix,
+  'content-label-themes': contentLabel.Themes,
   'date-picker-date': datePicker.DateDialog,
   'date-picker-languages': datePicker.LanguagesAndNarrow,
   'date-picker-range': datePicker.RangeDialog,
@@ -146,8 +161,13 @@ const cases = {
   'filter-bar-themes': filterBar.Themes,
   'filter-panel-blocks': filterPanel.BlockMatrix,
   'filter-panel-themes': filterPanel.Themes,
+  'hint-text-states': hintText.Matrix,
+  'key-icon-matrix': keyIcon.Matrix,
+  'key-icon-themes': keyIcon.Themes,
+  'label-parts': label.Matrix,
   'link-button-states': linkButton.StateMatrix,
   'link-button-themes': linkButton.ThemeSurfaces,
+  'password-strength-states': passwordStrength.Matrix,
   'provider-auth-button-profiles': providerAuthButton.ProviderProfiles,
   'text-input-states': textInput.StateMatrix,
   'text-input-themes': textInput.ThemeSurfaces,

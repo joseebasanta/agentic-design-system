@@ -21,13 +21,18 @@ coding agent that knows one component can predict the others.
 | A person | `name`, `src` and `fallback` on `Avatar`. `color` is allowed there because it has no meaning; `topStatus`, `bottomStatus` and `company` are the corners | `alt`, `initials`, `image`, `status` |
 | Label or count next to something | `children` on `Badge`: a word, or a number (round shape). `color` is allowed there because it has no meaning; `aria-label` says a number in words | `count`, `label`, `tag`, `appearance` |
 | State of something | `status` and `children` on `StatusBadge` | `state`, `color`, `completed`, `failed` |
+| Name of a field without its own `label` | `children` and `htmlFor` on `Label`; `info` is a button after the text, `actions` a link at the end | `label`, `for`, `tooltip` |
+| Title with a sentence | `children`, `sublabel` and `description` on `ContentLabel` and `ContentCard`; `headingLevel` makes it a heading | `title`, `heading`, `as` |
+| Icon in a circle | `icon` on `KeyIcon`, and `category` on `PaymentIcon`. `color` is allowed there because it has no meaning | `name`, `type`, `status` |
+| Series of a chart | `color` and `children` on `ChartLegendItem`; the color is the information | `name`, `fill`, `appearance` |
+| Rules of a password | `requirements`: `{ label, test }` for each rule on `PasswordStrength` | `rules`, `validators`, `score` |
 | Several people | `Avatar` children, with `max` and `total`, on `AvatarGroup` and `CompactAvatarGroup` | `count`, `surplus`, `users` |
 | Result in a search menu | `children` with `href` or `onClick` on `CommandMenuItem`; `description` makes the row taller | `value`, `onSelect`, `size` |
 | Row in a menu | `children` with `href`, `onClick`, or `checked` and `onCheckedChange` on `DropdownItem`; `control` says if it looks like a `checkbox` or a `switch` | `selected`, `onSelect`, `type` |
 | Looks like a button at the end of a row | `actionLabel` on `DropdownItem`: the whole row does it | a `Button` in the row |
 | Row of filters | `children` at the start, `search` and `actions` at the end of `FilterBar` | `filters`, `type`, `left`, `right` |
 | One of several filters | `section` + `onSectionChange` on `FilterPanel`, and the same `value` on a `FilterItem` and its `FilterSection`. `onApply` uses the choices | `activeTab`, `selected`, `onSubmit` |
-| Picture at the start of a row | `media` on `CheckboxCard`, `CommandMenuItem` and `DropdownItem` (an `Avatar`, logo or flag); an icon is `leadingIcon` | `avatar`, `logo`, `image` |
+| Picture at the start of a row | `media` on `CheckboxCard`, `CommandMenuItem`, `ContentLabel` and `DropdownItem` (an `Avatar`, logo or flag); an icon is `leadingIcon` | `avatar`, `logo`, `image` |
 | A file | The name as `children` of `FileUploadCard`, with `status` (`uploading`, `success`, `error`), `progress` (0 to 100), `onRemove` and `onRetry`. `media` replaces the picture | `fileName`, `state`, `percent`, `onCancel` |
 | Files that people add | `onFilesAdd(files)` and `onFilesReject(rejections)` on `FileUpload`; `onFileAdd` and `onFileReject` on `ImageUpload`. Limits are `accept` and `maxSize` in bytes | `onChange`, `onDrop`, `onUpload`, `maxFileSize` |
 | Keys that do the same | `shortcut` on `CommandMenuInput`, `CommandMenuItem`, `DropdownItem` and `FilterSearch`: the text people see, "⌘K" | `kbd`, `hotkey`, `keys` |
@@ -37,14 +42,14 @@ coding agent that knows one component can predict the others.
 | Controls placed inside a message or row | `actions` | `action`, `buttons`, `menu` |
 | Open state | `open` + `onOpenChange`, or `defaultOpen` on a section. `CommandMenu`, `DatePicker`, `DateRangePicker`, `Drawer`, `Dropdown` and `FilterPanel` always take both `open` and `onOpenChange` | `isOpen`, `expanded`, `onToggle` |
 | Field error | `error` (a string that says how to fix the value; sets `aria-invalid`) | `invalid`, `errorMessage`, `status` |
-| Helper text | `hint` (fields), `description` (Checkbox, CheckboxCard, FileUpload, ImageUpload), `sublabel` (short muted text after a label) | `helperText`, `caption` |
+| Helper text | `hint` (fields), `HintText` under a native field, `description` (Checkbox, CheckboxCard, ContentLabel, FileUpload, ImageUpload), `sublabel` (short muted text after a label) | `helperText`, `caption` |
 | Dismiss | `onDismiss` + `dismissLabel` | `onClose`, `closable` |
 | Action | `onClick` | `onAction`, `onPress`, `onSelect` |
 | Navigation | `href` | `to`, `url`, `behavior="navigation"` |
 | Meaning | `appearance`: `primary`, `neutral`, `error` (+ component-specific `strong`, `inverse`, `basic`); `status` for messages (`error`, `warning`, `success`, `information`, `feature`); `StatusBadge` and `ActivityFeedStatus` add `pending` (waiting or running), `StatusBadge` adds `disabled` (off, canceled, expired) and has no `feature`, and an `ActivityFeedItem` icon adds `neutral` | `variant`, `color`, `gray`, `black` |
 | Shape of a non-interactive element | `variant` (only Divider: `line`, `line-spacing`, `text-line`, `text`, `solid-text`) | `type` |
 | Emphasis | `visualStyle`: `filled`, `stroke`, `lighter`, `ghost` (Alert, Badge and Banner add `light`; CompactButton adds `raised` for a surface with a soft shadow) | `kind`, `fill` |
-| Size | `size`: `medium`, `small`, `x-small`, `2x-small` (Alert adds `large` for its stacked layout). ButtonGroup starts at `small`, and its `2x-small` is 24 px. CompactButton is its own scale: `large` 24 px, `medium` 20 px. `Avatar` and `Icon` take pixels: `size={40}` | `sm`, `md`, `lg` |
+| Size | `size`: `medium`, `small`, `x-small`, `2x-small` (Alert and ContentLabel add `large`). ButtonGroup starts at `small`, and its `2x-small` is 24 px. CompactButton is its own scale: `large` 24 px, `medium` 20 px. `Avatar`, `KeyIcon`, `ChartLegendDot` and `Icon` take pixels: `size={40}` | `sm`, `md`, `lg` |
 | Shown in the page, not over it | `inline` on `CommandMenu`, `DatePicker`, `DateRangePicker` and `FilterPanel` | `modal={false}`, `embedded` |
 | What it opens next to | `anchor`, a ref to the button or field | `trigger`, `target`, `position` |
 | Fill the container | `fullWidth` (on `DrawerFooter`, its buttons share the width) | `block`, `stretch` |

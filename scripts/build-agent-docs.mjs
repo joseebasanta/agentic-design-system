@@ -189,6 +189,9 @@ const companions = {
   FilterPanel: ['item', 'section', 'group'].map((part) => `components-filter${part}`),
   Drawer: ['header', 'body', 'section', 'footer'].map((part) => `components-drawer${part}`),
   DatePicker: ['components-daterangepicker', 'components-daterangepreset'],
+  KeyIcon: ['components-paymenticon'],
+  ContentLabel: ['components-contentcard'],
+  ChartLegend: ['components-chartlegenditem', 'components-chartlegenddot'],
   CommandMenu: ['input', 'list', 'group', 'item', 'footer'].map((part) => `components-commandmenu${part}`),
 }
 
@@ -217,6 +220,12 @@ const componentPages = [
   ['FileUpload', 'src/components/FileUpload/FileUpload.mdx', 'components-fileupload'],
   ['FilterBar', 'src/components/FilterBar/FilterBar.mdx', 'components-filterbar'],
   ['FilterPanel', 'src/components/FilterPanel/FilterPanel.mdx', 'components-filterpanel'],
+  ['Label', 'src/components/Label/Label.mdx', 'components-label'],
+  ['HintText', 'src/components/HintText/HintText.mdx', 'components-hinttext'],
+  ['PasswordStrength', 'src/components/PasswordStrength/PasswordStrength.mdx', 'components-passwordstrength'],
+  ['KeyIcon', 'src/components/KeyIcon/KeyIcon.mdx', 'components-keyicon'],
+  ['ContentLabel', 'src/components/ContentLabel/ContentLabel.mdx', 'components-contentlabel'],
+  ['ChartLegend', 'src/components/ChartLegend/ChartLegend.mdx', 'components-chartlegend'],
 ]
 
 function firstParagraph(mdx) {

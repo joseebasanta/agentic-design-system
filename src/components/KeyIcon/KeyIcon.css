@@ -1,0 +1,49 @@
+/* Tokens only (var(--ads-*)). */
+.ads-key-icon {
+  --ads-key-icon-color: var(--ads-color-icon-sub-600);
+  --ads-key-icon-surface: var(--ads-color-state-faded-lighter);
+  --ads-key-icon-size: 40px;
+  --ads-key-icon-glyph: 20px;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: var(--ads-key-icon-size);
+  block-size: var(--ads-key-icon-size);
+  border-radius: var(--ads-radius-full);
+  color: var(--ads-key-icon-color);
+  vertical-align: middle;
+}
+
+/* Icon writes its size inline. Overriding it means the caller never has to match it. */
+.ads-key-icon > * {
+  inline-size: var(--ads-key-icon-glyph) !important;
+  block-size: var(--ads-key-icon-glyph) !important;
+}
+
+.ads-key-icon--64 { --ads-key-icon-size: 64px; --ads-key-icon-glyph: 32px; }
+.ads-key-icon--56 { --ads-key-icon-size: 56px; --ads-key-icon-glyph: 28px; }
+.ads-key-icon--48 { --ads-key-icon-size: 48px; --ads-key-icon-glyph: 24px; }
+.ads-key-icon--32 { --ads-key-icon-size: 32px; }
+
+.ads-key-icon--stroke {
+  border: 1px solid var(--ads-color-stroke-soft-200);
+  background-color: var(--ads-color-bg-white-0);
+  box-shadow: var(--ads-shadow-regular-shadow-x-small);
+}
+
+.ads-key-icon--lighter { background-color: var(--ads-key-icon-surface); }
+
+.ads-key-icon--blue { --ads-key-icon-color: var(--ads-color-state-information-base); --ads-key-icon-surface: var(--ads-color-state-information-lighter); }
+.ads-key-icon--orange { --ads-key-icon-color: var(--ads-color-state-warning-base); --ads-key-icon-surface: var(--ads-color-state-warning-lighter); }
+.ads-key-icon--red { --ads-key-icon-color: var(--ads-color-state-error-base); --ads-key-icon-surface: var(--ads-color-state-error-lighter); }
+.ads-key-icon--green { --ads-key-icon-color: var(--ads-color-state-success-base); --ads-key-icon-surface: var(--ads-color-state-success-lighter); }
+.ads-key-icon--yellow { --ads-key-icon-color: var(--ads-color-state-away-base); --ads-key-icon-surface: var(--ads-color-state-away-lighter); }
+.ads-key-icon--purple { --ads-key-icon-color: var(--ads-color-state-feature-base); --ads-key-icon-surface: var(--ads-color-state-feature-lighter); }
+.ads-key-icon--pink { --ads-key-icon-color: var(--ads-color-state-highlighted-base); --ads-key-icon-surface: var(--ads-color-state-highlighted-lighter); }
+.ads-key-icon--sky { --ads-key-icon-color: var(--ads-color-state-verified-base); --ads-key-icon-surface: var(--ads-color-state-verified-lighter); }
+
+@media (forced-colors: active) {
+  .ads-key-icon { border: 1px solid CanvasText; }
+  .ads-key-icon .ads-icon { background-color: CanvasText; }
+}

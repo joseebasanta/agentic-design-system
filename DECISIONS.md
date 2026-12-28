@@ -874,3 +874,91 @@ The agent answered the step 3 questions as product designer (27 Dec 2026).
   because the text next to them says the same.
 - **Stand-ins:** `Checkbox` for Radio, and `DateRangePicker` for the month picker. Neither is built yet.
   A calendar in a section loses its own card.
+
+## Label (Figma: Label [1.1])
+
+The agent answered the step 3 questions as product designer (28 Dec 2026).
+
+- **Observed in Figma:** more than 266 labels outside the documentation, all in the Normal state.
+- **For fields this system does not have.** `TextInput` and the other form components keep their own
+  `label`, `hint` and `error`, which connect themselves. A test compares the look of both, so they
+  cannot drift apart.
+- **`Label` is a `<label>` only with `htmlFor`.** Without a field it is a `<span>` for `aria-labelledby`.
+- **`info` is a slot for a button, off by default.** Figma shows an information icon on every label,
+  but an icon alone cannot be opened with the keyboard or on a phone. It is outside the `<label>`, or
+  its name would become part of the name of the field. `actions` is the same for "Help?".
+- **No disabled look:** Figma's is 1.5:1 and is never used. People must be able to read which field is off.
+
+## HintText (Figma: Hint Text [1.1])
+
+The agent answered the step 3 questions as product designer (28 Dec 2026).
+
+- **For fields without their own `hint`**, for the same reason as `Label`. A test compares it with `TextInput`.
+- **`disabled` only changes the icon**, because the text often says why the field is off.
+- **Error text** is `red-700` / `red-300`, and the icon is `error-warning-fill`, both as in `TextInput`.
+  Figma uses the same icon for a hint and an error, so only the color would tell them apart.
+
+## PasswordStrength (Figma: Password Strength [1.1])
+
+The agent answered the step 3 questions as product designer (28 Dec 2026).
+
+- **Observed in Figma:** in the Password input and in the Change Password card.
+- **No default rules.** Figma shows an uppercase letter, a number and 8
+  characters. A default that the server does not check would mislead people. The docs recommend length
+  over complicated rules, as NIST SP 800-63B does.
+- **Strength from the rules:** all met is strong, more than half is moderate, the rest is weak. This
+  gives Figma's four pictures with its three rules. `strength` replaces it for a better check.
+- **"Must contain:"** replaces Figma's "Must contain at least;", because each rule already says "at least".
+- **Hidden words:** "met" and "not met" after each rule, and "Password strength: strong" when it
+  changes. In Figma only colors and icons say it.
+- **Bars** use `radius-2`; Figma has 1.2 px, which has no token.
+
+## KeyIcon and PaymentIcon (Figma: Key Icons [1.1], Payment Icons [1.1])
+
+The agent answered the step 3 questions as product designer (28 Dec 2026).
+
+- **Observed in Figma:** 58 key icons, 36 of them gray, Stroke and 40 px. So those are the defaults,
+  where Figma starts with 64 px.
+- **`size` in pixels**, as in `Avatar`, because the two stand next to each other in the same rows.
+- **`sky`, not Teal:** Figma's "Teal" uses the sky tokens (`state/verified`). `Badge` and `ChartLegend`
+  have a real teal, so the same name must not give two colors.
+- **Decorative by default:** the text next to it says the same. `aria-label` makes it an image.
+- **`PaymentIcon` is its own component**, so an agent or developer picks "water" and cannot pick a
+  different color each time. `donation` replaces Donate, because the others are nouns too.
+- **An unknown category** from untyped code is a gray document, with a warning.
+
+## ContentLabel and ContentCard (Figma: Content Label [1.1], Content Card [1.1])
+
+The agent answered the step 3 questions as product designer (28 Dec 2026).
+
+- **Observed in Figma:** Content Label is the title of cards (Notification Preferences, Change
+  Password) and a row for a person. Content Card is not used outside its documentation.
+- **`headingLevel`** has no default. A title of a card must be a heading, but a person in a list must
+  not, and the component cannot know which it is.
+- **`leadingIcon` or `media`** replace Figma's types. Avatar, brand, company and card provider are all
+  a picture that the title already names, so screen readers skip them.
+- **`actions` replaces the Toggle:** Switch is not built yet, and rows also need buttons.
+- **Two places for the badge**, as in Figma: at the end of a `ContentLabel`, after the title in a
+  `ContentCard`, where the close button is at the end.
+- **`onDismiss` shows the close button.** Figma always draws the icon. Its button is 24 px so it is
+  easier to press, and the icon stays in the same place.
+- **The card cannot be clicked.** `CheckboxCard` is there for choices, and a button inside a clickable
+  card is hard to use with a keyboard.
+
+## ChartLegend (Figma: Chart Legends [1.1], Chart Legend Dots [1.1])
+
+The agent answered the step 3 questions as product designer (28 Dec 2026).
+
+- **`ChartLegend` was added:** Figma has only the items, used in rows with 16 px between them. A list
+  with a name tells screen readers what the colors are about.
+- **`disabled` instead of a color:** in Figma, Disabled is a color, used while a chart has no data. In
+  code the series keeps its color for later. The text stays `text-sub-600`; Figma's gray is 1.5:1.
+- **Not a filter:** nobody presses a legend in Figma. A legend that hides series needs a real control.
+- **Recommended order: blue, orange, sky, then pink.** Measured with a color blindness simulation
+  (OKLab distance x 100, 8 or more is good): blue, orange and sky are 18 or more apart in light and
+  dark for the usual kinds; blue and purple are 1; red and green are 5 to 6; green and orange 7. Figma
+  often uses blue, sky and purple together, which many people cannot tell apart.
+- **Low contrast on white:** sky, teal, yellow and green are about 2:1, and orange is 2.8:1. The colors stay as in Figma, and
+  the docs ask for names or numbers next to the chart.
+- **Dot shadow:** `regular-shadow-x-small` replaces Figma's raw `0 2px 4px` shadow, which has no token.
+- **High contrast mode keeps the dot colors**, because the chart is also drawn with them.

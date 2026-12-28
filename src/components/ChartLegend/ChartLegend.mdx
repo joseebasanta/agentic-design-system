@@ -1,0 +1,123 @@
+import { Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
+import * as ChartLegendStories from './ChartLegend.stories'
+import * as ChartLegendItemStories from './ChartLegendItem.stories'
+import * as ChartLegendDotStories from './ChartLegendDot.stories'
+
+<Meta of={ChartLegendStories} name="Docs" />
+
+# ChartLegend
+
+The colors of a chart with their names. It works with any chart library: the table on this page says which token draws each color.
+
+## Import
+
+```tsx
+import { ChartLegend, ChartLegendDot, ChartLegendItem } from '@joseebasanta/agentic-design-system'
+import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
+```
+
+## Use when
+
+- A chart has two to five series, and each one has a color.
+- A tooltip or a table shows numbers of a chart: `ChartLegendDot` before each name.
+
+## Don't use when
+
+| Situation | Use instead |
+| --- | --- |
+| The chart has one series | The title of the chart |
+| The names fit next to the lines or bars | The names in the chart, without a legend |
+| People show and hide series | `Checkbox` for each series |
+| It shows a state, such as "Paid" | `StatusBadge` |
+
+## Do / Don't
+
+```tsx
+// Do: the order of the chart, and a name for the list
+<ChartLegend aria-label="Budget">
+  <ChartLegendItem color="blue">Income</ChartLegendItem>
+  <ChartLegendItem color="orange">Expenses</ChartLegendItem>
+</ChartLegend>
+
+// Do: the same color for the same thing in every chart
+
+// Don't: a dot without a name
+<ChartLegendDot color="blue" />
+
+// Don't: blue next to purple, or red next to green. Many people see them as one color
+```
+
+## Props
+
+<Canvas of={ChartLegendStories.Playground} />
+<Controls of={ChartLegendStories.Playground} />
+
+| Part | What it is | Props |
+| --- | --- | --- |
+| [ChartLegendItem](?path=/docs/components-chartlegenditem--docs) | One color with its name | `children`, `color`, `disabled` while there is no data |
+| [ChartLegendDot](?path=/docs/components-chartlegenddot--docs) | Only the dot | `color`, `size`: 16 (default) or 20 |
+
+- `className`, `style`, `ref` and native attributes go to the outer element of each part.
+- In development each part warns (never throws) about a missing name and unknown colors.
+
+### Which token draws each color
+
+Use the token in the chart, so it matches the legend in light and dark.
+
+| `color` | Token |
+| --- | --- |
+| `blue` | `--ads-color-state-information-base` |
+| `orange` | `--ads-color-state-warning-base` |
+| `sky` | `--ads-color-state-verified-base` |
+| `pink` | `--ads-color-state-highlighted-base` |
+| `purple` | `--ads-color-state-feature-base` |
+| `teal` | `--ads-color-state-stable-base` |
+| `yellow` | `--ads-color-state-away-base` |
+| `green` | `--ads-color-state-success-base` |
+| `red` | `--ads-color-state-error-base` |
+| `gray` | `--ads-color-state-faded-base` |
+| `light-gray` | `--ads-color-icon-disabled-300` |
+
+### Which colors go together
+
+- Start with `blue`, `orange` and `sky`, in this order. People with the common kinds of color blindness can tell them apart, in light and dark.
+- A fourth series can be `pink`. It is close to `sky` for people who cannot see blue well, which is rare, so also write the names in the chart.
+- Do not put `blue` next to `purple`, or `green` next to `red`, `orange` or `pink`, when the color is the only difference.
+- Use `gray` for "Other" or for the time before.
+
+## Examples
+
+### Explain the colors of a chart
+
+<Description of={ChartLegendStories.ExplainAChart} />
+<Canvas of={ChartLegendStories.ExplainAChart} />
+
+### Show a chart without data
+
+<Description of={ChartLegendStories.NoDataYet} />
+<Canvas of={ChartLegendStories.NoDataYet} />
+
+## Accessibility
+
+- It is a list with a name: "Budget, list, 3 items". Use `aria-labelledby` when the chart has a visible title.
+- The dots are hidden from screen readers. A legend does not explain a chart to people who cannot see it: add the numbers in a table, as in the example.
+- Several colors have less than 3:1 contrast on white (`sky`, `teal`, `yellow`, `green`, `orange`). Write the names or numbers near the chart, not only in the colors.
+- Windows high contrast mode keeps the colors of the dots, because the chart needs them.
+- The name of a `disabled` series stays readable. Say near the chart that there is no data yet.
+
+## Figma
+
+Source: **Chart Legends [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=2942-9934) · **Chart Legend Dots [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=2942-9880) · [guidelines](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=3313-9989) · [examples](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=3313-9346)
+
+| Figma: Chart Legends | Code |
+| --- | --- |
+| Edit Text | `children` |
+| Colors | `color` |
+| Colors = Disabled | `disabled` |
+
+| Figma: Chart Legend Dots | Code |
+| --- | --- |
+| Colors | `color` |
+| Size = Medium (20) / Small (16) | `size` = `20` / `16` |
+
+Differences from Figma (reasons in `DECISIONS.md`): `ChartLegend` was added for the row; text of a `disabled` series stays readable; the shadow of the dot is a token.

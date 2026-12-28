@@ -1,0 +1,98 @@
+import { Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
+import * as LabelStories from './Label.stories'
+
+<Meta of={LabelStories} name="Docs" />
+
+# Label
+
+The name of a field, above it. Use it for a field this system does not have yet, or to name a group. `TextInput`, `Checkbox` and the other form components already have a `label`.
+
+## Import
+
+```tsx
+import { Label } from '@joseebasanta/agentic-design-system'
+import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
+```
+
+## Use when
+
+- You use a native `<select>`, `<textarea>` or your own field.
+- A group of controls needs a name: a `ButtonGroup`, a list of filters.
+
+## Don't use when
+
+| Situation | Use instead |
+| --- | --- |
+| The field is a `TextInput`, `Checkbox`, `FileUpload` or `ImageUpload` | Its own `label` prop |
+| It is the title of a card or a section | `ContentLabel` with `headingLevel` |
+| It is a word next to something, such as "New" | `Badge` |
+
+## Do / Don't
+
+```tsx
+// Do: connect the label to the field
+<Label htmlFor="role" required>Role</Label>
+<select id="role" required>…</select>
+
+// Do: name a group
+<Label id="view">Show tasks as</Label>
+<ButtonGroup aria-labelledby="view">…</ButtonGroup>
+
+// Don't: required only on the label. The browser and screen readers do not know
+<Label htmlFor="role" required>Role</Label>
+<select id="role">…</select>
+
+// Don't: an info icon that does nothing when people press it
+<Label htmlFor="role" info={<Icon name="information-line" />}>Role</Label>
+```
+
+## Props
+
+<Canvas of={LabelStories.Playground} />
+<Controls of={LabelStories.Playground} />
+
+- With `htmlFor` it is a `<label>`. Without it, it is a `<span>`, because a `<label>` without a field names nothing.
+- `info` goes right after the text. `actions` goes to the end of the line.
+- `className` and `style` go to the line. `id`, `ref` and native attributes go to the label.
+- Mark the fields that are required, or the ones that are optional, but not both in one form.
+- In development it warns (never throws) when it names nothing, or says "optional" and `required` together.
+
+## Examples
+
+### Name a native field
+
+<Description of={LabelStories.NameASelect} />
+<Canvas of={LabelStories.NameASelect} />
+
+### Name a group of buttons
+
+<Description of={LabelStories.NameAGroup} />
+<Canvas of={LabelStories.NameAGroup} />
+
+### Add a link to help
+
+<Description of={LabelStories.LinkAtTheEnd} />
+<Canvas of={LabelStories.LinkAtTheEnd} />
+
+## Accessibility
+
+- A click on the label moves to the field, so the area to press is larger.
+- `sublabel` is part of the name: "Notes (Optional)". The "*" is not, because `required` on the field says it.
+- `info` and `actions` are outside the `<label>`. A button inside would be read as part of the name.
+- Use a button that opens an explanation, not a tooltip that only works with a mouse.
+- The label of a disabled field stays dark, so people can still read it.
+
+## Figma
+
+Source: **Label [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=266-2814) · [guidelines](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=3313-9989) · [examples](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=3313-9346)
+
+| Figma property | Code |
+| --- | --- |
+| Edit Label | `children` |
+| Sublabel, Edit Sublabel | `sublabel` |
+| Required | `required` |
+| Information | `info`, a `CompactButton` |
+| Button | `actions`, a `LinkButton` |
+| State = Disabled | Not in code: the label stays readable |
+
+Differences from Figma (reasons in `DECISIONS.md`): the info icon is a button that you pass, and is off by default; there is no disabled look.
