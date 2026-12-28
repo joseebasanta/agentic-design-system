@@ -19,7 +19,9 @@ const defaultTables = argTableFromDefaults(filterPanelDefaults)
 const small = { size: 'small', appearance: 'neutral', visualStyle: 'stroke' } as const
 
 const meta = {
-  title: 'Components/FilterPanel',
+  title: 'Components/FilterPanel/FilterPanel',
+  // Keeps the link short, and the same when a component moves to another folder.
+  id: 'components-filterpanel',
   // Status (stable | beta) and category, shown in the sidebar filter and index.json.
   tags: ['beta', 'forms'],
   component: FilterPanel,

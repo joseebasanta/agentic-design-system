@@ -14,7 +14,9 @@ function Demo(args: DateRangePickerProps) {
 }
 
 const meta = {
-  title: 'Components/DateRangePicker',
+  title: 'Components/DatePicker/DateRangePicker',
+  // Keeps the link short, and the same when a component moves to another folder.
+  id: 'components-daterangepicker',
   component: DateRangePicker,
   // Status (stable | beta) and category, shown in the sidebar filter and index.json.
   tags: ['autodocs', 'beta', 'forms'],

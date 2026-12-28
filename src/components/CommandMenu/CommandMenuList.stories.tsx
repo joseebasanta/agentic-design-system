@@ -6,7 +6,9 @@ import { argTableFromDefaults } from '../../storybook/argTable'
 const defaultTables = argTableFromDefaults(commandMenuListDefaults)
 
 const meta = {
-  title: 'Components/CommandMenuList',
+  title: 'Components/CommandMenu/CommandMenuList',
+  // Keeps the link short, and the same when a component moves to another folder.
+  id: 'components-commandmenulist',
   component: CommandMenuList,
   // Status (stable | beta) and category, shown in the sidebar filter and index.json.
   tags: ['autodocs', 'beta', 'actions'],

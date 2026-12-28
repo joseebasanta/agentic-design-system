@@ -81,7 +81,7 @@ src/components/<Name>/
   <Name>.defaults.ts    runtime defaults; Storybook's Default column reads them
   <Name>.contract.ts    get<Name>Issues(props): string[] for devWarn
   <Name>.css            tokens only; prefix classes with ads-<name>
-  <Name>.stories.tsx    title 'Components/<Name>', tags [status, category], play tests;
+  <Name>.stories.tsx    title 'Components/<Name>' (see Sidebar), tags [status, category], play tests;
                         up to 5 visible stories, the rest 'test-only' (see Stories)
   <Name>.stories.css    story layout only (not linted)
   <Name>.mdx            Purpose, Import, Use when, Don't use when, Do / Don't, Props,
@@ -108,6 +108,14 @@ A component page shows a few real examples. Everything else is a test and stays 
   Put `<Description of={…} />` above each example's `<Canvas>`.
 
 `npm run check:components` enforces these limits.
+
+### Sidebar
+
+- **One page:** `title: 'Components/Divider'`.
+- **Several pages** (`Dropdown`, `DropdownItem`, …): a folder with the name of the component folder.
+  Every stories file in it, the main one too, has `title: 'Components/Dropdown/DropdownItem'` and
+  `id: 'components-dropdownitem'`. The `id` keeps links the same: `?path=/docs/components-dropdownitem--docs`.
+- When a component gets its second page, change the title of the first one too and add its `id`.
 
 Fill in every TODO, add the component to `src/visual/components.visual.test.tsx`
 once it matches Figma, then run `npm run test:visual:update` and `npm run verify`.

@@ -3,7 +3,9 @@ import { fn } from 'storybook/test'
 import { Badge, FilterItem, FilterPanel, FilterSection, Icon } from '@joseebasanta/agentic-design-system'
 
 const meta = {
-  title: 'Components/FilterItem',
+  title: 'Components/FilterPanel/FilterItem',
+  // Keeps the link short, and the same when a component moves to another folder.
+  id: 'components-filteritem',
   component: FilterItem,
   // Status (stable | beta) and category, shown in the sidebar filter and index.json.
   tags: ['autodocs', 'beta', 'forms'],

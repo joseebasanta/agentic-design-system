@@ -4,7 +4,9 @@ import { ActivityFeedFilter, Icon } from '@joseebasanta/agentic-design-system'
 import './ActivityFeed.stories.css'
 
 const meta = {
-  title: 'Components/ActivityFeedFilter',
+  title: 'Components/ActivityFeed/ActivityFeedFilter',
+  // Keeps the link short, and the same when a component moves to another folder.
+  id: 'components-activityfeedfilter',
   component: ActivityFeedFilter,
   // Status (stable | beta) and category, shown in the sidebar filter and index.json.
   tags: ['autodocs', 'beta', 'layout'],

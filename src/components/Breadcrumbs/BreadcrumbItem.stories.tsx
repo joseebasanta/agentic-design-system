@@ -9,7 +9,9 @@ const defaultTables = argTableFromDefaults(breadcrumbItemDefaults)
 const home = <Icon name="home-smile-2-line" size={20} />
 
 const meta = {
-  title: 'Components/BreadcrumbItem',
+  title: 'Components/Breadcrumbs/BreadcrumbItem',
+  // Keeps the link short, and the same when a component moves to another folder.
+  id: 'components-breadcrumbitem',
   component: BreadcrumbItem,
   // Status (stable | beta) and category, shown in the sidebar filter and index.json.
   tags: ['autodocs', 'beta', 'actions'],

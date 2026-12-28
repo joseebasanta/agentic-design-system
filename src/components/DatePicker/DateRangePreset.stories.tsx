@@ -3,7 +3,9 @@ import { fn } from 'storybook/test'
 import { DateRangePicker, DateRangePreset } from '@joseebasanta/agentic-design-system'
 
 const meta = {
-  title: 'Components/DateRangePreset',
+  title: 'Components/DatePicker/DateRangePreset',
+  // Keeps the link short, and the same when a component moves to another folder.
+  id: 'components-daterangepreset',
   component: DateRangePreset,
   // Status (stable | beta) and category, shown in the sidebar filter and index.json.
   tags: ['autodocs', 'beta', 'forms'],

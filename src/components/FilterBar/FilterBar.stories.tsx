@@ -24,7 +24,9 @@ const dates = <>
 </>
 
 const meta = {
-  title: 'Components/FilterBar',
+  title: 'Components/FilterBar/FilterBar',
+  // Keeps the link short, and the same when a component moves to another folder.
+  id: 'components-filterbar',
   // Status (stable | beta) and category, shown in the sidebar filter and index.json.
   tags: ['beta', 'forms'],
   component: FilterBar,

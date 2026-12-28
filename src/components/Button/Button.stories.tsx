@@ -36,7 +36,9 @@ const icons = {
 const iconControl = { control: 'select', options: Object.keys(icons) } as const
 
 const meta = {
-  title: 'Components/Button',
+  title: 'Components/Button/Button',
+  // Keeps the link short, and the same when a component moves to another folder.
+  id: 'components-button',
   // Status (stable | beta) and category, shown in the sidebar filter and index.json.
   tags: ['stable', 'actions'],
   component: Button,

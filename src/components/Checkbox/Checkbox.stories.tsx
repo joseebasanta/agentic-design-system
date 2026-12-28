@@ -12,7 +12,9 @@ import './Checkbox.stories.css'
 const defaultTables = argTableFromDefaults(checkboxDefaults)
 
 const meta = {
-  title: 'Components/Checkbox',
+  title: 'Components/Checkbox/Checkbox',
+  // Keeps the link short, and the same when a component moves to another folder.
+  id: 'components-checkbox',
   // Status (stable | beta) and category, shown in the sidebar filter and index.json.
   tags: ['beta', 'forms'],
   component: Checkbox,

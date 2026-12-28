@@ -9,7 +9,9 @@ import { DropdownDemo } from './Dropdown.fixtures'
 const defaultTables = argTableFromDefaults(dropdownItemDefaults)
 
 const meta = {
-  title: 'Components/DropdownItem',
+  title: 'Components/Dropdown/DropdownItem',
+  // Keeps the link short, and the same when a component moves to another folder.
+  id: 'components-dropdownitem',
   component: DropdownItem,
   // Status (stable | beta) and category, shown in the sidebar filter and index.json.
   tags: ['autodocs', 'beta', 'actions'],

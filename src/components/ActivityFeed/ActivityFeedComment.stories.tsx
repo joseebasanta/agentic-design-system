@@ -6,7 +6,9 @@ import './ActivityFeed.stories.css'
 const onReply = fn()
 
 const meta = {
-  title: 'Components/ActivityFeedComment',
+  title: 'Components/ActivityFeed/ActivityFeedComment',
+  // Keeps the link short, and the same when a component moves to another folder.
+  id: 'components-activityfeedcomment',
   component: ActivityFeedComment,
   // Status (stable | beta) and category, shown in the sidebar filter and index.json.
   tags: ['autodocs', 'beta', 'layout'],

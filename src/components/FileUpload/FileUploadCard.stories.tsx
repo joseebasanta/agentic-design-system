@@ -8,7 +8,9 @@ import './FileUpload.stories.css'
 const defaultTables = argTableFromDefaults(fileUploadCardDefaults)
 
 const meta = {
-  title: 'Components/FileUploadCard',
+  title: 'Components/FileUpload/FileUploadCard',
+  // Keeps the link short, and the same when a component moves to another folder.
+  id: 'components-fileuploadcard',
   component: FileUploadCard,
   // Status (stable | beta) and category, shown in the sidebar filter and index.json.
   tags: ['autodocs', 'beta', 'forms'],

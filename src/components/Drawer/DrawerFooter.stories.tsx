@@ -8,7 +8,9 @@ import { DrawerDemo } from './Drawer.fixtures'
 const defaultTables = argTableFromDefaults(drawerFooterDefaults)
 
 const meta = {
-  title: 'Components/DrawerFooter',
+  title: 'Components/Drawer/DrawerFooter',
+  // Keeps the link short, and the same when a component moves to another folder.
+  id: 'components-drawerfooter',
   component: DrawerFooter,
   // Status (stable | beta) and category, shown in the sidebar filter and index.json.
   tags: ['autodocs', 'beta', 'layout'],

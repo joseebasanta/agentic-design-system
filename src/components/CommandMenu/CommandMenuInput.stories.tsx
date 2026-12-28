@@ -4,7 +4,9 @@ import { commandMenuInputDefaults } from './CommandMenu.defaults'
 import { argTableFromDefaults } from '../../storybook/argTable'
 
 const meta = {
-  title: 'Components/CommandMenuInput',
+  title: 'Components/CommandMenu/CommandMenuInput',
+  // Keeps the link short, and the same when a component moves to another folder.
+  id: 'components-commandmenuinput',
   component: CommandMenuInput,
   // Status (stable | beta) and category, shown in the sidebar filter and index.json.
   tags: ['autodocs', 'beta', 'actions'],

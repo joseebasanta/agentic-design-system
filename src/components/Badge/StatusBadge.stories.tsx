@@ -10,7 +10,9 @@ import './Badge.stories.css'
 const defaultTables = argTableFromDefaults(statusBadgeDefaults)
 
 const meta = {
-  title: 'Components/StatusBadge',
+  title: 'Components/Badge/StatusBadge',
+  // Keeps the link short, and the same when a component moves to another folder.
+  id: 'components-statusbadge',
   component: StatusBadge,
   // Status (stable | beta) and category, shown in the sidebar filter and index.json.
   tags: ['autodocs', 'beta', 'feedback'],

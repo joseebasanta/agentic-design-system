@@ -3,7 +3,9 @@ import { DrawerBody, DrawerHeader, DrawerSection } from '@joseebasanta/agentic-d
 import { DrawerDemo } from './Drawer.fixtures'
 
 const meta = {
-  title: 'Components/DrawerBody',
+  title: 'Components/Drawer/DrawerBody',
+  // Keeps the link short, and the same when a component moves to another folder.
+  id: 'components-drawerbody',
   component: DrawerBody,
   // Status (stable | beta) and category, shown in the sidebar filter and index.json.
   tags: ['autodocs', 'beta', 'layout'],

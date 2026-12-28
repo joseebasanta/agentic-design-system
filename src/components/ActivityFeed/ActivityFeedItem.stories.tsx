@@ -9,7 +9,9 @@ import './ActivityFeed.stories.css'
 const defaultTables = argTableFromDefaults(activityFeedItemDefaults)
 
 const meta = {
-  title: 'Components/ActivityFeedItem',
+  title: 'Components/ActivityFeed/ActivityFeedItem',
+  // Keeps the link short, and the same when a component moves to another folder.
+  id: 'components-activityfeeditem',
   component: ActivityFeedItem,
   // Status (stable | beta) and category, shown in the sidebar filter and index.json.
   tags: ['autodocs', 'beta', 'layout'],

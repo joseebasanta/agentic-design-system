@@ -2,7 +2,9 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { CommandMenu, CommandMenuGroup, CommandMenuItem, CommandMenuList, LinkButton } from '@joseebasanta/agentic-design-system'
 
 const meta = {
-  title: 'Components/CommandMenuGroup',
+  title: 'Components/CommandMenu/CommandMenuGroup',
+  // Keeps the link short, and the same when a component moves to another folder.
+  id: 'components-commandmenugroup',
   component: CommandMenuGroup,
   // Status (stable | beta) and category, shown in the sidebar filter and index.json.
   tags: ['autodocs', 'beta', 'actions'],
