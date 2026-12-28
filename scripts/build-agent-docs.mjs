@@ -195,6 +195,7 @@ const companions = {
   ContentLabel: ['components-contentcard'],
   ChartLegend: ['components-chartlegenditem', 'components-chartlegenddot'],
   Popover: ['components-popoverfooter'],
+  Radio: ['components-radiogroup', 'components-radiocard'],
   ProgressBar: ['components-circularprogressbar'],
   CommandMenu: ['input', 'list', 'group', 'item', 'footer'].map((part) => `components-commandmenu${part}`),
 }
@@ -235,6 +236,7 @@ const componentPages = [
   ['Pagination', 'src/components/Pagination/Pagination.mdx', 'components-pagination'],
   ['Popover', 'src/components/Popover/Popover.mdx', 'components-popover'],
   ['ProgressBar', 'src/components/ProgressBar/ProgressBar.mdx', 'components-progressbar'],
+  ['Radio', 'src/components/Radio/Radio.mdx', 'components-radio'],
 ]
 
 function firstParagraph(mdx) {

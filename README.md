@@ -90,6 +90,8 @@ React 19 is a peer dependency. Icons load as one lazy chunk the first time an `I
 | `Pagination` | Goes through a long list page by page, with links or buttons | **Components → Pagination** |
 | `Popover` | A small panel that points at the thing it is about: an explanation, one quick change, or a step of a tour | **Components → Popover** |
 | `ProgressBar` | How far something is, or how much is used. `CircularProgressBar` is the same as a circle | **Components → ProgressBar** |
+| `Radio` / `RadioGroup` | A question where people choose exactly one answer | **Components → Radio** |
+| `RadioCard` | The same, as cards to compare: plans, people, payment methods | **Components → Radio → RadioCard** |
 
 Not sure which one to use? **Patterns → Choosing an action** maps intents to components, and **Patterns → Sign in** shows them together in one form (`src/patterns/SignIn/SignInForm.tsx`).
 

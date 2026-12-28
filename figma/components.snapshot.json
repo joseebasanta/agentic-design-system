@@ -2378,6 +2378,123 @@
           ]
         }
       }
+    },
+    "Radio": {
+      "node": "515:4242",
+      "name": "Radio [1.1]",
+      "properties": {
+        "📌 State": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Disabled",
+            "Focused",
+            "Hover"
+          ]
+        },
+        "🟢 Active": {
+          "type": "VARIANT",
+          "options": [
+            "Off",
+            "On"
+          ]
+        }
+      }
+    },
+    "RadioLabel": {
+      "node": "515:4282",
+      "name": "Radio Label [1.1]",
+      "properties": {
+        "✏️ Edit Description": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Label": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Sublabel": {
+          "type": "TEXT"
+        },
+        "🎖️ Badge": {
+          "type": "BOOLEAN"
+        },
+        "💬 Sublabel": {
+          "type": "BOOLEAN"
+        },
+        "📝 Description": {
+          "type": "VARIANT",
+          "options": [
+            "Off",
+            "On"
+          ]
+        },
+        "🔄 Flip": {
+          "type": "VARIANT",
+          "options": [
+            "Off",
+            "On"
+          ]
+        },
+        "🔗 Link Button": {
+          "type": "BOOLEAN"
+        },
+        "🟢 Active": {
+          "type": "VARIANT",
+          "options": [
+            "Off",
+            "On"
+          ]
+        }
+      }
+    },
+    "RadioCard": {
+      "node": "515:4347",
+      "name": "Radio Card [1.1]",
+      "properties": {
+        "✏️ Edit Description": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Label": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Sublabel": {
+          "type": "TEXT"
+        },
+        "🎖️ Badge": {
+          "type": "BOOLEAN"
+        },
+        "🎗️ Pick Brand": {
+          "type": "INSTANCE_SWAP"
+        },
+        "🏢 Pick Company": {
+          "type": "INSTANCE_SWAP"
+        },
+        "💬 Sublabel": {
+          "type": "BOOLEAN"
+        },
+        "💳 Pick Provider": {
+          "type": "INSTANCE_SWAP"
+        },
+        "📌 State": {
+          "type": "VARIANT",
+          "options": [
+            "Active",
+            "Default",
+            "Disabled",
+            "Hover"
+          ]
+        },
+        "🧩 Type": {
+          "type": "VARIANT",
+          "options": [
+            "⬅️ Left Icon",
+            "🎗️ Brand",
+            "🏢 Company",
+            "👨🏻 Avatar",
+            "💳 Card Provider",
+            "📂 Basic"
+          ]
+        }
+      }
     }
   }
 }

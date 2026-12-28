@@ -872,7 +872,8 @@ The agent answered the step 3 questions as product designer (27 Dec 2026).
   to see in dark mode.
 - **Group titles use `text-sub-600`,** as in Divider and Drawer. Item icons keep `icon-soft-400`,
   because the text next to them says the same.
-- **Stand-ins:** `Checkbox` for Radio, and `DateRangePicker` for the month picker. Neither is built yet.
+- **Stand-ins:** `Checkbox` for Radio, which was not built then, and `DateRangePicker` for the month picker, which
+  is not built yet.
   A calendar in a section loses its own card.
 
 ## Label (Figma: Label [1.1])
@@ -1134,3 +1135,32 @@ The agent answered the step 3 questions as product designer (28 Dec 2026).
   which says more.
 - **Without an icon,** the close button is in line with the title. In Figma it would be 4 px higher.
 - **Long text wraps and buttons go below each other** when they do not fit.
+
+## Radio (Figma: Radio [1.1], Radio Label [1.1], Radio Card [1.1])
+
+The agent answered the step 3 questions as product designer (28 Dec 2026).
+
+- **Observed in Figma:** 14 blocks have radios, always 2 to 9 options under a question or a title. They use
+  sublabels, descriptions, badges and cards; the link and Flip are only in the documentation.
+- **`RadioGroup` is only in code.** Radios only work together: they need one name, one question and one
+  answer. Figma draws the title as loose text. It is a `radiogroup`, not a `<fieldset>`, because only that
+  role can be required or invalid for screen readers.
+- **The answer is on the group,** `value` and `onValueChange`, not `checked` on each radio. With `defaultValue`
+  the browser keeps the answer, so a plain form and its reset work.
+- **Same props as Checkbox and CheckboxCard,** so knowing one is knowing both. `value` is added, and
+  `indeterminate` does not exist. The CSS is a copy; the story "Look the same as Checkbox" fails when text or
+  cards become different.
+- **Description and name:** the description is not part of the accessible name, so it is read once. On `Checkbox`
+  it still is, which is an open question there.
+- **No answer at the start is possible.** Figma always shows one chosen. A reason or a consent must be theirs.
+- **Error:** Figma has none. `HintText` shows it below the options, and the circles keep their color, because
+  no single option is wrong.
+- **Spacing:** 12 px between options and cards, 16 px with descriptions. Figma has 12, 16 and 20.
+- **The question description is 14 px,** as in the block "What design role are you looking to fill?".
+- **Drawing:** with tokens, as in Checkbox. The dot is `bg-white-0`, so it is dark in dark mode, as in the Figma
+  example. The inner shadow is `alpha-black-alpha-10` for `#1B1C1D1F`, which has no token.
+- **The ring of an option that is not chosen is light** (`bg-soft-200`, about 1.2:1), as in Figma and Checkbox. The
+  label next to it says what it is. A darker ring should change both components, so that is the owner's call.
+- **Focus and disabled cards:** an outline around the card, and disabled does not imply chosen, as in
+  `CheckboxCard`. Figma's disabled Company card has an active circle, which we read as a mistake.
+- **Not built:** the small tiles in a row and the gray rows of two blocks. They are not components in Figma.
