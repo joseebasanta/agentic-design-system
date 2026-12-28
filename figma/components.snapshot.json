@@ -1664,6 +1664,90 @@
           ]
         }
       }
+    },
+    "FilterBar": {
+      "node": "4370:6018",
+      "name": "Horizontal Filter [1.1]",
+      "properties": {
+        "🏷️ Short by": {
+          "type": "BOOLEAN"
+        },
+        "👀 2nd Button": {
+          "type": "BOOLEAN"
+        },
+        "🔍 Search": {
+          "type": "BOOLEAN"
+        },
+        "🕹️ Button": {
+          "type": "BOOLEAN"
+        },
+        "🧩 Type": {
+          "type": "VARIANT",
+          "options": [
+            "📅 Calendar",
+            "📊 Table"
+          ]
+        }
+      }
+    },
+    "FilterItem": {
+      "node": "4379:1183",
+      "name": "Vertical Filter Items [1.1]",
+      "properties": {
+        "✏️ Edit Text": {
+          "type": "TEXT"
+        },
+        "⬅️ Left Icon": {
+          "type": "BOOLEAN"
+        },
+        "⬅️ Pick Left": {
+          "type": "INSTANCE_SWAP"
+        },
+        "📌 State": {
+          "type": "VARIANT",
+          "options": [
+            "Active",
+            "Default",
+            "Hover"
+          ]
+        }
+      }
+    },
+    "FilterSection": {
+      "node": "4379:2209",
+      "name": "Vertical Filter Header [1.1]",
+      "properties": {
+        "✏️ Edit Text": {
+          "type": "TEXT"
+        },
+        "⬅️ Left Icon": {
+          "type": "BOOLEAN"
+        },
+        "⬅️ Pick Left": {
+          "type": "INSTANCE_SWAP"
+        },
+        "🔗 Link Button": {
+          "type": "BOOLEAN"
+        },
+        "🧩 Type": {
+          "type": "VARIANT",
+          "options": [
+            "Default"
+          ]
+        }
+      }
+    },
+    "FilterPanel": {
+      "node": "4415:863",
+      "name": "Vertical Filter Footer [1.1]",
+      "properties": {
+        "🧩 Type": {
+          "type": "VARIANT",
+          "options": [
+            "Buttons"
+          ]
+        }
+      }
     }
   }
 }

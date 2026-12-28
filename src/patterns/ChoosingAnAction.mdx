@@ -22,6 +22,8 @@ Pick the component from what the control does, not how it should look. The eleme
 | Turn an option on or off | `Checkbox` | `label`, `checked` + `onChange` |
 | Compare a few options and pick any number | `CheckboxCard` | `label`, `description`, `leadingIcon` or `media` |
 | Offer several actions behind one button | `Dropdown` | `anchor`, `open`, `onOpenChange`; `DropdownItem` with `href`, `onClick` or `checked` |
+| See less of a table, list or calendar | `FilterBar` | `aria-label`, `children`, `search`, `actions` |
+| Combine several filters and apply them together | `FilterPanel`, from a button in a `FilterBar` | `anchor`, `open`, `items`, `section`, `footer`, `onApply` |
 | Show details or a short form while the page stays behind | `Drawer` | `open`, `onOpenChange`, `DrawerHeader`, `DrawerBody`, `DrawerFooter` |
 | Choose a day, or a first and a last day | `DatePicker`, `DateRangePicker` | `value`, `onValueChange`, `anchor`, `open`, `onOpenChange` |
 | Add documents, photos or videos | `FileUpload` with a `FileUploadCard` for each file | `label`, `accept`, `maxSize`, `onFilesAdd`, `onFilesReject`, `error` |

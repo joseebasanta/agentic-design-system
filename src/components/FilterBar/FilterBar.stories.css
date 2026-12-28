@@ -1,0 +1,4 @@
+.filter-bar-story-figma { display: grid; gap: 24px; inline-size: 1104px; }
+.filter-bar-story-phone { inline-size: 343px; }
+.filter-bar-story-themes { display: grid; grid-template-columns: repeat(4, 345px); }
+.filter-bar-story-theme { padding: 16px; background: var(--ads-color-bg-white-0); }
