@@ -109,7 +109,8 @@ Name/
   Name.defaults.ts    runtime defaults, read by docs
   Name.contract.ts    getNameIssues(props): string[] for devWarn
   Name.css            token-only styles
-  Name.stories.tsx    title 'Components/Name', imports from the package name; up to 5
+  Name.stories.tsx    title 'Components/Name', or 'Components/Name/Part' with an id when there are
+                      several pages (AGENTS.md, Sidebar); imports from the package name; up to 5
                       visible stories, the rest tagged 'test-only' (AGENTS.md, Stories)
   Name.mdx            purpose, import, use when / don't, do / don't, props, examples, a11y, Figma
   examples/           stateful flows as real components

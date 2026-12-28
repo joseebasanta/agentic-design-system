@@ -10,7 +10,9 @@ import { ProjectMembers } from './examples'
 const defaultTables = argTableFromDefaults(avatarGroupDefaults)
 
 const meta = {
-  title: 'Components/AvatarGroup',
+  title: 'Components/Avatar/AvatarGroup',
+  // Keeps the link short, and the same when a component moves to another folder.
+  id: 'components-avatargroup',
   component: AvatarGroup,
   // Status (stable | beta) and category, shown in the sidebar filter and index.json.
   tags: ['autodocs', 'beta', 'layout'],

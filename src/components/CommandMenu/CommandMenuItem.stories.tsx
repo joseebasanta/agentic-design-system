@@ -9,7 +9,9 @@ import './CommandMenu.stories.css'
 const defaultTables = argTableFromDefaults(commandMenuItemDefaults)
 
 const meta = {
-  title: 'Components/CommandMenuItem',
+  title: 'Components/CommandMenu/CommandMenuItem',
+  // Keeps the link short, and the same when a component moves to another folder.
+  id: 'components-commandmenuitem',
   component: CommandMenuItem,
   // Status (stable | beta) and category, shown in the sidebar filter and index.json.
   tags: ['autodocs', 'beta', 'actions'],

@@ -8,7 +8,9 @@ const defaultTables = argTableFromDefaults(imageUploadDefaults)
 const logo = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8"><path fill="#335cff" d="M0 0h8v8H0z"/><path d="M2.5 5.5 4 2.5l1.5 3z" fill="#fff"/></svg>')}`
 
 const meta = {
-  title: 'Components/ImageUpload',
+  title: 'Components/FileUpload/ImageUpload',
+  // Keeps the link short, and the same when a component moves to another folder.
+  id: 'components-imageupload',
   component: ImageUpload,
   // Status (stable | beta) and category, shown in the sidebar filter and index.json.
   tags: ['autodocs', 'beta', 'forms'],

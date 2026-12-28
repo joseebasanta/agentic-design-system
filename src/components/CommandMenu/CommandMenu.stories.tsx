@@ -20,7 +20,9 @@ import './CommandMenu.stories.css'
 const defaultTables = argTableFromDefaults(commandMenuDefaults)
 
 const meta = {
-  title: 'Components/CommandMenu',
+  title: 'Components/CommandMenu/CommandMenu',
+  // Keeps the link short, and the same when a component moves to another folder.
+  id: 'components-commandmenu',
   // Status (stable | beta) and category, shown in the sidebar filter and index.json.
   tags: ['beta', 'actions'],
   component: CommandMenu,

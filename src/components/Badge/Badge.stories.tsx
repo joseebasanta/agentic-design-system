@@ -17,7 +17,9 @@ const icon = <Icon name="flashlight-fill" />
 const iconControl = { control: 'inline-radio', options: ['none', 'icon'], mapping: { none: undefined, icon } } as const
 
 const meta = {
-  title: 'Components/Badge',
+  title: 'Components/Badge/Badge',
+  // Keeps the link short, and the same when a component moves to another folder.
+  id: 'components-badge',
   // Status (stable | beta) and category, shown in the sidebar filter and index.json.
   tags: ['beta', 'feedback'],
   component: Badge,

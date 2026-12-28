@@ -13,7 +13,9 @@ import './FileUpload.stories.css'
 const defaultTables = argTableFromDefaults(fileUploadDefaults)
 
 const meta = {
-  title: 'Components/FileUpload',
+  title: 'Components/FileUpload/FileUpload',
+  // Keeps the link short, and the same when a component moves to another folder.
+  id: 'components-fileupload',
   // Status (stable | beta) and category, shown in the sidebar filter and index.json.
   tags: ['beta', 'forms'],
   component: FileUpload,

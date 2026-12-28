@@ -9,7 +9,9 @@ const buttonDefaultTables = argTableFromDefaults(buttonDefaults)
 const copyIcon = <Icon name="file-copy-line" size={20} />
 
 const meta = {
-  title: 'Components/IconButton',
+  title: 'Components/Button/IconButton',
+  // Keeps the link short, and the same when a component moves to another folder.
+  id: 'components-iconbutton',
   component: IconButton,
   // Status (stable | beta) and category, shown in the sidebar filter and index.json.
   tags: ['autodocs', 'stable', 'actions'],

@@ -13,7 +13,9 @@ import './Accordion.stories.css'
 const defaultTables = argTableFromDefaults(accordionDefaults)
 
 const meta = {
-  title: 'Components/Accordion',
+  title: 'Components/Accordion/Accordion',
+  // Keeps the link short, and the same when a component moves to another folder.
+  id: 'components-accordion',
   // Status (stable | beta) and category, shown in the sidebar filter and index.json.
   tags: ['beta', 'layout'],
   component: Accordion,

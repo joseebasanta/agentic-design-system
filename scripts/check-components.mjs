@@ -78,6 +78,17 @@ function storyProblems(source, file) {
   return problems
 }
 
+/** A component with several pages gets a folder in the sidebar. The id keeps its links the same. */
+function titleProblems(source, file, name, folder) {
+  const part = file.replace('.stories.tsx', '')
+  const title = folder ? `Components/${name}/${part}` : `Components/${name}`
+  const problems = []
+  if (!source.includes(`title: '${title}'`)) problems.push(`${file}: the title is not '${title}'`)
+  const id = `components-${part.toLowerCase()}`
+  if (folder && !source.includes(`id: '${id}'`)) problems.push(`${file}: needs id: '${id}', so its links do not contain the folder`)
+  return problems
+}
+
 export function checkComponent(name) {
   const dir = `src/components/${name}`
   const problems = []
@@ -92,7 +103,6 @@ export function checkComponent(name) {
   if (!new RegExp(`^## ${name}\\b`, 'm').test(read('DECISIONS.md'))) problems.push(`DECISIONS.md has no "## ${name}" section`)
 
   const stories = read(`${dir}/${name}.stories.tsx`)
-  if (!stories.includes(`title: 'Components/${name}'`)) problems.push(`stories title is not 'Components/${name}'`)
   const tags = stories.match(/tags:\s*\[([^\]]*)\]/)?.[1] ?? ''
   if (!statusTags.some(tag => tags.includes(`'${tag}'`))) problems.push(`stories tags need a status: ${statusTags.join(' | ')}`)
   if (!categoryTags.some(tag => tags.includes(`'${tag}'`))) problems.push(`stories tags need a category: ${categoryTags.join(' | ')}`)
@@ -102,7 +112,10 @@ export function checkComponent(name) {
 
   const files = readdirSync(join(root, dir))
   const storyFiles = files.filter((file) => file.endsWith('.stories.tsx'))
-  for (const file of storyFiles) problems.push(...storyProblems(read(`${dir}/${file}`), file))
+  for (const file of storyFiles) {
+    const source = read(`${dir}/${file}`)
+    problems.push(...storyProblems(source, file), ...titleProblems(source, file, name, storyFiles.length > 1))
+  }
   const shown = storyFiles.flatMap((file) => storiesIn(read(`${dir}/${file}`))).filter((story) => !story.tags.includes('test-only'))
   if (files.includes('examples')) {
     for (const file of readdirSync(join(root, dir, 'examples')).filter((entry) => entry.endsWith('.tsx'))) {

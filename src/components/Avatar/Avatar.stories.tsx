@@ -17,7 +17,9 @@ const [james, sophia, arthur, emma, matthew, laura] = people
 const apex = { name: 'Apex', logo: <img src={apexLogo} alt="" /> }
 
 const meta = {
-  title: 'Components/Avatar',
+  title: 'Components/Avatar/Avatar',
+  // Keeps the link short, and the same when a component moves to another folder.
+  id: 'components-avatar',
   // Status (stable | beta) and category, shown in the sidebar filter and index.json.
   tags: ['beta', 'layout'],
   component: Avatar,

@@ -12,7 +12,9 @@ const defaultTables = argTableFromDefaults(breadcrumbsDefaults)
 const icon = (name: IconName) => <Icon name={name} size={20} />
 
 const meta = {
-  title: 'Components/Breadcrumbs',
+  title: 'Components/Breadcrumbs/Breadcrumbs',
+  // Keeps the link short, and the same when a component moves to another folder.
+  id: 'components-breadcrumbs',
   // Status (stable | beta) and category, shown in the sidebar filter and index.json.
   tags: ['beta', 'actions'],
   component: Breadcrumbs,

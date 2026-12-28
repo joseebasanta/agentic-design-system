@@ -6,7 +6,9 @@ import { argTableFromDefaults } from '../../storybook/argTable'
 const defaultTables = argTableFromDefaults(commandMenuFooterDefaults)
 
 const meta = {
-  title: 'Components/CommandMenuFooter',
+  title: 'Components/CommandMenu/CommandMenuFooter',
+  // Keeps the link short, and the same when a component moves to another folder.
+  id: 'components-commandmenufooter',
   component: CommandMenuFooter,
   // Status (stable | beta) and category, shown in the sidebar filter and index.json.
   tags: ['autodocs', 'beta', 'actions'],

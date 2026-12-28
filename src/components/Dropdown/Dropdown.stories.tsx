@@ -18,7 +18,9 @@ import './Dropdown.stories.css'
 const defaultTables = argTableFromDefaults(dropdownDefaults)
 
 const meta = {
-  title: 'Components/Dropdown',
+  title: 'Components/Dropdown/Dropdown',
+  // Keeps the link short, and the same when a component moves to another folder.
+  id: 'components-dropdown',
   // Status (stable | beta) and category, shown in the sidebar filter and index.json.
   tags: ['beta', 'actions'],
   component: Dropdown,

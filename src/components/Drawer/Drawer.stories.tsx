@@ -15,7 +15,9 @@ import type { Profile } from './examples'
 import './Drawer.stories.css'
 
 const meta = {
-  title: 'Components/Drawer',
+  title: 'Components/Drawer/Drawer',
+  // Keeps the link short, and the same when a component moves to another folder.
+  id: 'components-drawer',
   // Status (stable | beta) and category, shown in the sidebar filter and index.json.
   tags: ['beta', 'layout'],
   component: Drawer,
