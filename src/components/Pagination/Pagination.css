@@ -1,0 +1,228 @@
+/* Tokens only (var(--ads-*)); text styles come from ads-type-* classes. */
+.ads-pagination {
+  --ads-pagination-radius: var(--ads-radius-8);
+  position: relative;
+  box-sizing: border-box;
+  inline-size: 100%;
+  container: ads-pagination / inline-size;
+}
+
+.ads-pagination--full-radius { --ads-pagination-radius: var(--ads-radius-full); }
+
+/* The sides are equally wide, so the numbers stay in the middle. */
+.ads-pagination__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--ads-spacing-24);
+  row-gap: var(--ads-spacing-12);
+}
+
+.ads-pagination__label {
+  grid-column: 1;
+  grid-row: 1;
+  color: var(--ads-color-text-sub-600);
+  font-variant-numeric: tabular-nums;
+}
+
+.ads-pagination__list {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 2;
+  grid-row: 1;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ads-spacing-8);
+  isolation: isolate;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ads-pagination__trailing {
+  display: flex;
+  grid-column: 3;
+  grid-row: 1;
+  justify-content: flex-end;
+}
+
+.ads-pagination__item { display: flex; }
+
+.ads-pagination__item--phone,
+.ads-pagination__item--short { display: none; }
+
+.ads-pagination__item--short {
+  padding-inline: var(--ads-spacing-4);
+  color: var(--ads-color-text-sub-600);
+  font-variant-numeric: tabular-nums;
+}
+
+.ads-pagination__cell {
+  position: relative;
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 32px;
+  block-size: 32px;
+  margin: 0;
+  padding: 0 var(--ads-spacing-6);
+  border: 0;
+  border-radius: var(--ads-pagination-radius);
+  background-color: transparent;
+  color: var(--ads-color-text-sub-600);
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+  cursor: pointer;
+  transition-property: background-color, color, box-shadow;
+  transition-duration: var(--ads-motion-duration-fast);
+  transition-timing-function: var(--ads-motion-easing-ease-out);
+}
+
+.ads-pagination__cell--page {
+  background-color: var(--ads-color-bg-white-0);
+  box-shadow: inset 0 0 0 1px var(--ads-color-stroke-soft-200);
+}
+
+/* It does nothing, so it does not look like a button. */
+.ads-pagination__cell--gap { cursor: default; }
+
+.ads-pagination__cell:is(a, button):hover {
+  background-color: var(--ads-color-bg-weak-50);
+  box-shadow: none;
+}
+
+.ads-pagination__cell[aria-current='page'] {
+  background-color: var(--ads-color-bg-weak-50);
+  box-shadow: none;
+  color: var(--ads-color-text-strong-950);
+  cursor: default;
+}
+
+/* Figma has no Focus state. */
+.ads-pagination__cell:focus-visible {
+  z-index: 2;
+  outline: 2px solid var(--ads-color-stroke-strong-950);
+  outline-offset: 2px;
+}
+
+.ads-pagination__cell.ads-pagination__cell[aria-disabled='true'] {
+  background-color: transparent;
+  color: var(--ads-color-text-disabled-300);
+  cursor: not-allowed;
+}
+
+/* Not :dir(rtl): the build turns it into a list of languages, which misses a plain dir attribute. */
+[dir='rtl'] .ads-pagination__cell--arrow .ads-icon { transform: scaleX(-1); }
+
+/* Joined: one border around all cells, and a line between them. Neither adds width. */
+.ads-pagination--joined .ads-pagination__list {
+  position: relative;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  justify-self: center;
+  gap: 0;
+  /* Rounds the ends too when the arrows there are off. */
+  overflow: clip;
+  border-radius: var(--ads-pagination-radius);
+  background-color: var(--ads-color-bg-white-0);
+}
+
+.ads-pagination--joined .ads-pagination__list::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border: 1px solid var(--ads-color-stroke-soft-200);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.ads-pagination--joined .ads-pagination__item { position: relative; }
+.ads-pagination--joined .ads-pagination__item--short { padding-inline: var(--ads-spacing-12); }
+
+.ads-pagination--joined .ads-pagination__item + .ads-pagination__item::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset-block: 0;
+  inset-inline-start: 0;
+  border-inline-start: 1px solid var(--ads-color-stroke-soft-200);
+  pointer-events: none;
+}
+
+.ads-pagination--joined .ads-pagination__cell {
+  min-inline-size: 40px;
+  padding-inline: var(--ads-spacing-10);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.ads-pagination--joined .ads-pagination__item:first-child .ads-pagination__cell {
+  border-start-start-radius: var(--ads-pagination-radius);
+  border-end-start-radius: var(--ads-pagination-radius);
+}
+
+.ads-pagination--joined .ads-pagination__item:last-child .ads-pagination__cell {
+  border-start-end-radius: var(--ads-pagination-radius);
+  border-end-end-radius: var(--ads-pagination-radius);
+}
+
+/* Inside, so the neighbors never cover it. */
+.ads-pagination--joined .ads-pagination__cell:focus-visible { outline-offset: -2px; }
+
+.ads-pagination__status {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* The text and the control go below the numbers. */
+@container ads-pagination (max-width: 760px) {
+  .ads-pagination__row { grid-template-columns: minmax(0, 1fr) auto; }
+  .ads-pagination__list { grid-column: 1 / -1; }
+  .ads-pagination__label { grid-row: 2; }
+  .ads-pagination__trailing { grid-column: 2; grid-row: 2; }
+  .ads-pagination__row:not(:has(> .ads-pagination__trailing)) .ads-pagination__label { grid-column: 1 / -1; text-align: center; }
+}
+
+/* The numbers do not fit: arrows with "Page 2 of 16" between them. */
+@container ads-pagination (max-width: 480px) {
+  .ads-pagination__label,
+  .ads-pagination__item--number { display: none; }
+  .ads-pagination__item--phone { display: flex; }
+  .ads-pagination__item--short { display: flex; align-items: center; justify-content: center; text-align: center; }
+  .ads-pagination__trailing { grid-column: 1 / -1; justify-content: center; }
+}
+
+/* Numbers of four digits and more need more room. */
+@container ads-pagination (max-width: 680px) {
+  .ads-pagination--long .ads-pagination__label,
+  .ads-pagination--long .ads-pagination__item--number { display: none; }
+  .ads-pagination--long .ads-pagination__item--phone { display: flex; }
+  .ads-pagination--long .ads-pagination__item--short { display: flex; align-items: center; justify-content: center; text-align: center; }
+  .ads-pagination--long .ads-pagination__trailing { grid-column: 1 / -1; justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ads-pagination__cell { transition: none; }
+}
+
+/* Icons are masks painted with background-color, and shadows are not drawn, so forced colors would hide both. */
+@media (forced-colors: active) {
+  .ads-pagination__cell--page { outline: 1px solid ButtonBorder; outline-offset: -1px; }
+  .ads-pagination--joined .ads-pagination__cell--page { outline: 0; }
+  .ads-pagination__cell .ads-icon { background-color: ButtonText; }
+  .ads-pagination__cell[aria-current='page'] { background-color: Highlight; color: HighlightText; forced-color-adjust: none; }
+  .ads-pagination__cell.ads-pagination__cell[aria-disabled='true'] { color: GrayText; }
+  .ads-pagination__cell[aria-disabled='true'] .ads-icon { background-color: GrayText; }
+  .ads-pagination__cell:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+  .ads-pagination--joined .ads-pagination__cell:focus-visible { outline: 2px solid Highlight; outline-offset: -2px; }
+  .ads-pagination--joined .ads-pagination__cell[aria-current='page']:focus-visible { outline-color: HighlightText; }
+}

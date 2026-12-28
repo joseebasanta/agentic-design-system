@@ -2173,6 +2173,51 @@
           "type": "BOOLEAN"
         }
       }
+    },
+    "Pagination": {
+      "node": "513:3892",
+      "name": "Pagination Group [1.1]",
+      "properties": {
+        "⏭️ Next / Previous": {
+          "type": "BOOLEAN"
+        },
+        "🥇 First / Last": {
+          "type": "BOOLEAN"
+        },
+        "🧩 Type": {
+          "type": "VARIANT",
+          "options": [
+            "Basic",
+            "Full Radius",
+            "Group"
+          ]
+        },
+        "🧪 Advanced": {
+          "type": "BOOLEAN"
+        }
+      }
+    },
+    "PaginationCells": {
+      "node": "513:3681",
+      "name": "Pagination Cells [1.1]",
+      "properties": {
+        "⭕️ Full Radius": {
+          "type": "VARIANT",
+          "options": [
+            "Off",
+            "On"
+          ]
+        },
+        "📌 State": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Disabled",
+            "Hover",
+            "Selected"
+          ]
+        }
+      }
     }
   }
 }

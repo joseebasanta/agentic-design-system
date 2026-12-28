@@ -17,6 +17,7 @@ Pick the component from what the control does, not how it should look. The eleme
 | Find any page, person or action from anywhere (⌘K) | `CommandMenu` | `open`, `onOpenChange`; `CommandMenuItem` with `href` or `onClick` |
 | Go somewhere ("Compare plans", "Forgot password?") | `LinkButton` | `href` (rendered through `AdsProvider linkComponent` for client routing) |
 | See where they are and go up a level | `Breadcrumbs` | `BreadcrumbItem` with `href`; none on the current page |
+| Go through a long list page by page | `Pagination` | `page`, `pageCount`, and `getHref` or `onPageChange` |
 | Do a small inline action inside content ("Resend link", "Show details") | `LinkButton` | `onClick`, no `href` |
 | Sign in or sign up with Google, Apple, GitHub… | `ProviderAuthButton` | `provider`, `children`, `onClick` or `href` |
 | Turn an option on or off | `Checkbox` | `label`, `checked` + `onChange` |

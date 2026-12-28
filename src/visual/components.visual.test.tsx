@@ -51,6 +51,7 @@ import * as HintTextStories from '../components/HintText/HintText.stories'
 import * as ModalStories from '../components/Modal/Modal.stories'
 import * as StatusModalStories from '../components/Modal/StatusModal.stories'
 import * as NotificationFeedStories from '../components/NotificationFeed/NotificationFeed.stories'
+import * as PaginationStories from '../components/Pagination/Pagination.stories'
 import * as KeyIconStories from '../components/KeyIcon/KeyIcon.stories'
 import * as LabelStories from '../components/Label/Label.stories'
 import * as LinkButtonStories from '../components/LinkButton/LinkButton.stories'
@@ -91,6 +92,7 @@ const hintText = composeStories(HintTextStories)
 const modal = composeStories(ModalStories)
 const statusModal = composeStories(StatusModalStories)
 const notificationFeed = composeStories(NotificationFeedStories)
+const pagination = composeStories(PaginationStories)
 const keyIcon = composeStories(KeyIconStories)
 const label = composeStories(LabelStories)
 const passwordStrength = composeStories(PasswordStrengthStories)
@@ -177,6 +179,9 @@ const cases = {
   'notification-feed': notificationFeed.Matrix,
   'notification-feed-narrow': notificationFeed.LongListOnAPhone,
   'notification-feed-themes': notificationFeed.ThemeSurfaces,
+  'pagination': pagination.Matrix,
+  'pagination-narrow': pagination.Widths,
+  'pagination-themes': pagination.ThemeSurfaces,
   'status-modal-start': statusModal.StartPanel,
   'status-modal-center-dark': statusModal.CenterPanel,
   'label-parts': label.Matrix,
