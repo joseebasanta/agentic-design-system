@@ -1,0 +1,52 @@
+/* Tokens only (var(--ads-*)); text styles come from ads-type-* classes. */
+.ads-content-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ads-spacing-8) var(--ads-spacing-14);
+  box-sizing: border-box;
+  min-inline-size: 0;
+}
+
+.ads-content-label__media { display: flex; flex: none; }
+
+.ads-content-label__text {
+  display: grid;
+  /* With less room than this, the badge and buttons go to a line of their own. */
+  flex: 1 1 120px;
+  gap: var(--ads-spacing-4);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.ads-content-label__title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--ads-spacing-4);
+}
+
+/* Also resets the margin of a heading. */
+.ads-content-label__title { margin: 0; color: var(--ads-color-text-strong-950); }
+.ads-content-label__muted { color: var(--ads-color-text-sub-600); }
+
+.ads-content-label__end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ads-spacing-8);
+  margin-inline-start: auto;
+}
+
+.ads-content-card {
+  flex-wrap: nowrap;
+  /* The Figma border is inside the frame. */
+  padding: calc(var(--ads-spacing-16) - 1px);
+  border: 1px solid var(--ads-color-stroke-soft-200);
+  border-radius: var(--ads-radius-12);
+  background-color: var(--ads-color-bg-white-0);
+  box-shadow: var(--ads-shadow-regular-shadow-x-small);
+}
+
+/* The button is 24 px, to be easy to press. Its 20 px icon stays where Figma has it. */
+.ads-content-card > .ads-compact-button { margin: calc(-1 * var(--ads-spacing-2)); }

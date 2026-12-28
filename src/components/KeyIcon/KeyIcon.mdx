@@ -1,0 +1,113 @@
+import { Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
+import * as KeyIconStories from './KeyIcon.stories'
+import * as PaymentIconStories from './PaymentIcon.stories'
+
+<Meta of={KeyIconStories} name="Docs" />
+
+# KeyIcon
+
+An icon in a circle, next to a title: a section of settings, a kind of thing in a list. `PaymentIcon` has a fixed icon and color for each kind of bill, such as water or rent.
+
+## Import
+
+```tsx
+import { Icon, KeyIcon, PaymentIcon } from '@joseebasanta/agentic-design-system'
+import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
+```
+
+## Use when
+
+- A title or a row needs a picture, so people find it faster.
+- A page with one task needs a picture above its title: "Check your email".
+- A list shows bills or payments: `PaymentIcon`.
+
+## Don't use when
+
+| Situation | Use instead |
+| --- | --- |
+| People press it | `IconButton`, or `CompactButton` in a small space |
+| It shows a person or a company | `Avatar` |
+| It says if something worked or failed | `StatusBadge` or `Alert` |
+| It shows the type of a file | `FileFormatIcon` |
+| It has a title and a sentence next to it | `ContentLabel` with `leadingIcon`, which draws the circle |
+
+## Do / Don't
+
+```tsx
+// Do: gray with a border for most icons
+<KeyIcon icon={<Icon name="lock-line" />} />
+
+// Do: colors to tell kinds of things apart, with the name next to them
+<KeyIcon visualStyle="lighter" color="purple" icon={<Icon name="image-line" />} /> Picture
+
+// Do: a fixed icon for a bill
+<PaymentIcon category="water" /> City Water
+
+// Don't: onClick on the circle. The keyboard cannot reach it
+<KeyIcon icon={<Icon name="settings-3-line" />} onClick={open} />
+
+// Don't: red to say that something is wrong. Here a color has no meaning
+```
+
+## Props
+
+<Canvas of={KeyIconStories.Playground} />
+<Controls of={KeyIconStories.Playground} />
+
+| Part | What it is | Props |
+| --- | --- | --- |
+| [PaymentIcon](?path=/docs/components-paymenticon--docs) | The icon of a bill, 40 px | `category`: `water`, `gas`, `electricity`, `donation`, `internet`, `phone`, `rent`, `tax` |
+
+- The circle sets the size of the icon: 32, 28, 24, 20 and 20 px for 64, 56, 48, 40 and 32.
+- `className`, `style`, `ref` and native attributes go to the circle.
+- In development each part warns (never throws) about unknown values and `onClick`.
+
+### Which size
+
+| Size | Use it for |
+| --- | --- |
+| 64, 56 | Above the title of a page or a dialog |
+| 48 | Next to a 16 px title with a sentence |
+| 40 | Next to a 14 px title with a sentence |
+| 32 | In a table, or next to one line of text |
+
+## Examples
+
+### Above the title of a page
+
+<Description of={KeyIconStories.AboveATitle} />
+<Canvas of={KeyIconStories.AboveATitle} />
+
+### Tell kinds apart in a list
+
+<Description of={KeyIconStories.KindsInAList} />
+<Canvas of={KeyIconStories.KindsInAList} />
+
+### Show the bills to pay
+
+<Description of={PaymentIconStories.BillsToPay} />
+<Canvas of={PaymentIconStories.BillsToPay} />
+
+## Accessibility
+
+- It is decorative: screen readers skip it, because the text next to it says the same.
+- Without text next to it, set `aria-label`. It then has the role `img`.
+- The color never says something on its own. Write it in words too.
+- Windows high contrast mode draws an outline and the icon in the text color.
+
+## Figma
+
+Source: **Key Icons [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=263-1850) · **Payment Icons [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=2942-9995) · [guidelines](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=3313-9989) · [examples](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=3313-9346)
+
+| Figma: Key Icons | Code |
+| --- | --- |
+| Pick Icon | `icon` |
+| Size = 2X-Large / X-Large / Large / Medium / Small | `size` = `64` / `56` / `48` / `40` / `32` |
+| Style = Stroke / Lighter | `visualStyle` = `stroke` / `lighter` |
+| Color | `color`; Teal is `sky` |
+
+| Figma: Payment Icons | Code |
+| --- | --- |
+| Type | `category`; Donate is `donation` |
+
+Differences from Figma (reasons in `DECISIONS.md`): the default is 40 px, not 64; Teal is called `sky`, which is the color it shows; Donate is `donation`.

@@ -1,0 +1,6 @@
+.content-label-story-stack { display: grid; gap: 16px; max-inline-size: 360px; }
+/* Wide enough that the text stays on one line when a browser draws the font a little wider. */
+.content-label-story-grid { display: grid; grid-template-columns: repeat(2, 384px); gap: 16px 24px; align-items: start; }
+.content-label-story-surface { padding: 16px; background: var(--ads-color-bg-white-0); }
+.content-label-story-narrow { display: grid; gap: 16px; inline-size: 240px; }
+.content-label-story-logo { inline-size: 32px; block-size: 24px; border-radius: 4px; background: var(--ads-color-bg-strong-950); }

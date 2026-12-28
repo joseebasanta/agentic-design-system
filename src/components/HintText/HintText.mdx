@@ -1,0 +1,87 @@
+import { Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
+import * as HintTextStories from './HintText.stories'
+
+<Meta of={HintTextStories} name="Docs" />
+
+# HintText
+
+One short sentence under a field or a group: help before people answer, or what to fix after. `TextInput` already has its own `hint` and `error`.
+
+## Import
+
+```tsx
+import { HintText } from '@joseebasanta/agentic-design-system'
+import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
+```
+
+## Use when
+
+- A native field or your own field needs help or an error.
+- A group, such as a list of checkboxes, needs one message.
+
+## Don't use when
+
+| Situation | Use instead |
+| --- | --- |
+| The field is a `TextInput` | Its `hint` and `error` props |
+| The option needs an explanation | `description` of `Checkbox` or `CheckboxCard` |
+| The message is about the whole form | `Alert` above the form |
+| The message is longer than two lines | Text in the page, or a link to help |
+
+## Do / Don't
+
+```tsx
+// Do: connect it to the field
+<textarea id="reason" aria-describedby="reason-hint" />
+<HintText id="reason-hint">Only your manager can read this.</HintText>
+
+// Do: say how to fix it
+<HintText id="days-error" appearance="error">Choose at least one day.</HintText>
+
+// Don't: say only that it is wrong
+<HintText appearance="error">Invalid value.</HintText>
+
+// Don't: put what people must know in a placeholder. It goes away when they type
+```
+
+## Props
+
+<Canvas of={HintTextStories.Playground} />
+<Controls of={HintTextStories.Playground} />
+
+- The icon follows `appearance`. `leadingIcon={null}` hides it.
+- Show the error in place of the hint, not below it. If people still need the hint, repeat it in the error.
+- `className`, `style`, `ref` and native attributes go to the `<p>`.
+- In development it warns (never throws) when it is empty or has an unknown `appearance`.
+
+## Examples
+
+### Help people answer
+
+<Description of={HintTextStories.HelpUnderAField} />
+<Canvas of={HintTextStories.HelpUnderAField} />
+
+### Say how to fix a group
+
+<Description of={HintTextStories.ErrorUnderAGroup} />
+<Canvas of={HintTextStories.ErrorUnderAGroup} />
+
+## Accessibility
+
+- It only describes the field when `aria-describedby` of the field has its `id`.
+- For an error, also set `aria-invalid` on the field. When people send the form, move the focus to the first field with an error, so they hear it.
+- The icon is decorative. Say in words that something is wrong, because the color and the icon are not read.
+- Text has at least 4.5:1 contrast, in light and dark, also with `disabled`.
+
+## Figma
+
+Source: **Hint Text [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=266-5284) · [guidelines](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=3313-9989) · [examples](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=3313-9346)
+
+| Figma property | Code |
+| --- | --- |
+| Edit Hint Text | `children` |
+| Left Icon, Pick Left | `leadingIcon` (`null` hides it) |
+| State = Default / Error | `appearance` = `neutral` / `error` |
+| State = Disabled | `disabled` |
+
+Differences from Figma (reasons in `DECISIONS.md`): error text is a darker red; the error has its own icon; `disabled` text stays readable.

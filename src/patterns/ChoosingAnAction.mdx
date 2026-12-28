@@ -29,6 +29,11 @@ Pick the component from what the control does, not how it should look. The eleme
 | Add documents, photos or videos | `FileUpload` with a `FileUploadCard` for each file | `label`, `accept`, `maxSize`, `onFilesAdd`, `onFilesReject`, `error` |
 | Set their photo or a logo | `ImageUpload` | `label`, `src`, `onFileAdd`, `onRemove` |
 | Type a value | `TextInput` | `label`, `type`, `autoComplete`, `error` |
+| Name a native field, or a group | `Label`, with `HintText` for help or an error | `htmlFor`, `required`; `id` and `appearance` |
+| Choose a new password | `TextInput` with `PasswordStrength` | `value`, `requirements`, `id` |
+| Know what a card, a row or a setting is about | `ContentLabel` | `description`, `leadingIcon` or `media`, `headingLevel`, `actions` |
+| See a suggestion they can close | `ContentCard` | `description`, `onDismiss` |
+| Know what the colors of a chart mean | `ChartLegend` | `aria-label`, `ChartLegendItem` with `color` |
 | Open details only when needed (FAQs, long settings) | `Accordion` | `AccordionItem` with `title` and `children`; `defaultOpen` |
 | See what happened, who did it and when | `ActivityFeed` | `ActivityFeedItem` with `title`, `time` and `avatar` or `icon` |
 | Recognize who did or owns something | `Avatar` | `name`, `src`; `aria-hidden` next to the written name |

@@ -1,0 +1,3 @@
+.label-story-stack { display: grid; gap: 16px; max-inline-size: 320px; }
+.label-story-surface { padding: 16px; background: var(--ads-color-bg-white-0); }
+.label-story-narrow { display: grid; gap: 16px; inline-size: 140px; }

@@ -1,0 +1,40 @@
+/* Tokens only (var(--ads-*)); text styles come from ads-type-* classes.
+ * Error text is darker than state-error-base, so 12 px text reaches 4.5:1 (as in TextInput). */
+:root, [data-color-scope] {
+  --ads-hint-text-error: var(--ads-color-red-700);
+}
+
+:root[data-color-mode='dark'], [data-color-scope][data-color-mode='dark'] {
+  --ads-hint-text-error: var(--ads-color-red-300);
+}
+
+.ads-hint-text {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ads-spacing-4);
+  min-inline-size: 0;
+  margin: 0;
+  color: var(--ads-color-text-sub-600);
+}
+
+.ads-hint-text__text { min-inline-size: 0; overflow-wrap: anywhere; }
+
+.ads-hint-text__icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--ads-color-icon-soft-400);
+}
+
+/* Icon writes its size inline. Overriding it means the caller never has to match 16. */
+.ads-hint-text__icon > * {
+  inline-size: 16px !important;
+  block-size: 16px !important;
+}
+
+.ads-hint-text--error { color: var(--ads-hint-text-error); }
+.ads-hint-text--error .ads-hint-text__icon { color: var(--ads-color-state-error-base); }
+.ads-hint-text--disabled .ads-hint-text__icon { color: var(--ads-color-icon-disabled-300); }
+
+@media (forced-colors: active) {
+  .ads-hint-text__icon .ads-icon { background-color: CanvasText; }
+}

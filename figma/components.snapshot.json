@@ -1748,6 +1748,277 @@
           ]
         }
       }
+    },
+    "Label": {
+      "node": "266:2814",
+      "name": "Label [1.1]",
+      "properties": {
+        "ℹ️ Information": {
+          "type": "BOOLEAN"
+        },
+        "✏️ Edit Label": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Sublabel": {
+          "type": "TEXT"
+        },
+        "🌟 Button": {
+          "type": "BOOLEAN"
+        },
+        "💬 Sublabel": {
+          "type": "BOOLEAN"
+        },
+        "📌 State": {
+          "type": "VARIANT",
+          "options": [
+            "Disabled",
+            "Normal"
+          ]
+        },
+        "🚨 Required": {
+          "type": "BOOLEAN"
+        }
+      }
+    },
+    "HintText": {
+      "node": "266:5284",
+      "name": "Hint Text [1.1]",
+      "properties": {
+        "✏️ Edit Hint Text": {
+          "type": "TEXT"
+        },
+        "⬅️ Left Icon": {
+          "type": "BOOLEAN"
+        },
+        "⬅️ Pick Left": {
+          "type": "INSTANCE_SWAP"
+        },
+        "📌 State": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Disabled",
+            "Error"
+          ]
+        }
+      }
+    },
+    "PasswordStrength": {
+      "node": "327:8202",
+      "name": "Password Strength [1.1]",
+      "properties": {
+        "💪 Strength": {
+          "type": "VARIANT",
+          "options": [
+            "⚪️ Empty",
+            "🔴 Weak",
+            "🟡 Moderate",
+            "🟢 Strong"
+          ]
+        }
+      }
+    },
+    "KeyIcon": {
+      "node": "263:1850",
+      "name": "Key Icons [1.1]",
+      "properties": {
+        "🎨 Color": {
+          "type": "VARIANT",
+          "options": [
+            "💔 Red",
+            "💙 Blue",
+            "💚 Green",
+            "💛 Yellow",
+            "💜 Purple",
+            "🧡 Orange",
+            "🩵 Teal",
+            "🩶 Gray",
+            "🩷 Pink"
+          ]
+        },
+        "🏵️ Style": {
+          "type": "VARIANT",
+          "options": [
+            "Lighter",
+            "Stroke"
+          ]
+        },
+        "💠 Pick Icon": {
+          "type": "INSTANCE_SWAP"
+        },
+        "📏 Size": {
+          "type": "VARIANT",
+          "options": [
+            "2X-Large (64)",
+            "Large (48)",
+            "Medium (40)",
+            "Small (32)",
+            "X-Large (56)"
+          ]
+        }
+      }
+    },
+    "PaymentIcon": {
+      "node": "2942:9995",
+      "name": "Payment Icons [1.1]",
+      "properties": {
+        "🧩 Type": {
+          "type": "VARIANT",
+          "options": [
+            "Donate",
+            "Electricity",
+            "Gas",
+            "Internet",
+            "Phone",
+            "Rent",
+            "Tax",
+            "Water"
+          ]
+        }
+      }
+    },
+    "ContentLabel": {
+      "node": "2945:5539",
+      "name": "Content Label [1.1]",
+      "properties": {
+        "✏️ Edit Description": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Label": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Sublabel": {
+          "type": "TEXT"
+        },
+        "🎖️ Badge": {
+          "type": "BOOLEAN"
+        },
+        "🎗️ Pick Brand": {
+          "type": "INSTANCE_SWAP"
+        },
+        "🏢 Pick Company": {
+          "type": "INSTANCE_SWAP"
+        },
+        "💬 Sublabel": {
+          "type": "BOOLEAN"
+        },
+        "📏 Size": {
+          "type": "VARIANT",
+          "options": [
+            "Large (48)",
+            "Medium (40)"
+          ]
+        },
+        "🔀 Toggle": {
+          "type": "BOOLEAN"
+        },
+        "🧩 Type": {
+          "type": "VARIANT",
+          "options": [
+            "⬅️ Left Icon",
+            "🎗️ Brand",
+            "🏢 Company",
+            "👨🏻 Avatar",
+            "📂 Basic"
+          ]
+        }
+      }
+    },
+    "ContentCard": {
+      "node": "2942:9503",
+      "name": "Content Card [1.1]",
+      "properties": {
+        "✏️ Edit Description": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Label": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Sublabel": {
+          "type": "TEXT"
+        },
+        "🎖️ Badge": {
+          "type": "BOOLEAN"
+        },
+        "🎗️ Pick Brand": {
+          "type": "INSTANCE_SWAP"
+        },
+        "🏢 Pick Company": {
+          "type": "INSTANCE_SWAP"
+        },
+        "💬 Sublabel": {
+          "type": "BOOLEAN"
+        },
+        "💳 Pick Provider": {
+          "type": "INSTANCE_SWAP"
+        },
+        "🧩 Type": {
+          "type": "VARIANT",
+          "options": [
+            "⬅️ Left Icon",
+            "🎗️ Brand",
+            "🏢 Company",
+            "👨🏻 Avatar",
+            "💳 Card Provider",
+            "📂 Basic"
+          ]
+        }
+      }
+    },
+    "ChartLegendItem": {
+      "node": "2942:9934",
+      "name": "Chart Legends [1.1]",
+      "properties": {
+        "✏️ Edit Text": {
+          "type": "TEXT"
+        },
+        "🎨 Colors": {
+          "type": "VARIANT",
+          "options": [
+            "💔 Red",
+            "💙 Blue",
+            "💚 Green",
+            "💛 Yellow",
+            "💜 Purple",
+            "🚫 Disabled",
+            "🤍 Light Gray",
+            "🧡 Orange",
+            "🩵 Sky",
+            "🩵 Teal",
+            "🩶 Gray",
+            "🩷 Pink"
+          ]
+        }
+      }
+    },
+    "ChartLegendDot": {
+      "node": "2942:9880",
+      "name": "Chart Legend Dots [1.1]",
+      "properties": {
+        "🎨 Colors": {
+          "type": "VARIANT",
+          "options": [
+            "💔 Red",
+            "💙 Blue",
+            "💚 Green",
+            "💛 Yellow",
+            "💜 Purple",
+            "🤍 Light Gray",
+            "🧡 Orange",
+            "🩵 Sky",
+            "🩵 Teal",
+            "🩶 Gray",
+            "🩷 Pink"
+          ]
+        },
+        "📏 Size": {
+          "type": "VARIANT",
+          "options": [
+            "Medium (20)",
+            "Small (16)"
+          ]
+        }
+      }
     }
   }
 }

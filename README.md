@@ -79,6 +79,12 @@ React 19 is a peer dependency. Icons load as one lazy chunk the first time an `I
 | `FileUpload` | An area to choose or drop files, with cards for their progress, and an upload for one photo or logo | **Components → FileUpload** |
 | `FilterBar` | One row above a table, list or calendar with dates or views, a search field and more filters | **Components → FilterBar** |
 | `FilterPanel` | A panel with several filters, which opens from a button: a list at the side and the choices for one of them | **Components → FilterPanel** |
+| `Label` | The name of a native field, or of a group | **Components → Label** |
+| `HintText` | Help or an error under a native field or a group | **Components → HintText** |
+| `PasswordStrength` | Bars and rules under a field for a new password | **Components → PasswordStrength** |
+| `KeyIcon` / `PaymentIcon` | An icon in a circle next to a title. `PaymentIcon` has one for each kind of bill | **Components → KeyIcon** |
+| `ContentLabel` / `ContentCard` | A title with a sentence and an icon or picture: titles of cards, people, settings. `ContentCard` can be closed | **Components → ContentLabel** |
+| `ChartLegend` | The colors of a chart with their names | **Components → ChartLegend** |
 
 Not sure which one to use? **Patterns → Choosing an action** maps intents to components, and **Patterns → Sign in** shows them together in one form (`src/patterns/SignIn/SignInForm.tsx`).
 

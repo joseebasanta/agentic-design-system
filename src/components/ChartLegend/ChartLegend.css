@@ -1,0 +1,59 @@
+/* Tokens only (var(--ads-*)); text styles come from ads-type-* classes. */
+.ads-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ads-spacing-8) var(--ads-spacing-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ads-chart-legend__item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ads-spacing-4);
+  min-inline-size: 0;
+  color: var(--ads-color-text-sub-600);
+}
+
+.ads-chart-legend__text { min-inline-size: 0; overflow-wrap: anywhere; }
+
+/* A 12 px circle with a 2 px ring in the color of the page, in a 16 or 20 px box. */
+.ads-chart-legend-dot {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: 16px;
+  block-size: 16px;
+  vertical-align: middle;
+}
+
+.ads-chart-legend-dot--20 { inline-size: 20px; block-size: 20px; }
+
+.ads-chart-legend-dot::before {
+  box-sizing: border-box;
+  inline-size: 12px;
+  block-size: 12px;
+  border: 2px solid var(--ads-color-stroke-white-0);
+  border-radius: var(--ads-radius-full);
+  background-color: var(--ads-chart-legend-dot-color);
+  box-shadow: var(--ads-shadow-regular-shadow-x-small);
+  content: '';
+}
+
+.ads-chart-legend-dot--gray { --ads-chart-legend-dot-color: var(--ads-color-state-faded-base); }
+.ads-chart-legend-dot--light-gray { --ads-chart-legend-dot-color: var(--ads-color-icon-disabled-300); }
+.ads-chart-legend-dot--blue { --ads-chart-legend-dot-color: var(--ads-color-state-information-base); }
+.ads-chart-legend-dot--orange { --ads-chart-legend-dot-color: var(--ads-color-state-warning-base); }
+.ads-chart-legend-dot--red { --ads-chart-legend-dot-color: var(--ads-color-state-error-base); }
+.ads-chart-legend-dot--green { --ads-chart-legend-dot-color: var(--ads-color-state-success-base); }
+.ads-chart-legend-dot--yellow { --ads-chart-legend-dot-color: var(--ads-color-state-away-base); }
+.ads-chart-legend-dot--purple { --ads-chart-legend-dot-color: var(--ads-color-state-feature-base); }
+.ads-chart-legend-dot--sky { --ads-chart-legend-dot-color: var(--ads-color-state-verified-base); }
+.ads-chart-legend-dot--pink { --ads-chart-legend-dot-color: var(--ads-color-state-highlighted-base); }
+.ads-chart-legend-dot--teal { --ads-chart-legend-dot-color: var(--ads-color-state-stable-base); }
+
+/* The color is the information here, so high contrast mode must not replace it. */
+@media (forced-colors: active) {
+  .ads-chart-legend-dot::before { forced-color-adjust: none; }
+}

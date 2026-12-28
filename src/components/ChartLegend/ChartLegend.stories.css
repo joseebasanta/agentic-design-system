@@ -1,0 +1,4 @@
+.chart-legend-story-stack { display: grid; gap: 16px; }
+.chart-legend-story-row { display: flex; gap: 12px; align-items: center; }
+.chart-legend-story-surface { padding: 16px; background: var(--ads-color-bg-white-0); }
+.chart-legend-story-narrow { inline-size: 160px; }

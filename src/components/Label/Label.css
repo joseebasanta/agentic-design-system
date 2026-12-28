@@ -1,0 +1,33 @@
+/* Tokens only (var(--ads-*)); text styles come from ads-type-* classes. */
+.ads-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 1px;
+  min-inline-size: 0;
+}
+
+.ads-label__text {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 1px;
+  min-inline-size: 0;
+  color: var(--ads-color-text-strong-950);
+  overflow-wrap: anywhere;
+}
+
+.ads-label__required { color: var(--ads-color-primary-base); }
+.ads-label__sublabel { margin-inline-start: var(--ads-spacing-2); color: var(--ads-color-text-sub-600); }
+
+.ads-label__info,
+.ads-label__actions {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  min-block-size: 20px;
+}
+
+.ads-label__info { margin-inline-start: var(--ads-spacing-2); }
+.ads-label__actions { margin-inline-start: auto; padding-inline-start: var(--ads-spacing-8); }
+/* A small LinkButton is 24 px high to be easy to press. The line stays 20 px, as in Figma. */
+.ads-label__actions > * { margin-block: calc(-1 * var(--ads-spacing-2)); }
