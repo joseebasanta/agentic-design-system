@@ -8,7 +8,7 @@ coding agent that knows one component can predict the others.
 | Concept | Prop | Never |
 | --- | --- | --- |
 | Visible label | `children` (a string for buttons and links) | `label`, `text`, `title` (exceptions below) |
-| Form control label | `label` on `TextInput`, `Checkbox`, `CheckboxCard`, `Radio`, `RadioCard`, `RadioGroup`, `RatingInput`, `RatingBar`, `CommandMenuInput`, `DropdownSearch`, `FilterSearch`, `FileUpload`, `ImageUpload`, `Select`, `CompactSelect` and `InlineSelect` (the last two only for screen readers), because an input has no content | `children`, `placeholder` as the only label |
+| Form control label | `label` on `TextInput`, `Checkbox`, `CheckboxCard`, `Radio`, `RadioCard`, `RadioGroup`, `RatingInput`, `RatingBar`, `CommandMenuInput`, `DropdownSearch`, `FilterSearch`, `FileUpload`, `ImageUpload`, `Slider`, `RangeSlider`, `Select`, `CompactSelect` and `InlineSelect` (the last two only for screen readers), because an input has no content | `children`, `placeholder` as the only label |
 | Message | `children` on `Alert` and `Banner`, with an optional `title` | `message`, `text` |
 | Floating message | `toast(message, options)` and `notify(title, options)`, with `Toaster` once at the app root. Options use the `Alert` names, plus `description`, `duration` and `id` | `showToast`, `toast.success`, `<Toast>` |
 | Section that opens | `title` and `children` on `AccordionItem` | `heading`, `summary`, `content` |
@@ -46,6 +46,7 @@ coding agent that knows one component can predict the others.
 | One option from a list that opens | `value` and `children` on each `SelectOption`; the answer is `value` + `onValueChange(value)`, or `name` + `defaultValue`, on `Select`, `CompactSelect` and `InlineSelect`. `shortLabel` is what a small field shows | `options`, `onChange`, `selected`, `multiple` |
 | A select inside a field | `leadingSelect` and `trailingSelect` on `TextInput` | `prefix`, `suffix`, `addon` |
 | A rating from 1 to 5 | `value` on `Rating` (halves too); `value` + `onValueChange(value)`, or `name` + `defaultValue`, on `RatingInput` and `RatingBar`, with `null` for no answer yet. `symbol` is `star`, `heart`, `emoji` or `number` | `rating`, `score`, `icon`, `type`, `count`, `readOnly` |
+| A number on a track | `value` + `onValueChange(value)`, or `name` + `defaultValue`, on `Slider`, and `{ start, end }` on `RangeSlider`. `onValueCommit(value)` runs once, when people let go. `formatValue` writes the number, `valueDisplay` says where, and `marks` are stops with a text | `onChange`, `onChangeEnd`, `range`, `ticks`, `tooltip` |
 | Period in a list | `children` with `start` and `end` on `DateRangePreset` | `presets`, `label`, `range` |
 | Controls placed inside a message or row | `actions` | `action`, `buttons`, `menu` |
 | Open state | `open` + `onOpenChange`, or `defaultOpen` on a section. `CommandMenu`, `DatePicker`, `DateRangePicker`, `Drawer`, `Dropdown`, `FilterPanel`, `Modal`, `NotificationFeed`, `Popover` and `StatusModal` always take both `open` and `onOpenChange` | `isOpen`, `expanded`, `onToggle` |
@@ -80,7 +81,7 @@ A component that can navigate or act infers its element:
 - `href` present → `<a>` (or the `linkComponent` from `AdsProvider`, e.g. a router link).
 - `href` absent → `<button type="button">` that requires `onClick`.
 
-Form controls (`TextInput`, `Checkbox`, `CheckboxCard`, `Radio`, `RadioCard`) always render their native input.
+Form controls (`TextInput`, `Checkbox`, `CheckboxCard`, `Radio`, `RadioCard`, `Slider`) always render their native input.
 Native attributes, events and `ref` go to that input; `className` and `style`
 go to the root wrapper, which holds the label and messages.
 

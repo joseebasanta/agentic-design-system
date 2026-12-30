@@ -1,0 +1,220 @@
+/* Tokens only (var(--ads-*)); text styles come from ads-type-* classes.
+ * A thumb is 16 px wide and stays inside the track, as the native one does: its middle goes from
+ * 8 px to the width minus 8 px. The native input lies over all of it, invisible. */
+.ads-slider {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ads-spacing-4);
+  min-inline-size: 0;
+}
+
+.ads-slider__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  column-gap: var(--ads-spacing-8);
+  color: var(--ads-color-text-sub-600);
+}
+
+/* The label wraps first. The value goes below only when the longest word does not fit next to it. */
+.ads-slider__label {
+  flex: 1 0 0;
+  min-inline-size: min-content;
+  max-inline-size: 100%;
+  overflow-wrap: break-word;
+}
+
+.ads-slider__sublabel { color: var(--ads-color-text-sub-600); }
+
+.ads-slider__value {
+  flex: none;
+  max-inline-size: 100%;
+  margin-inline-start: auto;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.ads-slider__area {
+  position: relative;
+  display: block;
+}
+
+/* Room for the tooltips, so they never cover the label. */
+.ads-slider__area--tooltip { padding-block-start: calc(var(--ads-spacing-24) + var(--ads-spacing-4)); }
+
+.ads-slider__track {
+  position: relative;
+  display: block;
+  block-size: 16px;
+}
+
+.ads-slider__track::before,
+.ads-slider__fill {
+  position: absolute;
+  inset-block: 5px;
+  border-radius: var(--ads-radius-full);
+  content: '';
+}
+
+.ads-slider__track::before {
+  inset-inline: 0;
+  background-color: var(--ads-color-bg-soft-200);
+}
+
+.ads-slider__fill {
+  inset-inline: 0 calc(8px + (1 - var(--ads-slider-to)) * (100% - 16px));
+  background-color: var(--ads-color-primary-base);
+}
+
+.ads-slider__track--range .ads-slider__fill { inset-inline-start: calc(8px + var(--ads-slider-from) * (100% - 16px)); }
+
+.ads-slider__thumb {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: calc(var(--ads-slider-to) * (100% - 16px));
+  box-sizing: border-box;
+  inline-size: 16px;
+  block-size: 16px;
+  border: 5px solid var(--ads-color-static-static-white);
+  border-radius: var(--ads-radius-full);
+  background-color: var(--ads-color-primary-base);
+  box-shadow: var(--ads-shadow-components-toggle-switch);
+}
+
+.ads-slider__thumb--start { inset-inline-start: calc(var(--ads-slider-from) * (100% - 16px)); }
+
+.ads-slider__area--disabled .ads-slider__fill { background-color: var(--ads-color-stroke-sub-300); }
+.ads-slider__area--disabled .ads-slider__thumb { background-color: var(--ads-color-stroke-sub-300); }
+
+/* The native inputs. They also cover the marks, so a press on a mark goes there. */
+.ads-slider__input {
+  position: absolute;
+  z-index: 1;
+  inset-block: calc(-1 * var(--ads-spacing-4));
+  inset-inline: 0;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: auto;
+  min-block-size: 24px;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  appearance: none;
+  background: none;
+  cursor: pointer;
+}
+
+.ads-slider__area--tooltip .ads-slider__input { inset-block-start: var(--ads-spacing-24); }
+.ads-slider__input:disabled { cursor: not-allowed; }
+
+.ads-slider__input::-webkit-slider-runnable-track { block-size: 100%; }
+
+.ads-slider__input::-webkit-slider-thumb {
+  inline-size: 16px;
+  block-size: 100%;
+  appearance: none;
+}
+
+.ads-slider__input::-moz-range-track { block-size: 100%; }
+
+.ads-slider__input::-moz-range-thumb {
+  inline-size: 16px;
+  block-size: 100%;
+  border: 0;
+}
+
+/* In a range, each input takes the presses on its own side. */
+.ads-slider__input--start { clip-path: inset(0 calc(100% - var(--ads-slider-split)) 0 0); }
+.ads-slider__input--above { clip-path: inset(0 0 0 var(--ads-slider-split)); }
+[dir='rtl'] .ads-slider__input--start { clip-path: inset(0 0 0 calc(100% - var(--ads-slider-split))); }
+[dir='rtl'] .ads-slider__input--above { clip-path: inset(0 var(--ads-slider-split) 0 0); }
+
+.ads-slider__input--end:focus-visible ~ .ads-slider__track .ads-slider__thumb--end,
+.ads-slider__input--start:focus-visible ~ .ads-slider__track .ads-slider__thumb--start {
+  outline: 2px solid var(--ads-color-primary-base);
+  outline-offset: 2px;
+  z-index: 1;
+}
+
+/* Tooltips */
+
+.ads-slider__tooltips {
+  position: absolute;
+  inset-block-end: 100%;
+  inset-inline: 0;
+}
+
+.ads-slider__tooltip {
+  position: absolute;
+  inset-block-end: var(--ads-spacing-8);
+  inset-inline-start: var(--ads-slider-tip, 0);
+  padding: var(--ads-spacing-2) var(--ads-spacing-6);
+  border-radius: var(--ads-radius-4);
+  background-color: var(--ads-color-bg-strong-950);
+  color: var(--ads-color-text-white-0);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ads-slider__tooltip::after {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-start: var(--ads-slider-point, 4px);
+  border: 4px solid transparent;
+  border-block-start-color: var(--ads-color-bg-strong-950);
+  border-block-end-width: 0;
+  content: '';
+}
+
+/* Marks */
+
+.ads-slider__marks {
+  position: relative;
+  display: block;
+  block-size: 16px;
+  margin-block-start: var(--ads-spacing-4);
+  color: var(--ads-color-text-sub-600);
+}
+
+.ads-slider__mark {
+  position: absolute;
+  inset-inline-start: calc(8px + var(--ads-slider-at) * (100% - 16px));
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+[dir='rtl'] .ads-slider__mark { transform: translateX(50%); }
+.ads-slider__mark.ads-slider__mark--first { inset-inline-start: 0; transform: none; }
+.ads-slider__mark.ads-slider__mark--last { inset-inline: auto 0; transform: none; }
+.ads-slider__mark--current { color: var(--ads-color-text-strong-950); }
+.ads-slider__area--disabled .ads-slider__marks { color: var(--ads-color-text-disabled-300); }
+
+@media (forced-colors: active) {
+  .ads-slider__track { forced-color-adjust: none; }
+
+  .ads-slider__track::before {
+    box-sizing: border-box;
+    border: 1px solid CanvasText;
+    background-color: Canvas;
+  }
+
+  .ads-slider__fill { background-color: Highlight; }
+
+  .ads-slider__thumb {
+    border-color: Canvas;
+    background-color: Highlight;
+    box-shadow: 0 0 0 1px CanvasText;
+  }
+
+  .ads-slider__area--disabled :is(.ads-slider__fill, .ads-slider__thumb) { background-color: GrayText; }
+  .ads-slider__area--disabled .ads-slider__thumb { box-shadow: 0 0 0 1px GrayText; }
+
+  .ads-slider__tooltip {
+    border: 1px solid CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+
+  .ads-slider__tooltip::after { border-block-start-color: CanvasText; }
+}

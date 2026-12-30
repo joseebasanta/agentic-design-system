@@ -96,6 +96,7 @@ React 19 is a peer dependency. Icons load as one lazy chunk the first time an `I
 | `RatingInput` / `RatingBar` | Asks for a rating: big stars or hearts, or a bar with emojis, numbers and a comment | **Components → Rating** |
 | `ScrollArea` | A box with its own scrollbar, for a long list, a log or a wide table | **Components → ScrollArea** |
 | `Select` / `CompactSelect` / `InlineSelect` | One option from a list that opens: a whole field, a small one (also inside `TextInput`), or one in a line of text | **Components → Select** |
+| `Slider` / `RangeSlider` | A number, or a lowest and a highest one, that people choose by moving a thumb | **Components → Slider** |
 
 Not sure which one to use? **Patterns → Choosing an action** maps intents to components, and **Patterns → Sign in** shows them together in one form (`src/patterns/SignIn/SignInForm.tsx`).
 

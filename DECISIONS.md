@@ -1253,3 +1253,28 @@ The agent answered the step 3 questions as product designer (30 Dec 2026).
 - **Not built:** several answers and a search in the list. Figma has neither.
 - **Other components keep their stand-ins:** `FilterBar` ("Sort by") and the `Pagination` example still use `Dropdown`.
   Changing them is the owner's call.
+
+## Slider (Figma: Slider [1.1], Range Slider [1.1])
+
+The agent answered the step 3 questions as product designer (30 Dec 2026).
+
+- **Two components,** `Slider` and `RangeSlider`, as in Figma. One number and two numbers have other props, and a range
+  is a group with two controls for screen readers.
+- **Native range inputs,** invisible over our own track. They bring the keyboard, touch, right-to-left and plain forms.
+  In a range, each input takes the presses up to the middle between the thumbs, so no pointer code is needed.
+- **A range is `{ start, end }`,** as on `DateRangePicker`. `min` and `max` are already the ends of the track.
+- **`onValueCommit` is new.** `onValueChange` runs many times while people move, too often for a search or a save.
+- **The thumb stays inside the track.** In Figma it sticks out up to 8 px at the ends, where a card would cut it off or
+  a page would scroll sideways.
+- **A gray thumb only means `disabled`.** Figma has it at 0% too, and says so for the range ("Selecting 0% for both
+  ranges puts it into a disabled state"). But 0 is a normal answer that people can change.
+- **`valueDisplay` replaces two Figma switches.** The number shows as text or as a tooltip. Both at once say it twice.
+- **The number is the value,** as in the blocks. In the component, Figma has the same "500" for every percentage.
+- **Tooltips get their own room** above the track. In Figma they lie over the line of the label, and cover it at a low
+  number. They stay inside the slider and next to each other, and equal numbers share one.
+- **The tooltip is part of the slider.** The system has no Tooltip yet. It would not fit anyway: this one always shows.
+- **`marks` come from a block,** "Upgrade to enterprise". They sit at their real place, not at equal gaps.
+- **No `required` and no `error`:** a slider always has a number, and `min` and `max` keep it right.
+- **Colors:** muted text is `text-sub-600` for `text-soft-400`, as in other components. The disabled fill and dot are
+  `stroke-sub-300`. The focus outline is the one of other small controls.
+- **Not built:** a vertical slider and more than two thumbs. Figma has neither.

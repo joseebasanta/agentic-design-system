@@ -2841,6 +2841,83 @@
           ]
         }
       }
+    },
+    "Slider": {
+      "node": "2617:1169",
+      "name": "Slider [1.1]",
+      "properties": {
+        "ℹ️ Tooltip": {
+          "type": "BOOLEAN"
+        },
+        "✏️ Edit Amount": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Label": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Sublabel": {
+          "type": "TEXT"
+        },
+        "💬 Sublabel": {
+          "type": "BOOLEAN"
+        },
+        "💯 Percentage": {
+          "type": "VARIANT",
+          "options": [
+            "0%",
+            "100%",
+            "25%",
+            "50%",
+            "75%"
+          ]
+        },
+        "🔖 Label": {
+          "type": "BOOLEAN"
+        }
+      }
+    },
+    "RangeSlider": {
+      "node": "2617:1588",
+      "name": "Range Slider [1.1]",
+      "properties": {
+        "ℹ️ Tooltip": {
+          "type": "BOOLEAN"
+        },
+        "✏️ Edit Amount": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Label": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Sublabel": {
+          "type": "TEXT"
+        },
+        "➡️ Right Range": {
+          "type": "VARIANT",
+          "options": [
+            "0%",
+            "100%",
+            "25%",
+            "50%",
+            "75%"
+          ]
+        },
+        "⬅️ Left Range": {
+          "type": "VARIANT",
+          "options": [
+            "0%",
+            "25%",
+            "50%",
+            "75%"
+          ]
+        },
+        "💬 Sublabel": {
+          "type": "BOOLEAN"
+        },
+        "🔖 Label": {
+          "type": "BOOLEAN"
+        }
+      }
     }
   }
 }

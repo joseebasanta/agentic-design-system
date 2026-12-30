@@ -1,0 +1,113 @@
+import { Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
+import * as SliderStories from './Slider.stories'
+import * as RangeSliderStories from './RangeSlider.stories'
+
+<Meta of={SliderStories} name="Docs" />
+
+# Slider
+
+A track where people move a thumb to choose a number. `Slider` is for one number, and `RangeSlider` for a lowest and a highest one.
+
+## Import
+
+```tsx
+import { RangeSlider, Slider } from '@joseebasanta/agentic-design-system'
+import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
+```
+
+## Use when
+
+- About right is good enough, and people want to try: a budget, a volume, how much storage.
+- The result changes while they move, such as a price or the number of places to stay.
+- `RangeSlider`: a filter with a lowest and a highest number.
+
+## Don't use when
+
+| Situation | Use instead |
+| --- | --- |
+| People know the exact number, such as an amount to pay | `TextInput` with `inputMode="decimal"` |
+| Two to about seven options that need more than a word | `RadioGroup` with `Radio` or `RadioCard` |
+| A score from 1 to 5 | `RatingInput` |
+| Two dates | `DateRangePicker` |
+| Showing how far something is | `ProgressBar` |
+
+## Do / Don't
+
+```tsx
+// Do: a step people care about, and the number the way they read it
+<Slider label="Nightly rate" min={50} max={500} step={10} formatValue={(rate) => `$${rate}`} defaultValue={250} />
+
+// Do: show the result while they move, and search or save when they let go
+<RangeSlider label="Price" value={price} onValueChange={setPrice} onValueCommit={search} />
+
+// Do: a title that is already there is the name
+<h3 id="price">Price</h3>
+<RangeSlider aria-labelledby="price" valueDisplay="tooltip" />
+
+// Don't: a step so small that one pixel is many numbers
+<Slider label="Salary" min={0} max={500000} step={1} />
+
+// Don't: marks that people cannot choose. 25 is not on a step of 10
+<Slider label="Team size" step={10} marks={[{ value: 25, label: '25' }]} />
+```
+
+## Props
+
+<Canvas of={SliderStories.Playground} />
+<Controls of={SliderStories.Playground} />
+
+- `value` with `onValueChange` keeps the number in your state. `name` with `defaultValue` lets a plain form read it. A slider always has a number, so it has no `required` and no `error`.
+- `valueDisplay` says where the number shows: `text` next to the label, `tooltip` above the thumb, or `none` when you write it yourself. A tooltip gets its own room and never covers the label.
+- Native input attributes, events and `ref` go to the input; `className` and `style` go to the root element. On `RangeSlider` they all go to the root element.
+- It is as wide as its container.
+
+[RangeSlider](?path=/docs/components-rangeslider--docs) has the same props, with these differences:
+
+| Prop | For |
+| --- | --- |
+| `value`, `defaultValue`, `onValueChange`, `onValueCommit` | Two numbers: `{ start, end }` |
+| `startName`, `endName` | The names in a plain form |
+| `startLabel`, `endLabel` | What screen readers say for each thumb: "Minimum" and "Maximum". Translate them |
+
+## Examples
+
+### Choose a plan
+
+<Description of={SliderStories.FixedStops} />
+<Canvas of={SliderStories.FixedStops} />
+
+### Choose an amount
+
+<Description of={SliderStories.BigNumber} />
+<Canvas of={SliderStories.BigNumber} />
+
+### RangeSlider: filter by price
+
+<Description of={RangeSliderStories.Filter} />
+<Canvas of={RangeSliderStories.Filter} />
+
+## Accessibility
+
+- Each thumb is a native `<input type="range">`. The arrow keys move one step, Page Up and Page Down a bigger one, and Home and End go to the ends.
+- A `RangeSlider` is a group with a name and two inputs. One thumb stops at the other.
+- Screen readers say the text of `formatValue`. With `marks` that stand for something else, always set it.
+- People do not have to drag: a press on the track or on a mark moves the nearest thumb there.
+- The area to press is 24 px high.
+- When the exact number matters, add a `TextInput` with the same value.
+- In high-contrast mode the track, the filled part and the thumb keep a visible outline.
+
+## Figma
+
+Source: **Slider [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=2617-1169) · **Range Slider [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=2617-1588)
+
+| Figma property | Code |
+| --- | --- |
+| Percentage | `value` or `defaultValue`, with `min` and `max` |
+| Left Range / Right Range | `start` / `end` of the value |
+| Label, Edit Label | `label` |
+| Sublabel, Edit Sublabel | `sublabel` |
+| Edit Amount | The number itself, written with `formatValue` |
+| Tooltip | `valueDisplay="tooltip"` |
+| Texts under the track (only in the "Upgrade to enterprise" block) | `marks` |
+
+Differences from Figma (reasons in `DECISIONS.md`): the thumb stays inside the track; it is only gray when `disabled`, not at 0; the number shows as text or as a tooltip, not both; a tooltip has its own room; darker muted text; the focus and disabled styles are new.

@@ -65,6 +65,8 @@ import * as RatingStories from '../components/Rating/Rating.stories'
 import * as CompactSelectStories from '../components/Select/CompactSelect.stories'
 import * as InlineSelectStories from '../components/Select/InlineSelect.stories'
 import * as SelectStories from '../components/Select/Select.stories'
+import * as RangeSliderStories from '../components/Slider/RangeSlider.stories'
+import * as SliderStories from '../components/Slider/Slider.stories'
 import * as KeyIconStories from '../components/KeyIcon/KeyIcon.stories'
 import * as LabelStories from '../components/Label/Label.stories'
 import * as LinkButtonStories from '../components/LinkButton/LinkButton.stories'
@@ -118,6 +120,8 @@ const rating = composeStories(RatingStories)
 const select = composeStories(SelectStories)
 const compactSelect = composeStories(CompactSelectStories)
 const inlineSelect = composeStories(InlineSelectStories)
+const slider = composeStories(SliderStories)
+const rangeSlider = composeStories(RangeSliderStories)
 const keyIcon = composeStories(KeyIconStories)
 const label = composeStories(LabelStories)
 const passwordStrength = composeStories(PasswordStrengthStories)
@@ -229,6 +233,9 @@ const cases = {
   'compact-select': compactSelect.Matrix,
   'compact-select-in-input': compactSelect.InTextInputMatrix,
   'inline-select': inlineSelect.Matrix,
+  'slider': slider.Matrix,
+  'slider-themes': slider.Themes,
+  'range-slider': rangeSlider.Matrix,
   'status-modal-start': statusModal.StartPanel,
   'status-modal-center-dark': statusModal.CenterPanel,
   'label-parts': label.Matrix,
