@@ -1,0 +1,110 @@
+/* The browser's own scrollbar with the look of Figma: a 4 px thumb in the middle of a strip. */
+.ads-scroll-area {
+  --ads-scroll-area-side: var(--ads-spacing-8);
+  --ads-scroll-area-strip: var(--ads-color-bg-white-0);
+  --ads-scroll-area-thumb: var(--ads-color-stroke-soft-200);
+  --ads-scroll-area-line: var(--ads-color-stroke-soft-200);
+
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  /* In a flex or grid layout it gets smaller than its content, and scrolls. */
+  min-inline-size: 0;
+  min-block-size: 0;
+  /* Browsers draw scrollbars over round corners. This box cuts them. */
+  overflow: hidden;
+}
+
+.ads-scroll-area__viewport {
+  /* The containing block of hidden inputs and other placed content, so it scrolls along. */
+  position: relative;
+  flex: 1 1 auto;
+  min-block-size: 0;
+  border-radius: inherit;
+  overflow: auto;
+}
+
+.ads-scroll-area--small { --ads-scroll-area-side: var(--ads-spacing-6); }
+.ads-scroll-area--x-small { --ads-scroll-area-side: var(--ads-spacing-4); }
+
+.ads-scroll-area--lighter {
+  --ads-scroll-area-strip: var(--ads-color-bg-weak-50);
+  --ads-scroll-area-thumb: var(--ads-color-stroke-sub-300);
+}
+
+/* Text still wraps. A table that is too wide makes this wider, so the resize is noticed. */
+.ads-scroll-area__content {
+  box-sizing: border-box;
+  inline-size: fit-content;
+  min-inline-size: 100%;
+}
+
+/* The grays of Figma are hard to see. The thumb is dark when someone is about to scroll. */
+.ads-scroll-area__viewport:hover,
+.ads-scroll-area__viewport:focus-visible { --ads-scroll-area-thumb: var(--ads-color-icon-sub-600); }
+
+@media (prefers-contrast: more) {
+  .ads-scroll-area { --ads-scroll-area-thumb: var(--ads-color-icon-sub-600); }
+}
+
+.ads-scroll-area__viewport:focus-visible {
+  outline: 2px solid var(--ads-color-primary-base);
+  outline-offset: -2px;
+}
+
+.ads-scroll-area__viewport::-webkit-scrollbar {
+  inline-size: calc(2 * var(--ads-scroll-area-side) + var(--ads-spacing-4));
+  block-size: calc(2 * var(--ads-scroll-area-side) + var(--ads-spacing-4));
+}
+
+.ads-scroll-area__viewport::-webkit-scrollbar-track,
+.ads-scroll-area__viewport::-webkit-scrollbar-corner { background-color: var(--ads-scroll-area-strip); }
+
+.ads-scroll-area__viewport::-webkit-scrollbar-track:vertical { border-inline-start: 1px solid var(--ads-scroll-area-line); }
+.ads-scroll-area__viewport::-webkit-scrollbar-track:horizontal { border-block-start: 1px solid var(--ads-scroll-area-line); }
+
+/* The clear border keeps the thumb 8 px from the ends, and makes it easier to grab. Its radius is the
+   border plus half the thumb, so the 4 px inside get round ends. */
+.ads-scroll-area__viewport::-webkit-scrollbar-thumb {
+  --ads-scroll-area-round-side: calc(var(--ads-scroll-area-side) + var(--ads-spacing-2));
+  --ads-scroll-area-round-end: calc(var(--ads-spacing-8) + var(--ads-spacing-2));
+
+  border: var(--ads-spacing-8) solid transparent;
+  border-radius: var(--ads-scroll-area-round);
+  background-color: var(--ads-scroll-area-thumb);
+  background-clip: content-box;
+}
+
+.ads-scroll-area__viewport::-webkit-scrollbar-thumb:vertical {
+  min-block-size: var(--ads-spacing-48);
+  border-inline-width: var(--ads-scroll-area-side);
+  --ads-scroll-area-round: var(--ads-scroll-area-round-side) / var(--ads-scroll-area-round-end);
+}
+
+.ads-scroll-area__viewport::-webkit-scrollbar-thumb:horizontal {
+  min-inline-size: var(--ads-spacing-48);
+  border-block-width: var(--ads-scroll-area-side);
+  --ads-scroll-area-round: var(--ads-scroll-area-round-end) / var(--ads-scroll-area-round-side);
+}
+
+/* Firefox draws its own scrollbar, and takes only a width and two colors. Chrome would drop the
+   rules above if it read these. */
+@supports not selector(::-webkit-scrollbar) {
+  .ads-scroll-area__viewport {
+    scrollbar-width: thin;
+    scrollbar-color: var(--ads-scroll-area-thumb) var(--ads-scroll-area-strip);
+  }
+}
+
+@media (forced-colors: active) {
+  .ads-scroll-area,
+  .ads-scroll-area__viewport:hover,
+  .ads-scroll-area__viewport:focus-visible {
+    --ads-scroll-area-strip: Canvas;
+    --ads-scroll-area-thumb: CanvasText;
+    --ads-scroll-area-line: Canvas;
+  }
+  .ads-scroll-area__viewport:focus-visible { outline-color: Highlight; }
+  /* A clear border gets a color in this mode. */
+  .ads-scroll-area__viewport::-webkit-scrollbar-thumb { border-color: Canvas; }
+}

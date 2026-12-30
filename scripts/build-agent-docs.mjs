@@ -239,6 +239,7 @@ const componentPages = [
   ['ProgressBar', 'src/components/ProgressBar/ProgressBar.mdx', 'components-progressbar'],
   ['Radio', 'src/components/Radio/Radio.mdx', 'components-radio'],
   ['Rating', 'src/components/Rating/Rating.mdx', 'components-rating'],
+  ['ScrollArea', 'src/components/ScrollArea/ScrollArea.mdx', 'components-scrollarea'],
 ]
 
 function firstParagraph(mdx) {

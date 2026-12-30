@@ -2631,6 +2631,27 @@
           ]
         }
       }
+    },
+    "ScrollArea": {
+      "node": "166941:61889",
+      "name": "Scroll [1.1]",
+      "properties": {
+        "🏵️ Style": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Lighter"
+          ]
+        },
+        "📏 Size": {
+          "type": "VARIANT",
+          "options": [
+            "Medium",
+            "Small",
+            "X-Small"
+          ]
+        }
+      }
     }
   }
 }

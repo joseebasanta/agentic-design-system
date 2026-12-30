@@ -64,6 +64,7 @@ coding agent that knows one component can predict the others.
 | On or open, for a button | `aria-pressed` or `aria-expanded`; the active look follows | `active`, `selected`, `isOpen` |
 | Round corners | `fullRadius` | `rounded`, `pill`, `circle` |
 | Space around a full-width strip | `inset` on `Banner`: rounds the corners | `rounded`, `floating`, `contained` |
+| Content that scrolls in its own box | `children`, a name and `maxHeight` on `ScrollArea`. The content decides the direction | `height`, `orientation`, `scrollbar`, `type` |
 | Side it lines up with | `align`: `start`, `end` on `Dropdown`, `FilterPanel` and `NotificationFeed`. `Popover` adds `center` | `placement` |
 | Side it opens on | `side`: `bottom`, `top`, `start`, `end` on `Popover`. The others open below | `placement`, `position`, `left`, `right` |
 | Where content sits in a strip | `align`: `center`, `start` on `Banner` and `StatusModal` | `left`, `justify`, `position` |

@@ -1195,3 +1195,26 @@ The agent answered the step 3 questions as product designer (28 Dec 2026).
 - **Sizes:** the cells share the width up to 360 px, as in the Blocks; a single Figma cell is 56 px. The bar fills its container.
 - **Not built:** the bars per star, the stars with words, and the numbers in circles from the Blocks. They are not
   components in Figma. `ProgressBar` has no yellow.
+
+## ScrollArea (Figma: Scroll [1.1])
+
+The agent answered the step 3 questions as product designer (30 Dec 2026).
+
+- **The box, not the scrollbar:** Figma draws only the bar. In code a bar alone does nothing, so the component holds
+  the content. The name is the usual one for this, and says that something goes inside.
+- **The browser scrolls.** We only change how its scrollbar looks. A bar made with JavaScript would look the same
+  everywhere, but must copy the wheel, touch, keyboard, dragging and right-to-left behavior.
+- **Firefox and phones** keep their own scrollbar. Firefox gets a thin one in our colors.
+- **`visualStyle`:** Figma's Default is `stroke`, because it is white with a line. Lighter is `lighter`, the gray
+  look of the other components. The guidelines call Lighter more minimal, but it is drawn stronger. We follow the drawing.
+- **No `orientation`:** the content decides. Figma has only the vertical bar; the horizontal one is the same, turned.
+- **Colors are Figma's while nobody uses it:** about 1.2:1 for `stroke` and 1.4:1 for `lighter`, which is hard to
+  see. Under the pointer, with keyboard focus or with `prefers-contrast: more`, the thumb is `icon-sub-600` (about 6:1 or more).
+- **A `region` and a Tab stop only while it scrolls,** as in `ModalBody`. Safari does not give one by itself.
+- **`maxHeight` is a prop,** because a box without a height limit never scrolls, which is the usual mistake.
+- **`className` and `style` go to the box, `ref` and events to the part that scrolls,** as in the form fields. The
+  box is needed: browsers draw scrollbars over round corners.
+- **The shortest thumb is 32 px,** so it can still be grabbed in a very long list. Figma has 80 px in one example.
+- **Its visual tests have their own browser** (`src/visual/scrollbars.visual.test.tsx`). Playwright hides scrollbars.
+  Showing them in every test changes 12 pictures of other components, which are fine as they are.
+- **Other components keep their own scrolling.** Using this look in `Modal`, `Dropdown` and the others is the owner's call.
