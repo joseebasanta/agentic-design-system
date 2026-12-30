@@ -1,0 +1,358 @@
+/* Tokens only (var(--ads-*)); text styles come from ads-type-* classes.
+ * Figma draws lines inside the frame, so 1 px comes off the padding. */
+.ads-select {
+  --ads-select-padding: var(--ads-spacing-10);
+  --ads-select-padding-start: var(--ads-spacing-12);
+  --ads-select-radius: var(--ads-radius-10);
+  --ads-select-gap: var(--ads-spacing-8);
+  --ads-select-arrow-gap: var(--ads-spacing-8);
+  --ads-select-picture: 20px;
+}
+
+.ads-select--small {
+  --ads-select-padding: var(--ads-spacing-8);
+  --ads-select-padding-start: var(--ads-spacing-10);
+  --ads-select-radius: var(--ads-radius-8);
+}
+
+.ads-select--x-small {
+  --ads-select-padding: var(--ads-spacing-6);
+  --ads-select-padding-start: var(--ads-spacing-8);
+  --ads-select-radius: var(--ads-radius-8);
+  --ads-select-gap: var(--ads-spacing-6);
+  --ads-select-arrow-gap: var(--ads-spacing-6);
+}
+
+/* Select is the whole column: label, field and hint. */
+div.ads-select {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ads-spacing-4);
+  min-inline-size: 0;
+}
+
+.ads-select__control {
+  position: relative;
+  display: inline-flex;
+  min-inline-size: 0;
+}
+
+.ads-select__control--field { display: flex; }
+
+/* The field */
+
+.ads-select__field {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--ads-select-arrow-gap);
+  box-sizing: border-box;
+  min-inline-size: 0;
+  margin: 0;
+  padding-block: calc(var(--ads-select-padding) - 1px);
+  padding-inline: calc(var(--ads-select-padding-start) - 1px) calc(var(--ads-select-padding) - 1px);
+  border: 1px solid var(--ads-color-stroke-soft-200);
+  border-radius: var(--ads-select-radius);
+  background-color: var(--ads-color-bg-white-0);
+  box-shadow: var(--ads-shadow-regular-shadow-x-small);
+  color: var(--ads-color-text-strong-950);
+  text-align: start;
+  cursor: pointer;
+  transition:
+    background-color var(--ads-motion-duration-fast) var(--ads-motion-easing-ease-out),
+    border-color var(--ads-motion-duration-fast) var(--ads-motion-easing-ease-out),
+    box-shadow var(--ads-motion-duration-fast) var(--ads-motion-easing-ease-out);
+}
+
+.ads-select__chosen {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--ads-select-gap);
+  min-inline-size: 0;
+}
+
+.ads-select__text,
+.ads-select__placeholder {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ads-select__chosen > .ads-badge { flex: none; }
+.ads-select__placeholder { color: var(--ads-color-text-sub-600); }
+.ads-select__arrow { flex: none; color: var(--ads-color-icon-soft-400); }
+
+/* The answer takes the place of the placeholder, and its picture that of the icon of the field. */
+.ads-select__chosen ~ .ads-select__placeholder,
+.ads-select__icon:has(~ .ads-select__chosen > .ads-select__picture) { display: none; }
+
+.ads-select__picture {
+  display: grid;
+  flex: none;
+  place-items: center;
+  min-inline-size: var(--ads-select-picture);
+  block-size: var(--ads-select-picture);
+}
+
+.ads-select__icon { color: var(--ads-color-icon-sub-600); }
+.ads-select__field:not(:has(.ads-select__chosen)) .ads-select__icon { color: var(--ads-color-icon-soft-400); }
+
+/* The select sets the size, so the caller never has to match it. An Avatar has its own sizes. */
+.ads-select__icon > * { inline-size: 20px !important; block-size: 20px !important; }
+/* A card logo is wider than high. */
+.ads-select__media > :not(.ads-avatar) { inline-size: auto !important; block-size: var(--ads-select-picture) !important; }
+
+.ads-select__field:has(.ads-select__chosen) .ads-select__arrow,
+.ads-select__field:is(:hover, :focus, [aria-expanded='true']) :is(.ads-select__arrow, .ads-select__icon) { color: var(--ads-color-icon-sub-600); }
+
+.ads-select__field:hover {
+  border-color: transparent;
+  background-color: var(--ads-color-bg-weak-50);
+  box-shadow: none;
+}
+
+.ads-select__field:is(:focus, [aria-expanded='true']) {
+  border-color: var(--ads-color-stroke-strong-950);
+  outline: none;
+  background-color: var(--ads-color-bg-white-0);
+  box-shadow: var(--ads-shadow-components-buttons-important-focus);
+}
+
+.ads-select__field[aria-invalid='true'] { border-color: var(--ads-color-state-error-base); }
+.ads-select__field[aria-invalid='true']:is(:focus, [aria-expanded='true']) { box-shadow: var(--ads-shadow-components-buttons-error-focus); }
+
+.ads-select__field:disabled {
+  border-color: transparent;
+  background-color: var(--ads-color-bg-weak-50);
+  box-shadow: none;
+  color: var(--ads-color-text-disabled-300);
+  cursor: not-allowed;
+}
+
+.ads-select__field:disabled :is(.ads-select__placeholder, .ads-select__arrow, .ads-select__icon) { color: var(--ads-color-text-disabled-300); }
+.ads-select__field:disabled :is(.ads-select__media, .ads-badge) { opacity: 0.48; }
+
+/* Behind the button, at the same place, so a browser that points at it points at the field. */
+.ads-select__native {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ads-select__visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* CompactSelect */
+
+.ads-select__control--compact {
+  --ads-select-arrow-gap: var(--ads-spacing-4);
+}
+
+.ads-select__control--compact:has(.ads-select__field > .ads-select__icon, .ads-select__chosen > .ads-select__picture) { --ads-select-padding-start: var(--ads-select-padding); }
+.ads-select__control--compact.ads-select--small { --ads-select-padding-start: var(--ads-spacing-12); }
+
+.ads-select__control--compact.ads-select--x-small {
+  --ads-select-arrow-gap: var(--ads-spacing-2);
+  --ads-select-padding-start: var(--ads-spacing-10);
+}
+
+.ads-select__control--compact.ads-select--small:has(.ads-select__field > .ads-select__icon, .ads-select__chosen > .ads-select__picture) { --ads-select-padding-start: var(--ads-spacing-8); }
+.ads-select__control--compact.ads-select--x-small:has(.ads-select__field > .ads-select__icon, .ads-select__chosen > .ads-select__icon) { --ads-select-padding-start: var(--ads-spacing-6); }
+
+.ads-select__control--compact.ads-select--x-small:has(.ads-select__chosen > .ads-select__media) {
+  --ads-select-padding-start: var(--ads-spacing-8);
+  --ads-select-picture: 16px;
+}
+
+.ads-select__control--compact .ads-select__icon ~ .ads-select__placeholder { display: none; }
+.ads-select__control--compact .ads-select__field:not(:has(.ads-select__chosen)) .ads-select__icon { color: var(--ads-color-icon-sub-600); }
+.ads-select__control--compact .ads-select__field[aria-expanded='true'] .ads-select__arrow,
+.ads-select__control--compact .ads-select__field:not(:disabled) .ads-select__chosen > .ads-select__icon { color: var(--ads-color-icon-strong-950); }
+
+/* Part of a TextInput: no line of its own. TextInput draws the line between the two. */
+.ads-select--in-input {
+  --ads-select-arrow-gap: var(--ads-spacing-2) !important;
+  align-self: stretch;
+}
+
+.ads-select--in-input .ads-select__field {
+  padding-block: 0;
+  padding-inline: calc(var(--ads-select-padding) - 1px) calc(var(--ads-spacing-8) - 1px);
+  border-color: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.ads-select--in-input.ads-select--x-small .ads-select__field { padding-inline: calc(var(--ads-spacing-8) - 1px) calc(var(--ads-spacing-6) - 1px); }
+.ads-select--in-input .ads-select__field:is(:hover, [aria-expanded='true']):not(:disabled) .ads-select__arrow { color: var(--ads-color-icon-strong-950); }
+
+.ads-select--in-input .ads-select__field:focus-visible,
+.ads-select__control--inline .ads-select__field:focus-visible {
+  outline: 2px solid var(--ads-color-primary-base);
+  outline-offset: -2px;
+}
+
+/* InlineSelect */
+
+.ads-select__control--inline {
+  --ads-select-gap: var(--ads-spacing-4);
+  --ads-select-arrow-gap: var(--ads-spacing-2);
+  max-inline-size: 100%;
+  vertical-align: bottom;
+}
+
+.ads-select__control--inline:has(.ads-select__chosen > .ads-select__media) {
+  --ads-select-gap: var(--ads-spacing-6);
+  --ads-select-picture: 16px;
+}
+
+.ads-select__control--inline .ads-select__field,
+.ads-select__control--inline .ads-select__field:is(:hover, :focus, :disabled, [aria-expanded='true']) {
+  padding: 0;
+  border: 0;
+  border-radius: var(--ads-radius-4);
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.ads-select__control--inline .ads-select__field:not(:disabled, :has(.ads-select__media)) { color: var(--ads-color-text-sub-600); }
+.ads-select__control--inline .ads-select__field:not(:disabled) .ads-select__icon { color: var(--ads-color-icon-soft-400); }
+.ads-select__control--inline .ads-select__field > .ads-select__icon { margin-inline-end: var(--ads-spacing-2); }
+.ads-select__control--inline .ads-select__field:is(:hover, [aria-expanded='true']):not(:disabled) { color: var(--ads-color-text-strong-950); }
+.ads-select__control--inline .ads-select__field:is(:hover, [aria-expanded='true']):not(:disabled) .ads-select__icon { color: var(--ads-color-icon-sub-600); }
+.ads-select__control--inline .ads-select__field:is(:hover, [aria-expanded='true']):not(:disabled) .ads-select__arrow { color: var(--ads-color-icon-strong-950); }
+.ads-select__control--inline .ads-select__field:focus-visible { outline-offset: 2px; }
+
+/* 24 px high to press, 20 to look at. */
+.ads-select__control--inline .ads-select__field::before {
+  content: '';
+  position: absolute;
+  inset-block: calc(-1 * var(--ads-spacing-2));
+  inset-inline: 0;
+}
+
+/* The list. The place comes from placeList. */
+
+.ads-select__panel {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  inline-size: max-content;
+  max-inline-size: min(300px, 100% - 2 * var(--ads-spacing-8));
+  margin: 0;
+  padding: calc(var(--ads-spacing-8) - 1px);
+  border: 1px solid var(--ads-color-stroke-soft-200);
+  border-radius: var(--ads-radius-16);
+  background-color: var(--ads-color-bg-white-0);
+  color: var(--ads-color-text-strong-950);
+  box-shadow: var(--ads-shadow-regular-shadow-medium);
+  text-align: start;
+  white-space: normal;
+  overflow: hidden;
+}
+
+.ads-select__panel:popover-open {
+  display: flex;
+  animation: ads-select-enter var(--ads-motion-duration-extra-fast) var(--ads-motion-easing-ease-out);
+}
+
+@keyframes ads-select-enter {
+  from { opacity: 0; }
+}
+
+.ads-select__list,
+.ads-select-group {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--ads-spacing-4);
+  min-inline-size: 0;
+}
+
+.ads-select__list { overflow-y: auto; overscroll-behavior: contain; }
+.ads-select-group { flex: none; }
+
+.ads-select-group__title {
+  padding-block: var(--ads-spacing-4);
+  padding-inline: var(--ads-spacing-8);
+  color: var(--ads-color-text-sub-600);
+  overflow-wrap: anywhere;
+}
+
+.ads-select__list > * ~ .ads-select-group:not(.ads-select-group--titled)::before {
+  content: '';
+  flex: none;
+  /* 4 px high in Figma, with the line in the middle. */
+  block-size: 4px;
+  background-image: linear-gradient(var(--ads-color-stroke-soft-200) 0 0);
+  background-position: center;
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+}
+
+.ads-select-option {
+  --ads-select-picture: 20px;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--ads-spacing-8);
+  box-sizing: border-box;
+  min-block-size: 36px;
+  padding: var(--ads-spacing-8);
+  border-radius: var(--ads-radius-8);
+  cursor: pointer;
+}
+
+.ads-select-option--active { background-color: var(--ads-color-bg-weak-50); }
+
+.ads-select-option--by-key {
+  outline: 2px solid var(--ads-color-primary-base);
+  outline-offset: -2px;
+}
+
+.ads-select-option__text {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--ads-spacing-4);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.ads-select-option__sublabel { color: var(--ads-color-text-sub-600); }
+.ads-select-option__check { flex: none; color: var(--ads-color-icon-sub-600); }
+.ads-select-option > .ads-badge { flex: none; }
+
+.ads-select-option[aria-disabled='true'] { color: var(--ads-color-text-disabled-300); cursor: not-allowed; }
+.ads-select-option[aria-disabled='true'] :is(.ads-select-option__sublabel, .ads-select__icon) { color: inherit; }
+.ads-select-option[aria-disabled='true'] :is(.ads-select__media, .ads-badge) { opacity: 0.48; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ads-select__field { transition: none; }
+  .ads-select__panel:popover-open { animation: none; }
+}
+
+@media (forced-colors: active) {
+  .ads-select__field { border-color: ButtonText; }
+  .ads-select__field:is(:focus, [aria-expanded='true']) { outline: 2px solid Highlight; outline-offset: 2px; }
+  .ads-select__field:disabled { border-color: GrayText; }
+  .ads-select__field .ads-icon,
+  .ads-select__panel .ads-icon { background-color: CanvasText; }
+  .ads-select-option--active { outline: 2px solid Highlight; outline-offset: -2px; }
+}

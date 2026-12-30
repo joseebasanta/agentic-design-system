@@ -2,6 +2,7 @@ import { useId } from 'react'
 import type { ComponentPropsWithRef, CSSProperties, ReactNode } from 'react'
 import { Icon } from '../../icons'
 import { cx, devWarn } from '../../internal/devWarn'
+import { InputSlot } from '../../internal/InputSlot'
 import { textInputDefaults } from './TextInput.defaults'
 import { getTextInputIssues } from './TextInput.contract'
 import './TextInput.css'
@@ -54,6 +55,10 @@ export interface TextInputProps extends Omit<ComponentPropsWithRef<'input'>, Man
   leadingIcon?: ReactNode
   /** Optional decorative 20 px icon inside the field, after the value. Not interactive. */
   trailingIcon?: ReactNode
+  /** A `CompactSelect` at the start that belongs to the value, such as the country code of a phone number. */
+  leadingSelect?: ReactNode
+  /** A `CompactSelect` or `InlineSelect` at the end, such as a currency or the role of a person you invite. */
+  trailingSelect?: ReactNode
   /** Class for the root wrapper (label, field and hint). Native attributes and `ref` go to the input. */
   className?: string
   /** Style for the root wrapper. */
@@ -89,6 +94,8 @@ export function TextInput(props: TextInputProps) {
     disabled = textInputDefaults.disabled,
     leadingIcon,
     trailingIcon,
+    leadingSelect,
+    trailingSelect,
     className,
     style,
     id: requestedId,
@@ -118,6 +125,11 @@ export function TextInput(props: TextInputProps) {
         {sublabel && <span className="ads-type-paragraph-sm ads-text-input__sublabel">{sublabel}</span>}
       </label>
       <div className="ads-text-input__field">
+        {leadingSelect != null && leadingSelect !== false && (
+          <InputSlot value={{ size, disabled, side: 'start' }}>
+            <span className="ads-text-input__select ads-text-input__select--start">{leadingSelect}</span>
+          </InputSlot>
+        )}
         {leadingIcon != null && <span className="ads-text-input__icon" aria-hidden="true">{leadingIcon}</span>}
         <input
           {...inputProps}
@@ -130,6 +142,11 @@ export function TextInput(props: TextInputProps) {
           className="ads-type-paragraph-sm ads-text-input__input"
         />
         {trailingIcon != null && <span className="ads-text-input__icon" aria-hidden="true">{trailingIcon}</span>}
+        {trailingSelect != null && trailingSelect !== false && (
+          <InputSlot value={{ size, disabled, side: 'end' }}>
+            <span className="ads-text-input__select ads-text-input__select--end">{trailingSelect}</span>
+          </InputSlot>
+        )}
       </div>
       {message && (
         <p id={messageId} className="ads-type-paragraph-xs ads-text-input__message">

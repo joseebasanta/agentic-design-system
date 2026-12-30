@@ -159,8 +159,9 @@ in development and never thrown, so a mistake cannot take a product page down.
 
 - **Built:** the Basic type with label, sublabel, required marker, hint, error,
   leading and trailing icons, and three sizes (40/36/32). Email, password,
-  search, phone and URL are `type` values on the same component. Phone, card,
-  amount, website prefix, dropdown, inline button and emoji types are not built.
+  search, phone and URL are `type` values on the same component. Phone,
+  amount and dropdown came with `Select` (see there). Card, website prefix, inline button
+  and emoji types are not built.
 - **Label prop:** form controls take `label`, not `children`, because an input
   has no content. Added to `docs/api-conventions.md`.
 - **Border:** Figma draws a 1 px stroke inside the frame; CSS subtracts 1 px from
@@ -1218,3 +1219,37 @@ The agent answered the step 3 questions as product designer (30 Dec 2026).
 - **Its visual tests have their own browser** (`src/visual/scrollbars.visual.test.tsx`). Playwright hides scrollbars.
   Showing them in every test changes 12 pictures of other components, which are fine as they are.
 - **Other components keep their own scrolling.** Using this look in `Modal`, `Dropdown` and the others is the owner's call.
+
+## Select (Figma: Select [1.1], Compact Select [1.1], Compact Select for Input [1.1], Inline Select [1.1])
+
+The agent answered the step 3 questions as product designer (30 Dec 2026).
+
+- **Three components for four Figma sets.** "Compact Select for Input" only works inside a Text Input, so it is
+  `CompactSelect` in `leadingSelect` or `trailingSelect` of `TextInput`. It takes size and `disabled` from the field.
+- **`TextInput` got two optional props** for that, `leadingSelect` and `trailingSelect`. Fields without them do not
+  change. This builds the Phone, Dropdown and most of the Amount type. A "€" before the number is still not built.
+- **Options are children,** `SelectOption` in `SelectGroup`, with `value` and `onValueChange` as on `RadioGroup`. The
+  Figma types only change the picture, so they are `media` or `leadingIcon` on the option.
+- **Our own list, not the native one.** Figma shows pictures, muted text and a check in the list, and no browser but
+  Chrome can style a native one like that. A phone also shows our list, not its wheel. A hidden native
+  `<select>` sends the answer, takes autofill and checks `required`.
+- **The list is not a component in Figma,** only in the examples and the prototype: rows of Dropdown Items, 10 px below
+  the field and as wide. It is at least as wide as the field and at most 300 px or the field, and shows 8.5 rows, so
+  people see that there is more.
+- **Missing answer:** the browser's message would be lost when the focus moves to our button, so it shows as the
+  error of the field, in the language of the browser.
+- **`shortLabel` is new.** Figma writes "USD" and "+1" in the small field, which is not enough in a list. Screen readers
+  always get the whole text.
+- **Compact shows only the picture** when the option has one and no `shortLabel`, as in Figma.
+- **No answer can be taken back by itself.** An option with an empty value ("Nobody") does it.
+- **`badge` is on the option,** not on the field, so it can only say something about the answer. The field shows it too.
+- **`CompactSelect` has no `error`.** Figma only draws the red line, and there is no room for a message. `aria-invalid` draws it.
+- **Tab chooses the current option,** as in the ARIA pattern for a select. Unavailable options can be reached, as in `Dropdown`.
+- **Card logos are 20 px high** in the field, as in the list. Figma has 24 there and 20 in the list.
+- **Colors:** muted text is `text-sub-600` for `text-soft-400`, and error text is `red-700` / `red-300`, both as in
+  other components. The hint of a disabled field stays readable, as in `TextInput`.
+- **Focus:** the field has the ring of Figma. `InlineSelect`, a select inside a `TextInput` and the current row get an
+  outline, because Figma shows no difference there.
+- **Not built:** several answers and a search in the list. Figma has neither.
+- **Other components keep their stand-ins:** `FilterBar` ("Sort by") and the `Pagination` example still use `Dropdown`.
+  Changing them is the owner's call.

@@ -1,0 +1,11 @@
+.select-story-field { inline-size: min(100%, 300px); }
+.select-story-matrix { display: grid; grid-template-columns: repeat(4, 300px); align-items: start; gap: 24px; padding: 4px; }
+.select-story-small { display: grid; justify-items: start; grid-template-columns: repeat(9, max-content); align-items: center; gap: 16px; padding: 4px; }
+.select-story-input { display: grid; grid-template-columns: repeat(3, 300px); align-items: start; gap: 24px; padding: 4px; }
+.select-story-row { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
+.select-story-narrow { inline-size: 160px; }
+.select-story-text { max-inline-size: 40rem; margin: 0; color: var(--ads-color-text-strong-950); }
+.select-story-theme { inline-size: 332px; block-size: 400px; box-sizing: border-box; padding: 16px; background: var(--ads-color-bg-white-0); color: var(--ads-color-text-strong-950); }
+.select-story-themes { display: grid; grid-template-columns: repeat(3, max-content); gap: 0; }
+/* Only for screenshots: the test browser's own pointer must not hover anything. */
+.select-story-still { pointer-events: none; }
