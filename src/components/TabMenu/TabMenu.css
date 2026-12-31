@@ -1,0 +1,225 @@
+/* Tokens only (var(--ads-*)); text styles come from ads-type-* classes. */
+.ads-tab-menu {
+  display: flex;
+  align-items: stretch;
+  gap: var(--ads-spacing-24);
+  box-sizing: border-box;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  block-size: 48px;
+  border-block: 1px solid var(--ads-color-stroke-soft-200);
+}
+
+/*
+ * On small screens the row scrolls and the button at the end stays. It covers the lines above and
+ * below, because the blue line sits on the lower one. The space at the sides is for the focus ring.
+ */
+.ads-tab-menu__list {
+  display: flex;
+  flex: 1;
+  gap: var(--ads-spacing-24);
+  min-inline-size: 0;
+  margin-block: -1px;
+  margin-inline: calc(-1 * var(--ads-spacing-4));
+  padding: 0;
+  padding-inline: var(--ads-spacing-4);
+  overflow: auto hidden;
+  overscroll-behavior-inline: contain;
+  list-style: none;
+  scrollbar-width: none;
+}
+
+.ads-tab-menu__row {
+  display: flex;
+  flex: none;
+  min-inline-size: 0;
+  margin: 0;
+}
+
+.ads-tab-menu__actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--ads-spacing-8);
+}
+
+.ads-tab-menu-item {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  color: var(--ads-color-text-sub-600);
+  text-align: start;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition-property: background-color, color;
+  transition-duration: var(--ads-motion-duration-fast);
+  transition-timing-function: var(--ads-motion-easing-ease-out);
+}
+
+.ads-tab-menu-item:hover,
+.ads-tab-menu-item:is([aria-selected='true'], [aria-current='page']) { color: var(--ads-color-text-strong-950); }
+
+/* A border, not a background, so it stays in high contrast mode. */
+.ads-tab-menu-item:is([aria-selected='true'], [aria-current='page'])::after {
+  content: '';
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  border-block-end: 2px solid var(--ads-color-primary-base);
+}
+
+.ads-tab-menu-item__content {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--ads-spacing-6);
+  min-inline-size: 0;
+  border-radius: var(--ads-radius-4);
+}
+
+.ads-tab-menu-item__icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--ads-color-icon-sub-600);
+  transition: color var(--ads-motion-duration-fast) var(--ads-motion-easing-ease-out);
+}
+
+/* Icon sets its size in a style attribute. */
+.ads-tab-menu-item__icon > * { inline-size: 20px !important; block-size: 20px !important; }
+.ads-tab-menu-item:is([aria-selected='true'], [aria-current='page']) .ads-tab-menu-item__icon { color: var(--ads-color-primary-base); }
+
+.ads-tab-menu-item__text {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--ads-spacing-4);
+  min-inline-size: 0;
+}
+
+.ads-tab-menu-item__label { min-inline-size: 0; }
+
+/* As high as a line of text, so it stays next to the first one. */
+.ads-tab-menu-item__badge {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  block-size: 20px;
+}
+
+/* Around the text only: the row cuts off anything higher. */
+.ads-tab-menu-item:focus-visible { outline: none; }
+
+.ads-tab-menu-item:focus-visible .ads-tab-menu-item__content {
+  outline: 2px solid var(--ads-color-primary-base);
+  outline-offset: 2px;
+}
+
+/* A column */
+.ads-tab-menu--vertical {
+  flex-direction: column;
+  gap: var(--ads-spacing-8);
+  block-size: auto;
+  border: 0;
+}
+
+.ads-tab-menu--card {
+  padding: var(--ads-spacing-10);
+  border-radius: var(--ads-radius-16);
+  background-color: var(--ads-color-bg-white-0);
+
+  /* Figma draws the line inside the box, so it takes no space. */
+  box-shadow: inset 0 0 0 1px var(--ads-color-stroke-soft-200), var(--ads-shadow-regular-shadow-x-small);
+}
+
+.ads-tab-menu__title {
+  padding-block: var(--ads-spacing-4);
+  padding-inline: var(--ads-spacing-8);
+  color: var(--ads-color-text-sub-600);
+  overflow-wrap: anywhere;
+}
+
+.ads-tab-menu--vertical .ads-tab-menu__list {
+  flex: none;
+  flex-direction: column;
+  gap: var(--ads-spacing-8);
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+}
+
+.ads-tab-menu--vertical .ads-tab-menu-item {
+  flex: 1;
+  padding: var(--ads-spacing-8);
+  border-radius: var(--ads-radius-8);
+  white-space: normal;
+}
+
+.ads-tab-menu--vertical .ads-tab-menu-item__content { align-items: flex-start; }
+.ads-tab-menu--vertical .ads-tab-menu-item__text { align-items: flex-start; gap: var(--ads-spacing-6); }
+.ads-tab-menu--vertical .ads-tab-menu-item__label { flex: 1; overflow-wrap: anywhere; }
+.ads-tab-menu--vertical .ads-tab-menu-item::after { content: none; }
+
+.ads-tab-menu--vertical .ads-tab-menu-item:hover,
+.ads-tab-menu--vertical .ads-tab-menu-item:is([aria-selected='true'], [aria-current='page']) { background-color: var(--ads-color-bg-weak-50); }
+
+.ads-tab-menu-item__arrow {
+  display: none;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: 20px;
+  block-size: 20px;
+  border-radius: var(--ads-radius-full);
+  background-color: var(--ads-color-bg-white-0);
+  box-shadow: var(--ads-shadow-regular-shadow-x-small);
+  color: var(--ads-color-icon-sub-600);
+}
+
+.ads-tab-menu-item__arrow > * { inline-size: 18px !important; block-size: 18px !important; }
+.ads-tab-menu-item:is([aria-selected='true'], [aria-current='page']) .ads-tab-menu-item__arrow { display: inline-flex; }
+
+/* Not :dir(rtl): the build turns it into a list of languages, which misses a plain dir attribute. */
+[dir='rtl'] .ads-tab-menu-item__arrow .ads-icon { transform: scaleX(-1); }
+
+.ads-tab-menu--vertical .ads-tab-menu-item:focus-visible {
+  outline: 2px solid var(--ads-color-primary-base);
+  outline-offset: 2px;
+}
+
+.ads-tab-menu--vertical .ads-tab-menu-item:focus-visible .ads-tab-menu-item__content { outline: none; }
+
+/* The content */
+.ads-tab-panel { min-inline-size: 0; }
+.ads-tab-panel[hidden] { display: none; }
+.ads-tab-panel:focus { outline: none; }
+
+.ads-tab-panel:focus-visible {
+  border-radius: var(--ads-radius-4);
+  outline: 2px solid var(--ads-color-primary-base);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ads-tab-menu-item,
+  .ads-tab-menu-item__icon { transition: none; }
+}
+
+@media (forced-colors: active) {
+  .ads-tab-menu .ads-icon { background-color: CanvasText; }
+  .ads-tab-menu--card { border: 1px solid CanvasText; }
+  .ads-tab-menu-item::after { border-color: Highlight; }
+
+  /* Not a transparent border: this mode colors that one too, and every tab would have a box. */
+  .ads-tab-menu--vertical .ads-tab-menu-item:is([aria-selected='true'], [aria-current='page']):not(:focus-visible) {
+    outline: 1px solid Highlight;
+    outline-offset: -1px;
+  }
+}

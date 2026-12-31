@@ -199,6 +199,7 @@ const companions = {
   Rating: ['components-ratinginput', 'components-ratingbar'],
   Slider: ['components-rangeslider'],
   StepIndicator: ['components-stepindicatoritem', 'components-stepindicatorsidebar', 'components-stepperdots'],
+  TabMenu: ['components-tabs', 'components-tabmenuitem', 'components-tabpanel'],
   Select: ['components-selectoption', 'components-selectgroup', 'components-compactselect', 'components-inlineselect'],
   ProgressBar: ['components-circularprogressbar'],
   CommandMenu: ['input', 'list', 'group', 'item', 'footer'].map((part) => `components-commandmenu${part}`),
@@ -246,6 +247,7 @@ const componentPages = [
   ['Select', 'src/components/Select/Select.mdx', 'components-select'],
   ['Slider', 'src/components/Slider/Slider.mdx', 'components-slider'],
   ['StepIndicator', 'src/components/StepIndicator/StepIndicator.mdx', 'components-stepindicator'],
+  ['TabMenu', 'src/components/TabMenu/TabMenu.mdx', 'components-tabmenu'],
 ]
 
 function firstParagraph(mdx) {

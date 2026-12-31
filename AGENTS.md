@@ -155,6 +155,7 @@ Read with the Figma MCP tools (`get_design_context`, `get_variable_defs`,
 | Pagination | 513:3892 (Pagination Cells 513:3681, Examples 3347:21640) |
 | Popover / PopoverFooter | 4431:81573 / 4456:83048 (Examples 4456:86967) |
 | StepIndicator / StepIndicatorItem / StepIndicatorSidebar / StepperDots | 3507:28, 3507:227 / 3505:3498, 3507:190 / 3507:560 / 479:14398 (Guidelines 3508:6405, Examples 3508:6485) |
+| TabMenu / TabMenuItem | 3511:9958, 3516:10411 / 3511:9832, 3515:10326 (Tabs and TabPanel are only in code; Guidelines 3516:12264, Examples 3516:12341, Prototype 3525:6312) |
 | ProgressBar / CircularProgressBar | 450:17821 / 466:4652 (Progress Bar Label 515:3758, Progress Bar Line 450:17810, Examples 3381:2908) |
 | DrawerHeader / DrawerFooter | 3187:2897 / 4096:21416 (Drawer, DrawerBody and DrawerSection: Blocks 167124:24738, Prototype 4108:53206) |
 | DropdownItem / DropdownSearch | 379:6629 / 414:8031 (Dropdown and DropdownGroup: Blocks 166999:147248, Examples 166999:149192) |

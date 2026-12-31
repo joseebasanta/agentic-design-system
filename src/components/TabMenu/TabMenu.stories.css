@@ -1,0 +1,14 @@
+.tab-story-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.tab-story-surface { padding: 24px; background: var(--ads-color-bg-white-0); }
+.tab-story-columns { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px; }
+.tab-story-column { inline-size: 258px; }
+.tab-story-narrow { inline-size: 320px; }
+.tab-story-themes { display: grid; grid-template-columns: repeat(3, 304px); }
+
+.tab-story-theme {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  padding: 24px;
+  background: var(--ads-color-bg-white-0);
+}

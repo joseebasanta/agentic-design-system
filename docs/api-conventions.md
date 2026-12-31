@@ -15,6 +15,7 @@ coding agent that knows one component can predict the others.
 | Level in a path | `children` and `href` on `BreadcrumbItem`; the last one without `href` is the current page | `active`, `current`, `items` |
 | Pages of a list | `page` and `pageCount` on `Pagination`, with `getHref(page)` for links or `onPageChange(page)` for buttons | `currentPage`, `total`, `onChange`, `count` |
 | Steps of a task | `step` on `StepIndicator` and `StepIndicatorSidebar`, which sets the state of each `StepIndicatorItem`; `step` and `stepCount` on `StepperDots`. All start at 1. `completed` on an item is for exceptions | `currentStep`, `activeStep`, `status`, `active`, `steps` |
+| Views of one subject | `TabMenuItem`s in a `TabMenu`: `href` and `aria-current="page"` for pages. Inside `Tabs`, `value` on the item and on its `TabPanel` | `active`, `selected`, `tabs`, `index` |
 | Panel at the side | `title`, `description` and `badge` on `DrawerHeader`; `title` and `children` on `DrawerSection`; the buttons are `children` of `DrawerFooter`, with `leadingContent` next to them | `heading`, `subtitle`, `count`, `primaryAction` |
 | Window over the page | `title`, `description`, `leadingIcon` and `status` on `ModalHeader`; the buttons are `children` of `ModalFooter`, with `leadingContent` next to them. `StatusModal` takes `status`, `title` and `description` itself | `heading`, `type`, `onConfirm`, `confirmText` |
 | Buttons joined together | `ButtonGroupItem`s in a `ButtonGroup`, which has the `size` and the name | `buttons`, `options`, `value` |
@@ -42,7 +43,7 @@ coding agent that knows one component can predict the others.
 | Files that people add | `onFilesAdd(files)` and `onFilesReject(rejections)` on `FileUpload`; `onFileAdd` and `onFileReject` on `ImageUpload`. Limits are `accept` and `maxSize` in bytes | `onChange`, `onDrop`, `onUpload`, `maxFileSize` |
 | Keys that do the same | `shortcut` on `CommandMenuInput`, `CommandMenuItem`, `DropdownItem` and `FilterSearch`: the text people see, "⌘K" | `kbd`, `hotkey`, `keys` |
 | A date | Text, `YYYY-MM-DD`: `value`, `min`, `max`, `today`. A range is `{ start, end }`, both included. Show it with `formatDate` or `formatDateRange` | a `Date`, a timestamp, `from`, `to` |
-| Value of a control that is not a native input | `value` + `onValueChange(value)` on `DatePicker`, `DateRangePicker` and `NotificationFeedTabs` | `onChange`, `onSelect`, `selected` |
+| Value of a control that is not a native input | `value` + `onValueChange(value)` on `DatePicker`, `DateRangePicker`, `NotificationFeedTabs` and `Tabs`, which also takes `defaultValue` | `onChange`, `onSelect`, `selected` |
 | One of several options | `value` on each `Radio` or `RadioCard`; the answer is `value` + `onValueChange(value)`, or `name` + `defaultValue`, on `RadioGroup` | `checked` on a radio, `options`, `selected` |
 | One option from a list that opens | `value` and `children` on each `SelectOption`; the answer is `value` + `onValueChange(value)`, or `name` + `defaultValue`, on `Select`, `CompactSelect` and `InlineSelect`. `shortLabel` is what a small field shows | `options`, `onChange`, `selected`, `multiple` |
 | A select inside a field | `leadingSelect` and `trailingSelect` on `TextInput` | `prefix`, `suffix`, `addon` |

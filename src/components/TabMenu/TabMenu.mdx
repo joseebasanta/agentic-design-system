@@ -1,0 +1,121 @@
+import { Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
+import * as TabMenuStories from './TabMenu.stories'
+
+<Meta of={TabMenuStories} name="Docs" />
+
+# TabMenu
+
+A menu to go between a few views of the same subject, such as the parts of the settings. Alone it holds links to pages. Inside `Tabs` it changes the content on the same page.
+
+## Import
+
+```tsx
+import { TabMenu, TabMenuItem, TabPanel, Tabs } from '@joseebasanta/agentic-design-system'
+import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
+```
+
+## Use when
+
+- People look at one of two to eight views at a time, and can open them in any order.
+- **Each view is a page with its own address:** `TabMenu` with `href` on each item. People can open one in a new window, and go back.
+- **The content is on the same page:** `TabMenu` inside `Tabs`, with one `TabPanel` per tab.
+- `orientation="vertical"`: next to the content, for more tabs or longer names.
+
+## Don't use when
+
+| Situation | Use instead |
+| --- | --- |
+| Steps in a fixed order | `StepIndicator` |
+| Filter one list, or change how it looks | `ButtonGroup` |
+| People need to see or compare two views together | `Accordion`, or headings on one page |
+| Actions, such as "Export" or "Delete" | `Button` or `Dropdown` |
+| The tabs of a list of notifications | `NotificationFeedTabs` |
+
+## Do / Don't
+
+```tsx
+// Do: pages are links. Mark the one people are on
+<TabMenu aria-label="Settings">
+  <TabMenuItem href="/settings/general">General</TabMenuItem>
+  <TabMenuItem href="/settings/profile" aria-current="page">Profile</TabMenuItem>
+</TabMenu>
+
+// Do: content on the same page goes in panels
+<Tabs defaultValue="meetings">
+  <TabMenu aria-label="Schedule">
+    <TabMenuItem value="meetings">Meetings</TabMenuItem>
+    <TabMenuItem value="events">Events</TabMenuItem>
+  </TabMenu>
+  <TabPanel value="meetings">…</TabPanel>
+  <TabPanel value="events">…</TabPanel>
+</Tabs>
+
+// Don't: an action between the tabs. Put it in actions, or in the content
+<TabMenuItem href="/export">Export data</TabMenuItem>
+
+// Don't: the word of the menu again in every name
+<TabMenuItem href="/settings/profile">Profile settings</TabMenuItem>
+```
+
+## Props
+
+<Canvas of={TabMenuStories.Playground} />
+<Controls of={TabMenuStories.Playground} />
+
+| Part | What it is | Main props |
+| --- | --- | --- |
+| [Tabs](?path=/docs/components-tabs--docs) | Connects the menu with its panels. It adds no element, so they can be anywhere inside | `defaultValue`, or `value` and `onValueChange` |
+| [TabMenuItem](?path=/docs/components-tabmenuitem--docs) | One tab | `children`, `href` and `aria-current`, or `value` inside `Tabs`; `leadingIcon`, `badge` |
+| [TabPanel](?path=/docs/components-tabpanel--docs) | The content of one tab | `value`, `children` |
+
+- A vertical menu fills its container. Figma uses 224 to 258 px.
+- `visualStyle` is only for a vertical menu: `stroke` on the page, `ghost` inside a panel or a sidebar.
+- A row that does not fit scrolls, and the tab that is on stays in view.
+- Links use the `linkComponent` of `AdsProvider`. Routers with a `NavLink` set `aria-current` by themselves.
+- All panels are on the page, and the hidden ones keep what people typed. To load only one, use a single `TabPanel` with the same `value` as `Tabs`.
+
+## Examples
+
+### Change what a card shows
+
+<Description of={TabMenuStories.SamePage} />
+<Canvas of={TabMenuStories.SamePage} />
+
+### Go between the pages of the settings
+
+<Description of={TabMenuStories.Pages} />
+<Canvas of={TabMenuStories.Pages} />
+
+### Split a long form
+
+<Description of={TabMenuStories.NextToForm} />
+<Canvas of={TabMenuStories.NextToForm} />
+
+## Accessibility
+
+- With links it is a navigation with a list, and `aria-current="page"` marks one. The Tab key stops at each link.
+- Inside `Tabs` it has the roles `tablist`, `tab` and `tabpanel`. The Tab key stops once, at the tab that is on, and then goes to the content.
+- The left and right arrow keys show the next tab in a row, and up and down in a column. Home and End go to the first and the last.
+- Give every menu a name: `aria-label`, or the `title` above a column. Do not write "tabs" or "menu" in it, because screen readers say that.
+- The active tab has a line, or an arrow in a column, so color is not the only sign.
+- A field with an error can be in a hidden panel. When people save, show the tab of the first error.
+
+## Figma
+
+Source: **Tab Menu Horizontal [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=3511-9958) · [items](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=3511-9832) · **Tab Menu Vertical [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=3516-10411) · [items](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=3515-10326)
+
+| Figma property | Code |
+| --- | --- |
+| Tab Menu Horizontal / Vertical | `orientation` |
+| Quantity (2 to 8) | One `TabMenuItem` for each tab |
+| Horizontal: Button | `actions` |
+| Vertical: Style (Card, List) | `visualStyle`: `stroke`, `ghost` |
+| Vertical: Divider | `title` |
+| Items: Active | `aria-current="page"` on a link, or the `value` of `Tabs` |
+| Items: State (Default, Hover) | Automatic |
+| Items: Edit Text | `children` |
+| Items: Left Icon, Pick Left | `leadingIcon` |
+| Items: Number | `badge` |
+| Items: Right Icon, Pick Right | The arrow shows by itself on the active tab of a column |
+
+Differences from Figma (reasons in `DECISIONS.md`): darker title above a column; no arrow or other icon at the end of a tab in a row; focus styles are new.
