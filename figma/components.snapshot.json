@@ -3135,6 +3135,138 @@
           ]
         }
       }
+    },
+    "Table": {
+      "node": "553:22175",
+      "name": "Table Row Cell [1.1]",
+      "properties": {
+        "✅ Checkbox": {
+          "type": "BOOLEAN"
+        },
+        "✏️ Edit Description": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Title": {
+          "type": "TEXT"
+        },
+        "🎗️ Brand": {
+          "type": "BOOLEAN"
+        },
+        "🎗️ Pick Brand ": {
+          "type": "INSTANCE_SWAP"
+        },
+        "🎲 Misc": {
+          "type": "VARIANT",
+          "options": [
+            "✨ Status Badge",
+            "⭐️ Rating",
+            "🎖️ Badge Group",
+            "🎮 Button Group",
+            "👨‍👨‍👦 Avatar Group",
+            "📶 Progress Bar",
+            "🔀 Toggle",
+            "🕹️ Button",
+            "🚫 None"
+          ]
+        },
+        "🏢 Company": {
+          "type": "BOOLEAN"
+        },
+        "🏢 Pick Company": {
+          "type": "INSTANCE_SWAP"
+        },
+        "👁️ 2nd Badge": {
+          "type": "BOOLEAN"
+        },
+        "👁️ 3rd Badge": {
+          "type": "BOOLEAN"
+        },
+        "👨🏻 Avatar": {
+          "type": "BOOLEAN"
+        },
+        "💠 Icon": {
+          "type": "BOOLEAN"
+        },
+        "💳 Card Provider": {
+          "type": "BOOLEAN"
+        },
+        "💳 Pick Provider": {
+          "type": "INSTANCE_SWAP"
+        },
+        "📌 State": {
+          "type": "VARIANT",
+          "options": [
+            "Active",
+            "Default",
+            "Hover"
+          ]
+        },
+        "📏 Size": {
+          "type": "VARIANT",
+          "options": [
+            "Large (48)",
+            "X-Large (64)"
+          ]
+        },
+        "📝 Description": {
+          "type": "BOOLEAN"
+        },
+        "🔘 Radio": {
+          "type": "BOOLEAN"
+        },
+        "🗂️ File Format": {
+          "type": "BOOLEAN"
+        },
+        "🛡️ Priority": {
+          "type": "VARIANT",
+          "options": [
+            "⚪️ Passive",
+            "🌟 Regular",
+            "🚫 None",
+            "🥇 Leading"
+          ]
+        }
+      }
+    },
+    "TableHeaderCell": {
+      "node": "587:5793",
+      "name": "Table Header Cell [1.1]",
+      "properties": {
+        "↕️ Sorting": {
+          "type": "BOOLEAN"
+        },
+        "✅ Checkbox": {
+          "type": "BOOLEAN"
+        },
+        "✏️ Edit Text": {
+          "type": "TEXT"
+        },
+        "📌 State": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Disabled",
+            "Empty"
+          ]
+        }
+      }
+    },
+    "TableSortingIcon": {
+      "node": "581:2327",
+      "name": "Sorting Icons [1.1]",
+      "properties": {
+        "Show Sorting": {
+          "type": "BOOLEAN"
+        },
+        "🧩 Type": {
+          "type": "VARIANT",
+          "options": [
+            "⚪️ Default",
+            "🔼 Up",
+            "🔽 Down"
+          ]
+        }
+      }
     }
   }
 }

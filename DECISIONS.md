@@ -1328,3 +1328,35 @@ The agent answered the step 3 questions as product designer (31 Dec 2026).
   with the gray one, not 1 px below, or the row that scrolls would cut it off.
 - **`NotificationFeedTabs` and `FilterPanel` keep their own tabs.** They can use this one later without changing props.
 - **Not in the component:** disabled tabs (leave the tab out, or explain in its panel), and tabs that people close or move.
+
+## Table (Figma: Table Row Cell, Table Header Cell and Sorting Icons [1.1])
+
+The agent answered the step 3 questions as product designer (31 Dec 2026).
+
+- **Observed in Figma:** 238 cells and 39 headers on the HR and Finance pages, and six tables in the blocks. HR uses rows
+  of 64 px and Finance 48 px. The first cell of every row has the name, in bold, and nearly every column can be sorted.
+- **A real HTML table.** Figma builds rows from cells of a fixed width. In code the browser keeps the columns in line,
+  and screen readers need `table`, `th` and `scope` to say which column a cell is in.
+- **Parts, not `columns` and `data`.** Every table of the file has other things in its cells, and parts let products
+  use the components they know. A data grid with sorting, filters and paging inside is a different component.
+- **The table does not sort.** Products often sort on a server. `sort` shows the order and `onSortChange` asks for another one.
+- **`media` and `children` instead of 6 booleans and 8 kinds of Misc.** The pictures and controls are components already.
+  Components in a cell get 8 px between them, and text stays a sentence.
+- **`rowHeader` is not `priority="leading"`.** The HR page also has a bold project name in the same row. Only one cell names the row.
+- **`selectedRows` on the table,** as `value` on `RadioGroup`. One place knows what is selected, so "select all" and its
+  mixed state cannot be wrong. It changes only the rows on the page, because people cannot see the others.
+- **The checkbox has a column of its own.** In Figma it is inside the first cell. This way the header is in line with
+  the text of the rows: Figma has 10 px after the box there, and 12 px in the rows. The whole cell is the click target.
+- **A selected row only has the checked box,** as in Figma, which gives it no other color.
+- **`labelHidden` for Empty.** A column without a name leaves screen reader users guessing.
+- **`disabled` on the whole header,** as Figma shows it: with no rows, nothing can be sorted or selected. The buttons keep
+  the focus, because sorting often loads the rows again.
+- **`minWidth`** is new. Figma has no phone version, and a table that only gets narrower breaks names into pieces. It
+  uses `ScrollArea` inside, so the scrollbar is the same everywhere.
+- **`align="end"`** is new. Figma puts amounts at the start, where digits do not line up and are hard to compare.
+- **Differences from Figma:** the column in use has a darker name and arrow, because all arrows are `icon-soft-400` there
+  (2.4:1). Long text wraps, and Figma cuts it off with "…", which hides it from people who zoom. All cells have 12 px at
+  the end, for 12 or 20 px.
+- **Low contrast, kept from Figma:** the arrows of the other columns. The button also has a name, and they get darker on hover.
+- **Not in the component:** the Toggle cell (there is no switch yet), rows that open, a header or column that stays in
+  place while scrolling, and a message for no rows, because its text and place depend on the product.

@@ -1,0 +1,10 @@
+.table-story-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+.table-story-narrow { inline-size: 340px; }
+.table-story-themes { display: grid; grid-template-columns: repeat(2, 520px); }
+
+.table-story-theme {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 24px;
+  background: var(--ads-color-bg-white-0);
+}

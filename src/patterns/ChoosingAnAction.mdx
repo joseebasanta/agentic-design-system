@@ -31,6 +31,7 @@ Pick the component from what the control does, not how it should look. The eleme
 | Go between a few views of one subject | `TabMenu` with links for pages, or inside `Tabs` for content on the same page | `href` and `aria-current="page"`, or `value` |
 | Show the steps of a task, and go back to one | `StepIndicator`, `StepIndicatorSidebar` next to a form, or `StepperDots` in a small space | `step`, `href` or `onClick` on each `StepIndicatorItem` |
 | Offer several actions behind one button | `Dropdown` | `anchor`, `open`, `onOpenChange`; `DropdownItem` with `href`, `onClick` or `checked` |
+| Compare many things with the same facts, sort them, or do something with several | `Table` | `aria-label`, `minWidth`, `selectedRows`, `rowHeader` on a cell, `onSortChange` on a column |
 | See less of a table, list or calendar | `FilterBar` | `aria-label`, `children`, `search`, `actions` |
 | Combine several filters and apply them together | `FilterPanel`, from a button in a `FilterBar` | `anchor`, `open`, `items`, `section`, `footer`, `onApply` |
 | Understand a word, make one quick change, or be shown around | `Popover` | `anchor`, `open`, `onOpenChange`, `title`, `description`, `footer` |
@@ -48,7 +49,7 @@ Pick the component from what the control does, not how it should look. The eleme
 | Know what the colors of a chart mean | `ChartLegend` | `aria-label`, `ChartLegendItem` with `color` |
 | See how far something is, or how much is used | `ProgressBar`, or `CircularProgressBar` for one number | `value`, `max`, `valueLabel`, `status`, `role="meter"` for an amount |
 | Open details only when needed (FAQs, long settings) | `Accordion` | `AccordionItem` with `title` and `children`; `defaultOpen` |
-| See a long list, a log or a wide table in a small place | `ScrollArea` | `aria-label`, `maxHeight`, `size`, `visualStyle` |
+| See a long list or a log in a small place | `ScrollArea` | `aria-label`, `maxHeight`, `size`, `visualStyle` |
 | See what happened, who did it and when | `ActivityFeed` | `ActivityFeedItem` with `title`, `time` and `avatar` or `icon` |
 | Recognize who did or owns something | `Avatar` | `name`, `src`; `aria-hidden` next to the written name |
 | See who takes part, in little space | `AvatarGroup`, or `CompactAvatarGroup` in a row or card | `aria-label`, `total` |

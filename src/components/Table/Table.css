@@ -1,0 +1,185 @@
+/* Rows are cells with space around them, so hovering a row paints a box with round corners and does
+   not touch the lines. Figma: 12 px between rows, with a line of 1 px in the middle. */
+.ads-table-area { inline-size: 100%; }
+
+.ads-table {
+  --ads-table-row: 64px;
+  --ads-table-space: var(--ads-spacing-12);
+
+  inline-size: 100%;
+  margin: 0;
+  border: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: var(--ads-color-text-strong-950);
+  text-align: start;
+}
+
+/* 8 px, so a picture of 32 px fits. */
+.ads-table--small { --ads-table-row: 48px; --ads-table-space: var(--ads-spacing-8); }
+
+.ads-table-header-cell {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  block-size: 36px;
+  padding: 0;
+  border: 0;
+  color: var(--ads-color-text-sub-600);
+  text-align: start;
+  vertical-align: middle;
+}
+
+/* The boxes of the header and of a hovered row overlap by 1 px, or a line shows between them when
+   people zoom. */
+.ads-table-header-cell::before {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: 0 -1px;
+  z-index: -1;
+  background-color: var(--ads-color-bg-weak-50);
+  content: '';
+}
+
+.ads-table-header-cell:last-child::before { inset-inline-end: 0; }
+
+.ads-table-header-cell:first-child::before { border-start-start-radius: var(--ads-radius-8); border-end-start-radius: var(--ads-radius-8); }
+.ads-table-header-cell:last-child::before { border-start-end-radius: var(--ads-radius-8); border-end-end-radius: var(--ads-radius-8); }
+.ads-table-header-cell--end { text-align: end; }
+
+.ads-table-header-cell__label {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  gap: var(--ads-spacing-2);
+  block-size: 36px;
+  padding-inline: var(--ads-spacing-12);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.ads-table-header-cell__button {
+  margin: 0;
+  padding-block: 0;
+  border: 0;
+  border-radius: var(--ads-radius-8);
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  transition: color var(--ads-motion-duration-fast) var(--ads-motion-easing-ease-out);
+}
+
+/* The number is under the end of the name, and the arrow is before it. */
+.ads-table-header-cell--end .ads-table-header-cell__label { flex-direction: row-reverse; }
+
+.ads-table-header-cell__sort { display: flex; flex: none; color: var(--ads-color-icon-soft-400); }
+
+.ads-table-header-cell__sort--on,
+.ads-table-header-cell__button:hover .ads-table-header-cell__sort { color: var(--ads-color-icon-sub-600); }
+
+.ads-table-header-cell__button:hover,
+.ads-table-header-cell[aria-sort] .ads-table-header-cell__label { color: var(--ads-color-text-strong-950); }
+
+.ads-table-header-cell__button:focus-visible {
+  outline: 2px solid var(--ads-color-primary-base);
+  outline-offset: -2px;
+}
+
+.ads-table-header-cell--disabled .ads-table-header-cell__label.ads-table-header-cell__label { color: var(--ads-color-text-disabled-300); }
+.ads-table-header-cell--disabled .ads-table-header-cell__button { cursor: not-allowed; }
+.ads-table-header-cell--disabled .ads-table-header-cell__label .ads-table-header-cell__sort { color: var(--ads-color-icon-disabled-300); }
+
+/* A table cell with 1 px of width is as wide as its content needs. */
+.ads-table-header-cell--label-hidden,
+.ads-table-selection { inline-size: 1px; }
+
+.ads-table-header-cell--label-hidden .ads-table-header-cell__label,
+.ads-table-selection .ads-checkbox__text,
+.ads-table-selection .ads-radio__text {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ads-table-cell {
+  --ads-table-before: var(--ads-spacing-6);
+  --ads-table-after: calc(var(--ads-spacing-6) - 1px);
+
+  position: relative;
+  /* Its own layer, so the gray box is behind the content and not behind the page. */
+  isolation: isolate;
+  box-sizing: border-box;
+  block-size: calc(var(--ads-table-row) + var(--ads-table-before) + var(--ads-table-after) + 1px);
+  padding: calc(var(--ads-table-before) + var(--ads-table-space)) var(--ads-spacing-12) calc(var(--ads-table-after) + var(--ads-table-space));
+  border: 0;
+  border-block-start: 1px solid var(--ads-color-stroke-soft-200);
+  font-weight: inherit;
+  text-align: start;
+  vertical-align: middle;
+}
+
+.ads-table-row:first-child > .ads-table-cell {
+  --ads-table-before: var(--ads-spacing-8);
+
+  block-size: calc(var(--ads-table-row) + var(--ads-table-before) + var(--ads-table-after));
+  border-block-start: 0;
+}
+
+.ads-table-row:last-child > .ads-table-cell { --ads-table-after: 0px; }
+
+.ads-table-cell::before {
+  position: absolute;
+  inset-block: var(--ads-table-before) var(--ads-table-after);
+  inset-inline: 0 -1px;
+  z-index: -1;
+  background-color: transparent;
+  content: '';
+  transition: background-color var(--ads-motion-duration-fast) var(--ads-motion-easing-ease-out);
+}
+
+.ads-table-cell:first-child::before { border-start-start-radius: var(--ads-radius-12); border-end-start-radius: var(--ads-radius-12); }
+.ads-table-cell:last-child::before { inset-inline-end: 0; border-start-end-radius: var(--ads-radius-12); border-end-end-radius: var(--ads-radius-12); }
+.ads-table-row:hover > .ads-table-cell::before { background-color: var(--ads-color-bg-weak-50); }
+
+/* Figma has the box inside the first cell. A column of its own keeps every row and the header in line. */
+.ads-table-selection.ads-table-selection { padding-block: var(--ads-table-before, 0) var(--ads-table-after, 0); padding-inline: var(--ads-spacing-12) 0; }
+
+.ads-table-selection .ads-checkbox,
+.ads-table-selection .ads-radio { display: flex; }
+
+/* The whole cell selects the row, not only the small box. */
+.ads-table-selection .ads-checkbox::after,
+.ads-table-selection .ads-radio::after { position: absolute; inset: 0; content: ''; }
+
+.ads-table-cell__content { display: flex; align-items: center; gap: var(--ads-spacing-12); }
+.ads-table-cell--end .ads-table-cell__content { justify-content: flex-end; text-align: end; font-variant-numeric: tabular-nums; }
+.ads-table-cell__media { display: flex; flex: none; }
+.ads-table-cell__text { display: grid; flex: 0 1 auto; grid-template-columns: minmax(0, 1fr); gap: var(--ads-spacing-2); min-inline-size: 0; }
+.ads-table-cell__text:has(.ads-progress-bar) { flex: 1 1 0; }
+.ads-table-cell__title--items { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ads-spacing-8); }
+.ads-table-cell--end .ads-table-cell__title--items { justify-content: flex-end; }
+.ads-table-cell__description { color: var(--ads-color-text-sub-600); }
+.ads-table-cell--passive .ads-table-cell__title { color: var(--ads-color-text-sub-600); }
+.ads-table-cell__actions { display: flex; flex: none; gap: var(--ads-spacing-8); margin-inline-start: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ads-table-header-cell__button,
+  .ads-table-cell::before { transition: none; }
+}
+
+@media (forced-colors: active) {
+  /* The gray box is gone, so a line separates the header. */
+  .ads-table-header-cell { border-block-end: 1px solid CanvasText; }
+  .ads-table-header-cell__label { block-size: 35px; }
+  .ads-table-header-cell__sort .ads-icon { background-color: CanvasText; }
+  .ads-table-header-cell__button:focus-visible { outline-color: Highlight; }
+  .ads-table-header-cell--disabled .ads-table-header-cell__label.ads-table-header-cell__label { color: GrayText; }
+  .ads-table-header-cell--disabled .ads-table-header-cell__sort .ads-icon { background-color: GrayText; }
+}
