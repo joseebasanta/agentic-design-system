@@ -100,6 +100,7 @@ React 19 is a peer dependency. Icons load as one lazy chunk the first time an `I
 | `StepIndicator` / `StepIndicatorSidebar` / `StepperDots` | The steps of a longer task: done, current and next. In a row, in a panel, or only dots | **Components → StepIndicator** |
 | `TabMenu` / `Tabs` | Go between a few views of one subject: links to pages, or content on the same page | **Components → TabMenu** |
 | `Table` | Rows with the same facts about each, that people compare, sort and select | **Components → Table** |
+| `Tag` | A topic, a person or a filter that people can remove, press or follow | **Components → Tag** |
 
 Not sure which one to use? **Patterns → Choosing an action** maps intents to components, and **Patterns → Sign in** shows them together in one form (`src/patterns/SignIn/SignInForm.tsx`).
 

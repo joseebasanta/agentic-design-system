@@ -1,0 +1,117 @@
+import { Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
+import * as TagStories from './Tag.stories'
+
+<Meta of={TagStories} name="Docs" />
+
+# Tag
+
+A small label for a topic, a person or a filter, that people can remove, press or follow.
+
+## Import
+
+```tsx
+import { Tag, TagGroup } from '@joseebasanta/agentic-design-system'
+import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
+```
+
+## Use when
+
+- People add short words to something, such as topics to an article, and can remove them again: `onDismiss`.
+- Filters are on, and people need to see them and turn them off one by one: `onDismiss`.
+- A few filters are always there to turn on and off: `onClick` with `aria-pressed`.
+- A topic leads to a page with more about it: `href`.
+
+## Don't use when
+
+| Situation | Use instead |
+| --- | --- |
+| A word or number that only informs, such as "New" | `Badge` |
+| The state of something, such as "Paid" | `StatusBadge` |
+| One of a few views, such as a time range | `ButtonGroup` or `TabMenu` |
+| Many filters, or filters with groups | `FilterBar` and `FilterPanel` |
+| An answer in a form that people send | `Checkbox` or `Radio` |
+| The main action | `Button` |
+
+## Do / Don't
+
+```tsx
+// Do: put tags in a TagGroup with a name, and use a key from your data
+<TagGroup aria-label="Topics">
+  {topics.map((topic) => <Tag key={topic.id} onDismiss={() => remove(topic.id)}>{topic.name}</Tag>)}
+</TagGroup>
+
+// Do: say if a filter is on. The active look follows
+<Tag aria-pressed={on} onClick={() => setOn(!on)}>Design</Tag>
+
+// Don't: ask one tag to do two things. Only onDismiss works here
+<Tag onDismiss={remove} onClick={open}>Design</Tag>
+
+// Don't: turn off a tag that nobody may remove. Leave onDismiss out, and it stays easy to read
+<Tag disabled onDismiss={remove}>Owner</Tag>
+<Tag>Owner</Tag>
+```
+
+## Props
+
+<Canvas of={TagStories.Playground} />
+<Controls of={TagStories.Playground} />
+
+| You set | The tag is |
+| --- | --- |
+| Nothing | A label |
+| `onDismiss` | A label with an "x" button |
+| `onClick` | A button |
+| `href` | A link, or the `linkComponent` of `AdsProvider` |
+
+- [TagGroup](?path=/docs/components-taggroup--docs) is the list around the tags. It has the space between them and goes on to the next line.
+- **Keep labels short:** one to three words. Long ones wrap, and are not cut off.
+- **Pictures:** `leadingIcon` for an icon, `media` for an `Avatar`, a flag or a logo. The tag makes both 16 px.
+- **Same look in a group:** `stroke` on most surfaces, `lighter` where there are many borders already.
+- There is one size, 24 px high.
+
+## Examples
+
+### Add tags to something
+
+<Description of={TagStories.AddAndRemove} />
+<Canvas of={TagStories.AddAndRemove} />
+
+### Filter by topic
+
+<Description of={TagStories.FilterByTopic} />
+<Canvas of={TagStories.FilterByTopic} />
+
+### Remove active filters
+
+<Description of={TagStories.RemoveFilters} />
+<Canvas of={TagStories.RemoveFilters} />
+
+## Accessibility
+
+- The "x" is a button with the name "Remove" and the label, such as "Remove Design". Translate it with `dismissLabel`.
+- The "x" can be clicked in an area of 24 by 24 px. A click on the text does not remove the tag.
+- When people remove a tag with the keyboard, `TagGroup` moves the focus to the next one, or to the one before.
+- After the last tag, move the focus yourself: to the field that adds tags, or to a sentence that says what changed.
+- Say how many tags or results there are in a text with `role="status"`, as in the examples.
+- `aria-pressed` says if a filter is on. The border and the text also get darker, so it does not depend on color alone.
+- Pictures are hidden from screen readers, so the label must say who or what it is.
+- A disabled tag is pale, and hard to read. Say why it is off nearby.
+
+## Figma
+
+Source: **Tag [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=431-16147) · [guidelines](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=3591-15396) · [prototype](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=3614-26659)
+
+| Figma property | Code |
+| --- | --- |
+| Type: Basic | The default |
+| Type: Left Icon | `leadingIcon` |
+| Type: Avatar, Country, Brand, Company | `media` |
+| State: Default, Hover | Automatic |
+| State: Active | `aria-pressed`, `aria-expanded` or `aria-current`, and while the "x" has the keyboard focus |
+| State: Disabled | `disabled` |
+| Style: Stroke, Gray | `visualStyle`: `stroke`, `lighter` |
+| Dismiss Icon | `onDismiss` |
+| Edit Text | `children` |
+| Sublabel, Edit Sublabel | `sublabel` |
+
+Differences from Figma (reasons in `DECISIONS.md`): the "x" and the sublabel are darker; a tag that does nothing has no hover; with an "x", the hover starts on the "x"; `TagGroup`, links and the focus ring are new.
