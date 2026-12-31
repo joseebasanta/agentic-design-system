@@ -98,6 +98,7 @@ React 19 is a peer dependency. Icons load as one lazy chunk the first time an `I
 | `Select` / `CompactSelect` / `InlineSelect` | One option from a list that opens: a whole field, a small one (also inside `TextInput`), or one in a line of text | **Components → Select** |
 | `Slider` / `RangeSlider` | A number, or a lowest and a highest one, that people choose by moving a thumb | **Components → Slider** |
 | `StepIndicator` / `StepIndicatorSidebar` / `StepperDots` | The steps of a longer task: done, current and next. In a row, in a panel, or only dots | **Components → StepIndicator** |
+| `TabMenu` / `Tabs` | Go between a few views of one subject: links to pages, or content on the same page | **Components → TabMenu** |
 
 Not sure which one to use? **Patterns → Choosing an action** maps intents to components, and **Patterns → Sign in** shows them together in one form (`src/patterns/SignIn/SignInForm.tsx`).
 

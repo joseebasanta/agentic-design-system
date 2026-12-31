@@ -3012,6 +3012,129 @@
           ]
         }
       }
+    },
+    "TabMenu": {
+      "node": "3511:9958",
+      "name": "Tab Menu Horizontal [1.1]",
+      "properties": {
+        "✌️ Quantity": {
+          "type": "VARIANT",
+          "options": [
+            "02",
+            "03",
+            "04",
+            "05",
+            "06"
+          ]
+        },
+        "🕹️ Button": {
+          "type": "BOOLEAN"
+        }
+      }
+    },
+    "TabMenuItem": {
+      "node": "3511:9832",
+      "name": "Tab Menu Horizontal Items [1.1]",
+      "properties": {
+        "⏺️ Number": {
+          "type": "BOOLEAN"
+        },
+        "✏️ Edit Text": {
+          "type": "TEXT"
+        },
+        "➡️ Pick Right": {
+          "type": "INSTANCE_SWAP"
+        },
+        "➡️ Right Icon": {
+          "type": "BOOLEAN"
+        },
+        "⬅️ Left Icon": {
+          "type": "BOOLEAN"
+        },
+        "⬅️ Pick Left": {
+          "type": "INSTANCE_SWAP"
+        },
+        "📌 State": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Hover"
+          ]
+        },
+        "🟢 Active": {
+          "type": "VARIANT",
+          "options": [
+            "Off",
+            "On"
+          ]
+        }
+      }
+    },
+    "TabMenuVertical": {
+      "node": "3516:10411",
+      "name": "Tab Menu Vertical [1.1]",
+      "properties": {
+        "✌️ Quantity": {
+          "type": "VARIANT",
+          "options": [
+            "02",
+            "03",
+            "04",
+            "05",
+            "06",
+            "07",
+            "08"
+          ]
+        },
+        "➖ Divider": {
+          "type": "BOOLEAN"
+        },
+        "🏵️ Style": {
+          "type": "VARIANT",
+          "options": [
+            "Card",
+            "List"
+          ]
+        }
+      }
+    },
+    "TabMenuVerticalItem": {
+      "node": "3515:10326",
+      "name": "Tab Menu Vertical Items [1.1]",
+      "properties": {
+        "⏺️ Number": {
+          "type": "BOOLEAN"
+        },
+        "✏️ Edit Text": {
+          "type": "TEXT"
+        },
+        "➡️ Pick Right": {
+          "type": "INSTANCE_SWAP"
+        },
+        "➡️ Right Icon": {
+          "type": "BOOLEAN"
+        },
+        "⬅️ Left Icon": {
+          "type": "BOOLEAN"
+        },
+        "⬅️ Pick Left": {
+          "type": "INSTANCE_SWAP"
+        },
+        "📌 State": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Hover"
+          ]
+        },
+        "🟢 Active": {
+          "type": "VARIANT",
+          "options": [
+            "Off",
+            "On"
+          ]
+        }
+      }
     }
   }
 }

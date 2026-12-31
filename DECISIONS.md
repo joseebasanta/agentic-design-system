@@ -1300,3 +1300,31 @@ The agent answered the step 3 questions as product designer (31 Dec 2026).
   is 2.8:1 in orange and 2.5:1 in sky, so the current circle takes the darker fill, as on `DatePicker`.
 - **Low contrast, kept from Figma:** the white check on green is 2.4:1 (2.9:1 in dark), and the gray dots are 1.2:1. A completed
   step also loses its number and says "completed" to screen readers, and the dots have a name with both numbers.
+
+## TabMenu (Figma: Tab Menu Horizontal and Vertical [1.1])
+
+The agent answered the step 3 questions as product designer (31 Dec 2026).
+
+- **Observed in Figma:** 48 menus on the HR and Finance pages, and seven in the examples and the prototype. Rows go
+  between the settings pages, and one is on the calendar. Columns go between the parts of one settings page.
+- **Links and tabs look the same and work differently.** Pages need links: a new window, the back button, one Tab
+  stop each. Content on the same page needs the tabs pattern, with panels and arrow keys. One role for both would tell
+  screen readers something wrong, so being inside `Tabs` decides, and not a prop that can contradict the `href`.
+- **`Tabs` adds no element,** because a column and its content are often in different places of the layout.
+- **`aria-current="page"` marks a link,** as `aria-pressed` does on a button. The look follows it, so the `NavLink`
+  of a router works without more code.
+- **One component for both directions,** as `StepIndicator`. `title` and `visualStyle` belong to a column. In a row, the title is only the name.
+- **`visualStyle`: `stroke` for Card and `ghost` for List,** the names the system has for "with a box" and "without".
+- **`title`, not `divider`.** Figma has a Text Divider there, but it is the title of the list, and it gives the menu its name.
+- **The arrow is automatic.** Every column on the product pages has it on the active tab and only there, and no row
+  has it. A prop for an icon at the end would invite an arrow on each tab.
+- **`actions` only in a row,** as in Figma, which uses it for the button that opens the calendar.
+- **Hidden panels stay on the page,** so a form in parts keeps what people typed. Whoever wants to load one at a time
+  uses one `TabPanel` with the value of `Tabs`.
+- **The arrow keys show a tab at once,** as in `FilterPanel`, because the content is usually there already.
+- **A panel is a Tab stop,** so people can scroll and read content that has no links or fields.
+- **On a small screen the row scrolls,** and starts at the tab that is on. Figma has no phone version.
+- **Differences from Figma:** the title is `text-sub-600` for `text-soft-400`, as in other components. The blue line ends
+  with the gray one, not 1 px below, or the row that scrolls would cut it off.
+- **`NotificationFeedTabs` and `FilterPanel` keep their own tabs.** They can use this one later without changing props.
+- **Not in the component:** disabled tabs (leave the tab out, or explain in its panel), and tabs that people close or move.
