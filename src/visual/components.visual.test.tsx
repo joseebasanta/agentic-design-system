@@ -71,6 +71,7 @@ import * as StepIndicatorSidebarStories from '../components/StepIndicator/StepIn
 import * as StepIndicatorStories from '../components/StepIndicator/StepIndicator.stories'
 import * as StepperDotsStories from '../components/StepIndicator/StepperDots.stories'
 import * as TableStories from '../components/Table/Table.stories'
+import * as TagStories from '../components/Tag/Tag.stories'
 import * as TabMenuStories from '../components/TabMenu/TabMenu.stories'
 import * as KeyIconStories from '../components/KeyIcon/KeyIcon.stories'
 import * as LabelStories from '../components/Label/Label.stories'
@@ -131,6 +132,7 @@ const stepIndicator = composeStories(StepIndicatorStories)
 const stepIndicatorSidebar = composeStories(StepIndicatorSidebarStories)
 const stepperDots = composeStories(StepperDotsStories)
 const table = composeStories(TableStories)
+const tag = composeStories(TagStories)
 const tabMenu = composeStories(TabMenuStories)
 const keyIcon = composeStories(KeyIconStories)
 const label = composeStories(LabelStories)
@@ -253,6 +255,9 @@ const cases = {
   table: table.Matrix,
   'table-narrow': table.Narrow,
   'table-themes': table.Themes,
+  tag: tag.Matrix,
+  'tag-narrow': tag.Narrow,
+  'tag-themes': tag.Themes,
   'tab-menu': tabMenu.Matrix,
   'tab-menu-vertical': tabMenu.Columns,
   'tab-menu-themes': tabMenu.Themes,

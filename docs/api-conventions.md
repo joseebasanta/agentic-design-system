@@ -28,6 +28,7 @@ coding agent that knows one component can predict the others.
 | Notification | `title` (names in `<strong>`), `time`, `media`, `description` and `unread` on `NotificationFeedItem`; buttons to answer, a file or a message are `children` | `type`, `read`, `company`, `onApprove` |
 | A person | `name`, `src` and `fallback` on `Avatar`. `color` is allowed there because it has no meaning; `topStatus`, `bottomStatus` and `company` are the corners | `alt`, `initials`, `image`, `status` |
 | Label or count next to something | `children` on `Badge`: a word, or a number (round shape). `color` is allowed there because it has no meaning; `aria-label` says a number in words | `count`, `label`, `tag`, `appearance` |
+| Topic, person or filter | `children` on `Tag`, which does one thing: `onDismiss` for an "x", `onClick` (with `aria-pressed` for a filter) or `href`. `TagGroup` is the named list around them | `label`, `closable`, `removable`, `active`, `onRemove` |
 | State of something | `status` and `children` on `StatusBadge` | `state`, `color`, `completed`, `failed` |
 | Name of a field without its own `label` | `children` and `htmlFor` on `Label`; `info` is a button after the text, `actions` a link at the end | `label`, `for`, `tooltip` |
 | Title with a sentence | `children`, `sublabel` and `description` on `ContentLabel` and `ContentCard`; `headingLevel` makes it a heading | `title`, `heading`, `as` |
@@ -41,7 +42,7 @@ coding agent that knows one component can predict the others.
 | Looks like a button at the end of a row | `actionLabel` on `DropdownItem`: the whole row does it | a `Button` in the row |
 | Row of filters | `children` at the start, `search` and `actions` at the end of `FilterBar` | `filters`, `type`, `left`, `right` |
 | One of several filters | `section` + `onSectionChange` on `FilterPanel`, and the same `value` on a `FilterItem` and its `FilterSection`. `onApply` uses the choices | `activeTab`, `selected`, `onSubmit` |
-| Picture at the start of a row | `media` on `CheckboxCard`, `RadioCard`, `CommandMenuItem`, `ContentLabel`, `DropdownItem`, `SelectOption` and `TableCell` (an `Avatar`, logo or flag); an icon is `leadingIcon` | `avatar`, `logo`, `image` |
+| Picture at the start of a row | `media` on `CheckboxCard`, `RadioCard`, `CommandMenuItem`, `ContentLabel`, `DropdownItem`, `SelectOption`, `TableCell` and `Tag` (an `Avatar`, logo or flag); an icon is `leadingIcon` | `avatar`, `logo`, `image` |
 | A file | The name as `children` of `FileUploadCard`, with `status` (`uploading`, `success`, `error`), `progress` (0 to 100), `onRemove` and `onRetry`. `media` replaces the picture | `fileName`, `state`, `percent`, `onCancel` |
 | Files that people add | `onFilesAdd(files)` and `onFilesReject(rejections)` on `FileUpload`; `onFileAdd` and `onFileReject` on `ImageUpload`. Limits are `accept` and `maxSize` in bytes | `onChange`, `onDrop`, `onUpload`, `maxFileSize` |
 | Keys that do the same | `shortcut` on `CommandMenuInput`, `CommandMenuItem`, `DropdownItem` and `FilterSearch`: the text people see, "⌘K" | `kbd`, `hotkey`, `keys` |
@@ -57,7 +58,7 @@ coding agent that knows one component can predict the others.
 | Open state | `open` + `onOpenChange`, or `defaultOpen` on a section. `CommandMenu`, `DatePicker`, `DateRangePicker`, `Drawer`, `Dropdown`, `FilterPanel`, `Modal`, `NotificationFeed`, `Popover` and `StatusModal` always take both `open` and `onOpenChange` | `isOpen`, `expanded`, `onToggle` |
 | Field error | `error` (a string that says how to fix the value; sets `aria-invalid`) | `invalid`, `errorMessage`, `status` |
 | Helper text | `hint` (fields), `HintText` under a native field, `description` (Checkbox, CheckboxCard, Radio, RadioCard, RadioGroup, RatingInput, RatingBar, ContentLabel, FileUpload, ImageUpload), `sublabel` (short muted text after a label) | `helperText`, `caption` |
-| Dismiss | `onDismiss` + `dismissLabel`. `Popover` can leave the close button out with `dismissButton={false}` | `onClose`, `closable` |
+| Dismiss | `onDismiss` + `dismissLabel`, also for the "x" of a `Tag`. `Popover` can leave the close button out with `dismissButton={false}` | `onClose`, `closable` |
 | Whether a click outside closes it | `dismissOnOutsideClick` on `Popover` | `modal`, `persistent`, `closeOnBlur` |
 | Action | `onClick` | `onAction`, `onPress`, `onSelect` |
 | Navigation | `href` | `to`, `url`, `behavior="navigation"` |

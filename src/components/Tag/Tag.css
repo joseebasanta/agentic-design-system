@@ -1,0 +1,168 @@
+.ads-tag {
+  --ads-tag-bg: var(--ads-color-bg-white-0);
+  --ads-tag-border: var(--ads-color-stroke-soft-200);
+  --ads-tag-text: var(--ads-color-text-sub-600);
+  --ads-tag-icon: var(--ads-color-icon-soft-400);
+  display: inline-flex;
+  align-items: center;
+  column-gap: var(--ads-spacing-4);
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  min-block-size: 24px;
+  margin: 0;
+  /* The border is 1 px of the 8 and 4 px in Figma. */
+  padding-block: calc(var(--ads-spacing-4) - 1px);
+  padding-inline: calc(var(--ads-spacing-8) - 1px);
+  border: 1px solid var(--ads-tag-border);
+  border-radius: var(--ads-radius-6);
+  background-color: var(--ads-tag-bg);
+  color: var(--ads-tag-text);
+  text-align: start;
+  text-decoration: none;
+  vertical-align: middle;
+  transition-property: background-color, border-color, color;
+  transition-duration: var(--ads-motion-duration-fast);
+  transition-timing-function: var(--ads-motion-easing-ease-out);
+}
+
+.ads-tag--lighter {
+  --ads-tag-bg: var(--ads-color-bg-weak-50);
+  --ads-tag-border: transparent;
+}
+
+.ads-tag--with-picture { padding-inline-start: calc(var(--ads-spacing-4) - 1px); }
+
+.ads-tag__text {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.ads-tag__sublabel { color: var(--ads-color-text-sub-600); }
+
+.ads-tag__icon,
+.ads-tag__media {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 16px;
+  block-size: 16px;
+}
+
+.ads-tag__icon { color: var(--ads-tag-icon); }
+
+/* Icon and Avatar write their own size. This way the caller never has to match 16. */
+.ads-tag__icon > *,
+.ads-tag__media > * {
+  inline-size: 100% !important;
+  block-size: 100% !important;
+}
+
+.ads-tag__media > img { object-fit: cover; }
+
+/* The two looks change places on hover. Only a tag that does something has a hover. */
+button.ads-tag,
+a.ads-tag { cursor: pointer; }
+
+button.ads-tag:hover,
+a.ads-tag:hover,
+.ads-tag:has(.ads-tag__dismiss:hover) {
+  --ads-tag-bg: var(--ads-color-bg-weak-50);
+  --ads-tag-border: transparent;
+  --ads-tag-icon: var(--ads-color-icon-sub-600);
+}
+
+button.ads-tag--lighter:hover,
+a.ads-tag--lighter:hover,
+.ads-tag--lighter:has(.ads-tag__dismiss:hover) {
+  --ads-tag-bg: var(--ads-color-bg-white-0);
+  --ads-tag-border: var(--ads-color-stroke-soft-200);
+}
+
+.ads-tag.ads-tag[aria-pressed='true'],
+.ads-tag.ads-tag[aria-expanded='true'],
+.ads-tag.ads-tag[aria-current]:not([aria-current='false']),
+.ads-tag.ads-tag:has(.ads-tag__dismiss:focus-visible) {
+  --ads-tag-bg: var(--ads-color-bg-white-0);
+  --ads-tag-border: var(--ads-color-stroke-strong-950);
+  --ads-tag-text: var(--ads-color-text-strong-950);
+  --ads-tag-icon: var(--ads-color-icon-strong-950);
+}
+
+/* 24 by 24 px, on top of the padding of the tag. The icon is 2 px from the text, as in Figma. */
+.ads-tag__dismiss {
+  display: grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: 24px;
+  block-size: 24px;
+  margin-block: calc(-1 * var(--ads-spacing-4));
+  margin-inline: calc(-1 * var(--ads-spacing-6)) calc(-1 * var(--ads-spacing-8));
+  padding: 0;
+  border: 0;
+  border-radius: var(--ads-radius-6);
+  background: none;
+  color: var(--ads-color-icon-sub-600);
+  cursor: pointer;
+  transition: color var(--ads-motion-duration-fast) var(--ads-motion-easing-ease-out);
+}
+
+.ads-tag__dismiss:hover,
+.ads-tag__dismiss:focus-visible { color: var(--ads-color-icon-strong-950); }
+
+/* Figma has no focus state. The ring is around the tag, because only one thing in it can have the focus. */
+.ads-tag:focus-visible,
+.ads-tag:has(.ads-tag__dismiss:focus-visible) {
+  outline: 2px solid var(--ads-color-stroke-strong-950);
+  outline-offset: 2px;
+}
+
+.ads-tag__dismiss:focus-visible { outline: none; }
+
+.ads-tag.ads-tag--disabled {
+  --ads-tag-bg: var(--ads-color-bg-weak-50);
+  --ads-tag-border: transparent;
+  --ads-tag-text: var(--ads-color-text-disabled-300);
+  --ads-tag-icon: var(--ads-color-icon-disabled-300);
+  cursor: default;
+}
+
+.ads-tag--disabled .ads-tag__sublabel { color: inherit; }
+.ads-tag--disabled .ads-tag__media { opacity: 0.48; }
+.ads-tag--disabled .ads-tag__dismiss { color: var(--ads-color-icon-disabled-300); cursor: default; }
+
+.ads-tag-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ads-spacing-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ads-tag-group__item {
+  display: flex;
+  max-inline-size: 100%;
+}
+
+.ads-tag-group__item:empty { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ads-tag,
+  .ads-tag__dismiss { transition: none; }
+}
+
+/* Icons are masks painted with background-color, which forced colors would hide. */
+@media (forced-colors: active) {
+  .ads-tag .ads-icon { background-color: CanvasText; }
+  .ads-tag__dismiss .ads-icon,
+  button.ads-tag .ads-icon { background-color: ButtonText; }
+  a.ads-tag .ads-icon { background-color: LinkText; }
+  .ads-tag.ads-tag[aria-pressed='true'],
+  .ads-tag.ads-tag[aria-expanded='true'],
+  .ads-tag.ads-tag[aria-current]:not([aria-current='false']) { outline: 2px solid Highlight; outline-offset: -2px; }
+  .ads-tag.ads-tag:focus-visible,
+  .ads-tag:has(.ads-tag__dismiss:focus-visible) { outline: 2px solid Highlight; outline-offset: 2px; }
+  .ads-tag.ads-tag--disabled { border-color: GrayText; color: GrayText; }
+  .ads-tag--disabled .ads-icon { background-color: GrayText !important; }
+}

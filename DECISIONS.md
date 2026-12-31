@@ -670,7 +670,7 @@ The agent answered the step 3 questions as product designer (27 Dec 2026).
 - **Phones:** the menu moves to the top, and key hints and shortcuts hide.
 - **No disabled items:** the menu lists what people can do. If untyped code passes `disabled`, the
   item is left out, so it can never run by accident.
-- **Not included:** filter tags ("Searching for"), which have their own Tag component in Figma, and the
+- **Not included:** filter tags ("Searching for"), which can now be made with `Tag`, and the
   two-column, sidebar and quick action layouts, which the blocks draw without these components.
 
 ## DatePicker (Figma: Date & Range Picker, Day Cells, Day Labels, Date Selector and Period Range [1.1])
@@ -1360,3 +1360,30 @@ The agent answered the step 3 questions as product designer (31 Dec 2026).
 - **Low contrast, kept from Figma:** the arrows of the other columns. The button also has a name, and they get darker on hover.
 - **Not in the component:** the Toggle cell (there is no switch yet), rows that open, a header or column that stays in
   place while scrolling, and a message for no rows, because its text and place depend on the product.
+
+## Tag (Figma: Tag [1.1])
+
+The agent answered the step 3 questions as product designer (31 Dec 2026).
+
+- **Observed in Figma:** 96 variants (6 types, 4 states, 2 styles, with and without an "x"). Real uses are 25 search
+  filters in the command menu, 18 words in the Tag Input field and one country in a chart. All but the last have the "x".
+- **What it does decides the element.** `onDismiss`, `onClick` or `href`, one at a time. Figma draws all tags the same,
+  but a button inside a button or a link does not work with a keyboard.
+- **`onDismiss`, not `onRemove`:** it is the name Alert, Banner and ContentCard use for an "x".
+- **`TagGroup` is new.** Tags always come in groups with 8 px between them. A list also says how many there are.
+- **The group moves the focus.** The "x" goes away with its tag, and the keyboard would start again at the top of the
+  page. The next tag takes the focus, or the one before. If something else has it already, such as a dialog, nothing moves.
+- **`leadingIcon` and `media`** for the 5 types with a picture, as in CheckboxCard and DropdownItem.
+- **Gray is `lighter`,** as in the other components. `stroke` is the default, as in Figma.
+- **No `active` prop:** the look follows `aria-pressed`, `aria-expanded` or `aria-current`, as in CompactButton. Figma
+  also draws it with an "x": code shows it while the "x" has the keyboard focus.
+- **The "x" is `icon-sub-600`,** because `icon-soft-400` is about 2.5:1 and a control needs 3:1. The icon before the
+  label keeps the Figma color, because it is decoration.
+- **The sublabel is `text-sub-600`** for `text-soft-400`, as in ContentLabel. Its lighter weight still sets it apart.
+- **No hover on a tag that does nothing.** With an "x", the hover starts on the "x", because the text cannot be pressed.
+- **Focus ring around the whole tag,** also for the "x". Figma has no focus state.
+- **Long labels wrap.** Figma does not show any. Cutting them off would hide them.
+- **Disabled is 1.4:1,** as in Figma. The tag is then an `aria-disabled` group, so screen readers hear it. The docs
+  advise to leave `onDismiss` out for a tag that nobody may remove.
+- **Not in the component:** the Tag Input field, which has its own Figma set on the Text Input page. The first example
+  does the same with `TextInput`.

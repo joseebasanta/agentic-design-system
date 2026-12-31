@@ -3267,6 +3267,67 @@
           ]
         }
       }
+    },
+    "Tag": {
+      "node": "431:16147",
+      "name": "Tag [1.1]",
+      "properties": {
+        "✏️ Edit Sublabel": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Text": {
+          "type": "TEXT"
+        },
+        "✖️ Dismiss Icon": {
+          "type": "VARIANT",
+          "options": [
+            "Off",
+            "On"
+          ]
+        },
+        "⬅️ Pick Left": {
+          "type": "INSTANCE_SWAP"
+        },
+        "🌍 Pick Country": {
+          "type": "INSTANCE_SWAP"
+        },
+        "🎗️ Pick Brand": {
+          "type": "INSTANCE_SWAP"
+        },
+        "🏢 Pick Company": {
+          "type": "INSTANCE_SWAP"
+        },
+        "🏵️ Style": {
+          "type": "VARIANT",
+          "options": [
+            "Gray",
+            "Stroke"
+          ]
+        },
+        "💬 Sublabel": {
+          "type": "BOOLEAN"
+        },
+        "📌 State": {
+          "type": "VARIANT",
+          "options": [
+            "Active",
+            "Default",
+            "Disabled",
+            "Hover"
+          ]
+        },
+        "🧩 Type": {
+          "type": "VARIANT",
+          "options": [
+            "⬅️ Left Icon",
+            "🌍 Country",
+            "🎗️ Brand",
+            "🏢 Company",
+            "👨🏻 Avatar",
+            "📂 Basic"
+          ]
+        }
+      }
     }
   }
 }

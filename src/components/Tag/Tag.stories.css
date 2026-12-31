@@ -1,0 +1,7 @@
+.tag-story-stack { display: grid; gap: 24px; justify-items: start; }
+.tag-story-field { max-inline-size: 400px; }
+.tag-story-row { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; }
+.tag-story-looks { display: grid; grid-template-columns: repeat(10, max-content); gap: 16px 24px; }
+.tag-story-narrow { inline-size: 160px; }
+.tag-story-themes { display: grid; grid-template-columns: repeat(2, max-content); }
+.tag-story-theme { display: grid; gap: 16px; padding: 24px; background: var(--ads-color-bg-white-0); }
