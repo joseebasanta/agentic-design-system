@@ -1,0 +1,13 @@
+.scroll-area-story-card { max-width: 400px; overflow: hidden; border: 1px solid var(--ads-color-stroke-soft-200); border-radius: var(--ads-radius-16); background: var(--ads-color-bg-white-0); color: var(--ads-color-text-strong-950); }
+.scroll-area-story-notes { display: grid; gap: 12px; padding: 16px; }
+.scroll-area-story-notes p { margin: 0; }
+.scroll-area-story-log { display: grid; justify-items: start; gap: 12px; max-width: 480px; }
+.scroll-area-story-log > .ads-scroll-area { width: 100%; }
+.scroll-area-story-phone { width: 360px; }
+.scroll-area-story-row { display: flex; flex-wrap: wrap; gap: 24px; }
+.scroll-area-story-figma { width: 40px; height: 400px; }
+.scroll-area-story-tall { height: 1920px; }
+.scroll-area-story-small { width: 240px; }
+.scroll-area-story-wide { width: 480px; }
+.scroll-area-story-theme { display: flex; gap: 16px; padding: 24px; background: var(--ads-color-bg-white-0); }
+.scroll-area-story-flex { display: flex; flex-direction: column; width: 400px; max-height: 200px; }

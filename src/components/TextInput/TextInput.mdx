@@ -25,7 +25,7 @@ import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
 | --- | --- |
 | A yes/no choice or independent options | `Checkbox` |
 | Several lines of text | A native `<textarea>` (no design-system component yet) |
-| Choosing from a known list | A native `<select>` (no design-system component yet) |
+| Choosing from a known list | `Select` |
 | A message about the whole form, such as a failed sign-in | `Alert` above the form |
 
 ## Do / Don't
@@ -53,6 +53,7 @@ import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
 - `label` is required and becomes the accessible name. Form controls take `label` (not `children`) because an input has no content.
 - `error` sets `aria-invalid`, shows the error style and replaces `hint`. Both are linked with `aria-describedby` (your own `aria-describedby` is kept).
 - Native input attributes, events and `ref` go to the `<input>`. `className` and `style` go to the root wrapper.
+- `leadingSelect` and `trailingSelect` put a small [Select](?path=/docs/components-select--docs) in the field, for a country code, a currency or a role. It follows the `size` and `disabled` of the field.
 - The root fills its container's width.
 - In development the component warns (never throws) about a missing label, a placeholder that repeats the label, and an empty error.
 
@@ -90,5 +91,6 @@ Source: **Text Input [1.1]** · [component](https://www.figma.com/design/jc3iyvF
 | Label / Sublabel / Required | `label` / `sublabel` / `required` |
 | Hint text | `hint` |
 | Left icon / Right icon | `leadingIcon` / `trailingIcon` |
+| Type = Phone, Amount, Dropdown | `leadingSelect` or `trailingSelect` with a `CompactSelect` or `InlineSelect` (see [Select](?path=/docs/components-select--docs)) |
 
-Differences from Figma (reasons in `DECISIONS.md`): only the Basic type is built (email, password and search are `type` values); error text uses red-700 (light) and red-300 (dark) for 4.5:1; the label info icon and the other input types (phone, card, amount, dropdown) are not built yet.
+Differences from Figma (reasons in `DECISIONS.md`): Basic, Phone, Amount and Dropdown are built (email, password and search are `type` values); error text uses red-700 (light) and red-300 (dark) for 4.5:1; the label info icon and the other input types (card, website prefix, inline button, emoji) are not built yet.

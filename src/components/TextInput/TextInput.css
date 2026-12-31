@@ -118,6 +118,42 @@
   pointer-events: none;
 }
 
+/* A select in the field. The compact one covers the padding and has a line next to it. */
+.ads-text-input__select { display: inline-flex; flex: none; min-inline-size: 0; }
+
+.ads-text-input__select:has(> .ads-select--in-input) {
+  align-self: stretch;
+  margin-block: calc(1px - var(--ads-text-input-padding-block));
+}
+
+.ads-text-input__select--start:has(> .ads-select--in-input) {
+  margin-inline: calc(1px - var(--ads-text-input-padding-start)) var(--ads-spacing-4);
+  border-inline-end: 1px solid var(--ads-color-stroke-soft-200);
+}
+
+.ads-text-input__select--end:has(> .ads-select--in-input) {
+  margin-inline: var(--ads-spacing-2) calc(1px - var(--ads-text-input-padding-end));
+  border-inline-start: 1px solid var(--ads-color-stroke-soft-200);
+}
+
+.ads-text-input__select--start .ads-select--in-input .ads-select__field {
+  border-start-start-radius: calc(var(--ads-text-input-radius) - 1px);
+  border-end-start-radius: calc(var(--ads-text-input-radius) - 1px);
+}
+
+.ads-text-input__select--end .ads-select--in-input .ads-select__field {
+  border-start-end-radius: calc(var(--ads-text-input-radius) - 1px);
+  border-end-end-radius: calc(var(--ads-text-input-radius) - 1px);
+}
+
+/* Two parts, so only the one under the pointer changes, and the line around both stays. */
+.ads-text-input:not(.ads-text-input--disabled) .ads-text-input__field:has(.ads-select--in-input):hover:not(:focus-within) {
+  border-color: var(--ads-text-input-border);
+  box-shadow: var(--ads-shadow-regular-shadow-x-small);
+}
+
+.ads-text-input:not(.ads-text-input--disabled) .ads-text-input__field:has(.ads-select--in-input:hover) { background: var(--ads-color-bg-white-0); }
+
 .ads-text-input__message {
   display: flex;
   align-items: flex-start;

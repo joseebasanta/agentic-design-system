@@ -36,6 +36,8 @@ const meta = {
     error: { control: 'text' },
     leadingIcon: { control: false },
     trailingIcon: { control: false },
+    leadingSelect: { control: false },
+    trailingSelect: { control: false },
     leadingIconName: { control: 'select', options: ['None', 'mail-line', 'user-6-line', 'search-2-line'], table: { category: 'Playground only' } },
   },
 } satisfies Meta<PlaygroundArgs>

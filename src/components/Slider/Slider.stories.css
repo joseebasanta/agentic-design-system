@@ -1,0 +1,7 @@
+.slider-story-matrix { display: grid; grid-template-columns: repeat(2, 320px); align-items: end; gap: 24px 48px; padding: 8px; }
+.slider-story-themes { display: grid; grid-template-columns: repeat(3, 280px); }
+.slider-story-theme { display: grid; gap: 20px; box-sizing: border-box; padding: 20px; background: var(--ads-color-bg-white-0); }
+.slider-story-narrow { display: grid; gap: 24px; inline-size: 120px; }
+.slider-story-width { inline-size: 320px; }
+/* Only for screenshots: the test browser's own pointer must not hover anything. */
+.slider-story-still { pointer-events: none; }

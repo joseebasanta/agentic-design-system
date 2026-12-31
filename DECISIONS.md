@@ -159,8 +159,9 @@ in development and never thrown, so a mistake cannot take a product page down.
 
 - **Built:** the Basic type with label, sublabel, required marker, hint, error,
   leading and trailing icons, and three sizes (40/36/32). Email, password,
-  search, phone and URL are `type` values on the same component. Phone, card,
-  amount, website prefix, dropdown, inline button and emoji types are not built.
+  search, phone and URL are `type` values on the same component. Phone,
+  amount and dropdown came with `Select` (see there). Card, website prefix, inline button
+  and emoji types are not built.
 - **Label prop:** form controls take `label`, not `children`, because an input
   has no content. Added to `docs/api-conventions.md`.
 - **Border:** Figma draws a 1 px stroke inside the frame; CSS subtracts 1 px from
@@ -1164,3 +1165,116 @@ The agent answered the step 3 questions as product designer (28 Dec 2026).
 - **Focus and disabled cards:** an outline around the card, and disabled does not imply chosen, as in
   `CheckboxCard`. Figma's disabled Company card has an active circle, which we read as a mistake.
 - **Not built:** the small tiles in a row and the gray rows of two blocks. They are not components in Figma.
+
+## Rating (Figma: Rating & Review [1.0], Rating Items [1.0], Rating Cell [1.1], Rating Bar Area [1.1], Rating Bar [1.1], Rating Bar Items [1.1])
+
+The agent answered the step 3 questions as product designer (28 Dec 2026).
+
+- **Six Figma components become three:** `Rating` shows a rating, `RatingInput` and `RatingBar` ask for one. Rating
+  Items and Rating Bar Items are parts, and Rating Bar Area is `RatingBar` with `comment`.
+- **`symbol`, not `type` or `icon`:** `type` is the HTML attribute of buttons and inputs, and `icon` is an `<Icon />`.
+- **Always five,** as in every Figma example. A `max` would need other layouts, and 0 to 10 is another question.
+- **Native radio buttons** in a `radiogroup`, so the keyboard, forms and resets work. `null` means no answer yet.
+- **Halves only in `Rating`.** An average has decimals; an answer is a whole number. 4.3 is drawn as 4.5, and
+  screen readers hear 4.3.
+- **Empty stars are the outline** (Rating Items: Empty Line), because the half star has the same outline. The
+  cells use the filled gray one, as in Figma.
+- **Half shapes are the filled icon, cut in the middle,** over the outline. The icon set has no half heart. In
+  right-to-left languages the other half is filled.
+- **Colors are `yellow-500` and `red-500`,** as in Figma, also in dark mode. The gray of empty symbols
+  (`stroke-sub-300`) is about 1.5:1 on white, and yellow about 1.8:1. The number next to a `Rating` says the same.
+- **The pointer shows what a click chooses:** symbols fill up to it, and the ones after it look empty. Figma only
+  draws the hover of one cell. In the bar the preview is gray, as in Figma. Touch screens have no preview.
+- **A chosen emoji:** Figma only adds `bg-weak-50`, which is about 1.07:1. The other emojis also fade to 40%.
+- **Emojis are characters, not pictures.** Figma has Apple's pictures, which a product may not ship. They look
+  different on each device. Pick Emoji is not built: the order from worst to best has the meaning.
+- **Names of the options** are "1 out of 5", or "Very bad" to "Very good" for emojis. `optionLabels` replaces them.
+- **Numbers need a `description`** that says which end is good. Without it there is a warning in development.
+- **Round corners:** Rating Bar alone has none in Figma, because it sits in Rating Bar Area. In code both have 12 px.
+- **Added:** `label`, `description` and `error`, as in `RadioGroup`; a focus outline; and a disabled look, with
+  the grays of the other fields. Spacing below the question is 10 px, as in the Blocks.
+- **Sizes:** the cells share the width up to 360 px, as in the Blocks; a single Figma cell is 56 px. The bar fills its container.
+- **Not built:** the bars per star, the stars with words, and the numbers in circles from the Blocks. They are not
+  components in Figma. `ProgressBar` has no yellow.
+
+## ScrollArea (Figma: Scroll [1.1])
+
+The agent answered the step 3 questions as product designer (30 Dec 2026).
+
+- **The box, not the scrollbar:** Figma draws only the bar. In code a bar alone does nothing, so the component holds
+  the content. The name is the usual one for this, and says that something goes inside.
+- **The browser scrolls.** We only change how its scrollbar looks. A bar made with JavaScript would look the same
+  everywhere, but must copy the wheel, touch, keyboard, dragging and right-to-left behavior.
+- **Firefox and phones** keep their own scrollbar. Firefox gets a thin one in our colors.
+- **`visualStyle`:** Figma's Default is `stroke`, because it is white with a line. Lighter is `lighter`, the gray
+  look of the other components. The guidelines call Lighter more minimal, but it is drawn stronger. We follow the drawing.
+- **No `orientation`:** the content decides. Figma has only the vertical bar; the horizontal one is the same, turned.
+- **Colors are Figma's while nobody uses it:** about 1.2:1 for `stroke` and 1.4:1 for `lighter`, which is hard to
+  see. Under the pointer, with keyboard focus or with `prefers-contrast: more`, the thumb is `icon-sub-600` (about 6:1 or more).
+- **A `region` and a Tab stop only while it scrolls,** as in `ModalBody`. Safari does not give one by itself.
+- **`maxHeight` is a prop,** because a box without a height limit never scrolls, which is the usual mistake.
+- **`className` and `style` go to the box, `ref` and events to the part that scrolls,** as in the form fields. The
+  box is needed: browsers draw scrollbars over round corners.
+- **The shortest thumb is 32 px,** so it can still be grabbed in a very long list. Figma has 80 px in one example.
+- **Its visual tests have their own browser** (`src/visual/scrollbars.visual.test.tsx`). Playwright hides scrollbars.
+  Showing them in every test changes 12 pictures of other components, which are fine as they are.
+- **Other components keep their own scrolling.** Using this look in `Modal`, `Dropdown` and the others is the owner's call.
+
+## Select (Figma: Select [1.1], Compact Select [1.1], Compact Select for Input [1.1], Inline Select [1.1])
+
+The agent answered the step 3 questions as product designer (30 Dec 2026).
+
+- **Three components for four Figma sets.** "Compact Select for Input" only works inside a Text Input, so it is
+  `CompactSelect` in `leadingSelect` or `trailingSelect` of `TextInput`. It takes size and `disabled` from the field.
+- **`TextInput` got two optional props** for that, `leadingSelect` and `trailingSelect`. Fields without them do not
+  change. This builds the Phone, Dropdown and most of the Amount type. A "€" before the number is still not built.
+- **Options are children,** `SelectOption` in `SelectGroup`, with `value` and `onValueChange` as on `RadioGroup`. The
+  Figma types only change the picture, so they are `media` or `leadingIcon` on the option.
+- **Our own list, not the native one.** Figma shows pictures, muted text and a check in the list, and no browser but
+  Chrome can style a native one like that. A phone also shows our list, not its wheel. A hidden native
+  `<select>` sends the answer, takes autofill and checks `required`.
+- **The list is not a component in Figma,** only in the examples and the prototype: rows of Dropdown Items, 10 px below
+  the field and as wide. It is at least as wide as the field and at most 300 px or the field, and shows 8.5 rows, so
+  people see that there is more.
+- **Missing answer:** the browser's message would be lost when the focus moves to our button, so it shows as the
+  error of the field, in the language of the browser.
+- **`shortLabel` is new.** Figma writes "USD" and "+1" in the small field, which is not enough in a list. Screen readers
+  always get the whole text.
+- **Compact shows only the picture** when the option has one and no `shortLabel`, as in Figma.
+- **No answer can be taken back by itself.** An option with an empty value ("Nobody") does it.
+- **`badge` is on the option,** not on the field, so it can only say something about the answer. The field shows it too.
+- **`CompactSelect` has no `error`.** Figma only draws the red line, and there is no room for a message. `aria-invalid` draws it.
+- **Tab chooses the current option,** as in the ARIA pattern for a select. Unavailable options can be reached, as in `Dropdown`.
+- **Card logos are 20 px high** in the field, as in the list. Figma has 24 there and 20 in the list.
+- **Colors:** muted text is `text-sub-600` for `text-soft-400`, and error text is `red-700` / `red-300`, both as in
+  other components. The hint of a disabled field stays readable, as in `TextInput`.
+- **Focus:** the field has the ring of Figma. `InlineSelect`, a select inside a `TextInput` and the current row get an
+  outline, because Figma shows no difference there.
+- **Not built:** several answers and a search in the list. Figma has neither.
+- **Other components keep their stand-ins:** `FilterBar` ("Sort by") and the `Pagination` example still use `Dropdown`.
+  Changing them is the owner's call.
+
+## Slider (Figma: Slider [1.1], Range Slider [1.1])
+
+The agent answered the step 3 questions as product designer (30 Dec 2026).
+
+- **Two components,** `Slider` and `RangeSlider`, as in Figma. One number and two numbers have other props, and a range
+  is a group with two controls for screen readers.
+- **Native range inputs,** invisible over our own track. They bring the keyboard, touch, right-to-left and plain forms.
+  In a range, each input takes the presses up to the middle between the thumbs, so no pointer code is needed.
+- **A range is `{ start, end }`,** as on `DateRangePicker`. `min` and `max` are already the ends of the track.
+- **`onValueCommit` is new.** `onValueChange` runs many times while people move, too often for a search or a save.
+- **The thumb stays inside the track.** In Figma it sticks out up to 8 px at the ends, where a card would cut it off or
+  a page would scroll sideways.
+- **A gray thumb only means `disabled`.** Figma has it at 0% too, and says so for the range ("Selecting 0% for both
+  ranges puts it into a disabled state"). But 0 is a normal answer that people can change.
+- **`valueDisplay` replaces two Figma switches.** The number shows as text or as a tooltip. Both at once say it twice.
+- **The number is the value,** as in the blocks. In the component, Figma has the same "500" for every percentage.
+- **Tooltips get their own room** above the track. In Figma they lie over the line of the label, and cover it at a low
+  number. They stay inside the slider and next to each other, and equal numbers share one.
+- **The tooltip is part of the slider.** The system has no Tooltip yet. It would not fit anyway: this one always shows.
+- **`marks` come from a block,** "Upgrade to enterprise". They sit at their real place, not at equal gaps.
+- **No `required` and no `error`:** a slider always has a number, and `min` and `max` keep it right.
+- **Colors:** muted text is `text-sub-600` for `text-soft-400`, as in other components. The disabled fill and dot are
+  `stroke-sub-300`. The focus outline is the one of other small controls.
+- **Not built:** a vertical slider and more than two thumbs. Figma has neither.

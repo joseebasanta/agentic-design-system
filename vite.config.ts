@@ -63,10 +63,33 @@ export default defineConfig({
       test: {
         name: 'visual',
         include: ['src/**/*.visual.test.tsx'],
+        exclude: ['src/visual/scrollbars.visual.test.tsx'],
         browser: {
           enabled: true,
           headless: true,
           provider: playwright({}),
+          viewport: { width: 1400, height: 900 },
+          instances: [{ browser: 'chromium' }],
+          expect: {
+            toMatchScreenshot: {
+              comparatorName: 'pixelmatch',
+              // pixelmatch skips anti-aliased pixels; 0.1 % still catches a recolored 1 px rule.
+              comparatorOptions: { threshold: 0.2, allowedMismatchedPixelRatio: 0.001 },
+            },
+          },
+        },
+      },
+    }, {
+      // The same for ScrollArea, in a browser that shows scrollbars. Playwright hides them, and with them
+      // the pictures of every other panel that scrolls would change.
+      extends: true,
+      test: {
+        name: 'visual-scrollbars',
+        include: ['src/visual/scrollbars.visual.test.tsx'],
+        browser: {
+          enabled: true,
+          headless: true,
+          provider: playwright({ launchOptions: { ignoreDefaultArgs: ['--hide-scrollbars'] } }),
           viewport: { width: 1400, height: 900 },
           instances: [{ browser: 'chromium' }],
           expect: {

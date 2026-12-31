@@ -8,7 +8,7 @@ coding agent that knows one component can predict the others.
 | Concept | Prop | Never |
 | --- | --- | --- |
 | Visible label | `children` (a string for buttons and links) | `label`, `text`, `title` (exceptions below) |
-| Form control label | `label` on `TextInput`, `Checkbox`, `CheckboxCard`, `Radio`, `RadioCard`, `RadioGroup`, `CommandMenuInput`, `DropdownSearch`, `FilterSearch`, `FileUpload` and `ImageUpload`, because an input has no content | `children`, `placeholder` as the only label |
+| Form control label | `label` on `TextInput`, `Checkbox`, `CheckboxCard`, `Radio`, `RadioCard`, `RadioGroup`, `RatingInput`, `RatingBar`, `CommandMenuInput`, `DropdownSearch`, `FilterSearch`, `FileUpload`, `ImageUpload`, `Slider`, `RangeSlider`, `Select`, `CompactSelect` and `InlineSelect` (the last two only for screen readers), because an input has no content | `children`, `placeholder` as the only label |
 | Message | `children` on `Alert` and `Banner`, with an optional `title` | `message`, `text` |
 | Floating message | `toast(message, options)` and `notify(title, options)`, with `Toaster` once at the app root. Options use the `Alert` names, plus `description`, `duration` and `id` | `showToast`, `toast.success`, `<Toast>` |
 | Section that opens | `title` and `children` on `AccordionItem` | `heading`, `summary`, `content` |
@@ -36,18 +36,22 @@ coding agent that knows one component can predict the others.
 | Looks like a button at the end of a row | `actionLabel` on `DropdownItem`: the whole row does it | a `Button` in the row |
 | Row of filters | `children` at the start, `search` and `actions` at the end of `FilterBar` | `filters`, `type`, `left`, `right` |
 | One of several filters | `section` + `onSectionChange` on `FilterPanel`, and the same `value` on a `FilterItem` and its `FilterSection`. `onApply` uses the choices | `activeTab`, `selected`, `onSubmit` |
-| Picture at the start of a row | `media` on `CheckboxCard`, `RadioCard`, `CommandMenuItem`, `ContentLabel` and `DropdownItem` (an `Avatar`, logo or flag); an icon is `leadingIcon` | `avatar`, `logo`, `image` |
+| Picture at the start of a row | `media` on `CheckboxCard`, `RadioCard`, `CommandMenuItem`, `ContentLabel`, `DropdownItem` and `SelectOption` (an `Avatar`, logo or flag); an icon is `leadingIcon` | `avatar`, `logo`, `image` |
 | A file | The name as `children` of `FileUploadCard`, with `status` (`uploading`, `success`, `error`), `progress` (0 to 100), `onRemove` and `onRetry`. `media` replaces the picture | `fileName`, `state`, `percent`, `onCancel` |
 | Files that people add | `onFilesAdd(files)` and `onFilesReject(rejections)` on `FileUpload`; `onFileAdd` and `onFileReject` on `ImageUpload`. Limits are `accept` and `maxSize` in bytes | `onChange`, `onDrop`, `onUpload`, `maxFileSize` |
 | Keys that do the same | `shortcut` on `CommandMenuInput`, `CommandMenuItem`, `DropdownItem` and `FilterSearch`: the text people see, "⌘K" | `kbd`, `hotkey`, `keys` |
 | A date | Text, `YYYY-MM-DD`: `value`, `min`, `max`, `today`. A range is `{ start, end }`, both included. Show it with `formatDate` or `formatDateRange` | a `Date`, a timestamp, `from`, `to` |
 | Value of a control that is not a native input | `value` + `onValueChange(value)` on `DatePicker`, `DateRangePicker` and `NotificationFeedTabs` | `onChange`, `onSelect`, `selected` |
 | One of several options | `value` on each `Radio` or `RadioCard`; the answer is `value` + `onValueChange(value)`, or `name` + `defaultValue`, on `RadioGroup` | `checked` on a radio, `options`, `selected` |
+| One option from a list that opens | `value` and `children` on each `SelectOption`; the answer is `value` + `onValueChange(value)`, or `name` + `defaultValue`, on `Select`, `CompactSelect` and `InlineSelect`. `shortLabel` is what a small field shows | `options`, `onChange`, `selected`, `multiple` |
+| A select inside a field | `leadingSelect` and `trailingSelect` on `TextInput` | `prefix`, `suffix`, `addon` |
+| A rating from 1 to 5 | `value` on `Rating` (halves too); `value` + `onValueChange(value)`, or `name` + `defaultValue`, on `RatingInput` and `RatingBar`, with `null` for no answer yet. `symbol` is `star`, `heart`, `emoji` or `number` | `rating`, `score`, `icon`, `type`, `count`, `readOnly` |
+| A number on a track | `value` + `onValueChange(value)`, or `name` + `defaultValue`, on `Slider`, and `{ start, end }` on `RangeSlider`. `onValueCommit(value)` runs once, when people let go. `formatValue` writes the number, `valueDisplay` says where, and `marks` are stops with a text | `onChange`, `onChangeEnd`, `range`, `ticks`, `tooltip` |
 | Period in a list | `children` with `start` and `end` on `DateRangePreset` | `presets`, `label`, `range` |
 | Controls placed inside a message or row | `actions` | `action`, `buttons`, `menu` |
 | Open state | `open` + `onOpenChange`, or `defaultOpen` on a section. `CommandMenu`, `DatePicker`, `DateRangePicker`, `Drawer`, `Dropdown`, `FilterPanel`, `Modal`, `NotificationFeed`, `Popover` and `StatusModal` always take both `open` and `onOpenChange` | `isOpen`, `expanded`, `onToggle` |
 | Field error | `error` (a string that says how to fix the value; sets `aria-invalid`) | `invalid`, `errorMessage`, `status` |
-| Helper text | `hint` (fields), `HintText` under a native field, `description` (Checkbox, CheckboxCard, Radio, RadioCard, RadioGroup, ContentLabel, FileUpload, ImageUpload), `sublabel` (short muted text after a label) | `helperText`, `caption` |
+| Helper text | `hint` (fields), `HintText` under a native field, `description` (Checkbox, CheckboxCard, Radio, RadioCard, RadioGroup, RatingInput, RatingBar, ContentLabel, FileUpload, ImageUpload), `sublabel` (short muted text after a label) | `helperText`, `caption` |
 | Dismiss | `onDismiss` + `dismissLabel`. `Popover` can leave the close button out with `dismissButton={false}` | `onClose`, `closable` |
 | Whether a click outside closes it | `dismissOnOutsideClick` on `Popover` | `modal`, `persistent`, `closeOnBlur` |
 | Action | `onClick` | `onAction`, `onPress`, `onSelect` |
@@ -63,7 +67,8 @@ coding agent that knows one component can predict the others.
 | On or open, for a button | `aria-pressed` or `aria-expanded`; the active look follows | `active`, `selected`, `isOpen` |
 | Round corners | `fullRadius` | `rounded`, `pill`, `circle` |
 | Space around a full-width strip | `inset` on `Banner`: rounds the corners | `rounded`, `floating`, `contained` |
-| Side it lines up with | `align`: `start`, `end` on `Dropdown`, `FilterPanel` and `NotificationFeed`. `Popover` adds `center` | `placement` |
+| Content that scrolls in its own box | `children`, a name and `maxHeight` on `ScrollArea`. The content decides the direction | `height`, `orientation`, `scrollbar`, `type` |
+| Side it lines up with | `align`: `start`, `end` on `CompactSelect`, `Dropdown`, `InlineSelect`, `FilterPanel` and `NotificationFeed`. `Popover` adds `center` | `placement` |
 | Side it opens on | `side`: `bottom`, `top`, `start`, `end` on `Popover`. The others open below | `placement`, `position`, `left`, `right` |
 | Where content sits in a strip | `align`: `center`, `start` on `Banner` and `StatusModal` | `left`, `justify`, `position` |
 | Unavailable | `disabled` (+ `aria-describedby` pointing to a reason) | `inactive` |
@@ -76,7 +81,7 @@ A component that can navigate or act infers its element:
 - `href` present → `<a>` (or the `linkComponent` from `AdsProvider`, e.g. a router link).
 - `href` absent → `<button type="button">` that requires `onClick`.
 
-Form controls (`TextInput`, `Checkbox`, `CheckboxCard`, `Radio`, `RadioCard`) always render their native input.
+Form controls (`TextInput`, `Checkbox`, `CheckboxCard`, `Radio`, `RadioCard`, `Slider`) always render their native input.
 Native attributes, events and `ref` go to that input; `className` and `style`
 go to the root wrapper, which holds the label and messages.
 

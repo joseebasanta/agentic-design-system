@@ -21,6 +21,7 @@ import { afterEach, describe, expect, test } from 'vitest'
 import { page } from 'vitest/browser'
 import { composeStories } from '@storybook/react-vite'
 import '../index.css'
+import { settled } from './settled'
 import * as AccordionStories from '../components/Accordion/Accordion.stories'
 import * as ActivityFeedStories from '../components/ActivityFeed/ActivityFeed.stories'
 import * as AlertStories from '../components/Alert/Alert.stories'
@@ -58,6 +59,14 @@ import * as ProgressBarStories from '../components/ProgressBar/ProgressBar.stori
 import * as RadioCardStories from '../components/Radio/RadioCard.stories'
 import * as RadioGroupStories from '../components/Radio/RadioGroup.stories'
 import * as RadioStories from '../components/Radio/Radio.stories'
+import * as RatingBarStories from '../components/Rating/RatingBar.stories'
+import * as RatingInputStories from '../components/Rating/RatingInput.stories'
+import * as RatingStories from '../components/Rating/Rating.stories'
+import * as CompactSelectStories from '../components/Select/CompactSelect.stories'
+import * as InlineSelectStories from '../components/Select/InlineSelect.stories'
+import * as SelectStories from '../components/Select/Select.stories'
+import * as RangeSliderStories from '../components/Slider/RangeSlider.stories'
+import * as SliderStories from '../components/Slider/Slider.stories'
 import * as KeyIconStories from '../components/KeyIcon/KeyIcon.stories'
 import * as LabelStories from '../components/Label/Label.stories'
 import * as LinkButtonStories from '../components/LinkButton/LinkButton.stories'
@@ -105,6 +114,14 @@ const progressBar = composeStories(ProgressBarStories)
 const radioCard = composeStories(RadioCardStories)
 const radioGroup = composeStories(RadioGroupStories)
 const radio = composeStories(RadioStories)
+const ratingBar = composeStories(RatingBarStories)
+const ratingInput = composeStories(RatingInputStories)
+const rating = composeStories(RatingStories)
+const select = composeStories(SelectStories)
+const compactSelect = composeStories(CompactSelectStories)
+const inlineSelect = composeStories(InlineSelectStories)
+const slider = composeStories(SliderStories)
+const rangeSlider = composeStories(RangeSliderStories)
 const keyIcon = composeStories(KeyIconStories)
 const label = composeStories(LabelStories)
 const passwordStrength = composeStories(PasswordStrengthStories)
@@ -205,6 +222,20 @@ const cases = {
   'radio-labels': radio.LabelMatrix,
   'radio-states': radio.StateMatrix,
   'radio-themes': radio.ThemeSurfaces,
+  'rating-bar': ratingBar.Matrix,
+  'rating-input': ratingInput.Matrix,
+  'rating-symbols': rating.Matrix,
+  'rating-themes': rating.ThemeSurfaces,
+  'select-states': select.StateMatrix,
+  'select-sizes': select.SizeMatrix,
+  'select-list': select.OpenList,
+  'select-themes': select.Themes,
+  'compact-select': compactSelect.Matrix,
+  'compact-select-in-input': compactSelect.InTextInputMatrix,
+  'inline-select': inlineSelect.Matrix,
+  'slider': slider.Matrix,
+  'slider-themes': slider.Themes,
+  'range-slider': rangeSlider.Matrix,
   'status-modal-start': statusModal.StartPanel,
   'status-modal-center-dark': statusModal.CenterPanel,
   'label-parts': label.Matrix,
@@ -225,21 +256,6 @@ afterEach(() => {
   act(() => root?.unmount())
   document.body.replaceChildren()
 })
-
-/** Wait until fonts are loaded and every icon mask has a URL. */
-async function settled() {
-  // document.fonts.ready only waits for faces already requested, and a face is
-  // requested at first layout. Load every declared face so a screenshot never
-  // catches the fallback font, then fail loudly if the system fonts are in use.
-  await Promise.all([...document.fonts].map((face) => face.load().catch(() => face)))
-  await document.fonts.ready
-  for (const font of ['400 14px "ADS Inter"', '500 14px "ADS Inter"', '500 14px "ADS Inter Display"']) {
-    expect(document.fonts.check(font), `${font} is loaded`).toBe(true)
-  }
-  await expect.poll(() => [...document.querySelectorAll<HTMLElement>('.ads-icon')]
-    .every((icon) => icon.style.maskImage !== '')).toBe(true)
-  await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
-}
 
 // The pseudo-states addon does not run here, so "Hover" and "Focus-visible" columns
 // render the default state. This checks FancyButton's :hover with a real pointer.

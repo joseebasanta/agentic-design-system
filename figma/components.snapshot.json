@@ -2495,6 +2495,429 @@
           ]
         }
       }
+    },
+    "Rating": {
+      "node": "532:4340",
+      "name": "Rating & Review [1.0]",
+      "properties": {
+        "✏️ Edit Text": {
+          "type": "TEXT"
+        },
+        "🎯 Alignment": {
+          "type": "VARIANT",
+          "options": [
+            "Horizontal",
+            "Only Ratings",
+            "Vertical"
+          ]
+        },
+        "📝 Description": {
+          "type": "BOOLEAN"
+        },
+        "🔗 Link Button": {
+          "type": "BOOLEAN"
+        },
+        "🧩 Type": {
+          "type": "VARIANT",
+          "options": [
+            "⭐️ Star",
+            "💜 Heart"
+          ]
+        }
+      }
+    },
+    "RatingItems": {
+      "node": "532:4137",
+      "name": "Rating Items [1.0]",
+      "properties": {
+        "📌 State": {
+          "type": "VARIANT",
+          "options": [
+            "Empty Filled",
+            "Empty Line",
+            "Full",
+            "Half"
+          ]
+        },
+        "🧩 Type": {
+          "type": "VARIANT",
+          "options": [
+            "⭐️ Star",
+            "💜 Heart"
+          ]
+        }
+      }
+    },
+    "RatingInput": {
+      "node": "532:4160",
+      "name": "Rating Cell [1.1]",
+      "properties": {
+        "📌 State": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Hover",
+            "Selected"
+          ]
+        },
+        "🧩 Type": {
+          "type": "VARIANT",
+          "options": [
+            "⭐️ Star",
+            "💜 Heart"
+          ]
+        }
+      }
+    },
+    "RatingBarArea": {
+      "node": "535:4994",
+      "name": "Rating Bar Area [1.1]",
+      "properties": {
+        "🧩 Type": {
+          "type": "VARIANT",
+          "options": [
+            "⏺️ Number",
+            "⭐️ Star",
+            "💜 Heart",
+            "🙂 Emoji"
+          ]
+        }
+      }
+    },
+    "RatingBar": {
+      "node": "535:4658",
+      "name": "Rating Bar [1.1]",
+      "properties": {
+        "✅ Selected": {
+          "type": "VARIANT",
+          "options": [
+            "Off",
+            "On"
+          ]
+        },
+        "🧩 Type": {
+          "type": "VARIANT",
+          "options": [
+            "⏺️ Number",
+            "⭐️ Star",
+            "💜 Heart",
+            "🙂 Emoji"
+          ]
+        }
+      }
+    },
+    "RatingBarItems": {
+      "node": "535:4535",
+      "name": "Rating Bar Items [1.1]",
+      "properties": {
+        "📌 State": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Hover",
+            "Selected"
+          ]
+        },
+        "🙂 Pick Emoji": {
+          "type": "INSTANCE_SWAP"
+        },
+        "🧩 Type": {
+          "type": "VARIANT",
+          "options": [
+            "⏺️ Number",
+            "⭐️ Star",
+            "💜 Heart",
+            "🙂 Emoji"
+          ]
+        }
+      }
+    },
+    "ScrollArea": {
+      "node": "166941:61889",
+      "name": "Scroll [1.1]",
+      "properties": {
+        "🏵️ Style": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Lighter"
+          ]
+        },
+        "📏 Size": {
+          "type": "VARIANT",
+          "options": [
+            "Medium",
+            "Small",
+            "X-Small"
+          ]
+        }
+      }
+    },
+    "Select": {
+      "node": "270:1085",
+      "name": "Select [1.1]",
+      "properties": {
+        "✏️ Edit Brand": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Company": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Country": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Provider": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Text": {
+          "type": "TEXT"
+        },
+        "✏️ Edit User": {
+          "type": "TEXT"
+        },
+        "⬅️ Left Icon": {
+          "type": "BOOLEAN"
+        },
+        "⬅️ Pick Left": {
+          "type": "INSTANCE_SWAP"
+        },
+        "🌍 Pick Country": {
+          "type": "INSTANCE_SWAP"
+        },
+        "🎖️ Badge": {
+          "type": "BOOLEAN"
+        },
+        "🎗️ Pick Brand": {
+          "type": "INSTANCE_SWAP"
+        },
+        "🏢 Pick Company": {
+          "type": "INSTANCE_SWAP"
+        },
+        "💡 Hint Text": {
+          "type": "BOOLEAN"
+        },
+        "💳 Pick Provider": {
+          "type": "INSTANCE_SWAP"
+        },
+        "📌 State": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Disabled",
+            "Error",
+            "Filled",
+            "Focus",
+            "Hover"
+          ]
+        },
+        "📏 Size": {
+          "type": "VARIANT",
+          "options": [
+            "Medium (40)",
+            "Small (36)",
+            "X-Small (32)"
+          ]
+        },
+        "🔖 Label": {
+          "type": "BOOLEAN"
+        },
+        "🧩 Type": {
+          "type": "VARIANT",
+          "options": [
+            "🌍 Country",
+            "🎗️ Brand",
+            "🏢 Company",
+            "👨🏻 Avatar",
+            "💳 Provider",
+            "📂 Basic"
+          ]
+        }
+      }
+    },
+    "CompactSelect": {
+      "node": "377:5083",
+      "name": "Compact Select [1.1]",
+      "properties": {
+        "✏️ Edit Text": {
+          "type": "TEXT"
+        },
+        "⬅️ Pick Left": {
+          "type": "INSTANCE_SWAP"
+        },
+        "🌍 Pick Country": {
+          "type": "INSTANCE_SWAP"
+        },
+        "📌 State": {
+          "type": "VARIANT",
+          "options": [
+            "Disabled",
+            "Error",
+            "Filled",
+            "Focused",
+            "Hover",
+            "Placeholder"
+          ]
+        },
+        "📏 Size": {
+          "type": "VARIANT",
+          "options": [
+            "Medium (40)",
+            "Small (36)",
+            "X-Small (32)"
+          ]
+        },
+        "🧩 Type": {
+          "type": "VARIANT",
+          "options": [
+            "🌍 Country",
+            "💠 Icon",
+            "📂 Basic"
+          ]
+        }
+      }
+    },
+    "CompactSelectForInput": {
+      "node": "307:16883",
+      "name": "Compact Select for Input [1.1]",
+      "properties": {
+        "✏️ Edit Text": {
+          "type": "TEXT"
+        },
+        "🌍 Country": {
+          "type": "BOOLEAN"
+        },
+        "🌍 Pick Country": {
+          "type": "INSTANCE_SWAP"
+        },
+        "📌 State": {
+          "type": "VARIANT",
+          "options": [
+            "Active",
+            "Default",
+            "Disabled",
+            "Hover"
+          ]
+        },
+        "📏 Size": {
+          "type": "VARIANT",
+          "options": [
+            "Medium (40)",
+            "Small (36)",
+            "X-Small (32)"
+          ]
+        }
+      }
+    },
+    "InlineSelect": {
+      "node": "332:4537",
+      "name": "Inline Select [1.1]",
+      "properties": {
+        "✏️ Edit Text": {
+          "type": "TEXT"
+        },
+        "⬅️ Left Icon": {
+          "type": "BOOLEAN"
+        },
+        "⬅️ Pick Left": {
+          "type": "INSTANCE_SWAP"
+        },
+        "🌍 Pick Country": {
+          "type": "INSTANCE_SWAP"
+        },
+        "📌 State": {
+          "type": "VARIANT",
+          "options": [
+            "Active",
+            "Default",
+            "Disabled",
+            "Hover"
+          ]
+        },
+        "🧩 Type": {
+          "type": "VARIANT",
+          "options": [
+            "🌍 Country",
+            "💠 Icon"
+          ]
+        }
+      }
+    },
+    "Slider": {
+      "node": "2617:1169",
+      "name": "Slider [1.1]",
+      "properties": {
+        "ℹ️ Tooltip": {
+          "type": "BOOLEAN"
+        },
+        "✏️ Edit Amount": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Label": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Sublabel": {
+          "type": "TEXT"
+        },
+        "💬 Sublabel": {
+          "type": "BOOLEAN"
+        },
+        "💯 Percentage": {
+          "type": "VARIANT",
+          "options": [
+            "0%",
+            "100%",
+            "25%",
+            "50%",
+            "75%"
+          ]
+        },
+        "🔖 Label": {
+          "type": "BOOLEAN"
+        }
+      }
+    },
+    "RangeSlider": {
+      "node": "2617:1588",
+      "name": "Range Slider [1.1]",
+      "properties": {
+        "ℹ️ Tooltip": {
+          "type": "BOOLEAN"
+        },
+        "✏️ Edit Amount": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Label": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Sublabel": {
+          "type": "TEXT"
+        },
+        "➡️ Right Range": {
+          "type": "VARIANT",
+          "options": [
+            "0%",
+            "100%",
+            "25%",
+            "50%",
+            "75%"
+          ]
+        },
+        "⬅️ Left Range": {
+          "type": "VARIANT",
+          "options": [
+            "0%",
+            "25%",
+            "50%",
+            "75%"
+          ]
+        },
+        "💬 Sublabel": {
+          "type": "BOOLEAN"
+        },
+        "🔖 Label": {
+          "type": "BOOLEAN"
+        }
+      }
     }
   }
 }

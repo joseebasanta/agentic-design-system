@@ -1,0 +1,246 @@
+/* Tokens only (var(--ads-*)); text styles come from ads-type-* classes. */
+
+/* One star or heart: an outline with the filled shape over it. */
+.ads-rating-shape {
+  --ads-rating-color: var(--ads-color-stroke-sub-300);
+  --ads-rating-fill: 0;
+  display: inline-grid;
+  flex: none;
+  color: var(--ads-rating-color);
+}
+
+.ads-rating-shape > .ads-icon { grid-area: 1 / 1; }
+.ads-rating-shape__fill { opacity: var(--ads-rating-fill); }
+
+.ads-rating-shape--full,
+.ads-rating-shape--half { --ads-rating-fill: 1; }
+
+.ads-rating-shape--star { --ads-rating-chosen: var(--ads-color-yellow-500); }
+.ads-rating-shape--heart { --ads-rating-chosen: var(--ads-color-red-500); }
+.ads-rating-shape--full,
+.ads-rating-shape--half { color: var(--ads-rating-chosen); }
+
+.ads-rating-shape--half > .ads-rating-shape__fill { clip-path: inset(0 50% 0 0); }
+/* Not :dir(rtl): the build turns it into a list of languages, which misses a plain dir attribute. */
+[dir='rtl'] .ads-rating-shape--half > .ads-rating-shape__fill { clip-path: inset(0 0 0 50%); }
+
+/* Rating: only shows. */
+.ads-rating {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ads-spacing-4) var(--ads-spacing-8);
+  min-inline-size: 0;
+  color: var(--ads-color-text-strong-950);
+}
+
+.ads-rating--vertical { flex-direction: column; align-items: flex-start; gap: var(--ads-spacing-8); }
+.ads-rating__symbols { display: inline-flex; flex: none; gap: var(--ads-spacing-2); }
+
+.ads-rating__text {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--ads-spacing-4);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+/* The link is 24 px high for the finger, 20 in Figma. */
+.ads-rating__text .ads-link-button { margin-block: calc(-1 * var(--ads-spacing-2)); }
+
+/* The question, the options and the error. */
+.ads-rating-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ads-spacing-10);
+  min-inline-size: 0;
+}
+
+.ads-rating-field__header { display: grid; gap: var(--ads-spacing-4); }
+.ads-rating-field__description { margin: 0; color: var(--ads-color-text-sub-600); }
+
+.ads-rating-options { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+
+.ads-rating-option {
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+/* The native input stays over the option, transparent, so clicks, focus and forms are native. */
+.ads-rating-option__input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.ads-rating-option__symbol { display: grid; place-items: center; }
+
+/* Stars and hearts fill up to the answer. */
+.ads-rating-option:has(:checked) .ads-rating-shape,
+.ads-rating-option:has(~ .ads-rating-option :checked) .ads-rating-shape {
+  --ads-rating-color: var(--ads-rating-chosen);
+  --ads-rating-fill: 1;
+}
+
+/* RatingInput: five cells. */
+.ads-rating-options--cells { gap: var(--ads-spacing-8); max-inline-size: 360px; }
+
+.ads-rating-options--cells .ads-rating-option {
+  block-size: 56px;
+  border: 1px solid var(--ads-color-stroke-soft-200);
+  border-radius: var(--ads-radius-10);
+  background: var(--ads-color-bg-white-0);
+  box-shadow: var(--ads-shadow-regular-shadow-x-small);
+  transition:
+    background-color var(--ads-motion-duration-fast) var(--ads-motion-easing-ease-out),
+    border-color var(--ads-motion-duration-fast) var(--ads-motion-easing-ease-out);
+}
+
+/* Over the space between two cells too, so the preview does not blink there. */
+.ads-rating-options--cells .ads-rating-option__input { inset: -1px; inline-size: calc(100% + 2px); block-size: calc(100% + 2px); }
+.ads-rating-options--cells .ads-rating-option:not(:last-child) .ads-rating-option__input { inline-size: calc(100% + var(--ads-spacing-8) + 2px); }
+.ads-rating-options--cells .ads-rating-shape { --ads-rating-fill: 1; }
+.ads-rating-options--cells .ads-rating-shape > .ads-icon { inline-size: 32px !important; block-size: 32px !important; }
+.ads-rating-options--cells .ads-rating-option:has(:focus-visible) { outline: 2px solid var(--ads-color-primary-base); outline-offset: 2px; }
+
+/* RatingBar: one frame, with or without a comment. */
+.ads-rating-field__frame {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid var(--ads-color-stroke-soft-200);
+  border-radius: var(--ads-radius-12);
+  background: var(--ads-color-bg-white-0);
+  transition:
+    border-color var(--ads-motion-duration-fast) var(--ads-motion-easing-ease-out),
+    box-shadow var(--ads-motion-duration-fast) var(--ads-motion-easing-ease-out);
+}
+
+.ads-rating-options--bar .ads-rating-option {
+  block-size: 34px;
+  color: var(--ads-color-text-sub-600);
+  transition: background-color var(--ads-motion-duration-fast) var(--ads-motion-easing-ease-out);
+}
+
+.ads-rating-options--bar .ads-rating-option + .ads-rating-option { border-inline-start: 1px solid var(--ads-color-stroke-soft-200); }
+
+.ads-rating-options--emoji .ads-rating-option:has(:checked),
+.ads-rating-options--number .ads-rating-option:has(:checked) {
+  background: var(--ads-color-bg-weak-50);
+  color: var(--ads-color-text-strong-950);
+}
+
+/* The device's own emoji. */
+.ads-rating-option__emoji {
+  inline-size: 20px;
+  block-size: 20px;
+  display: grid;
+  place-items: center;
+  font: 17px/20px 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+  transition: opacity var(--ads-motion-duration-fast) var(--ads-motion-easing-ease-out);
+}
+
+/* The gray behind the answer is very light, so the others also fade. */
+.ads-rating-options--emoji:has(:checked) .ads-rating-option:not(:has(:checked)) .ads-rating-option__emoji { opacity: 0.4; }
+
+/* Inside the frame, because the frame cuts what is outside. */
+.ads-rating-options--bar .ads-rating-option:has(:focus-visible) { outline: 2px solid var(--ads-color-primary-base); outline-offset: -2px; }
+.ads-rating-options--bar .ads-rating-option:first-child { border-start-start-radius: 11px; }
+.ads-rating-options--bar .ads-rating-option:last-child { border-start-end-radius: 11px; }
+.ads-rating-options--bar:last-child .ads-rating-option:first-child { border-end-start-radius: 11px; }
+.ads-rating-options--bar:last-child .ads-rating-option:last-child { border-end-end-radius: 11px; }
+
+.ads-rating-field__comment {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: 96px;
+  margin: 0;
+  /* Figma strokes sit inside the frame; subtract the 1 px border from its padding. */
+  padding: var(--ads-spacing-12) calc(var(--ads-spacing-12) - 1px);
+  border: 0;
+  border-block-start: 1px solid var(--ads-color-stroke-soft-200);
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ads-color-text-strong-950);
+  font-family: inherit;
+  resize: vertical;
+}
+
+.ads-rating-field__comment::placeholder { color: var(--ads-color-text-soft-400); opacity: 1; }
+
+.ads-rating-field__frame:has(> .ads-rating-field__comment:focus) {
+  border-color: var(--ads-color-stroke-strong-950);
+  box-shadow: var(--ads-shadow-components-buttons-important-focus);
+}
+
+/* Shows what a click would choose. Touch has no hover, so the last tapped one must not look hovered. */
+@media (hover: hover) {
+  .ads-rating-field:not(.ads-rating-field--disabled) .ads-rating-options--cells .ads-rating-option:hover {
+    border-color: transparent;
+    background: var(--ads-color-bg-weak-50);
+    box-shadow: none;
+  }
+
+  .ads-rating-field:not(.ads-rating-field--disabled) .ads-rating-options--bar .ads-rating-option:hover { color: var(--ads-color-text-strong-950); }
+  .ads-rating-options--emoji .ads-rating-option:hover:not(:has(:checked, :disabled)) .ads-rating-option__emoji { opacity: 1; }
+
+  /* Up to the pointer. */
+  .ads-rating-option:hover:not(:has(:disabled)) .ads-rating-shape,
+  .ads-rating-option:has(~ .ads-rating-option:hover):not(:has(:disabled)) .ads-rating-shape { --ads-rating-fill: 1; }
+
+  .ads-rating-options--cells .ads-rating-option:hover:not(:has(:disabled)) .ads-rating-shape,
+  .ads-rating-options--cells .ads-rating-option:has(~ .ads-rating-option:hover):not(:has(:disabled)) .ads-rating-shape { --ads-rating-color: var(--ads-rating-chosen); }
+
+  /* After the pointer. */
+  .ads-rating-option:hover ~ .ads-rating-option:not(:has(:disabled)) .ads-rating-shape { --ads-rating-color: var(--ads-color-stroke-sub-300); }
+  .ads-rating-options--bar .ads-rating-option:hover ~ .ads-rating-option:not(:has(:disabled)) .ads-rating-shape { --ads-rating-fill: 0; }
+}
+
+.ads-rating-field--disabled .ads-rating-option { cursor: not-allowed; }
+
+.ads-rating-field--disabled .ads-rating-options--cells .ads-rating-option {
+  background: var(--ads-color-bg-weak-50);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.ads-rating-field--disabled .ads-rating-option .ads-rating-shape { --ads-rating-color: var(--ads-color-bg-soft-200); }
+
+.ads-rating-field--disabled .ads-rating-option:has(:checked) .ads-rating-shape,
+.ads-rating-field--disabled .ads-rating-option:has(~ .ads-rating-option :checked) .ads-rating-shape { --ads-rating-color: var(--ads-color-text-disabled-300); }
+
+.ads-rating-field--disabled .ads-rating-field__frame { background: var(--ads-color-bg-weak-50); }
+.ads-rating-field--disabled .ads-rating-options--bar .ads-rating-option { color: var(--ads-color-text-disabled-300); }
+.ads-rating-field--disabled .ads-rating-options--number .ads-rating-option:has(:checked) { background: var(--ads-color-bg-soft-200); color: var(--ads-color-text-soft-400); }
+.ads-rating-field--disabled .ads-rating-options--emoji .ads-rating-option:has(:checked) { background: var(--ads-color-bg-soft-200); }
+.ads-rating-field--disabled .ads-rating-option__emoji { filter: grayscale(1); opacity: 0.4; }
+
+.ads-rating-field--disabled .ads-rating-field__comment,
+.ads-rating-field--disabled .ads-rating-field__comment::placeholder { color: var(--ads-color-text-disabled-300); cursor: not-allowed; resize: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ads-rating-options--cells .ads-rating-option,
+  .ads-rating-options--bar .ads-rating-option,
+  .ads-rating-field__frame,
+  .ads-rating-option__emoji { transition: none; }
+}
+
+/* Colors are gone here, so an outline means empty and a filled shape means full. */
+@media (forced-colors: active) {
+  .ads-rating-shape > .ads-icon { background-color: CanvasText; }
+  .ads-rating-options--cells .ads-rating-option:not(:has(:checked), :has(~ .ads-rating-option :checked), :hover, :has(~ .ads-rating-option:hover)) .ads-rating-shape { --ads-rating-fill: 0; }
+  .ads-rating-option:has(:focus-visible) { outline-color: Highlight; }
+  .ads-rating-options--emoji .ads-rating-option:has(:checked),
+  .ads-rating-options--number .ads-rating-option:has(:checked) { border-block-end: 3px solid Highlight; }
+  .ads-rating-field__frame:has(> .ads-rating-field__comment:focus) { border-color: Highlight; }
+  .ads-rating-field--disabled .ads-rating-shape > .ads-icon { background-color: GrayText; }
+  .ads-rating-field--disabled .ads-rating-option { color: GrayText; }
+}

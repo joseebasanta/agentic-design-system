@@ -1,0 +1,96 @@
+import { Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
+import * as ScrollAreaStories from './ScrollArea.stories'
+
+<Meta of={ScrollAreaStories} name="Docs" />
+
+# ScrollArea
+
+A box with its own scrollbar, for content that is longer or wider than its place in the page: a list in a card, a log, a wide table.
+
+## Import
+
+```tsx
+import { ScrollArea } from '@joseebasanta/agentic-design-system'
+import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
+```
+
+## Use when
+
+- A long list sits in a card, and the title or the buttons must stay in view.
+- New lines keep coming, as in a log or the answer of an agent.
+- A table or code is wider than a phone. The page stays still, and only this part moves sideways.
+
+## Don't use when
+
+| Situation | Use instead |
+| --- | --- |
+| The page itself is long | Nothing. The page scrolls by itself |
+| The content is in a `Modal`, `Drawer`, `Dropdown`, `Popover`, `CommandMenu`, `FilterPanel` or `NotificationFeed` | Nothing. They already scroll |
+| Hundreds of rows that people look through | [`Pagination`](?path=/docs/components-pagination--docs), or a search field |
+| Long text that people can skip | [`Accordion`](?path=/docs/components-accordion--docs) |
+
+## Do / Don't
+
+```tsx
+// Do: a name, and a height at which it starts to scroll
+<ScrollArea aria-label="Team members" maxHeight={320}><ul>…</ul></ScrollArea>
+
+// Do: the layout decides the height
+<ScrollArea aria-labelledby="log-title" style={{ flex: 1 }}>…</ScrollArea>
+
+// Don't: one inside another. The wheel then moves the wrong one
+<ScrollArea aria-label="Teams"><ScrollArea aria-label="People">…</ScrollArea></ScrollArea>
+
+// Don't: padding on the box. It moves the scrollbar away from the edge
+<ScrollArea aria-label="Notes" style={{ padding: 'var(--ads-spacing-16)' }}>…</ScrollArea>
+```
+
+## Props
+
+<Canvas of={ScrollAreaStories.Playground} />
+<Controls of={ScrollAreaStories.Playground} />
+
+- It scrolls up and down, sideways, or both: the content decides. There is no prop for it.
+- `className` and `style` go to the box, so a border and round corners work. `ref`, `onScroll` and other attributes go to the part that scrolls.
+- The scrollbar takes its own room next to the content, so it never covers it.
+
+## Examples
+
+### Scroll a list in a card
+
+<Description of={ScrollAreaStories.ListInACard} />
+<Canvas of={ScrollAreaStories.ListInACard} />
+
+### Follow the log of an agent
+
+<Description of={ScrollAreaStories.Log} />
+<Canvas of={ScrollAreaStories.Log} />
+
+### Keep a wide table on a phone
+
+<Description of={ScrollAreaStories.WideTable} />
+<Canvas of={ScrollAreaStories.WideTable} />
+
+## Accessibility
+
+- It is the browser's own scrolling: the wheel, touch, dragging, and the keyboard (arrows, Page Up, Page Down, Home, End) all work.
+- While the content does not fit, it is a `region` with your name and a stop for the Tab key. When everything fits, it is neither.
+- The scrollbar is light, as in Figma. It gets dark (`icon-sub-600`) under the pointer, with keyboard focus, and when people ask their device for more contrast.
+- Do not hide something important below the edge, such as a condition or a total. Not everyone notices a scrollbar.
+
+## Browsers
+
+- **Chrome, Edge and Safari on a computer** show the scrollbar of Figma.
+- **Firefox** lets us choose only a thin scrollbar and its two colors. `size` changes nothing there.
+- **Phones and tablets** show their own scrollbar, over the content, while people scroll.
+
+## Figma
+
+Source: **Scroll [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=166941-61889) · [guidelines](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=166936-60950)
+
+| Figma property | Code |
+| --- | --- |
+| Size = Medium / Small / X-Small | `size` = `medium` / `small` / `x-small` |
+| Style = Default / Lighter | `visualStyle` = `stroke` / `lighter` |
+
+Differences from Figma (reasons in `DECISIONS.md`): the component is the box with the content, not only the scrollbar; it also scrolls sideways; the scrollbar gets dark when someone uses it; its length depends on the content.

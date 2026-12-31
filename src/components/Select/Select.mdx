@@ -1,0 +1,130 @@
+import { Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
+import * as SelectStories from './Select.stories'
+import * as CompactSelectStories from './CompactSelect.stories'
+import * as InlineSelectStories from './InlineSelect.stories'
+
+<Meta of={SelectStories} name="Docs" />
+
+# Select
+
+A field where people choose one option from a list that opens. `Select` is a whole field with a label, `CompactSelect` fits in a small space, and `InlineSelect` goes in a line of text.
+
+## Import
+
+```tsx
+import { CompactSelect, InlineSelect, Select, SelectGroup, SelectOption } from '@joseebasanta/agentic-design-system'
+import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
+```
+
+## Use when
+
+- One answer is possible, and there are about seven options or more: a country, a person, a category.
+- `CompactSelect`: a toolbar or a table has little room, or a `TextInput` needs a second small answer, such as a currency.
+- `InlineSelect`: the choice is part of a sentence, or of what people type in a `TextInput`.
+
+## Don't use when
+
+| Situation | Use instead |
+| --- | --- |
+| Two to about seven options that people should compare | `RadioGroup` with `Radio` or `RadioCard` |
+| Several answers are possible | `Checkbox` for each one |
+| On or off | `Checkbox` |
+| Doing something, or going somewhere | `Dropdown` |
+| Hundreds of options that people must search | `Dropdown` with `DropdownSearch` |
+| A date | `DatePicker` |
+
+## Do / Don't
+
+```tsx
+// Do: say what to choose, and leave it empty when the answer matters
+<Select label="Country" name="country" autoComplete="country" required placeholder="Select a country">
+  <SelectOption value="fr" media={<FranceFlag />}>France</SelectOption>
+</Select>
+
+// Do: a way back, when an answer is not required
+<SelectOption value="">Nobody</SelectOption>
+
+// Do: a short text in a small field. The list and screen readers have the whole one
+<SelectOption value="eur" shortLabel="EUR">Euro</SelectOption>
+
+// Don't: the placeholder as the label. It is gone after people choose
+<CompactSelect label="Country" placeholder="Country">…</CompactSelect>
+
+// Don't: do something when people choose. Use Dropdown
+<Select label="Actions" value="" onValueChange={run}>…</Select>
+
+// Don't: an icon on some options only
+<SelectOption value="rent" leadingIcon={<Icon name="home-4-line" />}>Rent</SelectOption>
+<SelectOption value="taxes">Taxes</SelectOption>
+```
+
+## Props
+
+<Canvas of={SelectStories.Playground} />
+<Controls of={SelectStories.Playground} />
+
+- `value` with `onValueChange` keeps the answer in your state. `name` with `defaultValue` lets a plain form read it. An empty string means no answer yet.
+- With `required`, a form without an answer is not sent, and the browser's message shows under the field. For your own words, use `noValidate` on the form and pass `error`.
+- `leadingIcon` on the select shows until the chosen option has a picture of its own.
+- Native button attributes, events and `ref` go to the button; `className` and `style` go to the root element.
+
+The other parts have their own pages with all props:
+
+| Part | For | Main props |
+| --- | --- | --- |
+| [SelectOption](?path=/docs/components-selectoption--docs) | One option | `value`, `children`, `media` or `leadingIcon`, `sublabel`, `shortLabel`, `badge` |
+| [SelectGroup](?path=/docs/components-selectgroup--docs) | Options of the same kind | `title` |
+| [CompactSelect](?path=/docs/components-compactselect--docs) | A small space | `label` (for screen readers), `size`, `align` |
+| [InlineSelect](?path=/docs/components-inlineselect--docs) | A line of text | `label` (for screen readers), `align` |
+
+## Examples
+
+### In a form
+
+<Description of={SelectStories.InAForm} />
+<Canvas of={SelectStories.InAForm} />
+
+### CompactSelect: phone number and amount
+
+<Description of={CompactSelectStories.InATextInput} />
+<Canvas of={CompactSelectStories.InATextInput} />
+
+- `leadingSelect` and `trailingSelect` are props of `TextInput`. The select follows its size and `disabled`.
+- It shows the picture and the `shortLabel` of the chosen option. With a picture and no `shortLabel`, it shows only the picture.
+- It has no `error`. On its own, set `aria-invalid` and point `aria-describedby` to a `HintText`.
+
+### InlineSelect: invite a person
+
+<Description of={InlineSelectStories.InATextInput} />
+<Canvas of={InlineSelectStories.InATextInput} />
+
+## Accessibility
+
+- The field is a button with the `combobox` role, and the list a `listbox`. The focus stays on the field.
+- Arrow keys, Enter, Space, Home, End or a letter open the list. Then the arrow keys, Page Up, Page Down, Home and End move; letters go to the option that starts with them; Enter and Space choose; Tab chooses and goes on; Escape closes without a change.
+- The option that Enter would choose has an outline when people use the keyboard, and a gray row with the mouse.
+- `CompactSelect` and `InlineSelect` have no visible label. The page around must say what they are, and `label` says it to screen readers, which also read the whole text of a `shortLabel`.
+- Pictures and icons are hidden from screen readers, so the text of an option must say everything.
+- An option that is not available can be read, not chosen.
+- In high-contrast mode the field, the arrow and the current row keep a visible outline.
+
+## Figma
+
+Source: **Select [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=270-1085) · **Compact Select [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=377-5083) · **Compact Select for Input [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=307-16883) · **Inline Select [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=332-4537)
+
+| Figma property | Code |
+| --- | --- |
+| Type = Basic | `leadingIcon`, or no picture |
+| Type = Country, Avatar, Provider, Brand, Company | `media` on each `SelectOption` |
+| Compact: Type = Icon, Country, Basic | `leadingIcon`, `media`, or `shortLabel` on each `SelectOption` |
+| State = Default, Placeholder | No `value` |
+| State = Filled | `value` or `defaultValue` |
+| State = Hover, Focus, Active | Native `:hover` and `:focus`; an open list shows the arrow up |
+| State = Disabled / Error | `disabled` / `error` (`aria-invalid` on `CompactSelect`) |
+| Size | `size` |
+| Label, Hint Text | `label` with `sublabel`, `required` and `info` / `hint` |
+| Badge | `badge` on `SelectOption` |
+| Edit Text, Edit Country, … | `placeholder`, and the children of `SelectOption` |
+| Compact Select for Input | `CompactSelect` in `leadingSelect` or `trailingSelect` of `TextInput` |
+
+Differences from Figma (reasons in `DECISIONS.md`): one component for "Compact" and "for Input"; the open list is part of the component; card logos are 20 px high in the field; the hint of a disabled field stays readable; darker muted and error text; a focus outline on the inline select, inside a text field and in the list.
