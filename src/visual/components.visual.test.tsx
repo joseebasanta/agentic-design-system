@@ -70,6 +70,7 @@ import * as SliderStories from '../components/Slider/Slider.stories'
 import * as StepIndicatorSidebarStories from '../components/StepIndicator/StepIndicatorSidebar.stories'
 import * as StepIndicatorStories from '../components/StepIndicator/StepIndicator.stories'
 import * as StepperDotsStories from '../components/StepIndicator/StepperDots.stories'
+import * as TableStories from '../components/Table/Table.stories'
 import * as TabMenuStories from '../components/TabMenu/TabMenu.stories'
 import * as KeyIconStories from '../components/KeyIcon/KeyIcon.stories'
 import * as LabelStories from '../components/Label/Label.stories'
@@ -129,6 +130,7 @@ const rangeSlider = composeStories(RangeSliderStories)
 const stepIndicator = composeStories(StepIndicatorStories)
 const stepIndicatorSidebar = composeStories(StepIndicatorSidebarStories)
 const stepperDots = composeStories(StepperDotsStories)
+const table = composeStories(TableStories)
 const tabMenu = composeStories(TabMenuStories)
 const keyIcon = composeStories(KeyIconStories)
 const label = composeStories(LabelStories)
@@ -248,6 +250,9 @@ const cases = {
   'step-indicator-themes': stepIndicator.Themes,
   'step-indicator-sidebar': stepIndicatorSidebar.Panel,
   'stepper-dots': stepperDots.Matrix,
+  table: table.Matrix,
+  'table-narrow': table.Narrow,
+  'table-themes': table.Themes,
   'tab-menu': tabMenu.Matrix,
   'tab-menu-vertical': tabMenu.Columns,
   'tab-menu-themes': tabMenu.Themes,

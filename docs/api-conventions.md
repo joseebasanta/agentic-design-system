@@ -16,6 +16,9 @@ coding agent that knows one component can predict the others.
 | Pages of a list | `page` and `pageCount` on `Pagination`, with `getHref(page)` for links or `onPageChange(page)` for buttons | `currentPage`, `total`, `onChange`, `count` |
 | Steps of a task | `step` on `StepIndicator` and `StepIndicatorSidebar`, which sets the state of each `StepIndicatorItem`; `step` and `stepCount` on `StepperDots`. All start at 1. `completed` on an item is for exceptions | `currentStep`, `activeStep`, `status`, `active`, `steps` |
 | Views of one subject | `TabMenuItem`s in a `TabMenu`: `href` and `aria-current="page"` for pages. Inside `Tabs`, `value` on the item and on its `TabPanel` | `active`, `selected`, `tabs`, `index` |
+| Rows people compare | `Table` with `TableHeader`, `TableHeaderCell`, `TableBody`, `TableRow` and `TableCell`. `rowHeader` is the cell that names the row, `description` its second line, and `priority` how much a text stands out | `columns`, `data`, `render`, `type` |
+| Rows people select | `value` on each `TableRow`; the answer is `selectedRows` + `onSelectedRowsChange(values)` on `Table`, with `selectionMode` for one or several | `selected`, `checked`, `onSelect`, `rowSelection` |
+| Order of the rows | `sort` (`ascending`, `descending`) + `onSortChange(sort)` on `TableHeaderCell` | `sortDirection`, `sorted`, `order`, `onSort` |
 | Panel at the side | `title`, `description` and `badge` on `DrawerHeader`; `title` and `children` on `DrawerSection`; the buttons are `children` of `DrawerFooter`, with `leadingContent` next to them | `heading`, `subtitle`, `count`, `primaryAction` |
 | Window over the page | `title`, `description`, `leadingIcon` and `status` on `ModalHeader`; the buttons are `children` of `ModalFooter`, with `leadingContent` next to them. `StatusModal` takes `status`, `title` and `description` itself | `heading`, `type`, `onConfirm`, `confirmText` |
 | Buttons joined together | `ButtonGroupItem`s in a `ButtonGroup`, which has the `size` and the name | `buttons`, `options`, `value` |
@@ -38,7 +41,7 @@ coding agent that knows one component can predict the others.
 | Looks like a button at the end of a row | `actionLabel` on `DropdownItem`: the whole row does it | a `Button` in the row |
 | Row of filters | `children` at the start, `search` and `actions` at the end of `FilterBar` | `filters`, `type`, `left`, `right` |
 | One of several filters | `section` + `onSectionChange` on `FilterPanel`, and the same `value` on a `FilterItem` and its `FilterSection`. `onApply` uses the choices | `activeTab`, `selected`, `onSubmit` |
-| Picture at the start of a row | `media` on `CheckboxCard`, `RadioCard`, `CommandMenuItem`, `ContentLabel`, `DropdownItem` and `SelectOption` (an `Avatar`, logo or flag); an icon is `leadingIcon` | `avatar`, `logo`, `image` |
+| Picture at the start of a row | `media` on `CheckboxCard`, `RadioCard`, `CommandMenuItem`, `ContentLabel`, `DropdownItem`, `SelectOption` and `TableCell` (an `Avatar`, logo or flag); an icon is `leadingIcon` | `avatar`, `logo`, `image` |
 | A file | The name as `children` of `FileUploadCard`, with `status` (`uploading`, `success`, `error`), `progress` (0 to 100), `onRemove` and `onRetry`. `media` replaces the picture | `fileName`, `state`, `percent`, `onCancel` |
 | Files that people add | `onFilesAdd(files)` and `onFilesReject(rejections)` on `FileUpload`; `onFileAdd` and `onFileReject` on `ImageUpload`. Limits are `accept` and `maxSize` in bytes | `onChange`, `onDrop`, `onUpload`, `maxFileSize` |
 | Keys that do the same | `shortcut` on `CommandMenuInput`, `CommandMenuItem`, `DropdownItem` and `FilterSearch`: the text people see, "⌘K" | `kbd`, `hotkey`, `keys` |
@@ -70,7 +73,7 @@ coding agent that knows one component can predict the others.
 | Round corners | `fullRadius` | `rounded`, `pill`, `circle` |
 | Space around a full-width strip | `inset` on `Banner`: rounds the corners | `rounded`, `floating`, `contained` |
 | Content that scrolls in its own box | `children`, a name and `maxHeight` on `ScrollArea`. The content decides the direction | `height`, `orientation`, `scrollbar`, `type` |
-| Side it lines up with | `align`: `start`, `end` on `CompactSelect`, `Dropdown`, `InlineSelect`, `FilterPanel` and `NotificationFeed`. `Popover` adds `center` | `placement` |
+| Side it lines up with | `align`: `start`, `end` on `CompactSelect`, `Dropdown`, `InlineSelect`, `FilterPanel`, `NotificationFeed`, `TableCell` and `TableHeaderCell`. `Popover` adds `center` | `placement` |
 | Side it opens on | `side`: `bottom`, `top`, `start`, `end` on `Popover`. The others open below | `placement`, `position`, `left`, `right` |
 | Where content sits in a strip | `align`: `center`, `start` on `Banner` and `StatusModal` | `left`, `justify`, `position` |
 | Unavailable | `disabled` (+ `aria-describedby` pointing to a reason) | `inactive` |

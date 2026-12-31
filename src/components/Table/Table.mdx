@@ -1,0 +1,124 @@
+import { Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
+import * as TableStories from './Table.stories'
+
+<Meta of={TableStories} name="Docs" />
+
+# Table
+
+Rows of the same kind of thing, with the same facts about each: people, files, payments. People compare, sort and select them.
+
+## Import
+
+```tsx
+import { Table, TableBody, TableCell, TableHeader, TableHeaderCell, TableRow } from '@joseebasanta/agentic-design-system'
+import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
+```
+
+## Use when
+
+- Everything in the list has the same facts, such as a name, a date and an amount, and people compare them.
+- People look for one of many things by sorting a column.
+- People do one thing with several rows, such as deleting files: `selectedRows`.
+- `size="small"`: many rows with short values, such as payments.
+
+## Don't use when
+
+| Situation | Use instead |
+| --- | --- |
+| Only a name and one more fact | A list, as in the example of `Pagination` |
+| Things that happened, in order | `ActivityFeed` |
+| A few options to choose from, with a sentence each | `CheckboxCard` or `RadioCard` |
+| To put things next to each other on the page | CSS grid |
+
+## Do / Don't
+
+```tsx
+// Do: name the row with rowHeader, and name it again in each button
+<TableRow value={file.id}>
+  <TableCell rowHeader description="1.2 MB">brown.pdf</TableCell>
+  <TableCell priority="passive">July 17, 2026</TableCell>
+  <TableCell actions={<IconButton icon={<Icon name="delete-bin-line" size={20} />} aria-label="Delete brown.pdf" … />} />
+</TableRow>
+
+// Do: line up numbers at the end, in the header and in the cells
+<TableHeaderCell align="end">Amount</TableHeaderCell>
+<TableCell align="end">$1,599.00</TableCell>
+
+// Don't: make the whole row clickable. The keyboard cannot reach it. Put a link in the name
+<TableRow onClick={open}>…</TableRow>
+<TableCell rowHeader><LinkButton href="/files/brown">brown.pdf</LinkButton></TableCell>
+
+// Don't: leave the name of a column out. Hide it instead
+<TableHeaderCell labelHidden>Actions</TableHeaderCell>
+```
+
+## Props
+
+<Canvas of={TableStories.Playground} />
+<Controls of={TableStories.Playground} />
+
+| Part | What it is | Main props |
+| --- | --- | --- |
+| [TableHeader](?path=/docs/components-tableheader--docs) | The gray row at the top | `disabled` |
+| [TableHeaderCell](?path=/docs/components-tableheadercell--docs) | The name of a column | `children`, `sort`, `onSortChange`, `align`, `width`, `labelHidden` |
+| `TableBody` | Around the rows | Only `children` |
+| [TableRow](?path=/docs/components-tablerow--docs) | One thing | `value`, to select it |
+| [TableCell](?path=/docs/components-tablecell--docs) | One fact about it | `children`, `rowHeader`, `description`, `media`, `actions`, `priority`, `align` |
+
+- The table does not sort, filter or load by itself. Your code gives it the rows, so it works with any data.
+- Set `minWidth` when there are more than three columns. On a phone the table then scrolls sideways, and the page stays still.
+- Give a `width` to the columns that need more room. The others share the rest.
+- **Pictures:** up to 40 px with `medium`, and up to 32 px with `small`. An `Avatar` is 24 px there.
+- A row without a `value` cannot be selected. Say why in the row.
+- When there are no rows, turn the header off with `disabled`, and say why below or above the table.
+
+## Examples
+
+### Select files to delete
+
+<Description of={TableStories.SelectRows} />
+<Canvas of={TableStories.SelectRows} />
+
+### Sort payments
+
+<Description of={TableStories.SortColumns} />
+<Canvas of={TableStories.SortColumns} />
+
+### Show more than text
+
+<Description of={TableStories.CellContents} />
+<Canvas of={TableStories.CellContents} />
+
+## Accessibility
+
+- It is a real `<table>`. Screen readers say the column and the `rowHeader` with each cell, and people can move from cell to cell.
+- Give it a name: `aria-label`, or `aria-labelledby` with the id of the heading above.
+- The text of the `rowHeader` is also the name of the checkbox. The whole cell around the box can be clicked.
+- A column that can be sorted has a button, and `aria-sort` says the direction. The arrow of that column is darker too.
+- After sorting, the focus stays on the button. With `disabled` it also stays, so it does not get lost while rows load.
+- Say how many rows are selected in a text with `role="status"`, as in the first example.
+- When the table scrolls, it is a stop for the Tab key, and the arrow keys move it.
+- Pictures in `media` are hidden from screen readers.
+
+## Figma
+
+Source: **Table Row Cell [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=553-22175) · **Table Header Cell [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=587-5793) · **Sorting Icons [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=581-2327) · [guidelines](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=3525-7813) · [blocks](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=167144-147461)
+
+| Figma property | Code |
+| --- | --- |
+| Row cell: Size (X-Large 64, Large 48) | `size` on `Table`: `medium`, `small` |
+| Row cell: State (Default, Hover) | Automatic, for the whole row |
+| Row cell: State (Active), Checkbox | `value` on the row, and `selectedRows` on `Table` |
+| Row cell: Radio | `selectionMode="single"` |
+| Row cell: Priority (Leading, Regular, Passive) | `priority`. `rowHeader` is leading |
+| Row cell: Icon, Avatar, Brand, Company, Card Provider, File Format | `media`, with `KeyIcon`, `Avatar`, a logo or `FileFormatIcon` |
+| Row cell: Edit Title, Edit Description | `children`, `description` |
+| Row cell: Misc (Button, Button Group) | `actions` |
+| Row cell: Misc (Rating, Progress Bar, Status Badge, Badge Group, Avatar Group) | `Rating`, `ProgressBar`, `StatusBadge`, `Badge`s or `AvatarGroup` as `children` |
+| Row cell: Misc (Toggle) | Not yet: the system has no switch |
+| Header cell: Edit Text, Checkbox | `children`; the checkbox comes with `selectedRows` |
+| Header cell: Sorting | `onSortChange` |
+| Header cell: State (Disabled, Empty) | `disabled` on `TableHeader`, `labelHidden` |
+| Sorting Icons: Type (Default, Up, Down) | `sort`: none, `ascending`, `descending` |
+
+Differences from Figma (reasons in `DECISIONS.md`): long text wraps and is not cut off; the column in use has a darker name and arrow; the header lines up with the text of the rows; `align`, `width` and the focus styles are new.
