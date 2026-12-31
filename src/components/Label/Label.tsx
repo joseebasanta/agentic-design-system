@@ -31,7 +31,7 @@ export interface LabelProps extends Omit<ComponentPropsWithRef<'label'>, 'childr
 
 /**
  * The name of a field, above it. Use it for a field this system does not have yet, such as a
- * native `<select>` or `<textarea>`. TextInput and Checkbox have their own `label`.
+ * native `<select>`. TextInput, TextArea and Checkbox have their own `label`.
  *
  * With `htmlFor` it is a `<label>`. Without it, it is text that names a group.
  * @example

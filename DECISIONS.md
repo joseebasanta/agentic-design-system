@@ -1387,3 +1387,30 @@ The agent answered the step 3 questions as product designer (31 Dec 2026).
   advise to leave `onDismiss` out for a tag that nobody may remove.
 - **Not in the component:** the Tag Input field, which has its own Figma set on the Text Input page. The first example
   does the same with `TextInput`.
+
+## TextArea (Figma: Text Area [1.1], Character Counter [1.1])
+
+The agent answered the step 3 questions as product designer (31 Dec 2026).
+
+- **Its own component,** not a type of `TextInput`: it has a counter and a handle, other corners (12 px) and no sizes,
+  icons or selects. The props they share have the same names.
+- **`characterLimit` stops nobody.** Figma has a counter and a red state for it. With `maxLength` the red state could
+  never happen, and browsers cut off a pasted text without telling people. They can now paste, see "205/200" and make
+  it shorter. The form must check the length, as the example does.
+- **The counter is red only when the text is too long.** In Figma the Error state of the field keeps the gray counter
+  too. A text that is too long also gives the field the red border and `aria-invalid`.
+- **Counter color:** Figma uses `text-soft-400` (about 2.3:1) for 11 px text. Code uses `text-sub-600`, and the same
+  darker red as `HintText`. The handle is `icon-sub-600`, because it is something people must find.
+- **Counter for screen readers:** they get words ("188 characters left"), with the field. A live text speaks one second
+  after the last key, and only when less than a tenth is left. On every key it would talk over people.
+- **`CharacterCounter` is exported,** because it is a component in Figma and one-line fields have limits too.
+- **The handle is the browser's own,** on the box around the text and the counter, so the text never goes behind the
+  counter. The drawing of Figma is on top of it in Chrome, Edge and Safari. Firefox shows its own drawing. Touch
+  screens have none: iPhones cannot resize, and 12 px is too small for a finger.
+- **Clicks on the line of the counter** start writing. This uses `click`, because `preventDefault` on `mousedown`
+  turns off the handle.
+- **Height:** 112 px as in the component. The examples in Figma use 88 to 108 px, so `rows` sets others.
+- **The label is always there.** Figma can hide it inside other components, such as a rating. `RatingBar` has `comment`
+  for that. The info icon after the label is not built, as in `TextInput`.
+- **Disabled:** the text and the counter are pale as in Figma. The hint stays `text-sub-600`, because it often says why.
+- **Placeholder:** `text-soft-400`, and `text-sub-600` on hover, as in Figma.

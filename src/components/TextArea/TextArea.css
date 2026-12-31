@@ -1,0 +1,144 @@
+/* Tokens only (var(--ads-*)); text styles come from ads-type-* classes. */
+.ads-text-area {
+  --ads-text-area-border: var(--ads-color-stroke-soft-200);
+  --ads-text-area-focus-shadow: var(--ads-shadow-components-buttons-important-focus);
+  --ads-text-area-handle: var(--ads-color-icon-sub-600);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--ads-spacing-4);
+  min-inline-size: 0;
+}
+
+.ads-text-area--invalid {
+  --ads-text-area-border: var(--ads-color-state-error-base);
+  --ads-text-area-focus-shadow: var(--ads-shadow-components-buttons-error-focus);
+}
+
+/* The 6 px puts the corner of the box, where browsers have their resize handle, on the drawn one. */
+.ads-text-area__field {
+  padding-block-end: var(--ads-spacing-6);
+  padding-inline-end: var(--ads-spacing-6);
+  border: 1px solid var(--ads-text-area-border);
+  border-radius: var(--ads-radius-12);
+  background: var(--ads-color-bg-white-0);
+  box-shadow: var(--ads-shadow-regular-shadow-x-small);
+  cursor: text;
+  transition:
+    background-color var(--ads-motion-duration-fast) var(--ads-motion-easing-ease-out),
+    border-color var(--ads-motion-duration-fast) var(--ads-motion-easing-ease-out),
+    box-shadow var(--ads-motion-duration-fast) var(--ads-motion-easing-ease-out);
+}
+
+/* It gets the new height, not the textarea, so the text never goes behind the counter. */
+.ads-text-area__box {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  /* 112 px in Figma, without the 1 px borders and the 6 px. */
+  block-size: 104px;
+  /* One line of text and the counter. */
+  min-block-size: 52px;
+  overflow: hidden;
+}
+
+.ads-text-area__box--rows { block-size: auto; }
+
+.ads-text-area__text {
+  display: block;
+  box-sizing: content-box;
+  flex: 1 1 auto;
+  min-block-size: 0;
+  margin: 0;
+  /* Figma strokes sit inside the frame; subtract the 1 px border and the 6 px of the field. */
+  padding-block: calc(var(--ads-spacing-10) - 1px) 0;
+  padding-inline: calc(var(--ads-spacing-12) - 1px) calc(var(--ads-spacing-4) - 1px);
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ads-color-text-strong-950);
+  font-family: inherit;
+  resize: none;
+}
+
+.ads-text-area__text:last-child { padding-block-end: calc(var(--ads-spacing-4) - 1px); }
+.ads-text-area__text::placeholder { color: var(--ads-color-text-soft-400); opacity: 1; }
+
+.ads-text-area__footer {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--ads-spacing-6);
+  padding-block: var(--ads-spacing-8) calc(var(--ads-spacing-4) - 1px);
+  padding-inline-end: calc(var(--ads-spacing-4) - 1px);
+}
+
+.ads-text-area__handle { flex: none; color: var(--ads-text-area-handle); }
+[dir='rtl'] .ads-text-area__handle { transform: scaleX(-1); }
+
+.ads-text-area--resizable .ads-text-area__box { resize: vertical; }
+/* The browser still resizes here. Its own picture would be drawn over the one from Figma. */
+.ads-text-area__box::-webkit-resizer { background: transparent; }
+
+@supports not selector(::-webkit-resizer) {
+  /* Firefox always draws its own. This keeps the place for it. */
+  .ads-text-area--resizable .ads-text-area__handle { visibility: hidden; }
+}
+
+/* A finger cannot catch a 12 px corner, and iPhones have no resize at all. */
+@media (hover: none) and (pointer: coarse) {
+  .ads-text-area--resizable .ads-text-area__box { resize: none; }
+  .ads-text-area__handle { display: none; }
+}
+
+.ads-text-area__field:hover {
+  border-color: transparent;
+  background: var(--ads-color-bg-weak-50);
+  box-shadow: none;
+}
+
+.ads-text-area__field:hover .ads-text-area__text::placeholder { color: var(--ads-color-text-sub-600); }
+.ads-text-area--invalid .ads-text-area__field:hover { border-color: var(--ads-text-area-border); }
+
+.ads-text-area__field:focus-within {
+  border-color: var(--ads-color-stroke-strong-950);
+  background: var(--ads-color-bg-white-0);
+  box-shadow: var(--ads-text-area-focus-shadow);
+}
+
+.ads-text-area--invalid .ads-text-area__field:focus-within { border-color: var(--ads-text-area-border); }
+
+.ads-text-area--disabled { --ads-text-area-handle: var(--ads-color-icon-disabled-300); }
+
+.ads-text-area--disabled .ads-text-area__field,
+.ads-text-area--disabled .ads-text-area__field:hover {
+  border-color: transparent;
+  background: var(--ads-color-bg-weak-50);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.ads-text-area--disabled .ads-text-area__text,
+.ads-text-area--disabled .ads-text-area__field .ads-text-area__text::placeholder {
+  color: var(--ads-color-text-disabled-300);
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ads-text-area__field { transition: none; }
+}
+
+@media (forced-colors: active) {
+  .ads-text-area { --ads-text-area-handle: CanvasText; }
+
+  .ads-text-area__field,
+  .ads-text-area__field:hover { border-color: CanvasText; }
+  .ads-text-area__field:focus-within { outline: 2px solid Highlight; outline-offset: 2px; }
+
+  .ads-text-area--disabled { --ads-text-area-handle: GrayText; }
+
+  .ads-text-area--disabled .ads-text-area__field,
+  .ads-text-area--disabled .ads-text-area__field:hover { border-color: GrayText; }
+}

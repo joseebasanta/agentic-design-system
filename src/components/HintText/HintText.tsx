@@ -32,7 +32,7 @@ export interface HintTextProps extends Omit<ComponentPropsWithRef<'p'>, 'childre
 
 /**
  * One short sentence under a field or a group: help before people answer, or what to fix after.
- * TextInput has its own `hint` and `error`. Use Alert for a message about the whole form.
+ * TextInput and TextArea have their own `hint` and `error`. Use Alert for a message about the whole form.
  * @example
  * ```tsx
  * import { HintText } from '@joseebasanta/agentic-design-system'

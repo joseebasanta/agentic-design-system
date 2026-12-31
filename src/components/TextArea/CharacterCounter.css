@@ -1,0 +1,36 @@
+/* Tokens only (var(--ads-*)); text styles come from ads-type-* classes.
+ * The red is darker than state-error-base, so 11 px text reaches 4.5:1 (as in HintText). */
+:root, [data-color-scope] {
+  --ads-character-counter-error: var(--ads-color-red-700);
+}
+
+:root[data-color-mode='dark'], [data-color-scope][data-color-mode='dark'] {
+  --ads-character-counter-error: var(--ads-color-red-300);
+}
+
+.ads-character-counter {
+  position: relative;
+  flex: none;
+  color: var(--ads-color-text-sub-600);
+  /* The number does not move while people type. */
+  font-variant-numeric: tabular-nums;
+}
+
+.ads-character-counter--over { color: var(--ads-character-counter-error); }
+.ads-character-counter--disabled { color: var(--ads-color-text-disabled-300); }
+
+.ads-character-counter__visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (forced-colors: active) {
+  .ads-character-counter--disabled { color: GrayText; }
+}

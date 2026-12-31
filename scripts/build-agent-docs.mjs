@@ -201,6 +201,7 @@ const companions = {
   StepIndicator: ['components-stepindicatoritem', 'components-stepindicatorsidebar', 'components-stepperdots'],
   Table: ['components-tableheader', 'components-tableheadercell', 'components-tablerow', 'components-tablecell'],
   Tag: ['components-taggroup'],
+  TextArea: ['components-charactercounter'],
   TabMenu: ['components-tabs', 'components-tabmenuitem', 'components-tabpanel'],
   Select: ['components-selectoption', 'components-selectgroup', 'components-compactselect', 'components-inlineselect'],
   ProgressBar: ['components-circularprogressbar'],
@@ -252,6 +253,7 @@ const componentPages = [
   ['TabMenu', 'src/components/TabMenu/TabMenu.mdx', 'components-tabmenu'],
   ['Table', 'src/components/Table/Table.mdx', 'components-table'],
   ['Tag', 'src/components/Tag/Tag.mdx', 'components-tag'],
+  ['TextArea', 'src/components/TextArea/TextArea.mdx', 'components-textarea'],
 ]
 
 function firstParagraph(mdx) {

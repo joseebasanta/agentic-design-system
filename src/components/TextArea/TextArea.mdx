@@ -1,0 +1,99 @@
+import { Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
+import * as TextAreaStories from './TextArea.stories'
+
+<Meta of={TextAreaStories} name="Docs" />
+
+# TextArea
+
+A labeled field for several lines of text, with a hint, an error and a counter for texts with a limit.
+
+## Import
+
+```tsx
+import { TextArea } from '@joseebasanta/agentic-design-system'
+import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
+```
+
+## Use when
+
+- People write more than one line: a message, a description, a biography, a reason.
+- A text may only be so long, and people need to see how much is left: `characterLimit`.
+
+## Don't use when
+
+| Situation | Use instead |
+| --- | --- |
+| The answer fits on one line, such as a name | `TextInput` |
+| A comment that belongs to a rating | `comment` on `RatingBar` |
+| People choose from answers you know | `Select` or `Radio` |
+| Text with bold, links or lists | An editor. This system has none yet |
+
+## Do / Don't
+
+```tsx
+// Do: let people write too much, and check the length when they send it
+<TextArea label="Message" characterLimit={200} value={text} onChange={onTextChange}
+  error={tried && text.length > 200 ? `Remove ${text.length - 200} characters to send it.` : undefined} />
+
+// Do: say in the hint who reads it, or what it is for
+<TextArea label="Biography" sublabel="(Optional)" hint="People see it on your profile." />
+
+// Don't: use maxLength. It cuts off a text that people paste, without telling them
+<TextArea label="Message" maxLength={200} />
+
+// Don't: put the question only in the placeholder. It is gone when people start writing
+<TextArea label="" placeholder="Why do you recommend it?" />
+```
+
+## Props
+
+<Canvas of={TextAreaStories.Playground} />
+<Controls of={TextAreaStories.Playground} />
+
+- **Limit:** `characterLimit` shows "12/200". Above the limit, the counter and the border turn red. It stops nobody, so also check the length when people send the form, and on your server.
+- **What counts:** the same as `value.length`. A new line is one character, and most emojis are two or more.
+- **Height:** 112 px, or the number of lines in `rows`. A higher field tells people that you expect a longer answer. A longer text scrolls.
+- **Handle:** people can drag the corner to see more of their text. Turn it off with `resizable={false}` only where the layout breaks.
+- `error` takes the place of `hint`. Native attributes, events and `ref` go to the `<textarea>`; `className` and `style` go to the root wrapper.
+- [CharacterCounter](?path=/docs/components-charactercounter--docs) is the counter on its own, for other fields with a limit.
+- In development it warns (never throws) about a missing label, an empty error, and `characterLimit` together with `maxLength`.
+
+## Examples
+
+### Limit the length
+
+<Description of={TextAreaStories.LimitTheLength} />
+<Canvas of={TextAreaStories.LimitTheLength} />
+
+### Ask why
+
+<Description of={TextAreaStories.AskWhy} />
+<Canvas of={TextAreaStories.AskWhy} />
+
+## Accessibility
+
+- The label is a real `<label for>`, and the hint, the error and the counter are read with the field.
+- Screen readers say "188 characters left", not "12/200". Translate it with `characterCountLabel`.
+- While people type, the counter only speaks when they stop, and only when less than a tenth is left or the text is too long.
+- Above the limit, the field gets `aria-invalid`. The counter also shows it as numbers, so it does not depend on color alone.
+- Enter makes a new line and does not send the form, so always show a button that sends it.
+- The handle only works with a mouse or a trackpad. Choose `rows` that are high enough for people who do not use one.
+
+## Figma
+
+Source: **Text Area [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=435-5725) · [counter](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=435-5712) · [guidelines](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=3631-1553) · [examples](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=3631-1654)
+
+| Figma property | Code |
+| --- | --- |
+| State: Default, Hover, Focus, Filled | Automatic |
+| State: Disabled | `disabled` |
+| State: Error | `error`, or a text longer than `characterLimit` |
+| Label | `label`, always visible |
+| Hint Text | `hint` or `error` |
+| Counter | `characterLimit` |
+| Edit Text | `value`, `defaultValue` or `placeholder` |
+| Character Counter: Number | `characterLimit` |
+| Character Counter: Resize | `resizable` |
+| Character Counter: State | Automatic |
+
+Differences from Figma (reasons in `DECISIONS.md`): the counter, the handle and the error text are darker; the counter only turns red when the text is too long; the label cannot be hidden and has no info icon; the hint of a disabled field stays readable; touch screens have no handle.
