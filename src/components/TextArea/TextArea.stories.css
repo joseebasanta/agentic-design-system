@@ -1,0 +1,4 @@
+.text-area-story-stack { display: grid; gap: 20px; inline-size: min(100%, 25rem); }
+.text-area-story-matrix { display: grid; grid-template-columns: repeat(2, 400px); gap: 24px; padding: 4px; }
+.text-area-story-theme { display: grid; gap: 16px; inline-size: 20rem; padding: 16px; background: var(--ads-color-bg-white-0); color: var(--ads-color-text-strong-950); }
+.text-area-story-narrow { display: grid; gap: 16px; inline-size: 200px; padding: 4px; }

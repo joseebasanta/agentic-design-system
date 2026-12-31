@@ -157,6 +157,7 @@ Read with the Figma MCP tools (`get_design_context`, `get_variable_defs`,
 | StepIndicator / StepIndicatorItem / StepIndicatorSidebar / StepperDots | 3507:28, 3507:227 / 3505:3498, 3507:190 / 3507:560 / 479:14398 (Guidelines 3508:6405, Examples 3508:6485) |
 | TableCell / TableHeaderCell | 553:22175 / 587:5793 (Sorting Icons 581:2327; Table, TableHeader, TableBody and TableRow are only in code; Guidelines 3525:7813, Examples 3539:8015, Blocks 167144:147461, 147536, 147538, 147540, 147542, 147544) |
 | Tag | 431:16147 (TagGroup is only in code; Guidelines 3591:15396, Prototype 3614:26659, 3614:26752) |
+| TextArea / CharacterCounter | 435:5725 / 435:5712 (Guidelines 3631:1553, Examples 3631:1654, Prototype 3639:40088) |
 | TabMenu / TabMenuItem | 3511:9958, 3516:10411 / 3511:9832, 3515:10326 (Tabs and TabPanel are only in code; Guidelines 3516:12264, Examples 3516:12341, Prototype 3525:6312) |
 | ProgressBar / CircularProgressBar | 450:17821 / 466:4652 (Progress Bar Label 515:3758, Progress Bar Line 450:17810, Examples 3381:2908) |
 | DrawerHeader / DrawerFooter | 3187:2897 / 4096:21416 (Drawer, DrawerBody and DrawerSection: Blocks 167124:24738, Prototype 4108:53206) |

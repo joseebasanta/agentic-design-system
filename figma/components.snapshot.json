@@ -3328,6 +3328,55 @@
           ]
         }
       }
+    },
+    "TextArea": {
+      "node": "435:5725",
+      "name": "Text Area [1.1]",
+      "properties": {
+        "✏️ Edit Text": {
+          "type": "TEXT"
+        },
+        "💡 Hint Text": {
+          "type": "BOOLEAN"
+        },
+        "📌 State": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Disabled",
+            "Error",
+            "Filled",
+            "Focus",
+            "Hover"
+          ]
+        },
+        "🔖 Label": {
+          "type": "BOOLEAN"
+        },
+        "🔢 Counter": {
+          "type": "BOOLEAN"
+        }
+      }
+    },
+    "CharacterCounter": {
+      "node": "435:5712",
+      "name": "Character Counter [1.1]",
+      "properties": {
+        "⏺️ Number": {
+          "type": "BOOLEAN"
+        },
+        "📌 State": {
+          "type": "VARIANT",
+          "options": [
+            "Default",
+            "Disabled",
+            "Error"
+          ]
+        },
+        "📏 Resize": {
+          "type": "BOOLEAN"
+        }
+      }
     }
   }
 }
