@@ -1,0 +1,8 @@
+.step-story-stack { display: grid; gap: 24px; justify-items: start; }
+.step-story-columns { display: flex; flex-wrap: wrap; gap: 24px 40px; align-items: flex-start; }
+.step-story-vertical { inline-size: 232px; }
+.step-story-dots { display: grid; grid-template-columns: repeat(3, max-content); gap: 24px 32px; place-items: center start; }
+.step-story-themes { display: grid; grid-template-columns: repeat(3, 336px); }
+.step-story-theme { display: grid; gap: 24px; padding: 24px; background: var(--ads-color-bg-white-0); }
+.step-story-surface { padding: 24px; border-radius: 16px; background: var(--ads-color-bg-weak-50); }
+.step-story-logo { display: grid; place-items: center; inline-size: 40px; block-size: 40px; border-radius: 999px; background: var(--ads-color-purple-500); color: #fff; }

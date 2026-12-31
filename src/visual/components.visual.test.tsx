@@ -67,6 +67,9 @@ import * as InlineSelectStories from '../components/Select/InlineSelect.stories'
 import * as SelectStories from '../components/Select/Select.stories'
 import * as RangeSliderStories from '../components/Slider/RangeSlider.stories'
 import * as SliderStories from '../components/Slider/Slider.stories'
+import * as StepIndicatorSidebarStories from '../components/StepIndicator/StepIndicatorSidebar.stories'
+import * as StepIndicatorStories from '../components/StepIndicator/StepIndicator.stories'
+import * as StepperDotsStories from '../components/StepIndicator/StepperDots.stories'
 import * as KeyIconStories from '../components/KeyIcon/KeyIcon.stories'
 import * as LabelStories from '../components/Label/Label.stories'
 import * as LinkButtonStories from '../components/LinkButton/LinkButton.stories'
@@ -122,6 +125,9 @@ const compactSelect = composeStories(CompactSelectStories)
 const inlineSelect = composeStories(InlineSelectStories)
 const slider = composeStories(SliderStories)
 const rangeSlider = composeStories(RangeSliderStories)
+const stepIndicator = composeStories(StepIndicatorStories)
+const stepIndicatorSidebar = composeStories(StepIndicatorSidebarStories)
+const stepperDots = composeStories(StepperDotsStories)
 const keyIcon = composeStories(KeyIconStories)
 const label = composeStories(LabelStories)
 const passwordStrength = composeStories(PasswordStrengthStories)
@@ -236,6 +242,10 @@ const cases = {
   'slider': slider.Matrix,
   'slider-themes': slider.Themes,
   'range-slider': rangeSlider.Matrix,
+  'step-indicator': stepIndicator.Matrix,
+  'step-indicator-themes': stepIndicator.Themes,
+  'step-indicator-sidebar': stepIndicatorSidebar.Panel,
+  'stepper-dots': stepperDots.Matrix,
   'status-modal-start': statusModal.StartPanel,
   'status-modal-center-dark': statusModal.CenterPanel,
   'label-parts': label.Matrix,

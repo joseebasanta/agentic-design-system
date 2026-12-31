@@ -110,7 +110,7 @@ Source: **Popover and Popover Footer [1.1]** · [popover](https://www.figma.com/
 | Buttons | `footer` |
 | Footer: Type = Stretch | Default |
 | Footer: Type = Text Stepper | `leadingContent="Step 1 of 4"` |
-| Footer: Type = Stepper | `leadingContent`. The dots are Stepper Dot, which is not built yet |
+| Footer: Type = Stepper | `leadingContent={<StepperDots step={1} stepCount={4} />}` |
 | Footer: Double Button | One or two `Button`s as `children` |
 
 Differences from Figma (reasons in `DECISIONS.md`): Figma names the place of the tail and code the place of the popover, the popover has the same width on every side, and it opens on click, not on hover.

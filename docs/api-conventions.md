@@ -14,6 +14,7 @@ coding agent that knows one component can predict the others.
 | Section that opens | `title` and `children` on `AccordionItem` | `heading`, `summary`, `content` |
 | Level in a path | `children` and `href` on `BreadcrumbItem`; the last one without `href` is the current page | `active`, `current`, `items` |
 | Pages of a list | `page` and `pageCount` on `Pagination`, with `getHref(page)` for links or `onPageChange(page)` for buttons | `currentPage`, `total`, `onChange`, `count` |
+| Steps of a task | `step` on `StepIndicator` and `StepIndicatorSidebar`, which sets the state of each `StepIndicatorItem`; `step` and `stepCount` on `StepperDots`. All start at 1. `completed` on an item is for exceptions | `currentStep`, `activeStep`, `status`, `active`, `steps` |
 | Panel at the side | `title`, `description` and `badge` on `DrawerHeader`; `title` and `children` on `DrawerSection`; the buttons are `children` of `DrawerFooter`, with `leadingContent` next to them | `heading`, `subtitle`, `count`, `primaryAction` |
 | Window over the page | `title`, `description`, `leadingIcon` and `status` on `ModalHeader`; the buttons are `children` of `ModalFooter`, with `leadingContent` next to them. `StatusModal` takes `status`, `title` and `description` itself | `heading`, `type`, `onConfirm`, `confirmText` |
 | Buttons joined together | `ButtonGroupItem`s in a `ButtonGroup`, which has the `size` and the name | `buttons`, `options`, `value` |
@@ -79,7 +80,8 @@ coding agent that knows one component can predict the others.
 A component that can navigate or act infers its element:
 
 - `href` present → `<a>` (or the `linkComponent` from `AdsProvider`, e.g. a router link).
-- `href` absent → `<button type="button">` that requires `onClick`.
+- `href` absent → `<button type="button">` that requires `onClick`. `BreadcrumbItem` and `StepIndicatorItem` can have
+  neither: then they are text.
 
 Form controls (`TextInput`, `Checkbox`, `CheckboxCard`, `Radio`, `RadioCard`, `Slider`) always render their native input.
 Native attributes, events and `ref` go to that input; `className` and `style`

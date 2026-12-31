@@ -1,0 +1,115 @@
+import { Canvas, Controls, Description, Meta } from '@storybook/addon-docs/blocks'
+import * as StepIndicatorStories from './StepIndicator.stories'
+import * as StepIndicatorSidebarStories from './StepIndicatorSidebar.stories'
+import * as StepperDotsStories from './StepperDots.stories'
+
+<Meta of={StepIndicatorStories} name="Docs" />
+
+# StepIndicator
+
+The steps of a longer task: which are done, where people are, and what comes next. `StepIndicatorSidebar` puts them in a panel, and `StepperDots` shows only dots.
+
+## Import
+
+```tsx
+import { StepIndicator, StepIndicatorItem, StepIndicatorSidebar, StepperDots } from '@joseebasanta/agentic-design-system'
+import '@joseebasanta/agentic-design-system/styles.css' // once, at the app root
+```
+
+## Use when
+
+- A task has three to five steps in a fixed order: sign up, checkout, send money.
+- `orientation="horizontal"`: at the top of the page, when the names are short.
+- `StepIndicatorSidebar`: next to a longer form, with help at the bottom.
+- `StepperDots`: in a small space, such as a tour or a card with news.
+
+## Don't use when
+
+| Situation | Use instead |
+| --- | --- |
+| Work that has no steps, such as an upload | `ProgressBar` |
+| Tasks that people do in any order | A list of links with `CircularProgressBar` |
+| Pages of a list | `Pagination` |
+| Where a page is in the product | `Breadcrumbs` |
+| Two steps | Only a title and buttons |
+
+## Do / Don't
+
+```tsx
+// Do: say which step people are on. The checks follow
+<StepIndicator step={2} aria-label="Checkout">
+  <StepIndicatorItem href="/checkout/address">Address</StepIndicatorItem>
+  <StepIndicatorItem>Payment</StepIndicatorItem>
+  <StepIndicatorItem>Summary</StepIndicatorItem>
+</StepIndicator>
+
+// Do: when everything is done, pass one more than the last step
+<StepIndicator step={4} aria-label="Checkout">…</StepIndicator>
+
+// Do: dots in the footer of a dialog or a tour
+<ModalFooter leadingContent={<StepperDots step={1} stepCount={3} />}>…</ModalFooter>
+
+// Don't: a link to a step that people cannot open yet
+<StepIndicatorItem href="/checkout/summary">Summary</StepIndicatorItem>
+
+// Don't: a sentence as a name. Put it in the title of the step
+<StepIndicatorItem>Choose how you want to pay</StepIndicatorItem>
+```
+
+## Props
+
+<Canvas of={StepIndicatorStories.Playground} />
+<Controls of={StepIndicatorStories.Playground} />
+
+| Part | What it is | Main props |
+| --- | --- | --- |
+| [StepIndicatorItem](?path=/docs/components-stepindicatoritem--docs) | One step. Its number and state come from its place | `children`, `href` or `onClick`, `completed` |
+| [StepIndicatorSidebar](?path=/docs/components-stepindicatorsidebar--docs) | A panel of 264 px with a title, the steps and help. As tall as its row | `title`, `step`, `footer`, `headingLevel` |
+| [StepperDots](?path=/docs/components-stepperdots--docs) | One dot per step | `step`, `stepCount`, `size` |
+
+- A step with `href` is a link, with `onClick` a button, and with neither only text. Client-side routing works with the `AdsProvider` `linkComponent`.
+- `completed` is for exceptions: `true` keeps the check on a later step when people go back, `false` shows a step they skipped.
+- A horizontal row that does not fit goes on in the next line. On a phone, use `orientation="vertical"` or `StepperDots`.
+
+## Examples
+
+### Show where people are in a sign-up
+
+<Description of={StepIndicatorStories.InHeader} />
+<Canvas of={StepIndicatorStories.InHeader} />
+
+### StepIndicatorSidebar: send money
+
+<Description of={StepIndicatorSidebarStories.Flow} />
+<Canvas of={StepIndicatorSidebarStories.Flow} />
+
+### StepperDots: tell what is new
+
+<Description of={StepperDotsStories.Card} />
+<Canvas of={StepperDotsStories.Card} />
+
+## Accessibility
+
+- The steps are an ordered list with a name. Say what they are for in `aria-label`; the panel uses its `title`.
+- Screen readers hear "1 Personal, completed" and "2 Role, current step", so the color is never the only sign.
+- Nothing is read out loud when the step changes. Move the focus to the title of the new step, as `examples/SendMoney.tsx` does.
+- Links and buttons are at least 24 px high.
+- `StepperDots` is a picture with the name "Step 1 of 3". The gray dots are light, so write "Step 1 of 3" next to them, or in their place, when people need to know how many there are.
+- To translate: `aria-label` and `completedLabel`.
+
+## Figma
+
+Source: **Step Indicator Horizontal [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=3507-28) · [items](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=3505-3498) · **Step Indicator Vertical [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=3507-227) · [items](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=3507-190) · **Step Indicator Sidebar [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=3507-560) · **Stepper Dot [1.1]** · [component](https://www.figma.com/design/jc3iyvFl45ESgrCMzprckl/Agentic-Design-System--1.1-?node-id=479-14398)
+
+| Figma property | Code |
+| --- | --- |
+| Step Indicator Horizontal / Vertical | `orientation` |
+| Quantity (3, 4, 5) | One `StepIndicatorItem` for each step, any number |
+| Items: State (Default, Active, Completed) | `step` on the parent. `completed` for exceptions |
+| Items: Edit Number | The place of the step |
+| Items: Edit Text | `children` |
+| Sidebar: title, contact and copyright | `title`, and `footer` for the rest |
+| Stepper Dot: State (1st, 2nd, 3rd Active) | `step` and `stepCount` |
+| Stepper Dot: Size | `size`: `small`, `x-small` |
+
+Differences from Figma (reasons in `DECISIONS.md`): darker muted text in the panel; a darker current circle in the orange and sky brands; steps can be links or buttons, with new hover and focus styles.
