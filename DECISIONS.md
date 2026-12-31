@@ -739,7 +739,7 @@ The agent answered the step 3 questions as product designer (27 Dec 2026).
   both.
 - **Text is never cut.** Figma cuts a long title or description; code continues on the next line.
 - **`leadingContent`** on the footer covers Checkbox, Toggle, Stepper and Link Button. Switch and
-  Stepper Dot are not built yet, and any element works.
+  Stepper Dot were not built yet (the dots now are: `StepperDots`), and any element works.
 - **Section titles are `h3`,** below the `h2` of the header, and name their group. They use the look
   and the darker text of Divider `solid-text`.
 - **Motion:** it slides in 300 ms and out 200 ms. The prototype takes 830 ms, too slow for something
@@ -1132,7 +1132,7 @@ The agent answered the step 3 questions as product designer (28 Dec 2026).
 - **The footer has the names of `ModalFooter`.** Its buttons are at least 80 px wide, as in Figma, so "Back" and
   "Next" are equal.
 - **The dots of the Stepper footer are not included.** Stepper Dot is a Figma component of its own (479:14398)
-  and not built yet. It will fit in `leadingContent`. Both Figma examples have "Step 2 of 4" as text,
+  and now `StepperDots`, which fits in `leadingContent`. Both Figma examples have "Step 2 of 4" as text,
   which says more.
 - **Without an icon,** the close button is in line with the title. In Figma it would be 4 px higher.
 - **Long text wraps and buttons go below each other** when they do not fit.
@@ -1278,3 +1278,25 @@ The agent answered the step 3 questions as product designer (30 Dec 2026).
 - **Colors:** muted text is `text-sub-600` for `text-soft-400`, as in other components. The disabled fill and dot are
   `stroke-sub-300`. The focus outline is the one of other small controls.
 - **Not built:** a vertical slider and more than two thumbs. Figma has neither.
+
+## StepIndicator (Figma: Step Indicator Horizontal, Vertical and Sidebar, Stepper Dot [1.1])
+
+The agent answered the step 3 questions as product designer (31 Dec 2026).
+
+- **One component for horizontal and vertical,** with `orientation`. Figma needs two, but the steps and states are the
+  same, and a product can change it on a small screen.
+- **`step` on the parent sets every state.** In all eight product screens that were read, the steps before the
+  current one are completed and the rest wait. A state on each item, as in Figma, can contradict itself.
+- **`step` and `stepCount`** match `page` and `pageCount` on `Pagination`, and start at 1.
+- **`step` can be one more than the last step.** Figma has no look for "everything is done", but its pieces show it: a check on each.
+- **`completed` on an item is for exceptions:** someone goes back to step 1 after step 3, or skips a step.
+- **Any number of steps.** Figma stops at five. The docs advise three to five, and nothing breaks with more.
+- **Steps can be links or buttons.** Figma shows no way to go back, but people expect to press a completed step. Only
+  `href` or `onClick` makes one pressable, because the next steps often need the answers before them. Hover and focus are new.
+- **An ordered list, not a `nav`.** Most steps are not links, and a landmark for them would be noise.
+- **The panel** is `StepIndicatorSidebar`. The contact button and the copyright line are `footer`, because products need other things there.
+- **`StepperDots` in the plural,** because one component draws all dots. They cannot be pressed: 8 px is far below the 24 px target size.
+- **Colors:** muted text is `text-sub-600` for `text-soft-400`, as in other components. A white number on `primary-base`
+  is 2.8:1 in orange and 2.5:1 in sky, so the current circle takes the darker fill, as on `DatePicker`.
+- **Low contrast, kept from Figma:** the white check on green is 2.4:1 (2.9:1 in dark), and the gray dots are 1.2:1. A completed
+  step also loses its number and says "completed" to screen readers, and the dots have a name with both numbers.

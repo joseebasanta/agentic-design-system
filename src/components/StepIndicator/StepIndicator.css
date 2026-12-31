@@ -1,0 +1,223 @@
+/* Tokens only (var(--ads-*)); text styles come from ads-type-* classes. */
+.ads-step-indicator {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ads-spacing-12) var(--ads-spacing-16);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ads-step-indicator--vertical {
+  flex-flow: column nowrap;
+  gap: var(--ads-spacing-8);
+}
+
+.ads-step-indicator__step {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ads-spacing-16);
+  min-inline-size: 0;
+  margin: 0;
+}
+
+.ads-step-indicator__arrow,
+.ads-step-indicator-item__arrow {
+  display: inline-flex;
+  flex: none;
+}
+
+/* Decorative, so the Figma color can stay light. */
+.ads-step-indicator__arrow { color: var(--ads-color-icon-soft-400); }
+.ads-step-indicator-item__arrow { color: var(--ads-color-icon-sub-600); }
+
+/* Not :dir(rtl): the build turns it into a list of languages, which misses a plain dir attribute. */
+[dir='rtl'] .ads-step-indicator__arrow .ads-icon,
+[dir='rtl'] .ads-step-indicator-item__arrow .ads-icon { transform: scaleX(-1); }
+
+/* The padding makes a 24 px target; the margin takes it back, so the row stays 20 px as in Figma. */
+.ads-step-indicator-item {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--ads-spacing-8);
+  box-sizing: border-box;
+  min-inline-size: 0;
+  margin-block: calc(-1 * var(--ads-spacing-2));
+  margin-inline: 0;
+  padding-block: var(--ads-spacing-2);
+  padding-inline: 0;
+  border: 0;
+  border-radius: var(--ads-radius-4);
+  background-color: transparent;
+  color: var(--ads-color-text-sub-600);
+  text-align: start;
+  text-decoration: none;
+  transition-property: background-color, color;
+  transition-duration: var(--ads-motion-duration-fast);
+  transition-timing-function: var(--ads-motion-easing-ease-out);
+}
+
+.ads-step-indicator-item--current,
+.ads-step-indicator-item--completed { color: var(--ads-color-text-strong-950); }
+
+.ads-step-indicator-item__circle {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: 20px;
+  block-size: 20px;
+  border-radius: var(--ads-radius-full);
+  background-color: var(--ads-color-bg-white-0);
+  box-shadow: inset 0 0 0 1px var(--ads-color-stroke-soft-200);
+  color: var(--ads-color-text-sub-600);
+  font-variant-numeric: tabular-nums;
+}
+
+.ads-step-indicator-item--current .ads-step-indicator-item__circle {
+  background-color: var(--ads-step-indicator-current);
+  box-shadow: none;
+  color: var(--ads-color-static-static-white);
+}
+
+.ads-step-indicator-item--completed .ads-step-indicator-item__circle {
+  background-color: var(--ads-color-state-success-base);
+  box-shadow: none;
+  color: var(--ads-color-static-static-white);
+}
+
+/* The Figma path, as a mask, so it follows the color. */
+.ads-step-indicator-item__check {
+  --ads-step-indicator-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M8.7255 13.82L15.1 7.4532L13.8251 6.18L8.7255 11.2736L6.1749 8.7264L4.9 9.9995L8.7255 13.82Z'/%3E%3C/svg%3E");
+
+  position: absolute;
+  inset: 0;
+  background-color: currentcolor;
+  mask: var(--ads-step-indicator-check) center / 100% no-repeat;
+}
+
+.ads-step-indicator-item__label {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+/* A row of its own */
+.ads-step-indicator-item--vertical {
+  flex: 1;
+  gap: var(--ads-spacing-10);
+  margin-block: 0;
+  padding: var(--ads-spacing-8);
+  border-radius: var(--ads-radius-10);
+  background-color: var(--ads-color-bg-weak-50);
+}
+
+.ads-step-indicator-item--vertical.ads-step-indicator-item--completed { color: var(--ads-color-text-sub-600); }
+.ads-step-indicator-item--vertical .ads-step-indicator-item__label { flex: 1; }
+
+.ads-step-indicator-item--vertical:not(.ads-step-indicator-item--current, .ads-step-indicator-item--completed) .ads-step-indicator-item__circle {
+  box-shadow: var(--ads-shadow-regular-shadow-x-small);
+}
+
+.ads-step-indicator-item--vertical.ads-step-indicator-item--current {
+  background-color: var(--ads-color-bg-white-0);
+  box-shadow: var(--ads-shadow-regular-shadow-x-small);
+}
+
+/* Steps that people can open */
+:is(a, button).ads-step-indicator-item { cursor: pointer; }
+:is(a, button).ads-step-indicator-item:hover { color: var(--ads-color-text-strong-950); }
+:is(a, button).ads-step-indicator-item:not(.ads-step-indicator-item--vertical):hover .ads-step-indicator-item__label { text-decoration-line: underline; }
+:is(a, button).ads-step-indicator-item--vertical:not(.ads-step-indicator-item--current):hover { background-color: var(--ads-color-bg-soft-200); }
+
+.ads-step-indicator-item:focus-visible {
+  outline: 2px solid var(--ads-color-primary-base);
+  outline-offset: 2px;
+}
+
+/* The panel */
+.ads-step-indicator-sidebar {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--ads-spacing-12);
+  box-sizing: border-box;
+  inline-size: 264px;
+  max-inline-size: 100%;
+  padding: calc(var(--ads-spacing-16) + var(--ads-spacing-4)) var(--ads-spacing-16) var(--ads-spacing-16);
+  border-radius: var(--ads-radius-16);
+  background-color: var(--ads-color-bg-weak-50);
+}
+
+.ads-step-indicator-sidebar__title {
+  margin: 0;
+  color: var(--ads-color-text-sub-600);
+  overflow-wrap: anywhere;
+}
+
+.ads-step-indicator-sidebar__footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ads-spacing-12);
+  margin-block-start: auto;
+  color: var(--ads-color-text-sub-600);
+}
+
+/* The dots */
+.ads-stepper-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ads-spacing-10);
+}
+
+.ads-stepper-dots__dot {
+  flex: none;
+  box-sizing: border-box;
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: var(--ads-radius-full);
+  background-color: var(--ads-color-bg-soft-200);
+  transition: background-color var(--ads-motion-duration-fast) var(--ads-motion-easing-ease-out);
+}
+
+.ads-stepper-dots__dot--current { background-color: var(--ads-color-primary-base); }
+.ads-stepper-dots--x-small { gap: var(--ads-spacing-6); }
+.ads-stepper-dots--x-small .ads-stepper-dots__dot { inline-size: 4px; block-size: 4px; }
+
+.ads-step-indicator__visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ads-step-indicator-item,
+  .ads-stepper-dots__dot { transition: none; }
+}
+
+@media (forced-colors: active) {
+  .ads-step-indicator .ads-icon,
+  .ads-step-indicator-item__check { background-color: CanvasText; }
+  .ads-step-indicator-item__circle { border: 1px solid CanvasText; }
+
+  .ads-step-indicator-item--current .ads-step-indicator-item__circle {
+    border-color: Highlight;
+    background-color: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+
+  .ads-step-indicator-item--vertical { border: 1px solid transparent; }
+  .ads-step-indicator-item--vertical.ads-step-indicator-item--current { border-color: Highlight; }
+  .ads-step-indicator-item:focus-visible { outline-color: Highlight; }
+  .ads-step-indicator-sidebar { border: 1px solid CanvasText; }
+  .ads-stepper-dots__dot { border: 1px solid CanvasText; background-color: Canvas; }
+  .ads-stepper-dots__dot--current { background-color: Highlight; forced-color-adjust: none; }
+}

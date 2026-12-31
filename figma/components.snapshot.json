@@ -2918,6 +2918,100 @@
           "type": "BOOLEAN"
         }
       }
+    },
+    "StepIndicator": {
+      "node": "3507:28",
+      "name": "Step Indicator Horizontal [1.1]",
+      "properties": {
+        "✌️ Quantity": {
+          "type": "VARIANT",
+          "options": [
+            "3",
+            "4",
+            "5"
+          ]
+        }
+      }
+    },
+    "StepIndicatorItem": {
+      "node": "3505:3498",
+      "name": "Step Indicator Horizontal Items [1.1]",
+      "properties": {
+        "✏️ Edit Number": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Text": {
+          "type": "TEXT"
+        },
+        "📌 State": {
+          "type": "VARIANT",
+          "options": [
+            "⚪️ Default",
+            "✅ Completed",
+            "🔵 Active"
+          ]
+        }
+      }
+    },
+    "StepIndicatorVertical": {
+      "node": "3507:227",
+      "name": "Step Indicator Vertical [1.1]",
+      "properties": {
+        "✌️ Quantity": {
+          "type": "VARIANT",
+          "options": [
+            "3",
+            "4",
+            "5"
+          ]
+        }
+      }
+    },
+    "StepIndicatorVerticalItem": {
+      "node": "3507:190",
+      "name": "Step Indicator Vertical Items [1.1]",
+      "properties": {
+        "✏️ Edit Number": {
+          "type": "TEXT"
+        },
+        "✏️ Edit Text": {
+          "type": "TEXT"
+        },
+        "📌 State": {
+          "type": "VARIANT",
+          "options": [
+            "⚪️ Default",
+            "✅ Completed",
+            "🔵 Active"
+          ]
+        }
+      }
+    },
+    "StepIndicatorSidebar": {
+      "node": "3507:560",
+      "name": "Step Indicator Sidebar [1.1]",
+      "properties": {}
+    },
+    "StepperDots": {
+      "node": "479:14398",
+      "name": "Stepper Dot [1.1]",
+      "properties": {
+        "📌 State": {
+          "type": "VARIANT",
+          "options": [
+            "1st Active",
+            "2nd Active",
+            "3rd Active"
+          ]
+        },
+        "📏 Size": {
+          "type": "VARIANT",
+          "options": [
+            "Small",
+            "X-Small"
+          ]
+        }
+      }
     }
   }
 }

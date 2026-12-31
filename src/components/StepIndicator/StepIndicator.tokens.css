@@ -1,0 +1,9 @@
+/* The circle of the current step. Figma uses primary-base, which leaves a white number below 4.5:1
+ * in the orange and sky brands. There it takes the darker fill, as on DatePicker and FancyButton. */
+:root, [data-color-scope] { --ads-step-indicator-current: var(--ads-color-primary-base); }
+
+:root[data-color-brand='purple'], [data-color-scope][data-color-brand='purple'] { --ads-step-indicator-current: var(--ads-color-primary-base); }
+
+:root[data-color-brand='orange'], [data-color-scope][data-color-brand='orange'] { --ads-step-indicator-current: var(--ads-color-orange-900); }
+
+:root[data-color-brand='sky'], [data-color-scope][data-color-brand='sky'] { --ads-step-indicator-current: var(--ads-color-sky-900); }

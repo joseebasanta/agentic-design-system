@@ -198,6 +198,7 @@ const companions = {
   Radio: ['components-radiogroup', 'components-radiocard'],
   Rating: ['components-ratinginput', 'components-ratingbar'],
   Slider: ['components-rangeslider'],
+  StepIndicator: ['components-stepindicatoritem', 'components-stepindicatorsidebar', 'components-stepperdots'],
   Select: ['components-selectoption', 'components-selectgroup', 'components-compactselect', 'components-inlineselect'],
   ProgressBar: ['components-circularprogressbar'],
   CommandMenu: ['input', 'list', 'group', 'item', 'footer'].map((part) => `components-commandmenu${part}`),
@@ -244,6 +245,7 @@ const componentPages = [
   ['ScrollArea', 'src/components/ScrollArea/ScrollArea.mdx', 'components-scrollarea'],
   ['Select', 'src/components/Select/Select.mdx', 'components-select'],
   ['Slider', 'src/components/Slider/Slider.mdx', 'components-slider'],
+  ['StepIndicator', 'src/components/StepIndicator/StepIndicator.mdx', 'components-stepindicator'],
 ]
 
 function firstParagraph(mdx) {
